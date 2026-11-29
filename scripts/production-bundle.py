@@ -24,6 +24,7 @@ KINGDOM_TWO_SOURCE = "a90d0375beb4877fa36fdabbb6e7a89ba8e87fe2"
 KINGDOM_NC_SOURCE = "501a493d6f77b5895702a7354926df93d6050a43"
 KINGDOM_ROOMS_AND_ART_SOURCE = "bf1152075f6c5f120450c106b480d080a8b5105e"
 RALEIGH_INTAKE_SOURCE = "1bd4e97e7624d52cb1a8a58f80b476d3fd4e5c7e"
+FURMAN_SOURCE = "91cda311031079a12669d667fc3de1ec7e264aa4"
 VERDAE_SOURCE = "8701933596c6abc0f7861e182a0214e8c187966b"
 SUCCESSOR_FILES = frozenset({
     "index.html",
@@ -180,7 +181,11 @@ def expected_files():
     for path in room_and_art_updates | {seven_lakes}:
         bundle[path] = object_bytes(KINGDOM_ROOMS_AND_ART_SOURCE, path)
     bundle[NC_BATCH_CATALOG] = object_bytes(RALEIGH_INTAKE_SOURCE, NC_BATCH_CATALOG)
-    bundle[PREFIX + "source-sha.txt"] = (RALEIGH_INTAKE_SOURCE + "\n").encode()
+    furman_runtime = {PREFIX + "south-carolina-course-factory.js", PREFIX + "founders-verified-scorecards.js"}
+    assert furman_runtime <= bundle.keys()
+    for path in furman_runtime:
+        bundle[path] = object_bytes(FURMAN_SOURCE, path)
+    bundle[PREFIX + "source-sha.txt"] = (FURMAN_SOURCE + "\n").encode()
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 
