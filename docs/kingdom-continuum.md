@@ -17,3 +17,7 @@ Ops PR #123 at `268e5e18eb3b418395127425b1ed9d20e0d23aa4` has the acceptance and
 ## Next implementation
 
 Add local Treasury obligations tied to the Invitational roster, starting with integer-cent commitments and append-only confirmation/correction events. Model partial collections and withdrawals, then derive settlement from confirmed balances. Add mixed-format standings and additional mobile tests separately. Keep shared settlement behind the staging rules dependency.
+
+## Breakthrough
+
+Ops rehearsal procedure committed at 234086330ef46d3fd88e1f693f7971b5282d8233 on #123. Local Treasury primitives and regression added on #126. All 146 Node tests passed locally. The new module is not linked from the interface or qualified for release. Next connect the forms and implement receipt reversals and settlement instructions. Course counts and other lane heads above still apply.
