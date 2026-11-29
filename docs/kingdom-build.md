@@ -81,3 +81,11 @@ Neuse stays scorecard-only. Seventeen routes and endpoints passed the boundary r
 Pine Island stays scorecard-only. The fresh route tags still conflict with the official card at 2, 3, 4 and 7, and the distance audit rejects all supported audit tees. Raw SHA-256: `613c267041bd2e3a30216034de5da4d99e582a0a5a45a119d64c37ca9487ba4b`.
 
 With Seven Lakes, the candidate has 45 scorecards and Ghost profiles, 28 with drawings including 12 partially complete, and 16 fully drawn. Counts describe preflight coverage.
+
+### Shared Money Room compatibility proof on the launch base
+
+This branch carries the #114 protocol onto #120 so it retains the confirmed-host Dare handoff. Versioned score saves and undo now use Firestore transactions. Their preconditions reject stale edits to the same physical hole, an undo after a new later hole has been scored, a changed order, an archived room or a mismatched host. The existing legacy write path is preserved. Versioned finalization retains its transaction and archive lock.
+
+This is a separate client proof while deployed staging rule source is unavailable. No rules differ from #120 and no denied staging write was reattempted. Reconcile the read-only deployed staging rules and run the emulator plus two authenticated staging sessions before proposing integration or backend authorization.
+
+Verified locally with 133 Node checks and the Firestore emulator using the unchanged checked-in rules. Two stale concurrent writes to physical Hole 18 accepted one authenticated host transaction and rejected the other, while Hole 1 was retained and then undone. The emulator also exercised invite and membership validation, guest write denial, immutable order and the archive lock. These are emulator results. Deployed staging still needs the separate read and authenticated rehearsal.
