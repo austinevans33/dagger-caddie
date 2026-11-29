@@ -28,3 +28,26 @@ export function describeMeasuredBag(shots,clubNames) {
   }
   return observations.join('; ');
 }
+
+export function measuredClubProfile(shots,club) {
+  if(!Array.isArray(shots)||typeof club!=='string'||!club)return null;
+  const measured=shots.filter(shot=>shot?.club===club)
+    .map(shot=>normalizeShotMeasurement(shot.measurement)).filter(Boolean).slice(-30);
+  if(!measured.length)return null;
+  const carry=measured.map(shot=>shot.carryYards).sort((a,b)=>a-b);
+  const lateral=measured.map(shot=>shot.lateralYards).sort((a,b)=>a-b);
+  const middle=values=>(values[Math.floor((values.length-1)/2)]+values[Math.floor(values.length/2)])/2;
+  return {count:measured.length,typicalCarry:middle(carry),typicalLateral:middle(lateral),
+    sample:measured.length<3?'too few shots for dispersion':measured.length<10?'small sample':
+      measured.length<25?'moderate sample':'larger sample'};
+}
+
+export function describeTypicalMeasuredShots(shots,clubs){
+  const round=value=>Math.round(value*10)/10;
+  return [...new Set(clubs)].slice(0,14).flatMap(club=>{
+    const profile=measuredClubProfile(shots,club);
+    if(!profile||profile.count<3)return [];
+    return [club+' '+round(profile.typicalCarry)+' yd median carry, '+round(profile.typicalLateral)+
+      ' yd median lateral, '+profile.count+' shots ('+profile.sample+')'];
+  }).join('; ');
+}

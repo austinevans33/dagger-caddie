@@ -685,7 +685,7 @@ test('Caddy shot logging keeps measured dispersion separate from target yardage'
     await page.locator('#aiShotQuality [data-quality="Good"]').click();
     await page.locator('#aiRecordShot').click();
   }
-  await expect(page.locator('#dccMeasuredSummary')).toHaveText('3 measured shots · Carry 155–161 yd · Lateral -8 to 6 yd');
+  await expect(page.locator('#dccMeasuredSummary')).toContainText('3 measured shots · Carry 155–161 yd · Lateral -8 to 6 yd · Median carry 159 yd');
   const records=await page.evaluate(()=>JSON.parse(localStorage.getItem('dagger_shot_log')));
   expect(records.map(row=>row.yards)).toEqual([175,175,175]);
   expect(records.map(row=>row.measurement.carryYards)).toEqual([155,159,161]);

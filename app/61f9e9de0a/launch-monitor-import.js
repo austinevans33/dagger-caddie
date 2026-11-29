@@ -41,3 +41,54 @@ export function mergeLaunchMonitorBatch(saved,batch) {
   const added=batch.filter(row=>!existing.has(row.launchMonitorBatch+':'+row.launchMonitorRow));
   return {shots:[...saved,...added],count:added.length};
 }
+
+// Read configurable CSV exports without guessing vendor field names or units.
+// Standard single-line CSV fields can be quoted. Multi-line cells are rejected.
+export function readMonitorExport(text) {
+  if(typeof text!=='string'||text.length>256_000)throw Error('Use a CSV of up to 256 KB.');
+  const lines=text.replace(/^\uFEFF/,'').trim().split(/\r?\n/).filter(line=>line.trim());
+  if(lines.length<2||lines.length>501)throw Error('Choose 1 to 500 shot rows with a header.');
+  const field=/(?:"((?:[^"]|"")*)"|([^",]*))(,|$)/gy;
+  const rows=lines.map((line,index)=>{
+    const result=[];
+    let offset=0;
+    while(offset<line.length){
+      field.lastIndex=offset;
+      const found=field.exec(line);
+      if(!found||field.lastIndex<=offset)throw Error('Check the CSV quotes on line '+(index+1)+'.');
+      result.push((found[1]?.replace(/""/g,'"')??found[2]).trim());
+      offset=field.lastIndex;
+      if(!found[3]&&offset<line.length)throw Error('Check the CSV fields on line '+(index+1)+'.');
+      if(!found[3])break;
+      if(offset===line.length)result.push('');
+    }
+    return result;
+  });
+  const [headers,...shots]=rows;
+  if(headers.length<3||shots.some(row=>row.length!==headers.length))throw Error('Every shot row must match the CSV header.');
+  return {headers,shots};
+}
+
+export function mapMonitorExport(table,{club,carry,lateral,units},bag) {
+  const columns=[club,carry,lateral];
+  if(new Set(columns).size!==3||columns.some(i=>!Number.isInteger(i)||i<0||i>=table.headers.length))
+    throw Error('Choose separate club, carry and lateral columns.');
+  if(!/\bcarry\b/i.test(table.headers[carry])||/\b(total|side|lateral)\b/i.test(table.headers[carry]))
+    throw Error('Choose a measured carry column. Total and side are separate fields.');
+  if(!/\b(side|lateral|offline|off.line)\b/i.test(table.headers[lateral]))
+    throw Error('Choose a signed side or lateral column.');
+  if(!['yards','meters'].includes(units))throw Error('Confirm the export distance units.');
+  const normalize=name=>name.trim().toLowerCase().replace(/^([1-9])\s*(?:i|iron)$/,'$1 iron');
+  const bagByLabel=new Map();
+  for(const name of bag){
+    const key=normalize(name);
+    bagByLabel.set(key,bagByLabel.has(key)?null:name);
+  }
+  const distance=value=>NUMBER.test(value)?Number(value)/(units==='meters'?0.9144:1):NaN;
+  return table.shots.map((row,index)=>{
+    const name=bagByLabel.get(normalize(row[club]));
+    const measurement=normalizeShotMeasurement({source:'launch-monitor',carryYards:distance(row[carry]),lateralYards:distance(row[lateral])});
+    if(!name||!measurement)throw Error('Check bag names, signed lateral and carry on shot '+(index+1)+'.');
+    return {club:name,measurement};
+  });
+}

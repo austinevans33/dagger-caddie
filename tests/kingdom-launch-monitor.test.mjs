@@ -20,3 +20,22 @@ test('bad rows reject an entire input without guessing unknown clubs, units or m
   assert.throws(()=>parseLaunchMonitorCsv(header+row,['7 Iron']),/line 2/);
  assert.throws(()=>parseLaunchMonitorCsv('club,target_yards,lateral_yards\n7 Iron,140,0',['7 Iron']),/header/);
 });
+
+test('configurable CSV mappings use selected carry and signed side, never total',async()=>{
+ const {readMonitorExport,mapMonitorExport}=await import('../app/61f9e9de0a/launch-monitor-import.js');
+ const table=readMonitorExport('"Club","Carry (yd)","Side (yd)","Total","Notes"\n7i,151,-2,173,"wind, calm"\n7 Iron,160,3,178,');
+ const mapping={club:0,carry:1,lateral:2,units:'yards'};
+ const rows=mapMonitorExport(table,mapping,['7 Iron']);
+ assert.deepEqual(rows.map(row=>row.measurement.carryYards),[151,160]);
+ assert.equal(rows[0].measurement.lateralYards,-2);
+ assert.throws(()=>mapMonitorExport(table,{...mapping,carry:3},['7 Iron']),/measured carry/);
+ assert.throws(()=>mapMonitorExport(table,{...mapping,units:''},['7 Iron']),/units/);
+ assert.equal(mapMonitorExport(table,{...mapping,units:'meters'},['7 Iron'])[0].measurement.carryYards,151/.9144);
+});
+test('measured club profiles expose medians and guarded sample size labels',async()=>{
+ const {measuredClubProfile}=await import('../app/61f9e9de0a/measured-shot-dispersion.js');
+ const rows=[146,151,165].map((carryYards,i)=>({club:'7 Iron',measurement:{source:'launch-monitor',carryYards,lateralYards:[-7,-4,8][i]}}));
+ assert.deepEqual(measuredClubProfile([...rows,{club:'7 Iron',yards:200}],'7 Iron'),{
+  count:3,typicalCarry:151,typicalLateral:-4,sample:'small sample'
+ });
+});
