@@ -85,3 +85,11 @@ With Seven Lakes, the candidate has 45 scorecards and Ghost profiles, 28 with dr
 ### Raleigh intake follow-up
 
 Restored the pinned official scorecard cache and transcription CLI from the earlier Course Factory work. Ran both against Lonnie Poole's official HTML. Six tee rows matched every printed nine-hole subtotal and total and now load into the scorecard and original Ghost. The Gray back-nine values sum to 2,804 while the printed subtotal is 2,795. Gray stays out of the selector until the club confirms the correction. Geometry remains scorecard-only. The source pin and exception are in `docs/course-factory/nc-raleigh-intake.json`.
+
+### Permanent Course Factory intake lane
+
+The initial import records five named OpenStreetMap features from actual regional samples in NC, SC, GA, FL and MA. Each observation has its immutable upstream element ID, regional source URL and snapshot SHA-256. Exact reviewed geometry IDs can link to a catalog course. Name similarities queue human review and never earn a scorecard or geometry status.
+
+Run `node scripts/kingdom-course-preflight.mjs --checkpoint /tmp/dagger-course-preflight.json > /tmp/dagger-course-readiness.json`, then `node scripts/course-factory-inventory.mjs --inventory docs/course-factory/us-inventory.json --preflight /tmp/dagger-course-readiness.json`. To fill an additional partition, pass its verified OSM JSON file, raw SHA-256, official API URL, region and state. The saved database resumes by exact source pin, and repeated overlapping observations do not become new courses. OpenStreetMap observations are © OpenStreetMap contributors, ODbL 1.0.
+
+The read-only regional intake workflow validates the inventory in pull requests. If approved for the default branch, its weekly schedule refreshes source clips and writes a review artifact. It has no publication privileges. The initial 46 scorecard/Ghost-ready, 12 partially mapped and 16 fully mapped courses are catalog coverage on the #122 lane. Per-course release qualification is a separate evidence field. The seed is a sample rather than a national count.

@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "imports": {
+    "NC:raleigh:158d6c7cab84d30b20f3f0537c79af226e609bcd75bc218ab23b8f4376917fc0": {
+      "state": "NC",
+      "region": "raleigh",
+      "source": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-78.686,35.755,-78.667,35.768",
+      "sha": "158d6c7cab84d30b20f3f0537c79af226e609bcd75bc218ab23b8f4376917fc0",
+      "namedFeatures": 1
+    },
+    "SC:greenville:706e363bdd507d744e38d8f4e3f90216f5420f8fa0058342a10dac528d96fee5": {
+      "state": "SC",
+      "region": "greenville",
+      "source": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-82.347,34.804,-82.326,34.818",
+      "sha": "706e363bdd507d744e38d8f4e3f90216f5420f8fa0058342a10dac528d96fee5",
+      "namedFeatures": 1
+    },
+    "GA:winder:10de4615a939833f31fd63316bfd141871db82f9df4c2516e7fd1aa54d617d0e": {
+      "state": "GA",
+      "region": "winder",
+      "source": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-83.732,33.951,-83.708,33.967",
+      "sha": "10de4615a939833f31fd63316bfd141871db82f9df4c2516e7fd1aa54d617d0e",
+      "namedFeatures": 1
+    },
+    "FL:orlando:f5a915143c7ec894e46cfa6c58d09c3456b2e08399cdaab8287ca24b99dda95f": {
+      "state": "FL",
+      "region": "orlando",
+      "source": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-81.547,28.345,-81.531,28.363",
+      "sha": "f5a915143c7ec894e46cfa6c58d09c3456b2e08399cdaab8287ca24b99dda95f",
+      "namedFeatures": 1
+    },
+    "MA:northbridge:4271227b76871dc586394150715ded2ab12c20b95f156a2db3344cc9a7690e6b": {
+      "state": "MA",
+      "region": "northbridge",
+      "source": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-71.649483,42.149133,-71.630062,42.163267",
+      "sha": "4271227b76871dc586394150715ded2ab12c20b95f156a2db3344cc9a7690e6b",
+      "namedFeatures": 1
+    }
+  },
+  "observations": {
+    "way:430436305": [
+      {
+        "id": "way:430436305",
+        "state": "NC",
+        "name": "Lonnie Poole Golf Course",
+        "town": "Raleigh",
+        "importId": "NC:raleigh:158d6c7cab84d30b20f3f0537c79af226e609bcd75bc218ab23b8f4376917fc0"
+      }
+    ],
+    "relation:5342203": [
+      {
+        "id": "relation:5342203",
+        "state": "SC",
+        "name": "The Preserve at Verdae Golf Club",
+        "town": null,
+        "importId": "SC:greenville:706e363bdd507d744e38d8f4e3f90216f5420f8fa0058342a10dac528d96fee5"
+      }
+    ],
+    "relation:143005": [
+      {
+        "id": "relation:143005",
+        "state": "GA",
+        "name": "The Chimneys Golf Course",
+        "town": "Winder",
+        "importId": "GA:winder:10de4615a939833f31fd63316bfd141871db82f9df4c2516e7fd1aa54d617d0e"
+      }
+    ],
+    "way:44540162": [
+      {
+        "id": "way:44540162",
+        "state": "FL",
+        "name": "Waldorf Astoria Golf Course",
+        "town": "Orlando",
+        "importId": "FL:orlando:f5a915143c7ec894e46cfa6c58d09c3456b2e08399cdaab8287ca24b99dda95f"
+      }
+    ],
+    "relation:17348373": [
+      {
+        "id": "relation:17348373",
+        "state": "MA",
+        "name": "Shining Rock Golf Club",
+        "town": null,
+        "importId": "MA:northbridge:4271227b76871dc586394150715ded2ab12c20b95f156a2db3344cc9a7690e6b"
+      }
+    ]
+  }
+}
