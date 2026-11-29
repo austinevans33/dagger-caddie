@@ -9,10 +9,12 @@ const {values:{state,region,snapshot,sha,source,inventory,preflight},positionals
 });
 if(positionals.length||!inventory)throw Error('Provide --inventory and optionally a pinned regional snapshot');
 const states=new Set('AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' '));
+const mapApi='https://api.openstreetmap.org/api/0.6/map.json?bbox=';
+const geofabrik=/^https:\/\/download\.geofabrik\.de\/north-america\/us\/[a-z-]+(?:-latest|-[0-9]{6})\.osm\.pbf$/;
 if(state&&!states.has(state))throw Error('Invalid US state');
 if([region,snapshot,sha,source].some(Boolean)&&
  (!states.has(state)||!region?.trim()||!snapshot||!/^[a-f0-9]{64}$/.test(sha??'')||
-   !source?.startsWith('https://api.openstreetmap.org/api/0.6/map.json?bbox=')))throw Error('Invalid regional source pin');
+   !(source?.startsWith(mapApi)||geofabrik.test(source??''))))throw Error('Invalid regional source pin');
 
 const compare=(left,right)=>left.localeCompare(right,'en');
 const normalized=name=>name.normalize('NFKD').replace(/\p{Mark}/gu,'').toLowerCase().replace(/[^a-z0-9]/gu,'');
@@ -42,6 +44,8 @@ if(snapshot){
   if(createHash('sha256').update(bytes).digest('hex')!==sha)throw Error('Regional source SHA-256 mismatch');
   const data=JSON.parse(bytes);
   if(!Array.isArray(data.elements))throw Error('Invalid OSM snapshot');
+  if(geofabrik.test(source)&&(data.upstream?.source!==source||!(/^[a-f0-9]{64}$/).test(data.upstream?.sha256??'')))
+    throw Error('State extract source or input SHA-256 is missing');
   const importId=state+':'+region+':'+sha;
   const entries=[];
   for(const item of data.elements) {
@@ -51,7 +55,8 @@ if(snapshot){
     const evidence={id:item.type+':'+item.id,state,name,town:item.tags['addr:city']??null};
     entries.push(evidence);
   }
-  database.imports[importId]={state,region,source,sha,namedFeatures:entries.length};
+  database.imports[importId]={state,region,source,sha,namedFeatures:entries.length,
+    ...(data.upstream?.source===source?{upstreamSha256:data.upstream.sha256}:{})};
   for(const entry of entries) {
     const previous=database.observations[entry.id]??[];
     database.observations[entry.id]=[...previous.filter(row=>row.importId!==importId),{...entry,importId}];
