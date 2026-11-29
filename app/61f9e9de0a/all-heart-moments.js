@@ -1,3 +1,4 @@
+import {isLegendaryAdaptationSource} from './legendary-adaptations.js';
 // All Heart Moments: deterministic, opt-in suggestions only.
 // No bets are created, no money moves, and no score/round state is modified.
 export function chooseAllHeartMoment(context = {}, history = {}) {
@@ -50,7 +51,7 @@ export function chooseAllHeartMoment(context = {}, history = {}) {
   }
   const adapted=context.legendaryAdaptation;
   if(adapted&&typeof adapted.fact==='string'&&typeof adapted.challenge==='string'&&
-      adapted.sourceUrl==='https://thejourney.theopen.com/2017'&&
+      isLegendaryAdaptationSource(adapted.sourceUrl)&&
       Number.isInteger(adapted.targetStrokes)&&adapted.targetStrokes>=2&&adapted.targetStrokes<=5)return {key,type:'legend',title:'WALK WITH THE LEGENDS',traveling:true,holeNumber,
     targetStrokes:adapted.targetStrokes,sourceUrl:adapted.sourceUrl,action:'accept-challenge',
     description:adapted.fact+' Your adapted challenge: '+adapted.challenge};

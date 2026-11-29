@@ -87,3 +87,52 @@ test('rotated head-to-head play counts compared holes only and records a clinche
  assert.deepEqual(championshipStandings(trip).map(row=>[row.name,row.holes,row.total]),[['Austin',10,1],['Ben',10,0]]);
  assert.deepEqual(archiveChampionship(trip).champions,['Austin']);
 });
+
+test('verified scorecard birdies confirm and ordinary corrections remove an award',async()=>{
+ const {createTripBounty}=await import('../app/61f9e9de0a/trip-championship.js');
+ const {founderCatalogRecords,founderTeesForCourse}=await import('../app/61f9e9de0a/founders-verified-scorecards.js');
+ const {setSoloHole}=await import('../app/61f9e9de0a/solo-scorecard.js');
+ const course=founderCatalogRecords('Shining Rock').find(row=>row.name.includes('The Rock'));
+ const tee=founderTeesForCourse(course).find(row=>row.name==='Gold');
+ const storage=memory();
+ saveActiveRound(storage,{course,tee,holeNumber:1},1760000000000);
+ startSoloCard(storage);
+ const built=createChampionship({name:'Cup',format:'gross',players,rounds:[{...rounds[0],course:course.name}]},'trip');
+ let trip=createTripBounty(built,{id:'birdie',kind:'birdie',title:'First hole birdie',roundId:'r0',playerId:'p0',hole:1});
+ trip=bindChampionshipCard(storage,trip,'r0','p0');
+ saveSoloScore(storage,3);
+ trip=syncChampionshipCard(storage,trip);
+ assert.deepEqual(trip.bounties[0].claim,{confirmed:true,evidence:'Hole 1 · 3 strokes on par 4'});
+ setSoloHole(storage,1);
+ saveSoloScore(storage,4);
+ assert.equal(syncChampionshipCard(storage,trip).bounties[0].claim,null);
+});
+
+test('observed bounty claims require separate local confirmation before becoming records',async()=>{
+ const {claimTripBounty,confirmTripBounty,createTripBounty}=await import('../app/61f9e9de0a/trip-championship.js');
+ let trip=createChampionship({name:'Cup',format:'gross',players,rounds},'trip');
+ trip=createTripBounty(trip,{id:'pin',kind:'pin',title:'Pin leader',criteria:'Closest verified distance',roundId:'r0',playerId:'p1',hole:4});
+ assert.throws(()=>confirmTripBounty(trip,'pin'),/observed result/);
+ trip=claimTripBounty(trip,'pin','4 feet from the cup');
+ assert.equal(trip.bounties[0].claim.confirmed,false);
+ trip=confirmTripBounty(trip,'pin');
+ assert.deepEqual(trip.bounties[0].claim,{evidence:'4 feet from the cup',confirmed:true});
+ assert.throws(()=>claimTripBounty(trip,'pin','1 foot'),/cannot be edited/);
+});
+
+test('only completed All Heart receipts from the bound ordinary scorecard enter the trip',async()=>{
+ const {ALL_HEART_HISTORY}=await import('../app/61f9e9de0a/all-heart-journal.js');
+ const storage=memory();
+ saveActiveRound(storage,selection,1760000000000);
+ const card=startSoloCard(storage);
+ const trip=bindChampionshipCard(storage,createChampionship({name:'Cup',format:'gross',players,rounds},'trip'),'r0','p0');
+ const receipt={id:'finished-legend',hole:18,headline:'MATCHED THE CHALLENGE.'};
+ storage.setItem(ALL_HEART_HISTORY,JSON.stringify([
+  {state:'completed',roundId:'another-round',receipt:{...receipt,id:'skip-other-round'}},
+  {state:'offered',roundId:card.identity,receipt:{...receipt,id:'skip-offer'}},
+  {state:'completed',roundId:card.identity,receipt},
+ ]));
+ const synced=syncChampionshipCard(storage,trip);
+ assert.deepEqual(synced.allHeart,[{...receipt,roundId:'r0',playerId:'p0'}]);
+ assert.equal(syncChampionshipCard(storage,synced),synced);
+});

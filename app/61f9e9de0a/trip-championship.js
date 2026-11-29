@@ -1,4 +1,6 @@
 import {readActiveRound} from './starters-desk-session.js';
+import {allHeartClubRecord} from './all-heart-journal.js';
+import {readCourseScorecard} from './active-course-context.js';
 import {readSoloCard, soloPlayOrder, summarizeSoloCard} from './solo-scorecard.js';
 
 const KEY='dcc_trip_championship_v1';
@@ -124,7 +126,9 @@ export function syncChampionshipCard(storage,trip){
   else delete results[key];
   changed=true;
  }
- return changed?{...trip,results}:trip;
+ const bounties=syncBirdieBounties(storage,trip,current);
+ const allHeart=linkedAllHeartRecords(storage,trip,current.identity);
+ return changed||bounties!==trip.bounties||allHeart!==trip.allHeart?{...trip,results,bounties,allHeart}:trip;
 }
 
 export function championshipStandings(trip){
@@ -155,7 +159,9 @@ export function replaceIncompleteCard(trip,roundId,playerId){
   throw Error('Only an incomplete linked card can be replaced.');
  const bindings={...trip.bindings},results={...trip.results};
  delete bindings[key];delete results[key];
- return {...trip,bindings,results};
+ const bounties=trip.bounties?.map(row=>row.kind==='birdie'&&row.roundId===roundId&&row.playerId===playerId?
+  {...row,claim:null}:row);
+ return {...trip,bindings,results,bounties};
 }
 
 export function archiveChampionship(trip){
@@ -207,4 +213,75 @@ function matchPlayStandings(trip){
  rows.sort((a,b)=>b.total-a.total||a.name.localeCompare(b.name));
  return rows.map((row,index)=>({...row,total:row.complete?row.total:null,
   rank:row.complete?(rows[0].total===row.total?1:index+1):null}));
+}
+
+export const BOUNTY_TYPES=Object.freeze({
+ birdie:'Birdie or better',pin:'Closest to the pin',drive:'Longest drive',
+ rivalry:'Rivalry',custom:'Custom challenge',
+});
+
+export function createTripBounty(trip,{id,kind,title,criteria,roundId,hole,playerId}){
+ const round=getSlot(trip,roundId,playerId);
+ title=clean(title);criteria=clean(criteria);
+ if(!id||!Object.hasOwn(BOUNTY_TYPES,kind)||!title||title.length>80||
+    criteria.length>200||kind!=='birdie'&&!criteria)throw Error('Enter a challenge title and clear completion criteria.');
+ if(!Number.isInteger(hole)||hole<1||hole>18)throw Error('Choose a physical hole from 1 to 18.');
+ const bounties=trip.bounties??[];
+ if(bounties.length>=36||bounties.some(row=>row.id===id))throw Error('This championship has too many bounties.');
+ return {...trip,bounties:[...bounties,{id,kind,title,criteria,roundId:round.id,hole,playerId,claim:null}]};
+}
+
+export function claimTripBounty(trip,id,evidence){
+ const bounty=(trip.bounties??[]).find(item=>item.id===id);
+ if(trip.archived||!bounty||bounty.kind==='birdie'||bounty.claim?.confirmed)throw Error('This challenge cannot be edited.');
+ evidence=clean(evidence);
+ if(!evidence||evidence.length>200)throw Error('Enter the observed result to review before confirming.');
+ return {...trip,bounties:trip.bounties.map(item=>item.id===id?{...item,claim:{evidence,confirmed:false}}:item)};
+}
+
+export function confirmTripBounty(trip,id){
+ const bounty=(trip.bounties??[]).find(item=>item.id===id);
+ if(trip.archived||!bounty?.claim||bounty.claim.confirmed)throw Error('Record an observed result first.');
+ return {...trip,bounties:trip.bounties.map(item=>item.id===id?{...item,claim:{...item.claim,confirmed:true}}:item)};
+}
+
+function syncBirdieBounties(storage,trip,{card,active,identity}){
+ if(!trip.bounties?.some(row=>row.kind==='birdie'&&trip.bindings[slot(row.roundId,row.playerId)]===identity))return trip.bounties;
+ const known=readCourseScorecard(storage,active.selection);
+ if(!known)return trip.bounties;
+ const {length}=summarizeSoloCard(card);
+ const played=new Set(soloPlayOrder(card,active.selection.course.holeCount));
+ let changed=false;
+ const bounties=trip.bounties.map(row=>{
+  if(row.kind!=='birdie'||trip.bindings[slot(row.roundId,row.playerId)]!==identity)return row;
+  const round=trip.rounds.find(round=>round.id===row.roundId);
+  const par=known?.holes.find(hole=>hole.number===row.hole)?.par;
+  const score=card.scores[row.hole-1];
+  const eligible=round?.holes===length&&played.has(row.hole);
+  const claim=eligible&&Number.isInteger(par)&&Number.isInteger(score)&&score<par?
+    {confirmed:true,evidence:'Hole '+row.hole+' · '+score+' strokes on par '+par}:null;
+  if(JSON.stringify(claim)===JSON.stringify(row.claim))return row;
+  changed=true;
+  return {...row,claim};
+ });
+ return changed?bounties:trip.bounties;
+}
+
+function linkedAllHeartRecords(storage,trip,identity){
+ const binding=Object.entries(trip.bindings).find(([,id])=>id===identity);
+ if(!binding)return trip.allHeart;
+ let entries;
+ try{entries=allHeartClubRecord(storage).filter(row=>row.roundId===identity);}catch{return trip.allHeart;}
+ if(!entries.length)return trip.allHeart;
+ const [roundId,playerId]=binding[0].split(':');
+ const records=new Map((trip.allHeart??[]).map(row=>[row.id,row]));
+ let changed=false;
+ for(const {receipt} of entries){
+  if(typeof receipt?.id!=='string'||!Number.isInteger(receipt.hole)||typeof receipt.headline!=='string')continue;
+  const record={id:receipt.id,hole:receipt.hole,headline:receipt.headline,roundId,playerId};
+  if(JSON.stringify(records.get(receipt.id))===JSON.stringify(record))continue;
+  records.set(receipt.id,record);
+  changed=true;
+ }
+ return changed?[...records.values()]:trip.allHeart;
 }

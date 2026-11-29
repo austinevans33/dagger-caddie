@@ -1,5 +1,5 @@
 import {readActiveRound} from './starters-desk-session.js';
-import {archiveChampionship,bindChampionshipCard,championshipStandings,createChampionship,createNextEdition,matchPlayOrder,postChampionshipHole,postChampionshipScore,readChampionships,replaceIncompleteCard,saveChampionship,syncChampionshipCard} from './trip-championship.js';
+import {BOUNTY_TYPES,archiveChampionship,bindChampionshipCard,championshipStandings,claimTripBounty,confirmTripBounty,createTripBounty,createChampionship,createNextEdition,matchPlayOrder,postChampionshipHole,postChampionshipScore,readChampionships,replaceIncompleteCard,saveChampionship,syncChampionshipCard} from './trip-championship.js';
 
 export function mountTripChampionship({doc,storage,target}){
  if(!target||doc.getElementById('dcc-trip-championship'))return;
@@ -40,11 +40,23 @@ export function mountTripChampionship({doc,storage,target}){
    <button type="submit" class="btn-secondary">Post score</button>
    <button type="button" id="dcc-trip-archive" class="btn-secondary">Archive championship</button>
   </form>
+  <details id="dcc-trip-bounty"><summary>Bounty Board</summary>
+   <ul id="dcc-trip-bounty-list"></ul><ul id="dcc-trip-all-heart" aria-label="Completed All Heart challenges"></ul>
+   <form id="dcc-trip-bounty-create">
+    <label>Challenge <input name="title" maxlength="80" required></label>
+    <label>Type <select name="kind"></select></label>
+    <label>Eligible player <select name="player"></select></label>
+    <label>Round <select name="round"></select></label>
+    <label>Physical hole <input name="hole" type="number" min="1" max="18" required></label>
+    <label>Completion criteria <input name="criteria" maxlength="200"></label>
+    <button type="submit">Add bounty</button>
+   </form>
+  </details>
  </section>
  <p role="status" id="dcc-trip-status"></p>`;
  const $=id=>panel.querySelector('#dcc-trip-'+id);
  const scoreForm=$('scoring'),roundSelect=scoreForm.elements.round,playerSelect=scoreForm.elements.player;
- const picker=$('select'),status=$('status');
+ const picker=$('select'),status=$('status'),bountyForm=$('bounty-create');
  let selected='',previousEdition=null;
  const option=(value,label)=>{const node=doc.createElement('option');node.value=value;node.textContent=label;return node;};
  const textItem=text=>{const li=doc.createElement('li');li.textContent=text;return li;};
@@ -52,6 +64,7 @@ export function mountTripChampionship({doc,storage,target}){
   select.replaceChildren(...options);
   if(remember&&[...select.options].some(item=>item.value===remember))select.value=remember;
  }
+ fill(bountyForm.elements.kind,Object.entries(BOUNTY_TYPES).map(([id,label])=>option(id,label)));
  function render(){
   const all=readChampionships(storage);
   fill(picker,all.map(trip=>option(trip.id,trip.name+(trip.archived?' · Archived':''))),selected);
@@ -77,6 +90,35 @@ export function mountTripChampionship({doc,storage,target}){
   $('gross').hidden=scoreForm.elements.gross.disabled=match;
   if(match)fill(scoreForm.elements.hole,matchPlayOrder(round).map(hole=>option(hole,'Hole '+hole)),scoreForm.elements.hole.value);
   $('unlink').hidden=!trip.bindings[key]||trip.results[key]?.holes===round?.holes;
+  $('all-heart').replaceChildren(...(trip.allHeart??[]).map(record=>{
+   const player=trip.players.find(row=>row.id===record.playerId);
+   return textItem('All Heart · '+player.name+' · Hole '+record.hole+' · '+record.headline);
+  }));
+  bountyForm.hidden=trip.archived;
+  fill(bountyForm.elements.round,trip.rounds.map(row=>option(row.id,row.date+' · '+row.course)),bountyForm.elements.round.value);
+  fill(bountyForm.elements.player,trip.players.map(player=>option(player.id,player.name)),bountyForm.elements.player.value);
+  $('bounty-list').replaceChildren(...(trip.bounties??[]).map(bounty=>{
+   const player=trip.players.find(row=>row.id===bounty.playerId);
+   const round=trip.rounds.find(row=>row.id===bounty.roundId);
+   const state=bounty.claim?.confirmed?'Confirmed · '+bounty.claim.evidence:
+    bounty.claim?'Awaiting confirmation · '+bounty.claim.evidence:bounty.kind==='birdie'?'Waiting for a linked scorecard birdie':'Open';
+   const item=textItem([bounty.title,BOUNTY_TYPES[bounty.kind],player.name,round.date,'Hole '+bounty.hole,
+     bounty.criteria,state].filter(Boolean).join(' · '));
+   if(trip.archived||bounty.kind==='birdie'||bounty.claim?.confirmed)return item;
+   const record=doc.createElement('button');
+   record.type='button';record.textContent=bounty.claim?'Confirm result':'Record result';
+   record.addEventListener('click',()=>run(()=>{
+    if(bounty.claim){
+     if(doc.defaultView.confirm('Confirm '+bounty.claim.evidence+' for '+player.name+'?'))
+      save(confirmTripBounty(active(),bounty.id));
+     return;
+    }
+    const evidence=doc.defaultView.prompt('Enter the observed result');
+    if(evidence!==null)save(claimTripBounty(active(),bounty.id,evidence));
+   }));
+   item.append(' ',record);
+   return item;
+  }));
  }
  const run=fn=>{
   try{fn();render();}catch(error){status.textContent=error.message;}
@@ -117,6 +159,17 @@ export function mountTripChampionship({doc,storage,target}){
    save(previousEdition?createNextEdition(previousEdition,config,id):createChampionship(config,id));
    previousEdition=null;
    status.textContent='Championship saved on this device.';
+  });
+ });
+ bountyForm.addEventListener('submit',event=>{
+  event.preventDefault();
+  run(()=>{
+   const {title,kind,player,round,hole,criteria}=bountyForm.elements;
+   const trip=createTripBounty(active(),{id:crypto.randomUUID(),title:title.value,kind:kind.value,
+    playerId:player.value,roundId:round.value,hole:Number(hole.value),criteria:criteria.value});
+   save(syncChampionshipCard(storage,trip));
+   title.value='';criteria.value='';hole.value='';
+   status.textContent='Bounty added.';
   });
  });
  picker.addEventListener('change',()=>run(()=>{selected=picker.value;previousEdition=null;status.textContent='';}));

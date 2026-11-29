@@ -178,3 +178,17 @@ test('Sawgrass 18 offers the documented final-round Jerry Pate birdie under the 
  assert(respondToAllHeart(storage,card,offer,true));
  assert.equal(completeAllHeartHole(storage,saveSoloScore(storage,3),18).outcome,'matched');
 });
+
+test('a late par four can offer the sourced Nicklaus adaptation after a double bogey',()=>{
+ const {storage,active}=setup(1);
+ setSoloHole(storage,16);
+ const preceding=scorecard.holes.find(row=>row.number===16);
+ saveSoloScore(storage,preceding.par+2);
+ const card=startSoloCard(storage);
+ assert.equal(card.hole,17);
+ const offer=allHeartRoundOffer(storage,active,card,force);
+ assert.equal(offer.moment.type,'legend');
+ assert.equal(offer.moment.targetStrokes,3);
+ assert.match(offer.moment.description,/1986 Masters.*Nicklaus/);
+ assert.match(offer.moment.sourceUrl,/pgatour\.com/);
+});
