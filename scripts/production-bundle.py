@@ -24,6 +24,7 @@ KINGDOM_TWO_SOURCE = "a90d0375beb4877fa36fdabbb6e7a89ba8e87fe2"
 KINGDOM_NC_SOURCE = "501a493d6f77b5895702a7354926df93d6050a43"
 KINGDOM_ROOMS_AND_ART_SOURCE = "bf1152075f6c5f120450c106b480d080a8b5105e"
 CADDY_ROUND_CONTEXT_SOURCE = "733dca9e79a2269abe83b4c06b000042c070878e"
+LAUNCH_LANE_SOURCE = "df6b0db3e54d9d6ae8457d7befd057421c47c2c2"
 VERDAE_SOURCE = "8701933596c6abc0f7861e182a0214e8c187966b"
 SUCCESSOR_FILES = frozenset({
     "index.html",
@@ -184,7 +185,12 @@ def expected_files():
     assert caddy_round_context_files <= bundle.keys()
     for path in caddy_round_context_files:
         bundle[path] = object_bytes(CADDY_ROUND_CONTEXT_SOURCE, path)
-    bundle[PREFIX + "source-sha.txt"] = (CADDY_ROUND_CONTEXT_SOURCE + "\n").encode()
+    replacement = PREFIX + "ai-chat.js"
+    addition = PREFIX + "launch-monitor-import.js"
+    assert replacement in bundle and addition not in bundle
+    for path in (replacement, addition):
+        bundle[path] = object_bytes(LAUNCH_LANE_SOURCE, path)
+    bundle[PREFIX + "source-sha.txt"] = (LAUNCH_LANE_SOURCE + "\n").encode()
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 
