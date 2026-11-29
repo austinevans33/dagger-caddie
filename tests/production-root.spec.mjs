@@ -703,6 +703,28 @@ test('Caddy shot logging keeps measured dispersion separate from target yardage'
   const imported=await page.evaluate(()=>JSON.parse(localStorage.getItem('dagger_shot_log')).slice(3));
   expect(imported).toHaveLength(3);
   expect(imported.every(row=>row.courseContext===undefined&&row.yards===undefined)).toBe(true);
+  await page.getByText('Choose a launch-monitor CSV',{exact:true}).click();
+  await page.getByLabel('Export file').setInputFiles({name:'session.csv',mimeType:'text/csv',
+    buffer:Buffer.from('Club,Carry,Side,Total\n7i,156,-2,190')});
+  await page.getByLabel('Club column').selectOption('0');
+  await page.getByLabel('Carry column').selectOption('1');
+  await page.getByLabel('Signed lateral column').selectOption('2');
+  await page.getByLabel('Export units').selectOption('yards');
+  await page.getByRole('button',{name:'Review measurements'}).click();
+  await expect(page.getByText('1 measured shots for 7 Iron. Ready to save.')).toBeVisible();
+  await page.getByRole('button',{name:'Save reviewed shots'}).click();
+  await expect(page.getByText('Imported 1 measured shots.')).toBeVisible();
+  await page.getByText('Review imported shots',{exact:true}).click();
+  await page.getByLabel('Imported shot').selectOption('3');
+  const review=page.getByText('Review imported shots',{exact:true}).locator('..');
+  await review.getByLabel('Carry (yards)',{exact:true}).fill('165');
+  await review.getByRole('button',{name:'Save correction'}).click();
+  await expect(page.locator('#dccMeasuredSummary')).toContainText('Carry 149–165 yd');
+  await page.getByLabel('Imported shot').selectOption('3');
+  page.once('dialog',dialog=>dialog.accept());
+  await review.getByRole('button',{name:'Delete imported shot'}).click();
+  await expect(page.locator('#dccMeasuredSummary')).toContainText('6 measured shots · Carry 149–163 yd');
+
 });
 
 for (const round of [

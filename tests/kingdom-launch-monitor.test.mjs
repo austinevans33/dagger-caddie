@@ -39,3 +39,14 @@ test('measured club profiles expose medians and guarded sample size labels',asyn
   count:3,typicalCarry:151,typicalLateral:-4,sample:'small sample'
  });
 });
+
+test('correction retains import identity and deletion removes the measurement from dispersion',async()=>{
+ const {reviseImportedMeasurement}=await import('../app/61f9e9de0a/launch-monitor-import.js');
+ const batch=await launchMonitorBatch(parseLaunchMonitorCsv(header+'7 Iron,150,-2',['7 Iron']));
+ const id={batch:batch[0].launchMonitorBatch,row:0};
+ const updated=reviseImportedMeasurement(batch,id,{carryYards:154,lateralYards:3});
+ assert.equal(updated[0].measurement.carryYards,154);
+ assert.equal(mergeLaunchMonitorBatch(updated,batch).count,0);
+ assert.throws(()=>reviseImportedMeasurement(batch,id,{carryYards:0,lateralYards:3}),/valid measured/);
+ assert.deepEqual(reviseImportedMeasurement(updated,id,null),[]);
+});

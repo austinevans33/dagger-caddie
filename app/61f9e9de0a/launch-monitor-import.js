@@ -92,3 +92,16 @@ export function mapMonitorExport(table,{club,carry,lateral,units},bag) {
     return {club:name,measurement};
   });
 }
+
+export function reviseImportedMeasurement(saved,{batch,row},measurement) {
+  if(!Array.isArray(saved))throw Error('Shot history is invalid.');
+  const index=saved.findIndex(shot=>shot?.source==='launch-monitor-import'&&
+    shot.launchMonitorBatch===batch&&shot.launchMonitorRow===row);
+  if(index<0)throw Error('This imported shot is no longer in the history.');
+  const next=[...saved];
+  if(measurement===null){next.splice(index,1);return next;}
+  const verified=normalizeShotMeasurement({...measurement,source:'launch-monitor'});
+  if(!verified)throw Error('Enter valid measured carry and signed lateral yards.');
+  next[index]={...next[index],measurement:verified};
+  return next;
+}

@@ -1,4 +1,4 @@
-import {parseLaunchMonitorCsv,launchMonitorBatch,mergeLaunchMonitorBatch,readMonitorExport,mapMonitorExport} from './launch-monitor-import.js';
+import {parseLaunchMonitorCsv,launchMonitorBatch,mergeLaunchMonitorBatch,readMonitorExport,mapMonitorExport,reviseImportedMeasurement} from './launch-monitor-import.js';
 import {mountSoloScorecard} from './solo-scorecard-ui.js?v=scorecard-screen-21';
 import {readSoloCard} from './solo-scorecard.js?v=premium-paper-9';
 import {buildCaddyTarget} from './caddy-target-policy.js';
@@ -305,9 +305,53 @@ fileAction.addEventListener('click',async()=>{
  }catch(error){fileStatus.textContent=error.message;}
  finally{fileAction.disabled=false;}
 });
+const reviewPanel=document.createElement('details');
+reviewPanel.innerHTML='<summary>Review imported shots</summary><p>Choose a club above to review its imports.</p>';
+const shotPicker=document.createElement('select');
+shotPicker.setAttribute('aria-label','Imported shot');
+const reviewForm=document.createElement('form');
+reviewForm.innerHTML='<label>Carry (yards) <input name="carry" type="number" min="1" max="700" step="any" required></label><label>Signed lateral (yards) <input name="lateral" type="number" min="-300" max="300" step="any" required></label><button type="submit">Save correction</button> <button type="button">Delete imported shot</button>';
+const correctionStatus=document.createElement('p');
+correctionStatus.setAttribute('role','status');
+reviewPanel.append(shotPicker,reviewForm,correctionStatus);
+filePanel.after(reviewPanel);
+let importedClubShots=[];
+function showSelectedImport(){
+ const shot=importedClubShots[Number(shotPicker.value)];
+ reviewForm.hidden=!shot;
+ if(!shot)return;
+ reviewForm.elements.carry.value=shot.measurement.carryYards;
+ reviewForm.elements.lateral.value=shot.measurement.lateralYards;
+}
+function saveImportChange(measurement){
+ try{
+  const shot=importedClubShots[Number(shotPicker.value)];
+  if(!shot)return;
+  const key='dagger_shot_log';
+  const saved=JSON.parse(localStorage.getItem(key)||'[]');
+  const revised=reviseImportedMeasurement(saved,{batch:shot.launchMonitorBatch,row:shot.launchMonitorRow},measurement);
+  localStorage.setItem(key,JSON.stringify(revised));
+  showMeasuredShotHistory();
+  correctionStatus.textContent=measurement?'Measurement corrected.':'Imported shot deleted.';
+ }catch(error){correctionStatus.textContent=error.message;}
+}
+shotPicker.addEventListener('change',showSelectedImport);
+reviewForm.addEventListener('submit',event=>{
+ event.preventDefault();
+ saveImportChange({carryYards:reviewForm.elements.carry.valueAsNumber,lateralYards:reviewForm.elements.lateral.valueAsNumber});
+});
+reviewForm.querySelector('button[type=button]').addEventListener('click',()=>{
+ if(window.confirm('Delete this imported shot?'))saveImportChange(null);
+});
+reviewPanel.addEventListener('toggle',()=>{if(reviewPanel.open)showMeasuredShotHistory();});
 function showMeasuredShotHistory(){
  try{
   const shots=JSON.parse(localStorage.getItem('dagger_shot_log')||'[]'),club=$('aiShotClub').value;
+  importedClubShots=shots.filter(row=>row.club===club&&row.source==='launch-monitor-import'&&row.measurement);
+  shotPicker.replaceChildren(...importedClubShots.map((row,index)=>new Option(
+    (index+1)+'. '+row.measurement.carryYards+' yd carry, '+row.measurement.lateralYards+' yd lateral',index)));
+  shotPicker.hidden=!importedClubShots.length;
+  showSelectedImport();
   const result=measuredClubDispersion(shots,club),profile=measuredClubProfile(shots,club);
   const fmt=n=>String(Math.round(n*10)/10);
   measuredSummaryOutput.textContent=result
