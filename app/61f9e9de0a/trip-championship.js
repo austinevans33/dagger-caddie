@@ -201,8 +201,9 @@ function matchPlayStandings(trip){
   let played=0,lead=0;
   for(const hole of matchPlayOrder(round)){
    const a=scores[0][hole],b=scores[1][hole];
-   if(!Number.isInteger(a)||!Number.isInteger(b))continue;
+   if(!Number.isInteger(a)||!Number.isInteger(b))break;
    played++;lead+=Math.sign(b-a);
+   if(Math.abs(lead)>round.holes-played)break;
   }
   for(const row of rows)row.holes+=played;
   if(played!==round.holes&&Math.abs(lead)<=round.holes-played)continue;

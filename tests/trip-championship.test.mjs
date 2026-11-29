@@ -150,3 +150,35 @@ test('the Honors Board keeps annual champions and lifetime finishes within their
  assert.deepEqual(honors.editions.map(row=>[row.id,row.champions]),[['2027',['Ben']],['2026',['Austin']]]);
  assert.deepEqual(honors.lifetime.map(row=>[row.name,row.titles,row.editions,row.bestFinish]),[['Austin',1,2,1],['Ben',1,2,1]]);
 });
+
+test('a recovered shotgun championship ignores gaps and post-clinch holes before renewing',async()=>{
+ const {matchPlayOrder,postChampionshipHole,seriesHonors}=await import('../app/61f9e9de0a/trip-championship.js');
+ const storage=memory();
+ const config={name:'Cup De Diesel Nips',format:'match',players,
+  rounds:rounds.map(round=>({...round,startHole:18}))};
+ let trip=saveChampionship(storage,createChampionship(config,'2026'));
+ const order=matchPlayOrder(trip.rounds[0]);
+ const postPair=(round,hole,a,b)=>{
+  trip=postChampionshipHole(trip,round,'p0',hole,a);
+  trip=postChampionshipHole(trip,round,'p1',hole,b);
+ };
+ for(const hole of order.slice(1,11))postPair('r0',hole,5,4);
+ assert.equal(championshipStandings(trip)[0].holes,0);
+ assert.throws(()=>archiveChampionship(trip),/Complete every/);
+
+ for(const hole of order)postPair('r0',hole,4,5);
+ // Extra ordinary scores remain editable, but the match ended 10 up with 8 to play.
+ for(const hole of order.slice(10))postPair('r0',hole,4,3);
+ for(const hole of order)postPair('r1',hole,4,4);
+ trip=saveChampionship(storage,trip);
+ trip=readChampionships(storage)[0];
+ assert.deepEqual(championshipStandings(trip).map(row=>[row.name,row.holes,row.total]),
+  [['Austin',28,1.5],['Ben',28,.5]]);
+ assert.deepEqual(archiveChampionship(trip).champions,['Austin']);
+ trip=saveChampionship(storage,archiveChampionship(trip));
+ const next=saveChampionship(storage,createNextEdition(trip,{...config,
+  rounds:config.rounds.map(round=>({...round,date:round.date.replace('2026','2027')}))},'2027'));
+ assert.deepEqual(next.players,trip.players);
+ assert.deepEqual(next.results,{});
+ assert.deepEqual(seriesHonors(readChampionships(storage),next).editions.map(row=>row.champions),[['Austin']]);
+});
