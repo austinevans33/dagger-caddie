@@ -25,7 +25,7 @@ KINGDOM_NC_SOURCE = "501a493d6f77b5895702a7354926df93d6050a43"
 KINGDOM_ROOMS_AND_ART_SOURCE = "bf1152075f6c5f120450c106b480d080a8b5105e"
 LAUNCH_LANE_SOURCE = "133ba2441a4b6f84013524bd7067211892fd1f41"
 LAUNCH_LEGEND_SOURCE = "4abb838d9298b411a910d81a5769c64f2eff7b9f"
-KINGDOM_LEGACY_SOURCE = "3fe8384f0d2d6336973eb3c695366064efecc0f4"
+KINGDOM_LEGACY_SOURCE = "4556b727cfa4cbf6f944d5f458fdffcde3fd9da0"
 VERDAE_SOURCE = "8701933596c6abc0f7861e182a0214e8c187966b"
 SUCCESSOR_FILES = frozenset({
     "index.html",
@@ -191,7 +191,7 @@ def expected_files():
     bundle[journal] = object_bytes(LAUNCH_LEGEND_SOURCE, journal)
     legacy_replacements = {"ghost-preview.html", PREFIX + "ghost-mapped-landings.js", PREFIX + "clubhouse-home.js",
         PREFIX + "all-heart-moments.js", PREFIX + "legendary-adaptations.js"}
-    legacy_additions = {PREFIX + "trip-championship.js", PREFIX + "trip-championship-ui.js"}
+    legacy_additions = {PREFIX + "trip-championship.js", PREFIX + "trip-championship-ui.js", PREFIX + "trip-treasury.js"}
     assert legacy_replacements <= bundle.keys() and not (legacy_additions & bundle.keys())
     for path in legacy_replacements | legacy_additions:
         bundle[path] = object_bytes(KINGDOM_LEGACY_SOURCE, path)

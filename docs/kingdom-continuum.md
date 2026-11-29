@@ -21,3 +21,5 @@ Add local Treasury obligations tied to the Invitational roster, starting with in
 ## Breakthrough
 
 Ops rehearsal procedure committed at 234086330ef46d3fd88e1f693f7971b5282d8233 on #123. Local Treasury primitives and regression added on #126. All 146 Node tests passed locally. The new module is not linked from the interface or qualified for release. Next connect the forms and implement receipt reversals and settlement instructions. Course counts and other lane heads above still apply.
+
+Owner verified the existing production shortcut, profile and saved round. Candidate acceptance remains open. Ops record a8363e3dcc752d7086937bd5a0fa98d3531092a3. The Treasury head failed the public tree step in run 46315500633 because the new module was missing from the immutable bundle. Added its exact source pin. 146 Node tests, checkout comparison and a locally assembled public tree (160 files and 9 assets) passed. Await exact-head CI before advancing the Treasury UI.
