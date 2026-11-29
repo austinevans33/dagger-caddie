@@ -25,6 +25,7 @@ KINGDOM_NC_SOURCE = "501a493d6f77b5895702a7354926df93d6050a43"
 KINGDOM_ROOMS_AND_ART_SOURCE = "bf1152075f6c5f120450c106b480d080a8b5105e"
 LAUNCH_LANE_SOURCE = "133ba2441a4b6f84013524bd7067211892fd1f41"
 LAUNCH_LEGEND_SOURCE = "4abb838d9298b411a910d81a5769c64f2eff7b9f"
+KINGDOM_LEGACY_SOURCE = "c95ba5eaf582bbb62f7028fd3f725cbade52c50a"
 VERDAE_SOURCE = "8701933596c6abc0f7861e182a0214e8c187966b"
 SUCCESSOR_FILES = frozenset({
     "index.html",
@@ -188,7 +189,12 @@ def expected_files():
     journal = PREFIX + "all-heart-journal.js"
     assert journal in bundle
     bundle[journal] = object_bytes(LAUNCH_LEGEND_SOURCE, journal)
-    bundle[PREFIX + "source-sha.txt"] = (LAUNCH_LEGEND_SOURCE + "\n").encode()
+    legacy_replacements = {ghost-preview.html, PREFIX + "ghost-mapped-landings.js", PREFIX + "clubhouse-home.js"}
+    legacy_additions = {PREFIX + "trip-championship.js", PREFIX + "trip-championship-ui.js"}
+    assert legacy_replacements <= bundle.keys() and not (legacy_additions & bundle.keys())
+    for path in legacy_replacements | legacy_additions:
+        bundle[path] = object_bytes(KINGDOM_LEGACY_SOURCE, path)
+    bundle[PREFIX + "source-sha.txt"] = (KINGDOM_LEGACY_SOURCE + "\n").encode()
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 
