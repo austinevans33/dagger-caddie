@@ -2,7 +2,7 @@ name: Production promotion gate
 
 on:
   pull_request:
-    branches: [main, integration/kingdom-build-20261127, feature/kingdom-any-hole-20261127, integration/kingdom-qualified-20261127]
+    branches: [main, integration/kingdom-build-20261127, feature/kingdom-any-hole-20261127, integration/kingdom-qualified-20261127, integration/kingdom-two-20261128]
     paths:
       - 'app/**'
       - 'index.html'
