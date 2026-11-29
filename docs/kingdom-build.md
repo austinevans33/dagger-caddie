@@ -85,3 +85,25 @@ With Seven Lakes, the candidate has 45 scorecards and Ghost profiles, 28 with dr
 ### Raleigh intake follow-up
 
 Restored the pinned official scorecard cache and transcription CLI from the earlier Course Factory work. Ran both against Lonnie Poole's official HTML. Six tee rows matched every printed nine-hole subtotal and total and now load into the scorecard and original Ghost. The Gray back-nine values sum to 2,804 while the printed subtotal is 2,795. Gray stays out of the selector until the club confirms the correction. Geometry remains scorecard-only. The source pin and exception are in `docs/course-factory/nc-raleigh-intake.json`.
+
+### Permanent Course Factory intake lane
+
+The initial import records five named OpenStreetMap features from actual regional samples in NC, SC, GA, FL and MA. Each observation has its immutable upstream element ID, regional source URL and snapshot SHA-256. Exact reviewed geometry IDs can link to a catalog course. Name similarities queue human review and never earn a scorecard or geometry status.
+
+Run `node scripts/kingdom-course-preflight.mjs --checkpoint /tmp/dagger-course-preflight.json > /tmp/dagger-course-readiness.json`, then `node scripts/course-factory-inventory.mjs --inventory docs/course-factory/us-inventory.json --preflight /tmp/dagger-course-readiness.json`. To fill an additional partition, pass its verified OSM JSON file, raw SHA-256, official API URL, region and state. The saved database resumes by exact source pin, and repeated overlapping observations do not become new courses. OpenStreetMap observations are © OpenStreetMap contributors, ODbL 1.0.
+
+The read-only regional intake workflow validates the inventory in pull requests. If approved for the default branch, its weekly schedule refreshes source clips and writes a review artifact. It has no publication privileges. The initial 46 scorecard/Ghost-ready, 12 partially mapped and 16 fully mapped courses are catalog coverage on the #122 lane. Per-course release qualification is a separate evidence field. The seed is a sample rather than a national count.
+
+Large state imports use `scripts/course-factory-extract.py` with `osmium==4.2.0`. Give it an official Geofabrik state PBF path, source URL and independently captured file SHA-256. It removes all geometry and non-course features from the discovery output, so the inventory does not need to load a whole state file. Pass the resulting compact JSON plus its own SHA-256 and the same official URL to the inventory CLI. Geometry qualification stays in the separate hole review pipeline. The weekly job only refetches the bounded API clips, so it does not download an entire state's map on every run.
+
+### Current mapping exceptions from fresh NC extracts
+
+Lonnie Poole's current OSM boundary `way/430436305` yielded 18 routes and greens, 16 independent tee assignments and 16 unambiguous fairways through the existing review pipeline. Holes 4 and 6 share tee polygon `1372698339`, and fairway assignment is unresolved on 3 and 6. Raw extract SHA-256 `a528f5dc4c5582dc9247534e2cde15038d00f59992b6b061c042649c02e5f6e1`.
+
+Carolina Colours boundary `relation/21911975` yielded 18 routes and tee/green assignments with 17 unambiguous fairways. Hole 16's fairway is unresolved and the mapped Hole 7 par disagrees with the club scorecard. Raw extract SHA-256 `0bbd9bf7483c5e833ba8126a2ecd6714050324e15baaf8363de1722fe141a05e`. Both courses stay scorecard-only pending independent assignment review. Existing Neuse and Pine Island exceptions remain in the checkpoint.
+
+The first statewide intake processed the actual Massachusetts Geofabrik extract dated 2026-11-27. The 312,175,957-byte PBF was hashed before streaming and reduced to 358 named golf-course OSM features without keeping the raw map in Git. Across all partitions, deduplication by source identity leaves 362 features, three exact catalog links and 12 identity-review entries. These are source features and aliases, so this figure is not a count of distinct verified courses. The curated catalog stays at 46 scorecard/Ghost-ready, 12 partially mapped and 16 fully mapped.
+
+The report records three individual qualification evidence entries for the previously tested Shining Rock, Seven Lakes and Verdae outcomes. Each carries the exact #120 release candidate and main-target workflow URL. This evidence is historical for its recorded head and only counted if current preflight still agrees on mapping status and Ghost readiness. The count does not indicate production deployment.
+
+The second statewide intake ran against the dated 2026-11-27 North Carolina Geofabrik extract. Its SHA-256 is `023c703c9fef728ef34c69aa58cd661db0e66a7746788ab6091a9f7fe47190c9`. This added 407 NC named source features, including the prior Raleigh observation, to bring the nationwide seed to 768 distinct source IDs. There are 19 exact catalog links and 33 identity reviews in the queue. Scorecard, Ghost and mapping counts did not change from processing discovery-only records. North Carolina's existing curated lane contains 23 scorecard/Ghost-ready courses, six partially mapped and ten fully mapped.

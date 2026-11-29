@@ -274,6 +274,10 @@ for(const founder of courseBooks){
   if(tee.yards.length!==count||tee.yards.some(y=>!Number.isInteger(y)||y<50||y>800))throw Error('Invalid founder tee '+founder.id+':'+color);
   if(tee.par&&(tee.par.length!==count||tee.par.some(p=>![3,4,5,6].includes(p))))throw Error('Invalid tee-specific par '+founder.id+':'+color);
   if(tee.handicap&&(tee.handicap.length!==count||new Set(tee.handicap).size!==count))throw Error('Invalid tee stroke index '+founder.id+':'+color);
+  if(tee.handicapWomen&&(tee.handicapWomen.length!==count||
+     new Set(tee.handicapWomen).size!==count||tee.handicapWomen.some(value=>!Number.isInteger(value)||value<1||value>count)))
+   throw Error('Invalid tee women’s stroke index '+founder.id+':'+color);
+  if(tee.handicapWomen)Object.freeze(tee.handicapWomen);
   tee.totalYards=sum(tee.yards);
   Object.freeze(tee.yards);if(tee.provenance)Object.freeze(tee.provenance);if(tee.par)Object.freeze(tee.par);if(tee.handicap)Object.freeze(tee.handicap);Object.freeze(tee);
  }
@@ -309,7 +313,7 @@ export function founderVerifiedScorecard(selection){
  const holes=f.par.map((par,index)=>Object.freeze({
   number:index+1,par:tee.par?.[index]??par,yards:tee.yards[index],
   ...((tee.handicap||f.handicapMen)?.length?{handicapMen:(tee.handicap||f.handicapMen)[index]}:{}),
-  ...(f.handicapWomen?.length?{handicapWomen:f.handicapWomen[index]}:{}),
+  ...((tee.handicapWomen||f.handicapWomen)?.length?{handicapWomen:(tee.handicapWomen||f.handicapWomen)[index]}:{}),
   hazards:Object.freeze([])
  }));
  return Object.freeze({version:1,selection,holes:Object.freeze(holes),source:tee.source||f.source,
