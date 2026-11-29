@@ -22,3 +22,20 @@ test('simulation annotation preserves the original stroke count and scorecard-on
    round.shots.map(({number,x,y,lie})=>({number,x,y,lie})));
  assert.equal(withMap.at(-1).lie,'Holed');
 });
+
+test('a mapped bunker can produce a safe recovery without changing the simulated stroke count',async()=>{
+ const {planMappedGhostRecovery}=await import('../app/61f9e9de0a/ghost-mapped-landings.js');
+ const map=[{type:'bunker',points:square(10,40)},{type:'fairway',points:square(45,80)}];
+ const shots=[
+  {number:1,club:'Tee club',kind:'simulated',x:.2,y:.2},
+  {number:2,club:'Approach club',kind:'simulated',x:.05,y:.05},
+  {number:3,club:'Putter',kind:'simulated',x:.5,y:.5,lie:'Holed'},
+ ];
+ const result=planMappedGhostRecovery(shots,map,100,100,shot=>({...shot,x:.6,y:.6}));
+ assert.deepEqual(result.map(shot=>shot.number),[1,2,3]);
+ assert.equal(result[1].club,'Recovery shot');
+ assert.equal(result[1].mappedLanding,'mapped fairway');
+ assert.equal(result[2],shots[2]);
+ assert.equal(planMappedGhostRecovery(shots,map,100,100,shot=>shot)[1].club,'Approach club');
+ assert.equal(planMappedGhostRecovery(shots,[],100,100,()=>{}),shots);
+});

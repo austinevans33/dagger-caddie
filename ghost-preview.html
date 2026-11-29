@@ -50,7 +50,7 @@ import {drawGhostTracer} from './app/61f9e9de0a/ghost-tracer.js?v=friday-book-1'
 import {loadHoleSketch,placeGhostShots,SKETCH_WIDTH,SKETCH_HEIGHT} from './app/61f9e9de0a/hole-sketch.js?v=founders-reference-2';
 import {renderSharedHoleSketch} from './app/61f9e9de0a/shared-hole-sketch.js?v=founders-reference-2';
 import {readYardageHole} from './app/61f9e9de0a/yardage-navigation.js';
-import {labelMappedGhostLandings} from './app/61f9e9de0a/ghost-mapped-landings.js';
+import {planMappedGhostRecovery} from './app/61f9e9de0a/ghost-mapped-landings.js';
 import {pencilOrientation} from './app/61f9e9de0a/yardage-pencil-orientation.js';
 const $=id=>document.getElementById(id);let revealed=0;let lastRendered=0;let watchTimer=null;
 const TIER_NAMES=Object.freeze({scratch:'The Undertaker',fiveTen:'The Sandbagger',tenFifteen:'The Weekend Menace',fifteenTwenty:'The Liability'});
@@ -173,15 +173,18 @@ function render(){
  $('headline').textContent=TIER_NAMES[ghostTier]+' · Hole '+holeNumber+' · Par '+state.par+(state.complete?' · Ghost '+state.score:' · Ghost playing');
  $('summary').textContent=(selectedCourse?selectedCourse+' · ':'Practice defaults · ')+(matchHole?'':state.coverage==='scorecard'?'selected-tee par & yards verified · ':'unverified hole facts · ')+state.label;
  const placement=placeGhostShots(state.visibleShots,currentRoute);
- drawGhostTracer($('trail'),placement.shots,{start:placement.start,animateLast:revealed>lastRendered});lastRendered=revealed;
+ const landings=planMappedGhostRecovery(placement.shots,mappedShapes,SKETCH_WIDTH,SKETCH_HEIGHT,shot=>{
+  const original=state.visibleShots[shot.number-1];
+  return placeGhostShots([{...original,x:.5}],currentRoute).shots[0];
+ });
+ drawGhostTracer($('trail'),landings,{start:placement.start,animateLast:revealed>lastRendered});lastRendered=revealed;
  $('markers').replaceChildren();
  const ns='http://www.w3.org/2000/svg';
- placement.shots.forEach((shot,i)=>{
+ landings.forEach((shot,i)=>{
   const dot=document.createElementNS(ns,'circle');dot.setAttribute('cx',String(shot.x*320));dot.setAttribute('cy',String(shot.y*430));dot.setAttribute('r','10');dot.setAttribute('fill','#143126');dot.setAttribute('stroke','#fff');dot.setAttribute('stroke-width','2');
   const label=document.createElementNS(ns,'text');label.setAttribute('x',String(shot.x*320));label.setAttribute('y',String(shot.y*430+4));label.setAttribute('text-anchor','middle');label.setAttribute('font-size','12');label.setAttribute('fill','#fff');label.textContent=String(i+1);
   $('markers').append(dot,label);
  });
- const landings=labelMappedGhostLandings(placement.shots,mappedShapes,SKETCH_WIDTH,SKETCH_HEIGHT);
  $('shots').replaceChildren();
  landings.forEach(s=>{
   const li=document.createElement('li');

@@ -26,3 +26,22 @@ export function labelMappedGhostLandings(shots,shapes,width,height) {
     return surface?{...shot,mappedLanding:surface[1]}:shot;
   });
 }
+
+// A verified bunker or rough can trigger an illustrative safe-line recovery.
+// Commit to the center line only if its plotted endpoint is on playable art.
+export function planMappedGhostRecovery(shots,shapes,width,height,centerLine) {
+  if(!shapes?.length)return shots;
+  const planned=[];
+  for(const shot of shots){
+    const previous=planned.at(-1)?.mappedLanding;
+    let next=labelMappedGhostLandings([shot],shapes,width,height)[0];
+    if(['mapped bunker','mapped rough'].includes(previous)&&shot.club!=='Putter'&&shot.lie!=='Holed'){
+      const candidate=centerLine(shot);
+      const [label]=labelMappedGhostLandings([candidate],shapes,width,height);
+      if(['mapped green','mapped fairway'].includes(label.mappedLanding))
+        next={...label,club:'Recovery shot',distanceLabel:'simulated safe line'};
+    }
+    planned.push(next);
+  }
+  return planned;
+}

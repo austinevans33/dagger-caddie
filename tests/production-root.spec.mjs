@@ -768,3 +768,32 @@ test('Seven Lakes loads all 18 reference drawings and keeps Hole 16 Black yardag
   await page.locator('#next').click();
   await expect(page.locator('#traces .dcc-ghost-tracer')).toHaveCount(1);
 });
+
+test('Cup De Diesel Nips trip follows ordinary score entry and survives reload',async({page})=>{
+  await checkInRock(page,'Gold · 6728 yards');
+  await page.locator('#dccHomeScorecard').click();
+  await page.locator('.dcc-paper-close').click();
+  await page.locator('#tab-play').click();
+  const trip=page.locator('#dcc-trip-championship');
+  await page.locator('#dcc-trip-open').click();
+  await trip.getByText('Plan a championship',{exact:true}).click();
+  await trip.getByRole('textbox',{name:'Championship name'}).fill('Cup De Diesel Nips');
+  await trip.locator('textarea[name="players"]').fill('Austin | 8 | Blue\nBen | 3 | Green');
+  await trip.getByRole('button',{name:'Add current course'}).click();
+  await trip.locator('select[name="format"]').selectOption('net');
+  await trip.getByRole('button',{name:'Create trip'}).click();
+  await trip.getByRole('button',{name:'Link my scorecard'}).click();
+  await expect(trip.getByRole('status')).toContainText('Linked');
+  await trip.getByRole('button',{name:'Back to Clubhouse'}).click();
+  await page.locator('#dccHomeScorecard').click();
+  await page.getByRole('button',{name:'Pencil 4 strokes for hole 1',exact:true}).click();
+  await page.locator('.dcc-paper-close').click();
+  await page.locator('#tab-play').click();
+  await page.locator('#dcc-trip-open').click();
+  await expect(trip.locator('#dcc-trip-ranks')).toContainText('Austin · 0/1 rounds · 1 holes posted');
+  await page.reload();
+  await page.locator('#tab-play').click();
+  await page.locator('#dcc-trip-open').click();
+  await expect(trip.locator('#dcc-trip-select')).toHaveText('Cup De Diesel Nips');
+  await expect(trip.locator('#dcc-trip-ranks')).toContainText('Austin · 0/1 rounds · 1 holes posted');
+});

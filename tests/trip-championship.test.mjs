@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {archiveChampionship,bindChampionshipCard,championshipStandings,createChampionship,postChampionshipScore,readChampionships,saveChampionship,syncChampionshipCard} from '../app/61f9e9de0a/trip-championship.js';
+import {saveActiveRound} from '../app/61f9e9de0a/starters-desk-session.js';
+import {saveSoloScore,startSoloCard,setSoloLength} from '../app/61f9e9de0a/solo-scorecard.js';
+
+const memory=()=>{const data=new Map();return {getItem:key=>data.get(key),setItem:(key,value)=>data.set(key,value)};};
+const players=[{name:'Austin',team:'Blue',allowance:8},{name:'Ben',team:'Green',allowance:3}];
+const rounds=[{date:'2026-12-05',course:'The Rock',holes:18},{date:'2026-12-06',course:'The Valley',holes:18}];
+const selection={course:{provider:'opengolfapi',providerCourseId:'rock',name:'The Rock',region:'MA'},tee:{providerTeeId:'white',name:'White',totalYards:6100},holeNumber:18};
+test('ordinary scores wrap, corrections update standings, and a different active round cannot replace a saved result',()=>{
+ const storage=memory();
+ saveActiveRound(storage,selection,1760000000000);
+ startSoloCard(storage);
+ let trip=bindChampionshipCard(storage,createChampionship({name:'Cup De Diesel Nips',format:'net',players,rounds},'trip'),'r0','p0');
+ saveSoloScore(storage,4);
+ trip=syncChampionshipCard(storage,trip);
+ assert.deepEqual(championshipStandings(trip).find(row=>row.name==='Austin'),{name:'Austin',complete:0,holes:1,total:null,rank:null});
+ for(let i=1;i<18;i++)saveSoloScore(storage,4);
+ trip=syncChampionshipCard(storage,trip);
+ assert.equal(championshipStandings(trip)[0].total,64);
+ saveSoloScore(storage,5);
+ trip=saveChampionship(storage,syncChampionshipCard(storage,trip));
+ assert.equal(readChampionships(storage)[0].results['r0:p0'].gross,73);
+ assert.equal(championshipStandings(trip)[0].total,65);
+ assert.throws(()=>postChampionshipScore(trip,'r0','p0',72),/linked scorecard/);
+ saveActiveRound(storage,selection,1760000001000);
+ startSoloCard(storage);
+ assert.equal(syncChampionshipCard(storage,trip),trip);
+});
+test('team ranking applies only completed round allowances and archive locks the result',()=>{
+ const storage=memory();
+ let trip=createChampionship({name:'Cup',format:'team-net',players,rounds},'trip');
+ trip=postChampionshipScore(trip,'r0','p0',80);
+ trip=postChampionshipScore(trip,'r0','p1',75);
+ assert.deepEqual(championshipStandings(trip).map(row=>[row.rank,row.total]),[[1,72],[1,72]]);
+ assert.throws(()=>archiveChampionship(trip),/Complete every/);
+ trip=postChampionshipScore(trip,'r1','p0',78);
+ trip=postChampionshipScore(trip,'r1','p1',76);
+ trip=saveChampionship(storage,archiveChampionship(trip));
+ assert.throws(()=>saveChampionship(storage,{...trip,archived:false}),/archived/);
+ assert.deepEqual(championshipStandings(trip).map(row=>row.total),[142,145]);
+});
+test('shortening the active card removes a stale partially recorded 18-hole trip result',()=>{
+ const storage=memory();
+ saveActiveRound(storage,selection,1760000000000);
+ startSoloCard(storage);
+ saveSoloScore(storage,4);
+ const trip=bindChampionshipCard(storage,createChampionship({name:'Cup',format:'gross',players,rounds},'trip'),'r0','p0');
+ setSoloLength(storage,9);
+ assert.deepEqual(syncChampionshipCard(storage,trip).results,{});
+});
