@@ -44,7 +44,7 @@ def main():
     if digest != args.sha256:
         parser.error("OSM input differs from the recorded source pin")
     data = GolfIdentities()
-    data.apply_file(str(args.input))
+    data.apply_file(str(args.input), filters=[osmium.filter.TagFilter(("leisure", "golf_course"))])
     print(json.dumps({
         "upstream": {"source": args.source, "sha256": digest},
         "elements": [item for _, item in sorted(data.entries.items())],

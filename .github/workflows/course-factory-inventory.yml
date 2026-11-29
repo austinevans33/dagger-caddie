@@ -3,7 +3,9 @@ on:
   pull_request:
     paths:
       - 'scripts/course-factory-inventory.mjs'
+      - 'scripts/course-factory-extract.py'
       - 'docs/course-factory/us-inventory.json'
+      - 'docs/course-factory/release-evidence.json'
       - 'tests/kingdom-course-inventory.test.mjs'
       - '.github/workflows/course-factory-inventory.yml'
   workflow_dispatch:
@@ -40,6 +42,7 @@ jobs:
           while IFS=$'\t' read -r state region source; do
             case "$source" in
               'https://api.openstreetmap.org/api/0.6/map.json?bbox='*) ;;
+              'https://download.geofabrik.de/north-america/us/'*) continue ;;
               *) echo "Unrecognized source: $state $region" >> review/source-exceptions.txt; continue ;;
             esac
             if curl --proto =https --silent --show-error --fail --max-time 35 "$source" -o review/source.json; then
@@ -53,7 +56,7 @@ jobs:
           done < review/partitions.tsv
           rm -f review/source.json
       - name: Report candidate inventory without releasing changes
-        run: node scripts/course-factory-inventory.mjs --inventory review/observations.json --preflight review/course-readiness.json > review/inventory-report.json
+        run: node scripts/course-factory-inventory.mjs --inventory review/observations.json --preflight review/course-readiness.json --qualification docs/course-factory/release-evidence.json > review/inventory-report.json
       - uses: actions/upload-artifact@v4
         with:
           name: course-factory-review

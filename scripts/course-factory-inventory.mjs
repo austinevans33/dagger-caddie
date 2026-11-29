@@ -4,13 +4,13 @@ import {readFile,rename,writeFile} from 'node:fs/promises';
 import {parseArgs} from 'node:util';
 import {founderFactoryInventory,founderCatalogRecords,founderMapRecord} from '../app/61f9e9de0a/founders-verified-scorecards.js';
 
-const {values:{state,region,snapshot,sha,source,inventory,preflight},positionals}=parseArgs({
-  options:Object.fromEntries(['state','region','snapshot','sha','source','inventory','preflight'].map(key=>[key,{type:'string'}])),
+const {values:{state,region,snapshot,sha,source,inventory,preflight,qualification},positionals}=parseArgs({
+  options:Object.fromEntries(['state','region','snapshot','sha','source','inventory','preflight','qualification'].map(key=>[key,{type:'string'}])),
 });
 if(positionals.length||!inventory)throw Error('Provide --inventory and optionally a pinned regional snapshot');
 const states=new Set('AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' '));
 const mapApi='https://api.openstreetmap.org/api/0.6/map.json?bbox=';
-const geofabrik=/^https:\/\/download\.geofabrik\.de\/north-america\/us\/[a-z-]+(?:-latest|-[0-9]{6})\.osm\.pbf$/;
+const geofabrik=/^https:\/\/download\.geofabrik\.de\/north-america\/us\/(?:[a-z-]+\/)?[a-z-]+(?:-latest|-[0-9]{6})\.osm\.pbf$/;
 if(state&&!states.has(state))throw Error('Invalid US state');
 if([region,snapshot,sha,source].some(Boolean)&&
  (!states.has(state)||!region?.trim()||!snapshot||!/^[a-f0-9]{64}$/.test(sha??'')||
@@ -73,6 +73,19 @@ if(preflight) {
   if(!Array.isArray(drawingRows))throw Error('Invalid course preflight report');
 }
 const drawings=new Map(drawingRows.map(row=>[row.id,row]));
+const qualificationEvidence=new Map();
+if(qualification){
+  const input=JSON.parse(await readFile(qualification,'utf8'));
+  if(!Array.isArray(input))throw Error('Qualification evidence must be an array');
+  const ids=new Set(curated.map(entry=>entry.id));
+  for(const row of input){
+    if(!ids.has(row.courseId)||qualificationEvidence.has(row.courseId)||
+       !/^[a-f0-9]{40}$/.test(row.head??'')||!/^https:\/\/github\.com\/austinevans33\/dagger-caddie\/actions\/runs\/\d+$/.test(row.run??'')||
+       !['scorecard-only','partially-mapped','fully-mapped'].includes(row.mapping)||!row.checks?.trim())
+      throw Error('Invalid course-specific qualification evidence');
+    qualificationEvidence.set(row.courseId,row);
+  }
+}
 const queue=[];
 const sameName=new Map();
 for(const rows of Object.values(database.observations)){
@@ -97,11 +110,12 @@ queue.sort((a,b)=>compare(a.state,b.state)||compare(a.name,b.name)||compare(a.id
 const reviewed=curated.filter(item=>!state||courseState(item)===state).map(item=>{
   const row=drawings.get(item.id);
   const mapped=row?.mappedHoles;
+  const mapping=!row?'unmeasured':mapped===row.holeCount?'fully-mapped':
+    mapped>0||row.partialHoles?.length?'partially-mapped':'scorecard-only';
+  const evidence=qualificationEvidence.get(item.id);
   return {id:item.id,name:item.name,region:item.region,scorecardReady:item.scorecardReady,
-    ghostReady:row?.ghostReady??null,mapping:!row?'unmeasured':
-     mapped===row.holeCount?'fully-mapped':
-     mapped>0||row.partialHoles?.length?'partially-mapped':'scorecard-only',
-    partialHoles:row?.partialHoles??[],releaseQualification:'unrecorded'};
+    ghostReady:row?.ghostReady??null,mapping,partialHoles:row?.partialHoles??[],
+    releaseQualification:row?.ghostReady&&evidence?.mapping===mapping?evidence:'unrecorded'};
 });
 const scope=queue.filter(item=>!state||item.state===state);
 console.log(JSON.stringify({
@@ -110,6 +124,6 @@ console.log(JSON.stringify({
   counts:{osmNamedFeatures:scope.length,exactCatalogLinks:scope.filter(r=>r.status==='catalog-linked').length,
     identityReview:scope.filter(r=>r.status==='identity-review').length,scorecardReady:reviewed.filter(r=>r.scorecardReady).length,
     ghostReady:reviewed.filter(r=>r.ghostReady).length,partiallyMapped:reviewed.filter(r=>r.mapping==='partially-mapped').length,
-    fullyMapped:reviewed.filter(r=>r.mapping==='fully-mapped').length,releaseQualifiedIndividually:0},
+    fullyMapped:reviewed.filter(r=>r.mapping==='fully-mapped').length,releaseQualifiedIndividually:reviewed.filter(r=>r.releaseQualification!=='unrecorded').length},
   discoveryQueue:scope,reviewed,
 },null,2));

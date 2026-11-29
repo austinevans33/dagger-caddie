@@ -35,6 +35,14 @@
       "source": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-71.649483,42.149133,-71.630062,42.163267",
       "sha": "4271227b76871dc586394150715ded2ab12c20b95f156a2db3344cc9a7690e6b",
       "namedFeatures": 1
+    },
+    "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f": {
+      "state": "MA",
+      "region": "massachusetts-state",
+      "source": "https://download.geofabrik.de/north-america/us/massachusetts/massachusetts-261127.osm.pbf",
+      "sha": "e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f",
+      "namedFeatures": 358,
+      "upstreamSha256": "238d41eca99b67cb5ff189173bf2b60912b6578a502a43ab3d570133b4294faa"
     }
   },
   "observations": {
@@ -81,6 +89,3226 @@
         "name": "Shining Rock Golf Club",
         "town": null,
         "importId": "MA:northbridge:4271227b76871dc586394150715ded2ab12c20b95f156a2db3344cc9a7690e6b"
+      },
+      {
+        "id": "relation:17348373",
+        "state": "MA",
+        "name": "Shining Rock Golf Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "node:12101396861": [
+      {
+        "id": "node:12101396861",
+        "state": "MA",
+        "name": "Golf RX",
+        "town": "Gardner",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "node:12320534804": [
+      {
+        "id": "node:12320534804",
+        "state": "MA",
+        "name": "Wentworth Hills Country Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:64239": [
+      {
+        "id": "relation:64239",
+        "state": "MA",
+        "name": "Hatherly Country Club",
+        "town": "North Scituate",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:64376": [
+      {
+        "id": "relation:64376",
+        "state": "MA",
+        "name": "Mink Meadows Golf Club",
+        "town": "Vineyard Haven",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:64711": [
+      {
+        "id": "relation:64711",
+        "state": "MA",
+        "name": "Stow Acres Country Club",
+        "town": "Stow",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:64825": [
+      {
+        "id": "relation:64825",
+        "state": "MA",
+        "name": "Nehoiden Golf Club at Wellesley College",
+        "town": "Wellesley",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:65049": [
+      {
+        "id": "relation:65049",
+        "state": "MA",
+        "name": "The Weston Golf Club",
+        "town": "Weston",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:65240": [
+      {
+        "id": "relation:65240",
+        "state": "MA",
+        "name": "Farm Neck Golf Club",
+        "town": "Oak Bluffs",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:1181055": [
+      {
+        "id": "relation:1181055",
+        "state": "MA",
+        "name": "Black Rock Country Club",
+        "town": "Hingham",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:1191248": [
+      {
+        "id": "relation:1191248",
+        "state": "MA",
+        "name": "North Hill Country Club",
+        "town": "Duxbury",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:2983767": [
+      {
+        "id": "relation:2983767",
+        "state": "MA",
+        "name": "Highfields Golf & Country Club",
+        "town": "Grafton",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:3030878": [
+      {
+        "id": "relation:3030878",
+        "state": "MA",
+        "name": "Weathervane Golf Club",
+        "town": "South Weymouth",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:3537891": [
+      {
+        "id": "relation:3537891",
+        "state": "MA",
+        "name": "Vesper Country Club",
+        "town": "Tyngsborough",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:3562967": [
+      {
+        "id": "relation:3562967",
+        "state": "MA",
+        "name": "Sky Meadow Country Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:3926025": [
+      {
+        "id": "relation:3926025",
+        "state": "MA",
+        "name": "Wyndhurst Golf and Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:4085921": [
+      {
+        "id": "relation:4085921",
+        "state": "MA",
+        "name": "Wayland Country Club",
+        "town": "Wayland",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:4128435": [
+      {
+        "id": "relation:4128435",
+        "state": "MA",
+        "name": "The Ranch Golf Club",
+        "town": "Southwick",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:4129753": [
+      {
+        "id": "relation:4129753",
+        "state": "MA",
+        "name": "Springfield Country Club",
+        "town": "West Springfield",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:4135994": [
+      {
+        "id": "relation:4135994",
+        "state": "MA",
+        "name": "Bradford Country Club",
+        "town": "Haverhill",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:4140380": [
+      {
+        "id": "relation:4140380",
+        "state": "MA",
+        "name": "The Back Nine Club",
+        "town": "Lakeville",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:4143635": [
+      {
+        "id": "relation:4143635",
+        "state": "MA",
+        "name": "Ipswich Country Club",
+        "town": "Ipswich",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:4144789": [
+      {
+        "id": "relation:4144789",
+        "state": "MA",
+        "name": "Bay Club at Mattapoisett",
+        "town": "Mattapoisett",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:4164846": [
+      {
+        "id": "relation:4164846",
+        "state": "MA",
+        "name": "Woodland Golf Club",
+        "town": "Auburndale",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:4174257": [
+      {
+        "id": "relation:4174257",
+        "state": "MA",
+        "name": "The Brookside Club",
+        "town": "Bourne",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:4174311": [
+      {
+        "id": "relation:4174311",
+        "state": "MA",
+        "name": "New Seabury Country Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:4175534": [
+      {
+        "id": "relation:4175534",
+        "state": "MA",
+        "name": "Oyster Harbors Club",
+        "town": "Osterville",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:4175755": [
+      {
+        "id": "relation:4175755",
+        "state": "MA",
+        "name": "Cummaquid Golf Club",
+        "town": "Yarmouth Port",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:4175785": [
+      {
+        "id": "relation:4175785",
+        "state": "MA",
+        "name": "Kings Way Golf Club",
+        "town": "Yarmouthport",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:4176759": [
+      {
+        "id": "relation:4176759",
+        "state": "MA",
+        "name": "Northampton Country Club",
+        "town": "Leeds",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:8494006": [
+      {
+        "id": "relation:8494006",
+        "state": "MA",
+        "name": "The Golf Club at Turner Hill",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:8524122": [
+      {
+        "id": "relation:8524122",
+        "state": "MA",
+        "name": "Meadow Brook Golf Club",
+        "town": "Reading",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:9402564": [
+      {
+        "id": "relation:9402564",
+        "state": "MA",
+        "name": "Red Tail Golf Course",
+        "town": "Devens",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:10223773": [
+      {
+        "id": "relation:10223773",
+        "state": "MA",
+        "name": "Cohasset Golf Club",
+        "town": "Cohasset",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:10947879": [
+      {
+        "id": "relation:10947879",
+        "state": "MA",
+        "name": "Crumpin-Fox Club",
+        "town": "Bernardston",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:11918441": [
+      {
+        "id": "relation:11918441",
+        "state": "MA",
+        "name": "Ponkapoag Golf Course",
+        "town": "Canton",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:12037775": [
+      {
+        "id": "relation:12037775",
+        "state": "MA",
+        "name": "Pine Brook Country Club",
+        "town": "Weston",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:12135647": [
+      {
+        "id": "relation:12135647",
+        "state": "MA",
+        "name": "Wampanoag Golf Course",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:12251858": [
+      {
+        "id": "relation:12251858",
+        "state": "MA",
+        "name": "Chicopee Country Club",
+        "town": "Chicopee",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:12406099": [
+      {
+        "id": "relation:12406099",
+        "state": "MA",
+        "name": "Gannon Municipal Golf Course",
+        "town": "Lynn",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:13087820": [
+      {
+        "id": "relation:13087820",
+        "state": "MA",
+        "name": "Charles River Country Club",
+        "town": "Newton Centre",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:13156245": [
+      {
+        "id": "relation:13156245",
+        "state": "MA",
+        "name": "Needham Golf Club",
+        "town": "Needham",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:13378983": [
+      {
+        "id": "relation:13378983",
+        "state": "MA",
+        "name": "Nashawtuc Country Club",
+        "town": "Concord",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:13389341": [
+      {
+        "id": "relation:13389341",
+        "state": "MA",
+        "name": "Sandy Burr Country Club",
+        "town": "Wayland",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:13599753": [
+      {
+        "id": "relation:13599753",
+        "state": "MA",
+        "name": "Boston Golf Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:14901833": [
+      {
+        "id": "relation:14901833",
+        "state": "MA",
+        "name": "Dedham Country and Polo Club",
+        "town": "Dedham",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:15752018": [
+      {
+        "id": "relation:15752018",
+        "state": "MA",
+        "name": "Wellesley Country Club",
+        "town": "Wellesley",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:15808999": [
+      {
+        "id": "relation:15808999",
+        "state": "MA",
+        "name": "Framingham Country Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:16326516": [
+      {
+        "id": "relation:16326516",
+        "state": "MA",
+        "name": "New Meadows Golf Club",
+        "town": "Topsfield",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:16612071": [
+      {
+        "id": "relation:16612071",
+        "state": "MA",
+        "name": "Juniper Hill Golf Course",
+        "town": "Northborough",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:16634124": [
+      {
+        "id": "relation:16634124",
+        "state": "MA",
+        "name": "Willowbend Country Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:16644159": [
+      {
+        "id": "relation:16644159",
+        "state": "MA",
+        "name": "Chatham Seaside Links",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:16644768": [
+      {
+        "id": "relation:16644768",
+        "state": "MA",
+        "name": "The Golf Club at Southport",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:16647013": [
+      {
+        "id": "relation:16647013",
+        "state": "MA",
+        "name": "Quashnet Valley Golf Course",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:16677728": [
+      {
+        "id": "relation:16677728",
+        "state": "MA",
+        "name": "Wianno Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:16833398": [
+      {
+        "id": "relation:16833398",
+        "state": "MA",
+        "name": "Sterling National Country Club",
+        "town": "Sterling",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:16868881": [
+      {
+        "id": "relation:16868881",
+        "state": "MA",
+        "name": "GreatHorse",
+        "town": "Hampden",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:17016900": [
+      {
+        "id": "relation:17016900",
+        "state": "MA",
+        "name": "Segregansett Country Club",
+        "town": "Taunton",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:17057676": [
+      {
+        "id": "relation:17057676",
+        "state": "MA",
+        "name": "White Cliffs Country Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:17065244": [
+      {
+        "id": "relation:17065244",
+        "state": "MA",
+        "name": "Pinehills Golf Club",
+        "town": "Plymouth",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:17470795": [
+      {
+        "id": "relation:17470795",
+        "state": "MA",
+        "name": "Crystal Lake Golf Club",
+        "town": "Haverhill",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:17508585": [
+      {
+        "id": "relation:17508585",
+        "state": "MA",
+        "name": "Thomson Country Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:17515296": [
+      {
+        "id": "relation:17515296",
+        "state": "MA",
+        "name": "Edgewood Golf Course",
+        "town": "Southwick",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:18281554": [
+      {
+        "id": "relation:18281554",
+        "state": "MA",
+        "name": "Belmont Country Club",
+        "town": "Belmont",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:18442673": [
+      {
+        "id": "relation:18442673",
+        "state": "MA",
+        "name": "Four Oaks Country Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:20313715": [
+      {
+        "id": "relation:20313715",
+        "state": "MA",
+        "name": "Granite Links Golf Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "relation:20345210": [
+      {
+        "id": "relation:20345210",
+        "state": "MA",
+        "name": "Lost Brook Golf Course",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:27394774": [
+      {
+        "id": "way:27394774",
+        "state": "MA",
+        "name": "Fresh Pond Golf Course",
+        "town": "Cambridge",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:27712115": [
+      {
+        "id": "way:27712115",
+        "state": "MA",
+        "name": "Stone Meadow Golf",
+        "town": "Lexington",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29198470": [
+      {
+        "id": "way:29198470",
+        "state": "MA",
+        "name": "Waubeeka Golf Links",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29198549": [
+      {
+        "id": "way:29198549",
+        "state": "MA",
+        "name": "Williams College Taconic Golf Course",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29676404": [
+      {
+        "id": "way:29676404",
+        "state": "MA",
+        "name": "Hemlock Ridge Golf Course",
+        "town": "Fiskdale",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29676705": [
+      {
+        "id": "way:29676705",
+        "state": "MA",
+        "name": "Quail Hollow Golf & Country Club",
+        "town": "Oakham",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29676953": [
+      {
+        "id": "way:29676953",
+        "state": "MA",
+        "name": "Hardwick Crossing Country Club",
+        "town": "Gilbertville",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29677021": [
+      {
+        "id": "way:29677021",
+        "state": "MA",
+        "name": "Ellinwood Country Club",
+        "town": "Athol",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29682986": [
+      {
+        "id": "way:29682986",
+        "state": "MA",
+        "name": "Pakachoag Golf Course",
+        "town": "Auburn",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29683377": [
+      {
+        "id": "way:29683377",
+        "state": "MA",
+        "name": "Settlers Crossing Golf Course",
+        "town": "Lunenburg",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29687340": [
+      {
+        "id": "way:29687340",
+        "state": "MA",
+        "name": "Berkshire Hills Country Club",
+        "town": "Pittsfield",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29687467": [
+      {
+        "id": "way:29687467",
+        "state": "MA",
+        "name": "General Electric Athletic Association",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29687526": [
+      {
+        "id": "way:29687526",
+        "state": "MA",
+        "name": "Country Club Of Pittsfield",
+        "town": "Pittsfield",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29688128": [
+      {
+        "id": "way:29688128",
+        "state": "MA",
+        "name": "South Shore Country Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29688936": [
+      {
+        "id": "way:29688936",
+        "state": "MA",
+        "name": "Poquoy Brook Golf Club",
+        "town": "Lakeville",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29689413": [
+      {
+        "id": "way:29689413",
+        "state": "MA",
+        "name": "Widow's Walk Golf Course",
+        "town": "Scituate",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29689626": [
+      {
+        "id": "way:29689626",
+        "state": "MA",
+        "name": "Essex County Club",
+        "town": "Manchester by the Sea",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29689715": [
+      {
+        "id": "way:29689715",
+        "state": "MA",
+        "name": "Woods Hole Golf Club",
+        "town": "Falmouth",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29689937": [
+      {
+        "id": "way:29689937",
+        "state": "MA",
+        "name": "Myopia Hunt Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29690080": [
+      {
+        "id": "way:29690080",
+        "state": "MA",
+        "name": "Beverly Golf & Tennis Club",
+        "town": "Beverly",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29690174": [
+      {
+        "id": "way:29690174",
+        "state": "MA",
+        "name": "Kelly Greens Golf Course",
+        "town": "Nahant",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29690912": [
+      {
+        "id": "way:29690912",
+        "state": "MA",
+        "name": "Ould Newbury Golf Club",
+        "town": "Newbury",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29691384": [
+      {
+        "id": "way:29691384",
+        "state": "MA",
+        "name": "Rochester Golf Club",
+        "town": "Rochester",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29691477": [
+      {
+        "id": "way:29691477",
+        "state": "MA",
+        "name": "Cape Ann Golf Course",
+        "town": "Essex",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29691675": [
+      {
+        "id": "way:29691675",
+        "state": "MA",
+        "name": "Strawberry Valley Golf Course",
+        "town": "Abington",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29691682": [
+      {
+        "id": "way:29691682",
+        "state": "MA",
+        "name": "Olde Salem Greens",
+        "town": "Salem",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29691964": [
+      {
+        "id": "way:29691964",
+        "state": "MA",
+        "name": "Winthrop Golf Club",
+        "town": "Winthrop",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29692231": [
+      {
+        "id": "way:29692231",
+        "state": "MA",
+        "name": "Pembroke Country Club",
+        "town": "Pembroke",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29692593": [
+      {
+        "id": "way:29692593",
+        "state": "MA",
+        "name": "Acushnet River Valley Golf Course",
+        "town": "Acushnet",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29692738": [
+      {
+        "id": "way:29692738",
+        "state": "MA",
+        "name": "Scituate Country Club",
+        "town": "Scituate",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29692829": [
+      {
+        "id": "way:29692829",
+        "state": "MA",
+        "name": "Duxbury Yacht Club Golf Course",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29693537": [
+      {
+        "id": "way:29693537",
+        "state": "MA",
+        "name": "Whaling City Golf Course",
+        "town": "New Bedford",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29694963": [
+      {
+        "id": "way:29694963",
+        "state": "MA",
+        "name": "Marshfield Country Club",
+        "town": "Marshfield",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29694972": [
+      {
+        "id": "way:29694972",
+        "state": "MA",
+        "name": "Country Club of Halifax",
+        "town": "Halifax",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29695004": [
+      {
+        "id": "way:29695004",
+        "state": "MA",
+        "name": "Wenham Country Club",
+        "town": "Wenham",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29695015": [
+      {
+        "id": "way:29695015",
+        "state": "MA",
+        "name": "Little Harbor Country Club",
+        "town": "Wareham",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29695056": [
+      {
+        "id": "way:29695056",
+        "state": "MA",
+        "name": "Green Harbor Golf Club",
+        "town": "Marshfield",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29695093": [
+      {
+        "id": "way:29695093",
+        "state": "MA",
+        "name": "Country Club Of New Bedford",
+        "town": "North Dartmouth",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29695181": [
+      {
+        "id": "way:29695181",
+        "state": "MA",
+        "name": "Ridders Farm Golf Club",
+        "town": "East Bridgewater",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29695320": [
+      {
+        "id": "way:29695320",
+        "state": "MA",
+        "name": "Tedesco Country Club",
+        "town": "Marblehead",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29695489": [
+      {
+        "id": "way:29695489",
+        "state": "MA",
+        "name": "Allendale Country Club",
+        "town": "North Dartmouth",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29695520": [
+      {
+        "id": "way:29695520",
+        "state": "MA",
+        "name": "Kernwood Country Club",
+        "town": "Salem",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29695533": [
+      {
+        "id": "way:29695533",
+        "state": "MA",
+        "name": "Lakeville Country Club",
+        "town": "Lakeville",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29696776": [
+      {
+        "id": "way:29696776",
+        "state": "MA",
+        "name": "Reservation Golf Club",
+        "town": "Mattapoisett",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29697009": [
+      {
+        "id": "way:29697009",
+        "state": "MA",
+        "name": "The Kittansett Club",
+        "town": "Marion",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29697185": [
+      {
+        "id": "way:29697185",
+        "state": "MA",
+        "name": "Rockland Golf Course",
+        "town": "Rockland",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29697840": [
+      {
+        "id": "way:29697840",
+        "state": "MA",
+        "name": "Marion Golf Club",
+        "town": "Marion",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29699118": [
+      {
+        "id": "way:29699118",
+        "state": "MA",
+        "name": "Bass Rocks Golf Club",
+        "town": "Gloucester",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29701045": [
+      {
+        "id": "way:29701045",
+        "state": "MA",
+        "name": "Oak Hill Country Club",
+        "town": "Fitchburg",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29701682": [
+      {
+        "id": "way:29701682",
+        "state": "MA",
+        "name": "Hillcrest Country Club",
+        "town": "Leicester",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29703204": [
+      {
+        "id": "way:29703204",
+        "state": "MA",
+        "name": "Plymouth Country Club",
+        "town": "Plymouth",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29703789": [
+      {
+        "id": "way:29703789",
+        "state": "MA",
+        "name": "Paul Harney Golf Club",
+        "town": "East Falmouth",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29742562": [
+      {
+        "id": "way:29742562",
+        "state": "MA",
+        "name": "Sagamore Spring Golf Club",
+        "town": "Lynnfield",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29742746": [
+      {
+        "id": "way:29742746",
+        "state": "MA",
+        "name": "Stone-E-Lea Golf Course",
+        "town": "Attleboro",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29743379": [
+      {
+        "id": "way:29743379",
+        "state": "MA",
+        "name": "Patriot Golf Course",
+        "town": "Bedford",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29744959": [
+      {
+        "id": "way:29744959",
+        "state": "MA",
+        "name": "Touisset Country Club",
+        "town": "Swansea",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29745459": [
+      {
+        "id": "way:29745459",
+        "state": "MA",
+        "name": "Hickory Hill Golf Course",
+        "town": "Methuen",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29747748": [
+      {
+        "id": "way:29747748",
+        "state": "MA",
+        "name": "Ashfield Community Golf Course",
+        "town": "Ashfield",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29748480": [
+      {
+        "id": "way:29748480",
+        "state": "MA",
+        "name": "Worthington Golf Club",
+        "town": "Worthington",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29748511": [
+      {
+        "id": "way:29748511",
+        "state": "MA",
+        "name": "Forest Park Country Club",
+        "town": "Adams",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29749443": [
+      {
+        "id": "way:29749443",
+        "state": "MA",
+        "name": "Blanford Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29755809": [
+      {
+        "id": "way:29755809",
+        "state": "MA",
+        "name": "Monoosnock Country Club",
+        "town": "Leominster",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29755925": [
+      {
+        "id": "way:29755925",
+        "state": "MA",
+        "name": "Dudley Hill Golf Club at Nichols College",
+        "town": "Dudley",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29756227": [
+      {
+        "id": "way:29756227",
+        "state": "MA",
+        "name": "Gardner Municipal Golf Course",
+        "town": "Gardner",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29756361": [
+      {
+        "id": "way:29756361",
+        "state": "MA",
+        "name": "Wachusett Country Club",
+        "town": "West Boylston",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29756917": [
+      {
+        "id": "way:29756917",
+        "state": "MA",
+        "name": "Grandview Golf Course",
+        "town": "Leominster",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29757107": [
+      {
+        "id": "way:29757107",
+        "state": "MA",
+        "name": "Westminster Country Club",
+        "town": "Westminster",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29758179": [
+      {
+        "id": "way:29758179",
+        "state": "MA",
+        "name": "Holden Hills Country Club",
+        "town": "Holden",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29758194": [
+      {
+        "id": "way:29758194",
+        "state": "MA",
+        "name": "Heritage Country Club",
+        "town": "Charlton",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29759213": [
+      {
+        "id": "way:29759213",
+        "state": "MA",
+        "name": "Leicester Country Club",
+        "town": "Leicester",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29759501": [
+      {
+        "id": "way:29759501",
+        "state": "MA",
+        "name": "Cohasse Country Club",
+        "town": "Southbridge",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29763967": [
+      {
+        "id": "way:29763967",
+        "state": "MA",
+        "name": "Edgewood Golf Course",
+        "town": "Uxbridge",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29769969": [
+      {
+        "id": "way:29769969",
+        "state": "MA",
+        "name": "Nabnassett Lake Country Club",
+        "town": "Westford",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29770303": [
+      {
+        "id": "way:29770303",
+        "state": "MA",
+        "name": "Shaker Hills Country Club",
+        "town": "Harvard",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29770482": [
+      {
+        "id": "way:29770482",
+        "state": "MA",
+        "name": "Pinecrest Golf Club",
+        "town": "Holliston",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29770795": [
+      {
+        "id": "way:29770795",
+        "state": "MA",
+        "name": "Quail Ridge Country Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29776812": [
+      {
+        "id": "way:29776812",
+        "state": "MA",
+        "name": "Chemawa Golf Course",
+        "town": "North Attleboro",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29776989": [
+      {
+        "id": "way:29776989",
+        "state": "MA",
+        "name": "Whitinsville Golf Club",
+        "town": "Whitinsville",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29777904": [
+      {
+        "id": "way:29777904",
+        "state": "MA",
+        "name": "Butternut Farm Golf Club",
+        "town": "Stow",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29778520": [
+      {
+        "id": "way:29778520",
+        "state": "MA",
+        "name": "The International",
+        "town": "Bolton",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29778543": [
+      {
+        "id": "way:29778543",
+        "state": "MA",
+        "name": "New England Country Club",
+        "town": "Bellingham",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29782740": [
+      {
+        "id": "way:29782740",
+        "state": "MA",
+        "name": "Hopkinton Country Club",
+        "town": "Hopkinton",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29782741": [
+      {
+        "id": "way:29782741",
+        "state": "MA",
+        "name": "Southborough Golf Club",
+        "town": "Southborough",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29782873": [
+      {
+        "id": "way:29782873",
+        "state": "MA",
+        "name": "The Haven Country Club",
+        "town": "Boylston",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29782889": [
+      {
+        "id": "way:29782889",
+        "state": "MA",
+        "name": "Maplegate Country Club",
+        "town": "Bellingham",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29782897": [
+      {
+        "id": "way:29782897",
+        "state": "MA",
+        "name": "Wedgewood Pines Country Club",
+        "town": "Stow",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29782938": [
+      {
+        "id": "way:29782938",
+        "state": "MA",
+        "name": "Marlborough Country Club",
+        "town": "Marlborough",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29782981": [
+      {
+        "id": "way:29782981",
+        "state": "MA",
+        "name": "Berlin Country Club",
+        "town": "Berlin",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29783043": [
+      {
+        "id": "way:29783043",
+        "state": "MA",
+        "name": "Maynard Golf Course",
+        "town": "Maynard",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29783161": [
+      {
+        "id": "way:29783161",
+        "state": "MA",
+        "name": "Blissful Meadows Golf Club",
+        "town": "Uxbridge",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29783321": [
+      {
+        "id": "way:29783321",
+        "state": "MA",
+        "name": "Hopedale Country Club",
+        "town": "Hopedale",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29783349": [
+      {
+        "id": "way:29783349",
+        "state": "MA",
+        "name": "Franklin Country Club",
+        "town": "Franklin",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29784578": [
+      {
+        "id": "way:29784578",
+        "state": "MA",
+        "name": "Greenock Country Club",
+        "town": "Lee",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29784900": [
+      {
+        "id": "way:29784900",
+        "state": "MA",
+        "name": "Stockbridge Golf Club",
+        "town": "Stockbridge",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29786765": [
+      {
+        "id": "way:29786765",
+        "state": "MA",
+        "name": "Wyantenuck Country Club",
+        "town": "Great Barrington",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29800143": [
+      {
+        "id": "way:29800143",
+        "state": "MA",
+        "name": "Bass River Golf Course",
+        "town": "South Yarmouth",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29800219": [
+      {
+        "id": "way:29800219",
+        "state": "MA",
+        "name": "Harwich Port Golf Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29800296": [
+      {
+        "id": "way:29800296",
+        "state": "MA",
+        "name": "Dennis Pines Golf Course",
+        "town": "Dennis",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29800635": [
+      {
+        "id": "way:29800635",
+        "state": "MA",
+        "name": "Blue Rock Golf Course",
+        "town": "South Yarmouth",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29800808": [
+      {
+        "id": "way:29800808",
+        "state": "MA",
+        "name": "Miacomet Golf Club",
+        "town": "Nantucket",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29800968": [
+      {
+        "id": "way:29800968",
+        "state": "MA",
+        "name": "Cranberry Valley Golf Club",
+        "town": "Harwich",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29800972": [
+      {
+        "id": "way:29800972",
+        "state": "MA",
+        "name": "Ocean Edge Resort and Golf Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29814420": [
+      {
+        "id": "way:29814420",
+        "state": "MA",
+        "name": "Indian Meadows Golf Course",
+        "town": "Westborough",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29814800": [
+      {
+        "id": "way:29814800",
+        "state": "MA",
+        "name": "Westborough Country Club",
+        "town": "Westboro",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29814977": [
+      {
+        "id": "way:29814977",
+        "state": "MA",
+        "name": "The Groton Pool and Golf Center",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29815319": [
+      {
+        "id": "way:29815319",
+        "state": "MA",
+        "name": "Concord Country Club",
+        "town": "Concord",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29818379": [
+      {
+        "id": "way:29818379",
+        "state": "MA",
+        "name": "Cedar Hill Golf Course",
+        "town": "Stoughton",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29818542": [
+      {
+        "id": "way:29818542",
+        "state": "MA",
+        "name": "Far Corner Golf",
+        "town": "Boxford",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29818882": [
+      {
+        "id": "way:29818882",
+        "state": "MA",
+        "name": "Winchester Country Club",
+        "town": "Winchester",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29819016": [
+      {
+        "id": "way:29819016",
+        "state": "MA",
+        "name": "The Cape Club Of Sharon",
+        "town": "Sharon",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29819091": [
+      {
+        "id": "way:29819091",
+        "state": "MA",
+        "name": "White Pines Golf Course",
+        "town": "Brockton",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29819420": [
+      {
+        "id": "way:29819420",
+        "state": "MA",
+        "name": "Reedy Meadow Golf Course",
+        "town": "Lynnfield",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29830185": [
+      {
+        "id": "way:29830185",
+        "state": "MA",
+        "name": "Unicorn Golf Course",
+        "town": "Stoneham",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29830233": [
+      {
+        "id": "way:29830233",
+        "state": "MA",
+        "name": "Hillview Golf Course",
+        "town": "North Reading",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29830285": [
+      {
+        "id": "way:29830285",
+        "state": "MA",
+        "name": "Blue Hill Country Club",
+        "town": "Canton",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29830288": [
+      {
+        "id": "way:29830288",
+        "state": "MA",
+        "name": "Pine Meadows Golf Course",
+        "town": "Lexington",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29830594": [
+      {
+        "id": "way:29830594",
+        "state": "MA",
+        "name": "Black Swan Country Club",
+        "town": "Georgetown",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29830723": [
+      {
+        "id": "way:29830723",
+        "state": "MA",
+        "name": "Long Meadow Golf Club",
+        "town": "Lowell",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29830747": [
+      {
+        "id": "way:29830747",
+        "state": "MA",
+        "name": "George Wright Golf Course",
+        "town": "Hyde Park",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29831267": [
+      {
+        "id": "way:29831267",
+        "state": "MA",
+        "name": "Cedar Glen Golf Course",
+        "town": "Saugus",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29831293": [
+      {
+        "id": "way:29831293",
+        "state": "MA",
+        "name": "Pine Oaks Golf Course",
+        "town": "South Easton",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29835070": [
+      {
+        "id": "way:29835070",
+        "state": "MA",
+        "name": "MGA Links at Mamantapett",
+        "town": "Norton",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29836314": [
+      {
+        "id": "way:29836314",
+        "state": "MA",
+        "name": "John F Parker Golf Course",
+        "town": "Taunton",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29836671": [
+      {
+        "id": "way:29836671",
+        "state": "MA",
+        "name": "Easton Country Club",
+        "town": "South Easton",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29836969": [
+      {
+        "id": "way:29836969",
+        "state": "MA",
+        "name": "Heather Hill Country Club",
+        "town": "Plainville",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29837767": [
+      {
+        "id": "way:29837767",
+        "state": "MA",
+        "name": "Norfolk Golf Club",
+        "town": "Westwood",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29838405": [
+      {
+        "id": "way:29838405",
+        "state": "MA",
+        "name": "Wollaston Golf Club",
+        "town": "Milton",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29838628": [
+      {
+        "id": "way:29838628",
+        "state": "MA",
+        "name": "Robert T. Lynch Municipal Golf Course",
+        "town": "Brookline",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29838738": [
+      {
+        "id": "way:29838738",
+        "state": "MA",
+        "name": "Milton-Hoosic Club",
+        "town": "Canton",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29838761": [
+      {
+        "id": "way:29838761",
+        "state": "MA",
+        "name": "Norwood Country Club",
+        "town": "Norwood",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29843255": [
+      {
+        "id": "way:29843255",
+        "state": "MA",
+        "name": "Falmouth Country Club",
+        "town": "East Falmouth",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29844404": [
+      {
+        "id": "way:29844404",
+        "state": "MA",
+        "name": "Captains Golf Course",
+        "town": "Brewster",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29845121": [
+      {
+        "id": "way:29845121",
+        "state": "MA",
+        "name": "Dennis Highlands Golf Course",
+        "town": "Dennis",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29848550": [
+      {
+        "id": "way:29848550",
+        "state": "MA",
+        "name": "Eastward Ho Country Club",
+        "town": "Chatham",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29855930": [
+      {
+        "id": "way:29855930",
+        "state": "MA",
+        "name": "Agawam Municipal Golf Course",
+        "town": "Feeding Hills",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29855951": [
+      {
+        "id": "way:29855951",
+        "state": "MA",
+        "name": "Crestview Country Club",
+        "town": "Agawam",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29857939": [
+      {
+        "id": "way:29857939",
+        "state": "MA",
+        "name": "Longmeadow Country Club",
+        "town": "Longmeadow",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29858393": [
+      {
+        "id": "way:29858393",
+        "state": "MA",
+        "name": "Veterans Memorial Golf Course",
+        "town": "Springfield",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29858403": [
+      {
+        "id": "way:29858403",
+        "state": "MA",
+        "name": "Thomas Memorial Golf And Country Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29858966": [
+      {
+        "id": "way:29858966",
+        "state": "MA",
+        "name": "Thorny Lea Golf Club",
+        "town": "Brockton",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29859036": [
+      {
+        "id": "way:29859036",
+        "state": "MA",
+        "name": "D. W. Field Golf Course",
+        "town": "Brockton",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29859064": [
+      {
+        "id": "way:29859064",
+        "state": "MA",
+        "name": "Bear Hill Golf Club",
+        "town": "Stoneham",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29859242": [
+      {
+        "id": "way:29859242",
+        "state": "MA",
+        "name": "Brockton Country Club",
+        "town": "Brockton",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29859779": [
+      {
+        "id": "way:29859779",
+        "state": "MA",
+        "name": "Trull Brook Golf Course",
+        "town": "Tewksbury",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29861066": [
+      {
+        "id": "way:29861066",
+        "state": "MA",
+        "name": "Wampatuck Country Club",
+        "town": "Canton",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29861441": [
+      {
+        "id": "way:29861441",
+        "state": "MA",
+        "name": "Ledgemont Country Club",
+        "town": "Seekonk",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29862402": [
+      {
+        "id": "way:29862402",
+        "state": "MA",
+        "name": "Furnace Brook Golf Club",
+        "town": "Quincy",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29863005": [
+      {
+        "id": "way:29863005",
+        "state": "MA",
+        "name": "Country Club Of Billerica",
+        "town": "Billerica",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29868153": [
+      {
+        "id": "way:29868153",
+        "state": "MA",
+        "name": "Mount Pleasant Golf Club",
+        "town": "Lowell",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29868367": [
+      {
+        "id": "way:29868367",
+        "state": "MA",
+        "name": "Pine Valley Country Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29868514": [
+      {
+        "id": "way:29868514",
+        "state": "MA",
+        "name": "Bellevue Golf Club",
+        "town": "Melrose",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29868790": [
+      {
+        "id": "way:29868790",
+        "state": "MA",
+        "name": "Foxborough Country Club",
+        "town": "Foxboro",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29870415": [
+      {
+        "id": "way:29870415",
+        "state": "MA",
+        "name": "The Country Club",
+        "town": "Chestnut Hill",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29870766": [
+      {
+        "id": "way:29870766",
+        "state": "MA",
+        "name": "Hazelton Golf Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29871037": [
+      {
+        "id": "way:29871037",
+        "state": "MA",
+        "name": "Lexington Golf Club",
+        "town": "Lexington",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29871101": [
+      {
+        "id": "way:29871101",
+        "state": "MA",
+        "name": "Newton Commonwealth Golf Course",
+        "town": "Newton",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29871600": [
+      {
+        "id": "way:29871600",
+        "state": "MA",
+        "name": "Hidden Hollow Country Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29871639": [
+      {
+        "id": "way:29871639",
+        "state": "MA",
+        "name": "Acoaxet Club",
+        "town": "Westport",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29871703": [
+      {
+        "id": "way:29871703",
+        "state": "MA",
+        "name": "Pawtucket Country Club",
+        "town": "Pawtucket",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29871734": [
+      {
+        "id": "way:29871734",
+        "state": "MA",
+        "name": "Brae Burn Country Club",
+        "town": "West Newton",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29871768": [
+      {
+        "id": "way:29871768",
+        "state": "MA",
+        "name": "Crestwood Country Club",
+        "town": "Rehoboth",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29871905": [
+      {
+        "id": "way:29871905",
+        "state": "MA",
+        "name": "Sharon Country Club",
+        "town": "Sharon",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29871928": [
+      {
+        "id": "way:29871928",
+        "state": "MA",
+        "name": "Hillside Country Club",
+        "town": "Rehoboth",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29897980": [
+      {
+        "id": "way:29897980",
+        "state": "MA",
+        "name": "Norton Country Club",
+        "town": "Norton",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29899728": [
+      {
+        "id": "way:29899728",
+        "state": "MA",
+        "name": "Pocasset Golf Club",
+        "town": "Pocasset",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29899887": [
+      {
+        "id": "way:29899887",
+        "state": "MA",
+        "name": "Hyannis Golf Course",
+        "town": "Hyannis",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29900378": [
+      {
+        "id": "way:29900378",
+        "state": "MA",
+        "name": "Hyannisport Club",
+        "town": "Hyannis Port",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29900383": [
+      {
+        "id": "way:29900383",
+        "state": "MA",
+        "name": "Twin Brooks Golf Course",
+        "town": "Hyannis",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29903615": [
+      {
+        "id": "way:29903615",
+        "state": "MA",
+        "name": "Olde Barnstable Fairgrounds Golf Course",
+        "town": "Marstons Mills",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29903814": [
+      {
+        "id": "way:29903814",
+        "state": "MA",
+        "name": "Cotuit Highground Golf Club",
+        "town": "Cotuit",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29905771": [
+      {
+        "id": "way:29905771",
+        "state": "MA",
+        "name": "Beaver Brook Golf Course",
+        "town": "Haydenville",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29905856": [
+      {
+        "id": "way:29905856",
+        "state": "MA",
+        "name": "Westover Golf Course",
+        "town": "Granby",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29906040": [
+      {
+        "id": "way:29906040",
+        "state": "MA",
+        "name": "Shaker Farms Country Club",
+        "town": "Westfield",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29906550": [
+      {
+        "id": "way:29906550",
+        "state": "MA",
+        "name": "Southampton Country Club",
+        "town": "Southampton",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29906676": [
+      {
+        "id": "way:29906676",
+        "state": "MA",
+        "name": "Pine Knoll Golf Course",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29906730": [
+      {
+        "id": "way:29906730",
+        "state": "MA",
+        "name": "Amherst Golf Club",
+        "town": "Amherst",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29907098": [
+      {
+        "id": "way:29907098",
+        "state": "MA",
+        "name": "Franconia Golf Course",
+        "town": "Springfield",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29907218": [
+      {
+        "id": "way:29907218",
+        "state": "MA",
+        "name": "Elmcrest Country Club",
+        "town": "East Longmeadow",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29907948": [
+      {
+        "id": "way:29907948",
+        "state": "MA",
+        "name": "Twin Hills Country Club",
+        "town": "Longmeadow",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29908456": [
+      {
+        "id": "way:29908456",
+        "state": "MA",
+        "name": "Cherry Hill Golf Course",
+        "town": "Amherst",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29908523": [
+      {
+        "id": "way:29908523",
+        "state": "MA",
+        "name": "Oak Ridge Golf Club",
+        "town": "Feeding Hills",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29908576": [
+      {
+        "id": "way:29908576",
+        "state": "MA",
+        "name": "Ludlow Country Club",
+        "town": "Ludlow",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29908918": [
+      {
+        "id": "way:29908918",
+        "state": "MA",
+        "name": "St. Anne Country Club",
+        "town": "Feeding Hills",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29908998": [
+      {
+        "id": "way:29908998",
+        "state": "MA",
+        "name": "Wyckoff Country Club",
+        "town": "Holyoke",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29909028": [
+      {
+        "id": "way:29909028",
+        "state": "MA",
+        "name": "Holyoke Country Club",
+        "town": "Holyoke",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29909099": [
+      {
+        "id": "way:29909099",
+        "state": "MA",
+        "name": "Country Club of Wilbraham",
+        "town": "Wilbraham",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29912960": [
+      {
+        "id": "way:29912960",
+        "state": "MA",
+        "name": "Ledges Golf Club",
+        "town": "South Hadley",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29915310": [
+      {
+        "id": "way:29915310",
+        "state": "MA",
+        "name": "Quaboag Country Club",
+        "town": "Monson",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:29915483": [
+      {
+        "id": "way:29915483",
+        "state": "MA",
+        "name": "Mill Valley Golf Links",
+        "town": "Belchertown",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:66508945": [
+      {
+        "id": "way:66508945",
+        "state": "MA",
+        "name": "Woburn Country Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:84508329": [
+      {
+        "id": "way:84508329",
+        "state": "MA",
+        "name": "King Rail Golf Course",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:87279910": [
+      {
+        "id": "way:87279910",
+        "state": "MA",
+        "name": "Worcester Country Club",
+        "town": "Worcester",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:99259659": [
+      {
+        "id": "way:99259659",
+        "state": "MA",
+        "name": "Green Hill Golf Course",
+        "town": "Worcester",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:121045846": [
+      {
+        "id": "way:121045846",
+        "state": "MA",
+        "name": "Orchards Golf Club",
+        "town": "South Hadley",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:123170496": [
+      {
+        "id": "way:123170496",
+        "state": "MA",
+        "name": "Leo Jerome Martin Memorial Golf Course",
+        "town": "Weston",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:129032882": [
+      {
+        "id": "way:129032882",
+        "state": "MA",
+        "name": "Meadow at Peabody Golf Course",
+        "town": "Peabody",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:131791529": [
+      {
+        "id": "way:131791529",
+        "state": "MA",
+        "name": "Brookmeadow Country Club",
+        "town": "Canton",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:132974397": [
+      {
+        "id": "way:132974397",
+        "state": "MA",
+        "name": "Walpole Country Club",
+        "town": "Walpole",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:145386507": [
+      {
+        "id": "way:145386507",
+        "state": "MA",
+        "name": "Tekoa Country Club",
+        "town": "Westfield",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:151783293": [
+      {
+        "id": "way:151783293",
+        "state": "MA",
+        "name": "East Mountain Country Club",
+        "town": "Westfield",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:171544834": [
+      {
+        "id": "way:171544834",
+        "state": "MA",
+        "name": "Chequessett Yacht and Country Club",
+        "town": "Wellfleet",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:181174317": [
+      {
+        "id": "way:181174317",
+        "state": "MA",
+        "name": "Kimball Farms Pitch & Putt",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:215333121": [
+      {
+        "id": "way:215333121",
+        "state": "MA",
+        "name": "Butter Brook Golf Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:223199380": [
+      {
+        "id": "way:223199380",
+        "state": "MA",
+        "name": "Harmon Golf and Fitness Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:232796475": [
+      {
+        "id": "way:232796475",
+        "state": "MA",
+        "name": "Blackstone National Golf Club",
+        "town": "Sutton",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:243831979": [
+      {
+        "id": "way:243831979",
+        "state": "MA",
+        "name": "Cold Spring Country Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:251858105": [
+      {
+        "id": "way:251858105",
+        "state": "MA",
+        "name": "Renaissance Golf Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:260173039": [
+      {
+        "id": "way:260173039",
+        "state": "MA",
+        "name": "Wahconah Golf & Country Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:263470439": [
+      {
+        "id": "way:263470439",
+        "state": "MA",
+        "name": "Vesper Country Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:263470440": [
+      {
+        "id": "way:263470440",
+        "state": "MA",
+        "name": "Vesper Country Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:264546240": [
+      {
+        "id": "way:264546240",
+        "state": "MA",
+        "name": "Andover Country Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:264546248": [
+      {
+        "id": "way:264546248",
+        "state": "MA",
+        "name": "Indian Ridge Golf Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:288111192": [
+      {
+        "id": "way:288111192",
+        "state": "MA",
+        "name": "Bayberry Hills Golf Course",
+        "town": "West Yarmouth",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:288116058": [
+      {
+        "id": "way:288116058",
+        "state": "MA",
+        "name": "Falcon Golf Course",
+        "town": "Buzzards Bay",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:288116060": [
+      {
+        "id": "way:288116060",
+        "state": "MA",
+        "name": "The Cape Club",
+        "town": "East Falmouth",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:295320127": [
+      {
+        "id": "way:295320127",
+        "state": "MA",
+        "name": "Crosswinds Golf Club",
+        "town": "Plymouth",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:295320130": [
+      {
+        "id": "way:295320130",
+        "state": "MA",
+        "name": "Highland Links",
+        "town": "Truro",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:295320131": [
+      {
+        "id": "way:295320131",
+        "state": "MA",
+        "name": "Nantucket Golf Club",
+        "town": "Nantucket",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:295320132": [
+      {
+        "id": "way:295320132",
+        "state": "MA",
+        "name": "Old Sandwich Golf Club",
+        "town": "Plymouth",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:295320134": [
+      {
+        "id": "way:295320134",
+        "state": "MA",
+        "name": "Rockport Golf Club",
+        "town": "Rockport",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:295320135": [
+      {
+        "id": "way:295320135",
+        "state": "MA",
+        "name": "Sankaty Head Golf Club",
+        "town": "Siasconset",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:295320136": [
+      {
+        "id": "way:295320136",
+        "state": "MA",
+        "name": "Siasconset Golf Course",
+        "town": "Nantucket",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:295320137": [
+      {
+        "id": "way:295320137",
+        "state": "MA",
+        "name": "Sacconnesset Golf Club",
+        "town": "East Falmouth",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:295320138": [
+      {
+        "id": "way:295320138",
+        "state": "MA",
+        "name": "Waverly Oaks Golf Club",
+        "town": "Plymouth",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:301128048": [
+      {
+        "id": "way:301128048",
+        "state": "MA",
+        "name": "Fall River Country Club",
+        "town": "Fall River",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:301867063": [
+      {
+        "id": "way:301867063",
+        "state": "MA",
+        "name": "Amesbury Golf and Country Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:306535211": [
+      {
+        "id": "way:306535211",
+        "state": "MA",
+        "name": "Indian Pond Country Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:307966839": [
+      {
+        "id": "way:307966839",
+        "state": "MA",
+        "name": "The Country Club of Greenfield",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:309353407": [
+      {
+        "id": "way:309353407",
+        "state": "MA",
+        "name": "Templewood Golf Course",
+        "town": "Templeton",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:309568600": [
+      {
+        "id": "way:309568600",
+        "state": "MA",
+        "name": "Cyprian Keyes Golf Club",
+        "town": "Boylston",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:310313563": [
+      {
+        "id": "way:310313563",
+        "state": "MA",
+        "name": "The Course at Tree House",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:310596275": [
+      {
+        "id": "way:310596275",
+        "state": "MA",
+        "name": "Juniper Hill - Golf Teaching Center",
+        "town": "Northborough",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:310806425": [
+      {
+        "id": "way:310806425",
+        "state": "MA",
+        "name": "Northfields Golf Course",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:311190601": [
+      {
+        "id": "way:311190601",
+        "state": "MA",
+        "name": "Sassamon Trace Golf Course",
+        "town": "Natick",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:311302004": [
+      {
+        "id": "way:311302004",
+        "state": "MA",
+        "name": "Presidents Golf Course",
+        "town": "Quincy",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:311450822": [
+      {
+        "id": "way:311450822",
+        "state": "MA",
+        "name": "West Bridgewater Country Club",
+        "town": "West Bridgewater",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:311686876": [
+      {
+        "id": "way:311686876",
+        "state": "MA",
+        "name": "Atlantic Country Club",
+        "town": "Plymouth",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:311809812": [
+      {
+        "id": "way:311809812",
+        "state": "MA",
+        "name": "Cape Cod National Golf Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:311817263": [
+      {
+        "id": "way:311817263",
+        "state": "MA",
+        "name": "Sandwich Hollows Golf Club",
+        "town": "East Sandwich",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:311851822": [
+      {
+        "id": "way:311851822",
+        "state": "MA",
+        "name": "TPC Boston",
+        "town": "Norton",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:324371568": [
+      {
+        "id": "way:324371568",
+        "state": "MA",
+        "name": "Milford Country Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:337990680": [
+      {
+        "id": "way:337990680",
+        "state": "MA",
+        "name": "Captain's Driving Range",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:350344095": [
+      {
+        "id": "way:350344095",
+        "state": "MA",
+        "name": "Vineyard Golf Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:372139482": [
+      {
+        "id": "way:372139482",
+        "state": "MA",
+        "name": "Swanson Meadows Golf Course",
+        "town": "North Billerica",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:419118588": [
+      {
+        "id": "way:419118588",
+        "state": "MA",
+        "name": "Kettle Brook Golf Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:439186636": [
+      {
+        "id": "way:439186636",
+        "state": "MA",
+        "name": "Weathervane Golf Academy",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:447312828": [
+      {
+        "id": "way:447312828",
+        "state": "MA",
+        "name": "Charter Oak Country Club",
+        "town": "Hudson",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:454117034": [
+      {
+        "id": "way:454117034",
+        "state": "MA",
+        "name": "Tatnuck Country Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:468507206": [
+      {
+        "id": "way:468507206",
+        "state": "MA",
+        "name": "Rowley Country Club",
+        "town": "Rowley",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:470926297": [
+      {
+        "id": "way:470926297",
+        "state": "MA",
+        "name": "Olde Scotland Links",
+        "town": "Bridgewater",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:486680814": [
+      {
+        "id": "way:486680814",
+        "state": "MA",
+        "name": "Franklin County Golf Center",
+        "town": "Greenfield",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:495488063": [
+      {
+        "id": "way:495488063",
+        "state": "MA",
+        "name": "Fore Kicks",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:498393894": [
+      {
+        "id": "way:498393894",
+        "state": "MA",
+        "name": "Oakley Country Club",
+        "town": "Watertown",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:538097473": [
+      {
+        "id": "way:538097473",
+        "state": "MA",
+        "name": "Braintree Municipal Golf Course",
+        "town": "Braintree",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:545355769": [
+      {
+        "id": "way:545355769",
+        "state": "MA",
+        "name": "Marlborough Country Club",
+        "town": "Marlborough",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:570746358": [
+      {
+        "id": "way:570746358",
+        "state": "MA",
+        "name": "Bas Ridge Golf Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:621944063": [
+      {
+        "id": "way:621944063",
+        "state": "MA",
+        "name": "Spencer Driving Range",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:669875312": [
+      {
+        "id": "way:669875312",
+        "state": "MA",
+        "name": "Northfield Golf Club",
+        "town": "Northfield",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:671178104": [
+      {
+        "id": "way:671178104",
+        "state": "MA",
+        "name": "Longhi's Golf",
+        "town": "Southwick",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:701973533": [
+      {
+        "id": "way:701973533",
+        "state": "MA",
+        "name": "Salem Country Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:705107455": [
+      {
+        "id": "way:705107455",
+        "state": "MA",
+        "name": "Camp Coldbrook Executive Course",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:844843860": [
+      {
+        "id": "way:844843860",
+        "state": "MA",
+        "name": "Merrimack Valley Golf Club",
+        "town": "Methuen",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:885726489": [
+      {
+        "id": "way:885726489",
+        "state": "MA",
+        "name": "Waterford Village Driving Range",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:892134158": [
+      {
+        "id": "way:892134158",
+        "state": "MA",
+        "name": "Swansea Country Club",
+        "town": "Swansea",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:943070536": [
+      {
+        "id": "way:943070536",
+        "state": "MA",
+        "name": "Edgartown Golf Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:1135184375": [
+      {
+        "id": "way:1135184375",
+        "state": "MA",
+        "name": "Woods of Westminster Golf Course",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:1233770823": [
+      {
+        "id": "way:1233770823",
+        "state": "MA",
+        "name": "Fenway Pitch and Putt",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:1233770830": [
+      {
+        "id": "way:1233770830",
+        "state": "MA",
+        "name": "Fenway Driving Range",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:1236112107": [
+      {
+        "id": "way:1236112107",
+        "state": "MA",
+        "name": "Pine Ridge",
+        "town": "Oxford",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:1237820944": [
+      {
+        "id": "way:1237820944",
+        "state": "MA",
+        "name": "Pitch and Putt",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:1240157983": [
+      {
+        "id": "way:1240157983",
+        "state": "MA",
+        "name": "LeBaron Hills Country Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:1240813164": [
+      {
+        "id": "way:1240813164",
+        "state": "MA",
+        "name": "Caddy Shack Driving Range",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:1247362278": [
+      {
+        "id": "way:1247362278",
+        "state": "MA",
+        "name": "Garrison Par 3 Golf Center",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:1253114615": [
+      {
+        "id": "way:1253114615",
+        "state": "MA",
+        "name": "Bay Pointe",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:1260263848": [
+      {
+        "id": "way:1260263848",
+        "state": "MA",
+        "name": "Kimball Farms Driving Range",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:1265160761": [
+      {
+        "id": "way:1265160761",
+        "state": "MA",
+        "name": "Royal Crest Country Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:1271412860": [
+      {
+        "id": "way:1271412860",
+        "state": "MA",
+        "name": "William J. Devine Golf Course",
+        "town": "Dorchester",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:1273169365": [
+      {
+        "id": "way:1273169365",
+        "state": "MA",
+        "name": "North Andover Country Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:1274491640": [
+      {
+        "id": "way:1274491640",
+        "state": "MA",
+        "name": "Stoneham Oaks Golf Course",
+        "town": "Stoneham",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:1292685766": [
+      {
+        "id": "way:1292685766",
+        "state": "MA",
+        "name": "Holly Ridge Golf Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:1293074257": [
+      {
+        "id": "way:1293074257",
+        "state": "MA",
+        "name": "The Ridge Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:1441750463": [
+      {
+        "id": "way:1441750463",
+        "state": "MA",
+        "name": "Kohr Golf",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:1457629132": [
+      {
+        "id": "way:1457629132",
+        "state": "MA",
+        "name": "Cape Cod Country Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:1466368931": [
+      {
+        "id": "way:1466368931",
+        "state": "MA",
+        "name": "Pleasant Valley Country Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:1473729982": [
+      {
+        "id": "way:1473729982",
+        "state": "MA",
+        "name": "Wentworth Hills Country Club",
+        "town": "Plainville",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:1481013445": [
+      {
+        "id": "way:1481013445",
+        "state": "MA",
+        "name": "Chelmsford Country Club",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:1550922613": [
+      {
+        "id": "way:1550922613",
+        "state": "MA",
+        "name": "Nonquitt Golf Club",
+        "town": "South Dartmouth",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:1550924352": [
+      {
+        "id": "way:1550924352",
+        "state": "MA",
+        "name": "Round Hill Community Golf Club",
+        "town": "South Dartmouth",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:1554306948": [
+      {
+        "id": "way:1554306948",
+        "state": "MA",
+        "name": "Stamford Valley Golf Course",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:1569278562": [
+      {
+        "id": "way:1569278562",
+        "state": "MA",
+        "name": "New Seabury Country Club - Ocean",
+        "town": null,
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "way:1574308277": [
+      {
+        "id": "way:1574308277",
+        "state": "MA",
+        "name": "Haverhill Golf & Country Club",
+        "town": "Haverhill",
+        "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
       }
     ]
   }

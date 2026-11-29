@@ -30,6 +30,14 @@ test('replayed snapshots keep exact identity, ambiguous links queued and no rele
    assert.equal(report.imports.length,1);
   }
   assert.equal(JSON.parse(run('--state','NC').stdout).counts.osmNamedFeatures,0);
+  const report=join(dir,'preflight.json');
+  await writeFile(report,JSON.stringify({courses:[{id:'shining-rock-northbridge-ma',ghostReady:true,
+   mappedHoles:18,holeCount:18}]}));
+  const evidence=['--preflight',report,'--qualification','docs/course-factory/release-evidence.json'];
+  assert.equal(JSON.parse(run(...evidence).stdout).counts.releaseQualifiedIndividually,1);
+  await writeFile(report,JSON.stringify({courses:[{id:'shining-rock-northbridge-ma',ghostReady:true,
+   mappedHoles:17,holeCount:18}]}));
+  assert.equal(JSON.parse(run(...evidence).stdout).counts.releaseQualifiedIndividually,0);
   assert.match(run(...args.slice(0,4),'--sha','0'.repeat(64),...args.slice(6)).stderr,/SHA-256 mismatch/);
  }finally{await rm(dir,{recursive:true,force:true});}
 });
