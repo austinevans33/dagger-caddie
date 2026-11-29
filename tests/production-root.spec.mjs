@@ -352,6 +352,9 @@ test('a completed Ghost loss can be recorded through the existing manual ticket 
     await page.locator('#dccGhostPlay').click();
     await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('dcc_house_ghost_draft_v1'))?.pending?.hole)).toBe(hole);
     const ghost=await page.evaluate(()=>JSON.parse(localStorage.getItem('dcc_house_ghost_draft_v1')).pending.ghost);
+    const playback=page.frameLocator('#dccGhostPlayback iframe');
+    await expect(playback.locator('#headline')).toContainText('Hole '+hole+' · Par');
+
     await page.locator('#dccGhostPlayerScore').fill(String(ghost+1));
     await page.locator('#dccGhostRecord').click();
     await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('dcc_house_ghost_draft_v1'))?.holes.length)).toBe(hole);
