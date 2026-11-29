@@ -685,11 +685,24 @@ test('Caddy shot logging keeps measured dispersion separate from target yardage'
     await page.locator('#aiShotQuality [data-quality="Good"]').click();
     await page.locator('#aiRecordShot').click();
   }
-  await expect(page.locator('.dcc-shot-measurements [role="status"]')).toHaveText('3 measured shots · Carry 155–161 yd · Lateral -8 to 6 yd');
+  await expect(page.locator('#dccMeasuredSummary')).toHaveText('3 measured shots · Carry 155–161 yd · Lateral -8 to 6 yd');
   const records=await page.evaluate(()=>JSON.parse(localStorage.getItem('dagger_shot_log')));
   expect(records.map(row=>row.yards)).toEqual([175,175,175]);
   expect(records.map(row=>row.measurement.carryYards)).toEqual([155,159,161]);
   expect(records.every(row=>Number.isSafeInteger(row.courseContext?.roundSelectedAt))).toBe(true);
+  await page.getByText('Import launch-monitor CSV',{exact:true}).click();
+  const sample='club,carry_yards,lateral_yards\n7 Iron,149,-5\n7 Iron,151,0\n7 Iron,163,2';
+  const importButton=page.getByRole('button',{name:'Import measured shots',exact:true});
+  await page.locator('#dccLaunchMonitorCsv').fill(sample);
+  await importButton.click();
+  await expect(page.locator('#dccLaunchMonitorImportStatus')).toHaveText('Imported 3 measured shots.');
+  await expect(page.locator('#dccMeasuredSummary')).toContainText('6 measured shots · Carry 149–163 yd');
+  await page.locator('#dccLaunchMonitorCsv').fill(sample);
+  await importButton.click();
+  await expect(page.locator('#dccLaunchMonitorImportStatus')).toHaveText('These measured shots were already imported.');
+  const imported=await page.evaluate(()=>JSON.parse(localStorage.getItem('dagger_shot_log')).slice(3));
+  expect(imported).toHaveLength(3);
+  expect(imported.every(row=>row.courseContext===undefined&&row.yards===undefined)).toBe(true);
 });
 
 for (const round of [

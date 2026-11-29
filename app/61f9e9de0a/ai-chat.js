@@ -1,3 +1,4 @@
+import {parseLaunchMonitorCsv,launchMonitorBatch,mergeLaunchMonitorBatch} from './launch-monitor-import.js';
 import {mountSoloScorecard} from './solo-scorecard-ui.js?v=scorecard-screen-21';
 import {readSoloCard} from './solo-scorecard.js?v=premium-paper-9';
 import {buildCaddyTarget} from './caddy-target-policy.js';
@@ -210,8 +211,41 @@ const numericField=(id,text,min,max)=>{
 const measuredCarry=numericField('dccMeasuredCarry','Measured carry (yards)',1,700);
 const measuredLateral=numericField('dccMeasuredLateral','Measured lateral (yards, left is negative)',-300,300);
 const measuredSummaryOutput=document.createElement('p');
+measuredSummaryOutput.id='dccMeasuredSummary';
 measuredSummaryOutput.setAttribute('role','status');
 measuredFields.append(measuredSummaryOutput);
+const importPanel=document.createElement('details');
+const importSummary=document.createElement('summary');
+importSummary.textContent='Import launch-monitor CSV';
+const importLabel=document.createElement('label');
+importLabel.htmlFor='dccLaunchMonitorCsv';
+importLabel.textContent='Paste club,carry_yards,lateral_yards. Match your bag names. Left is negative.';
+const importCsv=document.createElement('textarea');
+importCsv.id=importLabel.htmlFor;
+importCsv.rows=4;
+const importButton=document.createElement('button');
+importButton.type='button';
+importButton.textContent='Import measured shots';
+const importResult=document.createElement('p');
+importResult.id='dccLaunchMonitorImportStatus';
+importResult.setAttribute('role','status');
+importPanel.append(importSummary,importLabel,importCsv,importButton,importResult);
+measuredFields.append(importPanel);
+importButton.addEventListener('click',async()=>{
+ importButton.disabled=true;
+ try{
+  const bag=savedClubProfile().map(club=>club.name).filter(name=>typeof name==='string');
+  const batch=await launchMonitorBatch(parseLaunchMonitorCsv(importCsv.value,bag));
+  const key='dagger_shot_log';
+  const merged=mergeLaunchMonitorBatch(JSON.parse(localStorage.getItem(key)||'[]'),batch);
+  if(merged.count)localStorage.setItem(key,JSON.stringify(merged.shots));
+  importCsv.value='';
+  importResult.textContent=merged.count?('Imported '+merged.count+' measured shots.'):'These measured shots were already imported.';
+  showMeasuredShotHistory();
+ }catch(error){importResult.textContent=error.message;}
+ finally{importButton.disabled=false;}
+});
+
 $('aiShotYards').parentElement.parentElement.after(measuredFields);
 function showMeasuredShotHistory(){
  try{
@@ -563,7 +597,7 @@ function context(){
   const shots=JSON.parse(localStorage.getItem('dagger_shot_log')||'[]');
   const clubNames=profile.map(club=>club.name);
   const observations=describeMeasuredBag(shots,clubNames);
-  const misses=recordedMissNotes(shots,clubNames).join('; ');
+  const misses=recordedMissNotes(Array.isArray(shots)?shots.filter(shot=>shot?.source!=='launch-monitor-import'):[],clubNames).join('; ');
   if(observations)clubs='Launch-monitor sample ranges (left is negative): '+observations+' | Saved carries: '+clubs;
   if(misses)clubs+=' | Recorded direction outcomes: '+misses;
  }catch{}
