@@ -29,8 +29,8 @@ Reply in this thread with **iPhone model and iOS**, **step**, and **what happene
 
 ## Promote and roll back
 
-- Check the [qualified run](https://github.com/austinevans33/dagger-caddie/actions/runs/46140448581), current main `8a07777e19c26529d1adccbc0296961977e7b3a4`, the exact head and tested checkout `8d3121d1b6d1a6a51ec0d75da34ef05946c87052`, and Pages branch-root settings. The preview ZIP expires December 12, 2026.
+- Check the [qualified run](https://github.com/austinevans33/dagger-caddie/actions/runs/46140448581), current main `8a07777e19c26529d1adccbc0296961977e7b3a4`, the exact head and tested checkout `8d3121d1b6d1a6a51ec0d75da34ef05946c87052`, and Pages branch-root and branch-rule settings. The preview ZIP expires December 12, 2026.
 - Record the owner acceptance and explicit approval for this exact head. Prepare the main-target promotion using the qualified bytes and verify any main-target checks. Squash it as a single revertable commit. Wait for the Pages deployment and verify the live public bytes with `python3 scripts/production-bundle.py --verify-live`.
 - If the shortcut, account, saved play, or Ledger fails, revert the single promotion through a rollback PR, wait for Pages, and run `python3 scripts/production-bundle.py --verify-rollback`. Preserve Firebase and browser storage.
 
-Release approval text after acceptance. **I authorize promotion of PR #120 at `2ae7161e69e2e93799182fe522e83a70c4917d46`.**
+Release approval text after acceptance. **I authorize promotion of PR #124 at `2ae7161e69e2e93799182fe522e83a70c4917d46`.**
