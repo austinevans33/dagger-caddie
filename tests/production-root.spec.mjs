@@ -396,6 +396,7 @@ test('all Shining Rock book pages share reviewed geometry with original Ghost pl
     await expect(page.locator('#ghostHoleSketch .route-mark')).toHaveAttribute('d',geometry,{timeout:12000});
     await page.locator('#next').click();
     await expect(page.locator('#traces .dcc-ghost-tracer')).toHaveCount(1);
+    if(hole===18) await expect(page.locator('#shots li').first()).toContainText('Simulated landing in mapped fairway');
   }
 });
 

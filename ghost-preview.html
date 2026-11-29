@@ -50,6 +50,7 @@ import {drawGhostTracer} from './app/61f9e9de0a/ghost-tracer.js?v=friday-book-1'
 import {loadHoleSketch,placeGhostShots,SKETCH_WIDTH,SKETCH_HEIGHT} from './app/61f9e9de0a/hole-sketch.js?v=founders-reference-2';
 import {renderSharedHoleSketch} from './app/61f9e9de0a/shared-hole-sketch.js?v=founders-reference-2';
 import {readYardageHole} from './app/61f9e9de0a/yardage-navigation.js';
+import {labelMappedGhostLandings} from './app/61f9e9de0a/ghost-mapped-landings.js';
 import {pencilOrientation} from './app/61f9e9de0a/yardage-pencil-orientation.js';
 const $=id=>document.getElementById(id);let revealed=0;let lastRendered=0;let watchTimer=null;
 const TIER_NAMES=Object.freeze({scratch:'The Undertaker',fiveTen:'The Sandbagger',tenFifteen:'The Weekend Menace',fifteenTwenty:'The Liability'});
@@ -105,7 +106,7 @@ const ghostTier=Object.hasOwn(TIER_NAMES,requestedTier)?requestedTier:
  Object.hasOwn(TIER_NAMES,savedTier)?savedTier:'tenFifteen';
 let selectedCourse=null;let verifiedHoles=[];let courseIdentity='friday-qa';
 let activeCourseSelection=null,sketchGeneration=0;
-let currentRoute=null,sketchPending=null;
+let currentRoute=null,mappedShapes=[],sketchPending=null;
 function sizeStage(height){
  $('trail').setAttribute('viewBox','0 0 '+SKETCH_WIDTH+' '+height);
  $('ghostHoleSketch').setAttribute('height',height);
@@ -123,6 +124,7 @@ async function updateGhostHoleSketch(){
  const generation=++sketchGeneration;
  sketchPending?.abort();
  currentRoute=null;
+ mappedShapes=[];
  const holeNumber=Number($('hole').value);
  if(params.get('from')==='yardage')$('ghostBack').href='yardage-preview.html?hole='+holeNumber;
  const svg=$('ghostHoleSketch'),status=$('ghostMapStatus');
@@ -145,6 +147,7 @@ async function updateGhostHoleSketch(){
   sizeStage(SKETCH_HEIGHT);
   renderSharedHoleSketch(svg,sketch.shapes,sketch.annotations,{height:SKETCH_HEIGHT});
   currentRoute=sketch.annotations.route;
+  if(currentRoute)mappedShapes=sketch.shapes;
   status.textContent='Same mapped pencil drawing as Yardage Book. Simulated flights. '+(sketch.layoutNote?sketch.layoutNote+' ':'');
   if(sketch.source){
    const credit=document.createElement('a');
@@ -178,7 +181,13 @@ function render(){
   const label=document.createElementNS(ns,'text');label.setAttribute('x',String(shot.x*320));label.setAttribute('y',String(shot.y*430+4));label.setAttribute('text-anchor','middle');label.setAttribute('font-size','12');label.setAttribute('fill','#fff');label.textContent=String(i+1);
   $('markers').append(dot,label);
  });
- $('shots').replaceChildren();state.visibleShots.forEach(s=>{const li=document.createElement('li');li.textContent=s.club+' · '+s.distanceLabel+' · '+s.lie;$('shots').append(li)});
+ const landings=labelMappedGhostLandings(placement.shots,mappedShapes,SKETCH_WIDTH,SKETCH_HEIGHT);
+ $('shots').replaceChildren();
+ landings.forEach(s=>{
+  const li=document.createElement('li');
+  li.textContent=s.club+' · '+s.distanceLabel+' · '+(s.mappedLanding?'Simulated landing in '+s.mappedLanding:s.lie);
+  $('shots').append(li);
+ });
  $('progress').textContent=state.complete?'Holed out in '+state.score+' strokes':revealed===0?'Ghost on the tee':revealed+' '+(revealed===1?'stroke':'strokes')+' played · still on the hole';
  $('back').disabled=!state.canRewind;$('next').disabled=!state.canAdvance;
  if(state.complete)stopWatch();
