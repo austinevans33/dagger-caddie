@@ -81,7 +81,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/public"
           ln -s "$GITHUB_WORKSPACE/_site" "$RUNNER_TEMP/public/dagger-caddie"
-          python3 -m http.server 8766 --bind 127.0.0.1 --directory "$RUNNER_TEMP/public" >"$RUNNER_TEMP/root-http.log" 2>&1 &
+          python3 scripts/rehearsal-http.py "$RUNNER_TEMP/public" >"$RUNNER_TEMP/root-http.log" 2>&1 &
           for attempt in {1..30}; do
             if curl --silent --fail http://127.0.0.1:8766/dagger-caddie/manifest.json -o /dev/null; then break; fi
             sleep 1
