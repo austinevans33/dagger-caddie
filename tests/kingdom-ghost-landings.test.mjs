@@ -39,3 +39,17 @@ test('a mapped bunker can produce a safe recovery without changing the simulated
  assert.equal(planMappedGhostRecovery(shots,map,100,100,shot=>shot)[1].club,'Approach club');
  assert.equal(planMappedGhostRecovery(shots,[],100,100,()=>{}),shots);
 });
+
+test('practice styles take meaningfully different lines and keep putts and scores intact',async()=>{
+  const {styleGhostShot}=await import('../app/61f9e9de0a/ghost-mapped-landings.js');
+  const tee={number:1,kind:'simulated',club:'Tee club',lie:'Tee',x:.55,y:.55};
+  const approach={...tee,number:2,club:'Approach club'};
+  assert(styleGhostShot(tee,'professional').x<tee.x);
+  assert(styleGhostShot(tee,'gunslinger').x>tee.x);
+  assert(styleGhostShot(tee,'gunslinger').y<tee.y);
+  assert.equal(styleGhostShot(tee,'grinder'),tee);
+  assert(styleGhostShot(approach,'grinder').x<styleGhostShot(approach,'professional').x);
+  assert(styleGhostShot(tee,'veteran').y>tee.y);
+  const putt={...approach,club:'Putter'};
+  assert.equal(styleGhostShot(putt,'gunslinger'),putt);
+});

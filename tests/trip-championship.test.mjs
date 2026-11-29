@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {archiveChampionship,bindChampionshipCard,championshipStandings,createChampionship,postChampionshipScore,readChampionships,saveChampionship,syncChampionshipCard} from '../app/61f9e9de0a/trip-championship.js';
+import {archiveChampionship,bindChampionshipCard,championshipStandings,createChampionship,createNextEdition,postChampionshipScore,readChampionships,saveChampionship,syncChampionshipCard} from '../app/61f9e9de0a/trip-championship.js';
 import {saveActiveRound} from '../app/61f9e9de0a/starters-desk-session.js';
 import {saveSoloScore,startSoloCard,setSoloLength} from '../app/61f9e9de0a/solo-scorecard.js';
 
@@ -49,4 +49,22 @@ test('shortening the active card removes a stale partially recorded 18-hole trip
  const trip=bindChampionshipCard(storage,createChampionship({name:'Cup',format:'gross',players,rounds},'trip'),'r0','p0');
  setSoloLength(storage,9);
  assert.deepEqual(syncChampionshipCard(storage,trip).results,{});
+});
+
+test('a shotgun start matches the ordinary scorecard and an annual edition resets results',()=>{
+ const storage=memory();
+ saveActiveRound(storage,selection,1760000000000);
+ startSoloCard(storage);
+ const config={name:'Custom Cup',format:'gross',players,rounds:[{...rounds[0],startHole:18}]};
+ let trip=createChampionship(config,'2026');
+ assert.throws(()=>bindChampionshipCard(storage,createChampionship({...config,rounds:[{...rounds[0],startHole:1}]},'wrong'),'r0','p0'),/starting hole/);
+ for (const [id,total] of [['p0',72],['p1',73]]) trip=postChampionshipScore(trip,'r0',id,total);
+ trip=archiveChampionship(trip);
+ assert.deepEqual(trip.champions,['Austin']);
+ const next=createNextEdition(trip,{...config,rounds:[{...rounds[0],date:'2027-12-05'}]},'2027');
+ assert.equal(next.seriesId,'2026');
+ assert.equal(next.previousEditionId,'2026');
+ assert.equal(next.archived,false);
+ assert.deepEqual(next.results,{});
+ assert.deepEqual(next.players,trip.players);
 });

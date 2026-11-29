@@ -45,3 +45,20 @@ export function planMappedGhostRecovery(shots,shapes,width,height,centerLine) {
   }
   return planned;
 }
+
+export const GHOST_PERSONALITIES=Object.freeze({
+  professional:'The Professional',gunslinger:'The Gunslinger',
+  grinder:'The Grinder',veteran:'The Veteran'
+});
+
+// Apply shot-selection and shape tendencies to a preview, preserving its fixed score.
+export function styleGhostShot(shot,personality){
+  if(!Object.hasOwn(GHOST_PERSONALITIES,personality)||shot.club==='Putter'||shot.lie==='Holed')return shot;
+  const spread=shot.x-.5;
+  if(personality==='professional')return {...shot,x:.5+spread*.45};
+  if(personality==='grinder')return shot.number===1?shot:{...shot,x:.5+spread*.38};
+  if(personality==='veteran')return {...shot,x:.5+spread*.65,y:shot.number===1?shot.y+.06:shot.y,
+    distanceLabel:shot.number===1?'simulated conservative tee shot':shot.distanceLabel};
+  return {...shot,x:.5+spread*1.65,y:shot.number===1?Math.max(.09,shot.y-.07):shot.y,
+    distanceLabel:shot.number===1?'simulated aggressive tee shot':shot.distanceLabel};
+}

@@ -31,7 +31,7 @@ body.match {background:#f5f0e5}
 .ghost-info p{font-size:12px;margin:7px 0 0;padding:9px 10px;background:#f9f4e8;border-left:2px solid #b79c62;border-radius:4px}
 </style></head><body><main><header><small>DAGGER COUNTRY CLUB · HOUSE GHOST</small><h1>House Ghost · Shot Trail</h1><a id="ghostBack" href="./">← Back to The Clubhouse</a></header>
 <details class="ghost-info"><summary>About Ghost play</summary><p>Ghost shots are simulated, not measured ball flights. This playback does not change scores, games, or wagers.</p></details>
-<div class="controls" id="practiceControls"><label>Hole<select id="hole"></select></label><label>Round length<select id="length"><option value="18">18 holes</option><option value="9">9 holes</option></select></label></div>
+<div class="controls" id="practiceControls"><label>Playing style<select id="ghostPersonality"><option value="">Original</option></select></label><label>Hole<select id="hole"></select></label><label>Round length<select id="length"><option value="18">18 holes</option><option value="9">9 holes</option></select></label></div>
 <article><strong id="headline">Loading…</strong><p id="summary"></p>
 <div class="ghost-hole-paper" aria-label="Shared caddy-book sketch with illustrative Ghost flight"><strong id="ghostStageTitle">✎ Caddy book · Ghost on the hole</strong>
 <svg id="trail" viewBox="0 0 300 220" role="img" aria-label="One pencil hole sketch with simulated Ghost shot trails, not GPS">
@@ -50,7 +50,7 @@ import {drawGhostTracer} from './app/61f9e9de0a/ghost-tracer.js?v=friday-book-1'
 import {loadHoleSketch,placeGhostShots,SKETCH_WIDTH,SKETCH_HEIGHT} from './app/61f9e9de0a/hole-sketch.js?v=founders-reference-2';
 import {renderSharedHoleSketch} from './app/61f9e9de0a/shared-hole-sketch.js?v=founders-reference-2';
 import {readYardageHole} from './app/61f9e9de0a/yardage-navigation.js';
-import {planMappedGhostRecovery} from './app/61f9e9de0a/ghost-mapped-landings.js';
+import {GHOST_PERSONALITIES,planMappedGhostRecovery,styleGhostShot} from './app/61f9e9de0a/ghost-mapped-landings.js';
 import {pencilOrientation} from './app/61f9e9de0a/yardage-pencil-orientation.js';
 const $=id=>document.getElementById(id);let revealed=0;let lastRendered=0;let watchTimer=null;
 const TIER_NAMES=Object.freeze({scratch:'The Undertaker',fiveTen:'The Sandbagger',tenFifteen:'The Weekend Menace',fifteenTwenty:'The Liability'});
@@ -159,6 +159,15 @@ async function updateGhostHoleSketch(){
  }
 }
 
+const styleSelect=$('ghostPersonality');
+if(!matchDraft){
+ for(const [id,label] of Object.entries(GHOST_PERSONALITIES))styleSelect.add(new Option(label,id));
+ try{styleSelect.value=sessionStorage.getItem('dccGhostPreviewPersonality')||'';}catch{}
+ styleSelect.addEventListener('change',()=>{
+  try{sessionStorage.setItem('dccGhostPreviewPersonality',styleSelect.value);}catch{}
+  stopWatch();revealed=0;lastRendered=0;render();
+ });
+}else styleSelect.closest('label').hidden=true;
 if(matchHole){$('back').textContent='Previous shot';$('next').textContent='Next shot';}
 function stopWatch(){if(watchTimer!==null){clearInterval(watchTimer);watchTimer=null;}$('watch').textContent=matchHole?'▶ Replay hole':'▶ Watch Ghost play the hole'}
 for(let n=1;n<=(nativeNine?9:18);n++)$('hole').add(new Option('Hole '+n,n));
@@ -172,9 +181,11 @@ function render(){
  revealed=state.shotsRevealed;
  $('headline').textContent=TIER_NAMES[ghostTier]+' · Hole '+holeNumber+' · Par '+state.par+(state.complete?' · Ghost '+state.score:' · Ghost playing');
  $('summary').textContent=(selectedCourse?selectedCourse+' · ':'Practice defaults · ')+(matchHole?'':state.coverage==='scorecard'?'selected-tee par & yards verified · ':'unverified hole facts · ')+state.label;
- const placement=placeGhostShots(state.visibleShots,currentRoute);
+ const personality=matchDraft?'':styleSelect.value;
+ const styled=state.visibleShots.map(shot=>styleGhostShot(shot,personality));
+ const placement=placeGhostShots(styled,currentRoute);
  const landings=planMappedGhostRecovery(placement.shots,mappedShapes,SKETCH_WIDTH,SKETCH_HEIGHT,shot=>{
-  const original=state.visibleShots[shot.number-1];
+  const original=styled[shot.number-1];
   return placeGhostShots([{...original,x:.5}],currentRoute).shots[0];
  });
  drawGhostTracer($('trail'),landings,{start:placement.start,animateLast:revealed>lastRendered});lastRendered=revealed;
