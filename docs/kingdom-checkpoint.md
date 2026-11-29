@@ -80,3 +80,23 @@ The Course Factory processed the full dated Massachusetts OSM extract and previo
 - The [shared room proof](https://github.com/austinevans33/dagger-caddie/tree/proof/kingdom-room-order-20261128) at `3ff19a476c547806a1e474a88096466a02af6c82` brings #114's v2 protocol onto the launch base, retains the Dare integration, and rejects stale r2 score saves and undo with transactions. 133 Node and an isolated Firebase emulator passed, including one winner for two competing same-hole transactions. Get the active deployed staging rules before any live v2 retry. Trip and Treasury remain outside the launch.
 
 Country Club trace follow-up. WebKit missed a manual-ticket scenario's score click while the Ghost frame was still changing layout. The new browser case waits for the matching frame headline before recording and retains all prior score and Ledger assertions. The targeted Chromium test passed. Latest #126 head `0a11e46aa10715dc9df8b74781ffc0fb7692c6a5` is running gates 46206992672 and 46206991418 independently of the qualified #124 promotion.
+
+## Operation Kingdom Legacy
+
+### Protected launch
+
+[PR #124](https://github.com/austinevans33/dagger-caddie/pull/124) still points to `2ae7161e69e2e93799182fe522e83a70c4917d46` and remains open. The production Pages version marker read on November 29 was `8701933596c6abc0f7861e182a0214e8c187966b`. The [short iPhone instructions](kingdom-owner-acceptance.md) include the current-shortcut account and recovery check, candidate acceptance, exact owner authorization, publication verification and rollback. The current original-origin iPhone check is usable immediately. The exact candidate depends on an approved device-scoped original-origin route. Existing separate-origin rehearsal evidence uses synthetic data.
+
+### Development lanes
+
+| Lane | Exact review head | Candidate evidence |
+| --- | --- | --- |
+| [Course Factory #125](https://github.com/austinevans33/dagger-caddie/pull/125) | `2d112a58dde0a9cfcac183321dc7d65992af7a05` | 133 Node tests and immutable bundle passed locally. Pinned South Carolina state extract, machine-readable known source exceptions, ordinary mapping queue and verified six-tee Furman scorecard. Furman passed House Ghost scorecard preflight. |
+| [Country Club Experience #126](https://github.com/austinevans33/dagger-caddie/pull/126) | `0f0e7f43ac089d6cf53a1838a630f0b2ea9a32ba` | 138 Node tests and immutable bundle passed locally. The Invitational has customizable names, local multi-round team/individual net and gross standings, ordinary solo scoring, starting-hole matching, archives and new editions. Cup De Diesel Nips is a test championship. Four Ghost practice styles alter simulated shot placement and mapped recovery. The score-based match remains on the original model. |
+| [Intelligent Caddy #127](https://github.com/austinevans33/dagger-caddie/pull/127) | `35dacf15eb299b99433af5ba9a7c36de09f10854` | 136 Node tests and immutable bundle passed locally. CSV file import can review mapped carry and signed lateral columns in yards or meters, prevent duplicate saved rows, and correct or delete imported measurements. Carry median and range, lateral median and range, count and sample confidence feed the existing Caddy context. A verified native TrackMan preset and live signed-in service result remain open. |
+
+The Course Factory catalog has 47 scorecard-ready and 47 Ghost-ready entries, 483 fully mapped holes, 12 additional partial drawings, 12 partially mapped courses, 16 fully mapped courses and three individually attested courses. Furman adds one playable scorecard and zero verified drawings. The 1,054 inventory source features include repeated observations and are separate from these course totals. Neuse Hole 8, Pine Island Holes 2/3/4/7, Carolina Colours Holes 7/16, and Lonnie Poole Holes 3/4/6 require independent source review. Lonnie Poole Gray remains withheld pending a corrected official subtotal.
+
+### Next dependency
+
+Obtain an approved original-origin iPhone route for #124 and the active read-only staging rules export for #114. No staging writes were retried. Continue local Invitational hole-by-hole match play, Bounty Board and Honors Board independently of shared settlement. Keep shared Treasury gated. Ghost Nemesis calibration and peer rivalry history remain open. Qualified All Heart stays in #124; the Sawgrass Jerry Pate Legend is present in the independent Club branch. Invitational-triggered All Heart remains open. Apply the [Heritage Modern direction](heritage-modern.md) to new features within the frozen R160 baseline.
