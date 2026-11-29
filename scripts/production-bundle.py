@@ -189,7 +189,7 @@ def expected_files():
     journal = PREFIX + "all-heart-journal.js"
     assert journal in bundle
     bundle[journal] = object_bytes(LAUNCH_LEGEND_SOURCE, journal)
-    legacy_replacements = {ghost-preview.html, PREFIX + "ghost-mapped-landings.js", PREFIX + "clubhouse-home.js"}
+    legacy_replacements = {"ghost-preview.html", PREFIX + "ghost-mapped-landings.js", PREFIX + "clubhouse-home.js"}
     legacy_additions = {PREFIX + "trip-championship.js", PREFIX + "trip-championship-ui.js"}
     assert legacy_replacements <= bundle.keys() and not (legacy_additions & bundle.keys())
     for path in legacy_replacements | legacy_additions:
