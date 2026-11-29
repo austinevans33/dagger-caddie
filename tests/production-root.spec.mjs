@@ -764,3 +764,26 @@ test('Seven Lakes loads all 18 reference drawings and keeps Hole 16 Black yardag
   await page.locator('#next').click();
   await expect(page.locator('#traces .dcc-ghost-tracer')).toHaveCount(1);
 });
+
+test('Furman checks in, scores and plays Ghost from its six-tee published scorecard',async({page})=>{
+  await page.addInitScript(()=>localStorage.setItem('dagger_setup_complete','true'));
+  await page.goto(launch);
+  await page.locator('#dcc-starter-query').fill('Furman');
+  await page.locator('#dcc-starter-search').click();
+  await page.locator('#dcc-starter-results button').filter({hasText:'Furman University Golf Course'}).click();
+  const tees=page.locator('#dcc-starter-tees');
+  await expect(tees).toContainText('Purple · 7162 yards');
+  for(const label of ['Black · 6600 yards','White · 6039 yards','White/Gold · 5727 yards','Gold · 5230 yards','Lavender · 4837 yards']){
+    await expect(tees).toContainText(label);
+  }
+  await tees.selectOption({label:'White/Gold · 5727 yards'});
+  await page.locator('#dcc-starter-checkin').click();
+  await page.locator('#dccHomeScorecard').click();
+  await page.getByRole('button',{name:'Pencil 4 strokes for hole 1',exact:true}).click();
+  const scores=await page.evaluate(()=>JSON.parse(localStorage.getItem('dcc_solo_scorecard_v1')).scores);
+  expect(scores[0]).toBe(4);
+  await page.goto(launch+'ghost-preview.html?hole=1');
+  await expect(page.locator('#summary')).toContainText('Furman University Golf Course · White/Gold');
+  await page.locator('#next').click();
+  await expect(page.locator('#progress')).toContainText('1 stroke played');
+});
