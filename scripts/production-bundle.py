@@ -25,6 +25,7 @@ KINGDOM_NC_SOURCE = "501a493d6f77b5895702a7354926df93d6050a43"
 KINGDOM_ROOMS_AND_ART_SOURCE = "bf1152075f6c5f120450c106b480d080a8b5105e"
 CADDY_ROUND_CONTEXT_SOURCE = "733dca9e79a2269abe83b4c06b000042c070878e"
 LAUNCH_LANE_SOURCE = "df6b0db3e54d9d6ae8457d7befd057421c47c2c2"
+KINGDOM_LEGACY_SOURCE = "e09d2e0d1b75da9f96bf5fe09da2ebdf9e55546e"
 VERDAE_SOURCE = "8701933596c6abc0f7861e182a0214e8c187966b"
 SUCCESSOR_FILES = frozenset({
     "index.html",
@@ -190,7 +191,12 @@ def expected_files():
     assert replacement in bundle and addition not in bundle
     for path in (replacement, addition):
         bundle[path] = object_bytes(LAUNCH_LANE_SOURCE, path)
-    bundle[PREFIX + "source-sha.txt"] = (LAUNCH_LANE_SOURCE + "\n").encode()
+    legacy_replacements = {PREFIX + "ai-chat.js", PREFIX + "launch-monitor-import.js", PREFIX + "measured-shot-dispersion.js"}
+    legacy_additions = set()
+    assert legacy_replacements <= bundle.keys() and not (legacy_additions & bundle.keys())
+    for path in legacy_replacements | legacy_additions:
+        bundle[path] = object_bytes(KINGDOM_LEGACY_SOURCE, path)
+    bundle[PREFIX + "source-sha.txt"] = (KINGDOM_LEGACY_SOURCE + "\n").encode()
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 
