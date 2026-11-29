@@ -43,6 +43,14 @@
       "sha": "e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f",
       "namedFeatures": 358,
       "upstreamSha256": "238d41eca99b67cb5ff189173bf2b60912b6578a502a43ab3d570133b4294faa"
+    },
+    "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3": {
+      "state": "NC",
+      "region": "north-carolina-state",
+      "source": "https://download.geofabrik.de/north-america/us/north-carolina/north-carolina-261127.osm.pbf",
+      "sha": "c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3",
+      "namedFeatures": 407,
+      "upstreamSha256": "023c703c9fef728ef34c69aa58cd661db0e66a7746788ab6091a9f7fe47190c9"
     }
   },
   "observations": {
@@ -53,6 +61,13 @@
         "name": "Lonnie Poole Golf Course",
         "town": "Raleigh",
         "importId": "NC:raleigh:158d6c7cab84d30b20f3f0537c79af226e609bcd75bc218ab23b8f4376917fc0"
+      },
+      {
+        "id": "way:430436305",
+        "state": "NC",
+        "name": "Lonnie Poole Golf Course",
+        "town": "Raleigh",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
       }
     ],
     "relation:5342203": [
@@ -3309,6 +3324,3660 @@
         "name": "Haverhill Golf & Country Club",
         "town": "Haverhill",
         "importId": "MA:massachusetts-state:e875bff71159e4f96f352d0a281668046a7e9cf42bb83a9ec0f81758189ddb1f"
+      }
+    ],
+    "node:4059209842": [
+      {
+        "id": "node:4059209842",
+        "state": "NC",
+        "name": "Mallard Head Country Club",
+        "town": "Mooresville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:4812438960": [
+      {
+        "id": "node:4812438960",
+        "state": "NC",
+        "name": "Eagle Pointe Golf Club",
+        "town": "Wilmington",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:5533699137": [
+      {
+        "id": "node:5533699137",
+        "state": "NC",
+        "name": "Red Bird Golf Links",
+        "town": "Sapphire",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:5547074979": [
+      {
+        "id": "node:5547074979",
+        "state": "NC",
+        "name": "Headwaters Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:5547079791": [
+      {
+        "id": "node:5547079791",
+        "state": "NC",
+        "name": "Wade Hampton Golf Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:5547111887": [
+      {
+        "id": "node:5547111887",
+        "state": "NC",
+        "name": "Mountaintop Golf and Lake Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:5547141065": [
+      {
+        "id": "node:5547141065",
+        "state": "NC",
+        "name": "Cullasaja Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:5547210080": [
+      {
+        "id": "node:5547210080",
+        "state": "NC",
+        "name": "Cashiers Resort Community",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:5547220920": [
+      {
+        "id": "node:5547220920",
+        "state": "NC",
+        "name": "Trillium Links and Lake Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:5547225570": [
+      {
+        "id": "node:5547225570",
+        "state": "NC",
+        "name": "Golf Pro Shop at Trillium",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:5547241012": [
+      {
+        "id": "node:5547241012",
+        "state": "NC",
+        "name": "Saphhire National Golf Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:5547261462": [
+      {
+        "id": "node:5547261462",
+        "state": "NC",
+        "name": "Lake Toxaway Country Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:5548330223": [
+      {
+        "id": "node:5548330223",
+        "state": "NC",
+        "name": "Mountaintop Golf and Lake Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:5549184508": [
+      {
+        "id": "node:5549184508",
+        "state": "NC",
+        "name": "Trillium Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:5549198257": [
+      {
+        "id": "node:5549198257",
+        "state": "NC",
+        "name": "Old Edwards Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:7185141394": [
+      {
+        "id": "node:7185141394",
+        "state": "NC",
+        "name": "Orchard Hills Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:8000100203": [
+      {
+        "id": "node:8000100203",
+        "state": "NC",
+        "name": "Mountaineer Golf Center - Driving Range",
+        "town": "Boone",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:8561710569": [
+      {
+        "id": "node:8561710569",
+        "state": "NC",
+        "name": "Cross Creek Country Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:9517342676": [
+      {
+        "id": "node:9517342676",
+        "state": "NC",
+        "name": "1st Tee",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:9983237685": [
+      {
+        "id": "node:9983237685",
+        "state": "NC",
+        "name": "Vineyard Golf",
+        "town": "Elizabethtown",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:11339108777": [
+      {
+        "id": "node:11339108777",
+        "state": "NC",
+        "name": "Cherryville Golf and Country Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:12285968620": [
+      {
+        "id": "node:12285968620",
+        "state": "NC",
+        "name": "Scothurst Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:12349511167": [
+      {
+        "id": "node:12349511167",
+        "state": "NC",
+        "name": "Golf Village",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:12591317469": [
+      {
+        "id": "node:12591317469",
+        "state": "NC",
+        "name": "Crow Creek Golf",
+        "town": "Calabash",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:12903905768": [
+      {
+        "id": "node:12903905768",
+        "state": "NC",
+        "name": "MacGregor Downs Chipping Green",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:13160083593": [
+      {
+        "id": "node:13160083593",
+        "state": "NC",
+        "name": "Top Golf",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:13502372489": [
+      {
+        "id": "node:13502372489",
+        "state": "NC",
+        "name": "Grip It Virtual Golf",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:14076966763": [
+      {
+        "id": "node:14076966763",
+        "state": "NC",
+        "name": "Twenty Fore Golf",
+        "town": "Southern Pines",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:14245717376": [
+      {
+        "id": "node:14245717376",
+        "state": "NC",
+        "name": "Fore Real 24",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:14305998591": [
+      {
+        "id": "node:14305998591",
+        "state": "NC",
+        "name": "Bear Trail",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:14316303989": [
+      {
+        "id": "node:14316303989",
+        "state": "NC",
+        "name": "Peggy Kirk Bell Girls Golf Tour",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:1017197": [
+      {
+        "id": "relation:1017197",
+        "state": "NC",
+        "name": "Croasdaile Country Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:1682976": [
+      {
+        "id": "relation:1682976",
+        "state": "NC",
+        "name": "Riverbend YMCA Golf Club",
+        "town": "Shelby",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:2789076": [
+      {
+        "id": "relation:2789076",
+        "state": "NC",
+        "name": "Hope Valley Country Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:3201769": [
+      {
+        "id": "relation:3201769",
+        "state": "NC",
+        "name": "Country Club of Asheville",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:3756257": [
+      {
+        "id": "relation:3756257",
+        "state": "NC",
+        "name": "Lake Toxaway Golf Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:3972773": [
+      {
+        "id": "relation:3972773",
+        "state": "NC",
+        "name": "High Hampton Golf Club",
+        "town": "Cashiers",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:3972774": [
+      {
+        "id": "relation:3972774",
+        "state": "NC",
+        "name": "NorthStone Country Club",
+        "town": "Huntersville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:3972775": [
+      {
+        "id": "relation:3972775",
+        "state": "NC",
+        "name": "Oak Hollow Golf Course",
+        "town": "High Point",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:3972776": [
+      {
+        "id": "relation:3972776",
+        "state": "NC",
+        "name": "Deer Brook Golf Club",
+        "town": "Shelby",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:4084162": [
+      {
+        "id": "relation:4084162",
+        "state": "NC",
+        "name": "Prestonwood Country Club",
+        "town": "Cary",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:4084444": [
+      {
+        "id": "relation:4084444",
+        "state": "NC",
+        "name": "MacGregor Downs Country Club",
+        "town": "Cary",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:4253215": [
+      {
+        "id": "relation:4253215",
+        "state": "NC",
+        "name": "Bradford Creek Public Golf Course",
+        "town": "Greenville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:4253216": [
+      {
+        "id": "relation:4253216",
+        "state": "NC",
+        "name": "Ironwood Golf & Country Club",
+        "town": "Greenville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:4255046": [
+      {
+        "id": "relation:4255046",
+        "state": "NC",
+        "name": "Umstead Pines Golf & Swim Club",
+        "town": "Durham",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:4255090": [
+      {
+        "id": "relation:4255090",
+        "state": "NC",
+        "name": "Westport Golf Club",
+        "town": "Denver",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:4287244": [
+      {
+        "id": "relation:4287244",
+        "state": "NC",
+        "name": "The Emerald Golf Club",
+        "town": "New Bern",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:4525118": [
+      {
+        "id": "relation:4525118",
+        "state": "NC",
+        "name": "Ballantyne Country Club",
+        "town": "Charlotte",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:4869458": [
+      {
+        "id": "relation:4869458",
+        "state": "NC",
+        "name": "Raintree Country Club",
+        "town": "Charlotte",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:4869578": [
+      {
+        "id": "relation:4869578",
+        "state": "NC",
+        "name": "Providence Country Club",
+        "town": "Charlotte",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:4869579": [
+      {
+        "id": "relation:4869579",
+        "state": "NC",
+        "name": "The Club at Longview",
+        "town": "Charlotte",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:4869657": [
+      {
+        "id": "relation:4869657",
+        "state": "NC",
+        "name": "Country Club of the Carolinas",
+        "town": "Marvin",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:4869863": [
+      {
+        "id": "relation:4869863",
+        "state": "NC",
+        "name": "TPC Piper Glen",
+        "town": "Charlotte",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:5151264": [
+      {
+        "id": "relation:5151264",
+        "state": "NC",
+        "name": "Mimosa Hills Country Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:5231592": [
+      {
+        "id": "relation:5231592",
+        "state": "NC",
+        "name": "Rock Barn",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:5242500": [
+      {
+        "id": "relation:5242500",
+        "state": "NC",
+        "name": "Country Club of Salisbury",
+        "town": "Salisbury",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:5242598": [
+      {
+        "id": "relation:5242598",
+        "state": "NC",
+        "name": "The Revival at the Crescent",
+        "town": "Salisbury",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:5252016": [
+      {
+        "id": "relation:5252016",
+        "state": "NC",
+        "name": "Lake Louise Golf Club",
+        "town": "Mocksville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:5252748": [
+      {
+        "id": "relation:5252748",
+        "state": "NC",
+        "name": "Oak Valley Golf Club",
+        "town": "Advance",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:5253221": [
+      {
+        "id": "relation:5253221",
+        "state": "NC",
+        "name": "Bermuda Run Country Club",
+        "town": "Advance",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:5253222": [
+      {
+        "id": "relation:5253222",
+        "state": "NC",
+        "name": "Bermuda Run West",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:5253286": [
+      {
+        "id": "relation:5253286",
+        "state": "NC",
+        "name": "Salem Glen Country Club",
+        "town": "Clemmons",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:5265140": [
+      {
+        "id": "relation:5265140",
+        "state": "NC",
+        "name": "Pinewood Country Club",
+        "town": "Asheboro",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6151569": [
+      {
+        "id": "relation:6151569",
+        "state": "NC",
+        "name": "Sea Trail Golf Links",
+        "town": "Sunset Beach",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6377450": [
+      {
+        "id": "relation:6377450",
+        "state": "NC",
+        "name": "Gates Four Golf & Country Club",
+        "town": "Fayetteville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6377786": [
+      {
+        "id": "relation:6377786",
+        "state": "NC",
+        "name": "Bayonet at Puppy Creek",
+        "town": "Raeford",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6383258": [
+      {
+        "id": "relation:6383258",
+        "state": "NC",
+        "name": "Pinehurst Course No. 6",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6384806": [
+      {
+        "id": "relation:6384806",
+        "state": "NC",
+        "name": "Holly",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6384807": [
+      {
+        "id": "relation:6384807",
+        "state": "NC",
+        "name": "Magnolia",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6384808": [
+      {
+        "id": "relation:6384808",
+        "state": "NC",
+        "name": "Forest Creek Golf Club - North Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6384809": [
+      {
+        "id": "relation:6384809",
+        "state": "NC",
+        "name": "Forest Creek Golf Club - South Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6384851": [
+      {
+        "id": "relation:6384851",
+        "state": "NC",
+        "name": "Little River Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6385055": [
+      {
+        "id": "relation:6385055",
+        "state": "NC",
+        "name": "The Pines Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6385056": [
+      {
+        "id": "relation:6385056",
+        "state": "NC",
+        "name": "The River Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6385379": [
+      {
+        "id": "relation:6385379",
+        "state": "NC",
+        "name": "Hyland Golf Club",
+        "town": "Southern Pines",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6385380": [
+      {
+        "id": "relation:6385380",
+        "state": "NC",
+        "name": "Pine Needles",
+        "town": "Southern Pines",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6386358": [
+      {
+        "id": "relation:6386358",
+        "state": "NC",
+        "name": "The Woods Golf Club",
+        "town": "Whispering Pines",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6387132": [
+      {
+        "id": "relation:6387132",
+        "state": "NC",
+        "name": "Longleaf Golf & Family Club",
+        "town": "Southern Pines",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6387133": [
+      {
+        "id": "relation:6387133",
+        "state": "NC",
+        "name": "Midland Country Club",
+        "town": "Pinehurst",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6388052": [
+      {
+        "id": "relation:6388052",
+        "state": "NC",
+        "name": "Mid South Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6388053": [
+      {
+        "id": "relation:6388053",
+        "state": "NC",
+        "name": "Pinehurst Course No. 9",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6388538": [
+      {
+        "id": "relation:6388538",
+        "state": "NC",
+        "name": "Country Club of North Carolina - Cardinal",
+        "town": "Pinehurst",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6388539": [
+      {
+        "id": "relation:6388539",
+        "state": "NC",
+        "name": "Country Club of North Carolina - Dogwood",
+        "town": "Pinehurst",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6389765": [
+      {
+        "id": "relation:6389765",
+        "state": "NC",
+        "name": "Grey Fox",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6389766": [
+      {
+        "id": "relation:6389766",
+        "state": "NC",
+        "name": "Red Fox",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6390097": [
+      {
+        "id": "relation:6390097",
+        "state": "NC",
+        "name": "7 Lakes Golf Club",
+        "town": "Seven Lakes",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6390217": [
+      {
+        "id": "relation:6390217",
+        "state": "NC",
+        "name": "Maples",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6390218": [
+      {
+        "id": "relation:6390218",
+        "state": "NC",
+        "name": "Palmer",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6392871": [
+      {
+        "id": "relation:6392871",
+        "state": "NC",
+        "name": "Anderson Creek Club",
+        "town": "Spring Lake",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6394268": [
+      {
+        "id": "relation:6394268",
+        "state": "NC",
+        "name": "Black Course",
+        "town": "Lillington",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6394269": [
+      {
+        "id": "relation:6394269",
+        "state": "NC",
+        "name": "Orange Course",
+        "town": "Lillington",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6396551": [
+      {
+        "id": "relation:6396551",
+        "state": "NC",
+        "name": "Devils Ridge Golf Club",
+        "town": "Holly Springs",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6396830": [
+      {
+        "id": "relation:6396830",
+        "state": "NC",
+        "name": "12 Oaks",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6398380": [
+      {
+        "id": "relation:6398380",
+        "state": "NC",
+        "name": "Creek Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6400453": [
+      {
+        "id": "relation:6400453",
+        "state": "NC",
+        "name": "Quail Ridge Golf Club",
+        "town": "Sanford",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6403266": [
+      {
+        "id": "relation:6403266",
+        "state": "NC",
+        "name": "Lakes Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6403267": [
+      {
+        "id": "relation:6403267",
+        "state": "NC",
+        "name": "Mountain Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6403695": [
+      {
+        "id": "relation:6403695",
+        "state": "NC",
+        "name": "The Preserve at Jordan Lake Golf Club",
+        "town": "Chapel Hill",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6406052": [
+      {
+        "id": "relation:6406052",
+        "state": "NC",
+        "name": "Eagle Ridge Golf Club",
+        "town": "Raleigh",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6406053": [
+      {
+        "id": "relation:6406053",
+        "state": "NC",
+        "name": "Raleigh Golf Association",
+        "town": "Raleigh",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6406268": [
+      {
+        "id": "relation:6406268",
+        "state": "NC",
+        "name": "Siler City Country Club",
+        "town": "Siler City",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6408646": [
+      {
+        "id": "relation:6408646",
+        "state": "NC",
+        "name": "The Challenge Golf Club",
+        "town": "Graham",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6411268": [
+      {
+        "id": "relation:6411268",
+        "state": "NC",
+        "name": "Alamance Country Club",
+        "town": "Burlington",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6411269": [
+      {
+        "id": "relation:6411269",
+        "state": "NC",
+        "name": "Stoney Creek Golf Club",
+        "town": "Stoney Creek",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6413045": [
+      {
+        "id": "relation:6413045",
+        "state": "NC",
+        "name": "Mill Creek Golf Club",
+        "town": "Mebane",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6413356": [
+      {
+        "id": "relation:6413356",
+        "state": "NC",
+        "name": "The Valley Golf Course",
+        "town": "Burlington",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6414706": [
+      {
+        "id": "relation:6414706",
+        "state": "NC",
+        "name": "Treyburn Country Club",
+        "town": "Durham",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6415306": [
+      {
+        "id": "relation:6415306",
+        "state": "NC",
+        "name": "Brier Creek Country Club",
+        "town": "Raleigh",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6417964": [
+      {
+        "id": "relation:6417964",
+        "state": "NC",
+        "name": "Roxboro Country Club",
+        "town": "Roxboro",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6423266": [
+      {
+        "id": "relation:6423266",
+        "state": "NC",
+        "name": "Henderson Country Club",
+        "town": "Henderson",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6423700": [
+      {
+        "id": "relation:6423700",
+        "state": "NC",
+        "name": "Kerr Lake Country Club",
+        "town": "Henderson",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6427901": [
+      {
+        "id": "relation:6427901",
+        "state": "NC",
+        "name": "Olde Liberty Golf Club",
+        "town": "Youngsville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6429256": [
+      {
+        "id": "relation:6429256",
+        "state": "NC",
+        "name": "The Hasentree Club",
+        "town": "Wake Forest",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6430115": [
+      {
+        "id": "relation:6430115",
+        "state": "NC",
+        "name": "TPC Wakefield Plantation",
+        "town": "Raleigh",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6430208": [
+      {
+        "id": "relation:6430208",
+        "state": "NC",
+        "name": "The Heritage Club",
+        "town": "Wake Forest",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6431570": [
+      {
+        "id": "relation:6431570",
+        "state": "NC",
+        "name": "Belmont Lake Golf Club",
+        "town": "Rocky Mount",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6432537": [
+      {
+        "id": "relation:6432537",
+        "state": "NC",
+        "name": "Neuse Golf Club",
+        "town": "Clayton",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6432538": [
+      {
+        "id": "relation:6432538",
+        "state": "NC",
+        "name": "Riverwood Golf Club",
+        "town": "Clayton",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6432589": [
+      {
+        "id": "relation:6432589",
+        "state": "NC",
+        "name": "Pine Hollow Golf Club",
+        "town": "Clayton",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6433505": [
+      {
+        "id": "relation:6433505",
+        "state": "NC",
+        "name": "Country Club of Johnston County",
+        "town": "Smithfield",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6446031": [
+      {
+        "id": "relation:6446031",
+        "state": "NC",
+        "name": "Baywood Golf Club",
+        "town": "Fayetteville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6446970": [
+      {
+        "id": "relation:6446970",
+        "state": "NC",
+        "name": "King's Grant Golf and Country Club",
+        "town": "Fayetteville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6451891": [
+      {
+        "id": "relation:6451891",
+        "state": "NC",
+        "name": "Emerald Lake Golf Club",
+        "town": "Matthews",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6452143": [
+      {
+        "id": "relation:6452143",
+        "state": "NC",
+        "name": "The Divide Golf Club",
+        "town": "Matthews",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6454273": [
+      {
+        "id": "relation:6454273",
+        "state": "NC",
+        "name": "Olde Sycamore Golf Plantation",
+        "town": "Charlotte",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6479184": [
+      {
+        "id": "relation:6479184",
+        "state": "NC",
+        "name": "River Run Country Club",
+        "town": "Davidson",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6483297": [
+      {
+        "id": "relation:6483297",
+        "state": "NC",
+        "name": "Skybrook Golf Course",
+        "town": "Huntersville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6486625": [
+      {
+        "id": "relation:6486625",
+        "state": "NC",
+        "name": "Highland Creek Golf Club",
+        "town": "Charlotte",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6487368": [
+      {
+        "id": "relation:6487368",
+        "state": "NC",
+        "name": "Mallard Head Country Club",
+        "town": "Mooresville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6488898": [
+      {
+        "id": "relation:6488898",
+        "state": "NC",
+        "name": "Mooresville Golf Course",
+        "town": "Mooresville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6490122": [
+      {
+        "id": "relation:6490122",
+        "state": "NC",
+        "name": "Verdict Ridge Golf & Country Club",
+        "town": "Denver",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6490542": [
+      {
+        "id": "relation:6490542",
+        "state": "NC",
+        "name": "Cowan's Ford Golf Club",
+        "town": "Lake Norman",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6492125": [
+      {
+        "id": "relation:6492125",
+        "state": "NC",
+        "name": "Birkdale Golf Club",
+        "town": "Huntersville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6497587": [
+      {
+        "id": "relation:6497587",
+        "state": "NC",
+        "name": "The Peninsula Club",
+        "town": "Cornelius",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6502140": [
+      {
+        "id": "relation:6502140",
+        "state": "NC",
+        "name": "Trump National Golf Club Charlotte",
+        "town": "Mooresville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6534626": [
+      {
+        "id": "relation:6534626",
+        "state": "NC",
+        "name": "Champion Hills",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6535237": [
+      {
+        "id": "relation:6535237",
+        "state": "NC",
+        "name": "Cummings Cove Golf and Country Club",
+        "town": "Hendersonville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6535267": [
+      {
+        "id": "relation:6535267",
+        "state": "NC",
+        "name": "High Vista Golf Club",
+        "town": "Mills River",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6537726": [
+      {
+        "id": "relation:6537726",
+        "state": "NC",
+        "name": "Asheville Municipal Golf Course",
+        "town": "Asheville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6538502": [
+      {
+        "id": "relation:6538502",
+        "state": "NC",
+        "name": "Legacy Golf Links",
+        "town": "Aberdeen",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6541185": [
+      {
+        "id": "relation:6541185",
+        "state": "NC",
+        "name": "Oak Island Par Three Golf Course at South Harbour",
+        "town": "Southport",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6542700": [
+      {
+        "id": "relation:6542700",
+        "state": "NC",
+        "name": "Sedgefield Country Club, Dye Course",
+        "town": "Greensboro",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6566482": [
+      {
+        "id": "relation:6566482",
+        "state": "NC",
+        "name": "Oakwoods Country Club",
+        "town": "Wilkesboro",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6572796": [
+      {
+        "id": "relation:6572796",
+        "state": "NC",
+        "name": "Lincoln Country Club",
+        "town": "Lincolnton",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6876532": [
+      {
+        "id": "relation:6876532",
+        "state": "NC",
+        "name": "Pudding Ridge Golf Club",
+        "town": "Mocksville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6876570": [
+      {
+        "id": "relation:6876570",
+        "state": "NC",
+        "name": "The 500 Club Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6876624": [
+      {
+        "id": "relation:6876624",
+        "state": "NC",
+        "name": "Colonial Country Club",
+        "town": "Thomasville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6883862": [
+      {
+        "id": "relation:6883862",
+        "state": "NC",
+        "name": "Oak Hills Golf and Event Center",
+        "town": "Eden",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6886112": [
+      {
+        "id": "relation:6886112",
+        "state": "NC",
+        "name": "Crystal Coast Country Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6889717": [
+      {
+        "id": "relation:6889717",
+        "state": "NC",
+        "name": "Wilson Country Club",
+        "town": "Wilson",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:6890799": [
+      {
+        "id": "relation:6890799",
+        "state": "NC",
+        "name": "Lane Tree Golf Club",
+        "town": "Goldsboro",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:7389629": [
+      {
+        "id": "relation:7389629",
+        "state": "NC",
+        "name": "Sea Scape Golf Links",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:7419614": [
+      {
+        "id": "relation:7419614",
+        "state": "NC",
+        "name": "Holly Ridge Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:7573808": [
+      {
+        "id": "relation:7573808",
+        "state": "NC",
+        "name": "Landfall Country Club Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:7671380": [
+      {
+        "id": "relation:7671380",
+        "state": "NC",
+        "name": "Grandfather Golf & Country Club",
+        "town": "Linville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:7910038": [
+      {
+        "id": "relation:7910038",
+        "state": "NC",
+        "name": "Chapel Hill Country Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:8339700": [
+      {
+        "id": "relation:8339700",
+        "state": "NC",
+        "name": "Highlands Country Club",
+        "town": "Highlands",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:8690137": [
+      {
+        "id": "relation:8690137",
+        "state": "NC",
+        "name": "Members Club at St James",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:9045324": [
+      {
+        "id": "relation:9045324",
+        "state": "NC",
+        "name": "Broadmoor Golf Links",
+        "town": "Fletcher",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:9046750": [
+      {
+        "id": "relation:9046750",
+        "state": "NC",
+        "name": "Linville Ridge",
+        "town": "Linville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:9075922": [
+      {
+        "id": "relation:9075922",
+        "state": "NC",
+        "name": "Beech Mountain Club",
+        "town": "Beech Mountain",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:9142335": [
+      {
+        "id": "relation:9142335",
+        "state": "NC",
+        "name": "Linville Land Harbor Golf Club",
+        "town": "Newland",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:11010501": [
+      {
+        "id": "relation:11010501",
+        "state": "NC",
+        "name": "Royster Memorial Golf Course",
+        "town": "Shelby",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:11587205": [
+      {
+        "id": "relation:11587205",
+        "state": "NC",
+        "name": "Stonebridge Golf Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:12253409": [
+      {
+        "id": "relation:12253409",
+        "state": "NC",
+        "name": "High Meadows Golf & Country Club",
+        "town": "Roaring Gap",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:12256811": [
+      {
+        "id": "relation:12256811",
+        "state": "NC",
+        "name": "Olde Beau Resort & Golf Club",
+        "town": "Roaring Gap",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:12257076": [
+      {
+        "id": "relation:12257076",
+        "state": "NC",
+        "name": "Roaring Gap Club",
+        "town": "Roaring Gap",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:12313607": [
+      {
+        "id": "relation:12313607",
+        "state": "NC",
+        "name": "Mountain Aire Golf Course",
+        "town": "West Jefferson",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:12326801": [
+      {
+        "id": "relation:12326801",
+        "state": "NC",
+        "name": "Diamond Creek",
+        "town": "Banner Elk",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:12506160": [
+      {
+        "id": "relation:12506160",
+        "state": "NC",
+        "name": "Highlands Falls Country Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:13183954": [
+      {
+        "id": "relation:13183954",
+        "state": "NC",
+        "name": "Crossings Golf Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:13797660": [
+      {
+        "id": "relation:13797660",
+        "state": "NC",
+        "name": "Bear Lake Reserve Golf Club",
+        "town": "Tuckasegee",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:13969631": [
+      {
+        "id": "relation:13969631",
+        "state": "NC",
+        "name": "Pinehurst",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:14692302": [
+      {
+        "id": "relation:14692302",
+        "state": "NC",
+        "name": "Tanglewood Par 3 Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:14704626": [
+      {
+        "id": "relation:14704626",
+        "state": "NC",
+        "name": "Tanglewood Reynolds Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:15066796": [
+      {
+        "id": "relation:15066796",
+        "state": "NC",
+        "name": "Wolf Laurel Country Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:15814698": [
+      {
+        "id": "relation:15814698",
+        "state": "NC",
+        "name": "Chowan Golf and Country Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:16000433": [
+      {
+        "id": "relation:16000433",
+        "state": "NC",
+        "name": "Bald Head Island Country Club",
+        "town": "Bald Head Island",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:16031387": [
+      {
+        "id": "relation:16031387",
+        "state": "NC",
+        "name": "Heather Hills Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:16549890": [
+      {
+        "id": "relation:16549890",
+        "state": "NC",
+        "name": "Pine Island Country Club",
+        "town": "Charlotte",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:16827624": [
+      {
+        "id": "relation:16827624",
+        "state": "NC",
+        "name": "River Ridge Golf Club",
+        "town": "Raleigh",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:17270860": [
+      {
+        "id": "relation:17270860",
+        "state": "NC",
+        "name": "Cedar Rock Country Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:17392712": [
+      {
+        "id": "relation:17392712",
+        "state": "NC",
+        "name": "The Palisades Country Club",
+        "town": "Charlotte",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:17848227": [
+      {
+        "id": "relation:17848227",
+        "state": "NC",
+        "name": "Bentwinds Country Club",
+        "town": "Fuquay Varina",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:18392487": [
+      {
+        "id": "relation:18392487",
+        "state": "NC",
+        "name": "Blowing Rock Country Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:19008532": [
+      {
+        "id": "relation:19008532",
+        "state": "NC",
+        "name": "Ocean Ridge Plantation",
+        "town": "Ocean Isle Beach",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:19997249": [
+      {
+        "id": "relation:19997249",
+        "state": "NC",
+        "name": "Taberna Country Club",
+        "town": "New Bern",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:20053932": [
+      {
+        "id": "relation:20053932",
+        "state": "NC",
+        "name": "Bald Mountain Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:20411636": [
+      {
+        "id": "relation:20411636",
+        "state": "NC",
+        "name": "Brunswick Plantation & Golf Resort",
+        "town": "Calabash",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:21276882": [
+      {
+        "id": "relation:21276882",
+        "state": "NC",
+        "name": "Lockwood Folly Country Club",
+        "town": "Supply",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:21282673": [
+      {
+        "id": "relation:21282673",
+        "state": "NC",
+        "name": "River's Edge Golf Club",
+        "town": "Shallotte",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:21282811": [
+      {
+        "id": "relation:21282811",
+        "state": "NC",
+        "name": "The Pearl Golf Club",
+        "town": "Calabash",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:21283499": [
+      {
+        "id": "relation:21283499",
+        "state": "NC",
+        "name": "Thistle Golf Club",
+        "town": "Sunset Beach",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:21284722": [
+      {
+        "id": "relation:21284722",
+        "state": "NC",
+        "name": "Oyster Bay Golf Links",
+        "town": "Sunset Beach",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:21520124": [
+      {
+        "id": "relation:21520124",
+        "state": "NC",
+        "name": "Land-O-Lakes Golf Club",
+        "town": "Whiteville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:21859932": [
+      {
+        "id": "relation:21859932",
+        "state": "NC",
+        "name": "The Reserve Club at St. James",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:21864282": [
+      {
+        "id": "relation:21864282",
+        "state": "NC",
+        "name": "Founders Club at St James",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:21911975": [
+      {
+        "id": "relation:21911975",
+        "state": "NC",
+        "name": "Carolina Colours Golf Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:22075400": [
+      {
+        "id": "relation:22075400",
+        "state": "NC",
+        "name": "Greensboro Country Club Irving Park Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:22108478": [
+      {
+        "id": "relation:22108478",
+        "state": "NC",
+        "name": "Meadowlands Golf Club",
+        "town": "Calabash",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:22110382": [
+      {
+        "id": "relation:22110382",
+        "state": "NC",
+        "name": "Crow Creek Golf Club",
+        "town": "Calabash",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:22127629": [
+      {
+        "id": "relation:22127629",
+        "state": "NC",
+        "name": "Sandpiper Bay Golf & Country Club",
+        "town": "Sunset Beach",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "relation:22134823": [
+      {
+        "id": "relation:22134823",
+        "state": "NC",
+        "name": "Sedgefield Country Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:24487227": [
+      {
+        "id": "way:24487227",
+        "state": "NC",
+        "name": "Hillandale Golf Course",
+        "town": "Durham",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:31270261": [
+      {
+        "id": "way:31270261",
+        "state": "NC",
+        "name": "Haddock Golf Center",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:31274551": [
+      {
+        "id": "way:31274551",
+        "state": "NC",
+        "name": "Old Town Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:31294445": [
+      {
+        "id": "way:31294445",
+        "state": "NC",
+        "name": "Forsyth Country Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:32880249": [
+      {
+        "id": "way:32880249",
+        "state": "NC",
+        "name": "Highland Country Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:32921522": [
+      {
+        "id": "way:32921522",
+        "state": "NC",
+        "name": "Duke University Golf Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:33112165": [
+      {
+        "id": "way:33112165",
+        "state": "NC",
+        "name": "Wedgewood Golf Course",
+        "town": "Wilson",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:33139720": [
+      {
+        "id": "way:33139720",
+        "state": "NC",
+        "name": "UNC Finley Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:50882053": [
+      {
+        "id": "way:50882053",
+        "state": "NC",
+        "name": "Chockoyotte Country Club",
+        "town": "Weldon",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:120522552": [
+      {
+        "id": "way:120522552",
+        "state": "NC",
+        "name": "Charlotte Country Club",
+        "town": "Charlotte",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:137262911": [
+      {
+        "id": "way:137262911",
+        "state": "NC",
+        "name": "Rocky River Golf Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:170263538": [
+      {
+        "id": "way:170263538",
+        "state": "NC",
+        "name": "Carolina Country Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:188326120": [
+      {
+        "id": "way:188326120",
+        "state": "NC",
+        "name": "North Ridge Country Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:188354718": [
+      {
+        "id": "way:188354718",
+        "state": "NC",
+        "name": "Myers Park Country Club",
+        "town": "Charlotte",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:189279367": [
+      {
+        "id": "way:189279367",
+        "state": "NC",
+        "name": "Wildwood Green Golf Club",
+        "town": "Raleigh",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:189311992": [
+      {
+        "id": "way:189311992",
+        "state": "NC",
+        "name": "Hedingham Golf Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:189312039": [
+      {
+        "id": "way:189312039",
+        "state": "NC",
+        "name": "Raleigh Country Club",
+        "town": "Raleigh",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:189678859": [
+      {
+        "id": "way:189678859",
+        "state": "NC",
+        "name": "Cape Fear National at Brunswick Forest",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:192025819": [
+      {
+        "id": "way:192025819",
+        "state": "NC",
+        "name": "Hound Ears Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:197420261": [
+      {
+        "id": "way:197420261",
+        "state": "NC",
+        "name": "Hedingham Golf Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:205858996": [
+      {
+        "id": "way:205858996",
+        "state": "NC",
+        "name": "Grove Park Country Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:206778365": [
+      {
+        "id": "way:206778365",
+        "state": "NC",
+        "name": "Old Chatham Golf Club",
+        "town": "Durham",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:207486501": [
+      {
+        "id": "way:207486501",
+        "state": "NC",
+        "name": "Boone Golf Club",
+        "town": "Boone",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:215422671": [
+      {
+        "id": "way:215422671",
+        "state": "NC",
+        "name": "Lake Junaluska Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:215648877": [
+      {
+        "id": "way:215648877",
+        "state": "NC",
+        "name": "Cedarwood Country Club",
+        "town": "Charlotte",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:227971180": [
+      {
+        "id": "way:227971180",
+        "state": "NC",
+        "name": "Benvenue Country Club Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:228723964": [
+      {
+        "id": "way:228723964",
+        "state": "NC",
+        "name": "Northgreen Country Club Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:230128910": [
+      {
+        "id": "way:230128910",
+        "state": "NC",
+        "name": "Southern Pines Golf Club",
+        "town": "Southern Pines",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:238287750": [
+      {
+        "id": "way:238287750",
+        "state": "NC",
+        "name": "Vineland Golf Course",
+        "town": "Whiteville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:257146072": [
+      {
+        "id": "way:257146072",
+        "state": "NC",
+        "name": "Challenger 3 Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:259882288": [
+      {
+        "id": "way:259882288",
+        "state": "NC",
+        "name": "Monroe Country Club",
+        "town": "Monroe",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:266857289": [
+      {
+        "id": "way:266857289",
+        "state": "NC",
+        "name": "Carolina Pines Golf and Country Club",
+        "town": "New Bern",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:281576350": [
+      {
+        "id": "way:281576350",
+        "state": "NC",
+        "name": "Winston Lake Golf Course",
+        "town": "Winston-Salem",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:282286564": [
+      {
+        "id": "way:282286564",
+        "state": "NC",
+        "name": "Reynolds Park Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:286113630": [
+      {
+        "id": "way:286113630",
+        "state": "NC",
+        "name": "Pinehurst Course No.1",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:286194275": [
+      {
+        "id": "way:286194275",
+        "state": "NC",
+        "name": "Pinehurst Course No.7",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:286683082": [
+      {
+        "id": "way:286683082",
+        "state": "NC",
+        "name": "Lochmere Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:292129109": [
+      {
+        "id": "way:292129109",
+        "state": "NC",
+        "name": "Oak Island Golf Club",
+        "town": "Caswell Beach",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:298827605": [
+      {
+        "id": "way:298827605",
+        "state": "NC",
+        "name": "Burlingame Country Club",
+        "town": "Sapphire",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:298827609": [
+      {
+        "id": "way:298827609",
+        "state": "NC",
+        "name": "The Country Club of Sapphire Valley",
+        "town": "Sapphire",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:298827612": [
+      {
+        "id": "way:298827612",
+        "state": "NC",
+        "name": "Sapphire National Golf Club",
+        "town": "Sapphire",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:298827616": [
+      {
+        "id": "way:298827616",
+        "state": "NC",
+        "name": "Wade Hampton Golf Club",
+        "town": "Cashiers",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:307246161": [
+      {
+        "id": "way:307246161",
+        "state": "NC",
+        "name": "Chatuga Shores Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:316078175": [
+      {
+        "id": "way:316078175",
+        "state": "NC",
+        "name": "Ayden Golf & Country Club",
+        "town": "Ayden",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:316078177": [
+      {
+        "id": "way:316078177",
+        "state": "NC",
+        "name": "Brook Valley Country Club",
+        "town": "Greenville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:316078186": [
+      {
+        "id": "way:316078186",
+        "state": "NC",
+        "name": "Greenville Country Club",
+        "town": "Greenville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:316078191": [
+      {
+        "id": "way:316078191",
+        "state": "NC",
+        "name": "Maccripine Country Club",
+        "town": "Pinetops",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:316157762": [
+      {
+        "id": "way:316157762",
+        "state": "NC",
+        "name": "Occoneechee Golf Club",
+        "town": "Hillsborough",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:317877963": [
+      {
+        "id": "way:317877963",
+        "state": "NC",
+        "name": "New Bern Golf & Country Club",
+        "town": "New Bern",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:323919332": [
+      {
+        "id": "way:323919332",
+        "state": "NC",
+        "name": "The Farm",
+        "town": "Greensboro",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:343275319": [
+      {
+        "id": "way:343275319",
+        "state": "NC",
+        "name": "Maple Chase Golf & Country Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:344919092": [
+      {
+        "id": "way:344919092",
+        "state": "NC",
+        "name": "Knight's Play Golf Center",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:350174822": [
+      {
+        "id": "way:350174822",
+        "state": "NC",
+        "name": "Lake Hickory Country Club",
+        "town": "Hickory",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:350229092": [
+      {
+        "id": "way:350229092",
+        "state": "NC",
+        "name": "Catawba Country Club",
+        "town": "Newton",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:351271586": [
+      {
+        "id": "way:351271586",
+        "state": "NC",
+        "name": "Twin Oaks Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:351271658": [
+      {
+        "id": "way:351271658",
+        "state": "NC",
+        "name": "Lakewood Golf Club",
+        "town": "Statesville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:351674356": [
+      {
+        "id": "way:351674356",
+        "state": "NC",
+        "name": "Statesville Country Club",
+        "town": "Statesville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:352067732": [
+      {
+        "id": "way:352067732",
+        "state": "NC",
+        "name": "Linville Falls Golf Club",
+        "town": "Marion",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:352559788": [
+      {
+        "id": "way:352559788",
+        "state": "NC",
+        "name": "Pilot Knob Park",
+        "town": "Pilot Mountain",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:352856783": [
+      {
+        "id": "way:352856783",
+        "state": "NC",
+        "name": "Asheboro Country Club",
+        "town": "Asheboro",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:352859928": [
+      {
+        "id": "way:352859928",
+        "state": "NC",
+        "name": "Asheboro Municipal Golf Course",
+        "town": "Asheboro",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:375327006": [
+      {
+        "id": "way:375327006",
+        "state": "NC",
+        "name": "Brevofield Golf Links",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:376781664": [
+      {
+        "id": "way:376781664",
+        "state": "NC",
+        "name": "Mid Pines",
+        "town": "Southern Pines",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:403391515": [
+      {
+        "id": "way:403391515",
+        "state": "NC",
+        "name": "Pine Valley Country Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:424326669": [
+      {
+        "id": "way:424326669",
+        "state": "NC",
+        "name": "Golfin Dolphin",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:428004784": [
+      {
+        "id": "way:428004784",
+        "state": "NC",
+        "name": "Carolina Plantation Golf Club",
+        "town": "Lumberton",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:428004798": [
+      {
+        "id": "way:428004798",
+        "state": "NC",
+        "name": "Pinecrest Country Club",
+        "town": "Lumberton",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:428040964": [
+      {
+        "id": "way:428040964",
+        "state": "NC",
+        "name": "Scotch Meadows Country Club",
+        "town": "Laurinburg",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:428977990": [
+      {
+        "id": "way:428977990",
+        "state": "NC",
+        "name": "Dormie Club",
+        "town": "West End",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:428977993": [
+      {
+        "id": "way:428977993",
+        "state": "NC",
+        "name": "Pinehurst Course No. 8",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:429077347": [
+      {
+        "id": "way:429077347",
+        "state": "NC",
+        "name": "Azalea",
+        "town": "Pinehurst",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:429298978": [
+      {
+        "id": "way:429298978",
+        "state": "NC",
+        "name": "Knollwood Fairways",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:429298983": [
+      {
+        "id": "way:429298983",
+        "state": "NC",
+        "name": "Talamore Golf Club",
+        "town": "Southern Pines",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:429532934": [
+      {
+        "id": "way:429532934",
+        "state": "NC",
+        "name": "Ryder Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:429556557": [
+      {
+        "id": "way:429556557",
+        "state": "NC",
+        "name": "Carolina Lakes Golf Club",
+        "town": "Sanford",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:429782375": [
+      {
+        "id": "way:429782375",
+        "state": "NC",
+        "name": "Chicora Golf Club",
+        "town": "Dunn",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:429792864": [
+      {
+        "id": "way:429792864",
+        "state": "NC",
+        "name": "White Course",
+        "town": "Lillington",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:430081591": [
+      {
+        "id": "way:430081591",
+        "state": "NC",
+        "name": "Lake Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:430087361": [
+      {
+        "id": "way:430087361",
+        "state": "NC",
+        "name": "Sanford Municipal Golf Course",
+        "town": "Sanford",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:430227508": [
+      {
+        "id": "way:430227508",
+        "state": "NC",
+        "name": "Tobacco Road Golf Club",
+        "town": "Sanford",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:430254310": [
+      {
+        "id": "way:430254310",
+        "state": "NC",
+        "name": "Foothills Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:430675118": [
+      {
+        "id": "way:430675118",
+        "state": "NC",
+        "name": "Southwick Golf Course",
+        "town": "Graham",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:430799519": [
+      {
+        "id": "way:430799519",
+        "state": "NC",
+        "name": "Walnut Woods Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:430799524": [
+      {
+        "id": "way:430799524",
+        "state": "NC",
+        "name": "Brookwood Golf Course",
+        "town": "Whitsett",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:432639742": [
+      {
+        "id": "way:432639742",
+        "state": "NC",
+        "name": "Birchwood Country Club",
+        "town": "Nashville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:432675592": [
+      {
+        "id": "way:432675592",
+        "state": "NC",
+        "name": "Wendell Country Club",
+        "town": "Wendell",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:432828186": [
+      {
+        "id": "way:432828186",
+        "state": "NC",
+        "name": "Reedy Creek Golf Course",
+        "town": "Four Oaks",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:434825887": [
+      {
+        "id": "way:434825887",
+        "state": "NC",
+        "name": "Downback",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:434840119": [
+      {
+        "id": "way:434840119",
+        "state": "NC",
+        "name": "Pine Burr Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:435092677": [
+      {
+        "id": "way:435092677",
+        "state": "NC",
+        "name": "Rolling Hills Country Club",
+        "town": "Monroe",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:435184326": [
+      {
+        "id": "way:435184326",
+        "state": "NC",
+        "name": "Charlotte National Golf Club",
+        "town": "Indian Trail",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:435238113": [
+      {
+        "id": "way:435238113",
+        "state": "NC",
+        "name": "Pine Lake Country Club",
+        "town": "Charlotte",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:435414027": [
+      {
+        "id": "way:435414027",
+        "state": "NC",
+        "name": "Charles T. Myers Golf Club",
+        "town": "Charlotte",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:435751277": [
+      {
+        "id": "way:435751277",
+        "state": "NC",
+        "name": "Cabarrus Country Club",
+        "town": "Concord",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:435851149": [
+      {
+        "id": "way:435851149",
+        "state": "NC",
+        "name": "Carolina Golf Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:436810461": [
+      {
+        "id": "way:436810461",
+        "state": "NC",
+        "name": "The Tradition Golf Club",
+        "town": "Charlotte",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:438613662": [
+      {
+        "id": "way:438613662",
+        "state": "NC",
+        "name": "Kings Mountain Country Club",
+        "town": "Kings Mountain",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:439094372": [
+      {
+        "id": "way:439094372",
+        "state": "NC",
+        "name": "Meadowbrook Golf Club",
+        "town": "Rutherfordton",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:439392038": [
+      {
+        "id": "way:439392038",
+        "state": "NC",
+        "name": "Hendersonville Country Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:439440039": [
+      {
+        "id": "way:439440039",
+        "state": "NC",
+        "name": "Etowah Valley Golf & Resort",
+        "town": "Etowah",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:439502955": [
+      {
+        "id": "way:439502955",
+        "state": "NC",
+        "name": "Biltmore Forest Country Club",
+        "town": "Asheville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:439967101": [
+      {
+        "id": "way:439967101",
+        "state": "NC",
+        "name": "Badin Inn Golf Club",
+        "town": "Badin",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:440484529": [
+      {
+        "id": "way:440484529",
+        "state": "NC",
+        "name": "McCanless Golf Club",
+        "town": "Salisbury",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:440877830": [
+      {
+        "id": "way:440877830",
+        "state": "NC",
+        "name": "Bushy Mountain Golf Club",
+        "town": "Taylorsville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:441545114": [
+      {
+        "id": "way:441545114",
+        "state": "NC",
+        "name": "Glen Oaks Golf Club",
+        "town": "Maiden",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:445104194": [
+      {
+        "id": "way:445104194",
+        "state": "NC",
+        "name": "Goodyear Golf Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:464635976": [
+      {
+        "id": "way:464635976",
+        "state": "NC",
+        "name": "Black Mountain Golf Course",
+        "town": "Black Mountain",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:464820137": [
+      {
+        "id": "way:464820137",
+        "state": "NC",
+        "name": "Grassy Creek Golf & Country Club",
+        "town": "Spruce Pine",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:464841280": [
+      {
+        "id": "way:464841280",
+        "state": "NC",
+        "name": "Lenoir Golf Course",
+        "town": "Lenoir",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:466206910": [
+      {
+        "id": "way:466206910",
+        "state": "NC",
+        "name": "Pennrose Park Country Club",
+        "town": "Reidsville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:466208006": [
+      {
+        "id": "way:466208006",
+        "state": "NC",
+        "name": "High Point Country Club",
+        "town": "High Point",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:466426939": [
+      {
+        "id": "way:466426939",
+        "state": "NC",
+        "name": "Morehead City Country Club",
+        "town": "Morehead City",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:466811038": [
+      {
+        "id": "way:466811038",
+        "state": "NC",
+        "name": "Willow Springs Country Club",
+        "town": "Wilson",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:467033286": [
+      {
+        "id": "way:467033286",
+        "state": "NC",
+        "name": "The Links at Cotton Valley",
+        "town": "Tarboro",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:471995629": [
+      {
+        "id": "way:471995629",
+        "state": "NC",
+        "name": "Wilshire Golf Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:479644879": [
+      {
+        "id": "way:479644879",
+        "state": "NC",
+        "name": "Cape Fear Country Club Golf Course",
+        "town": "Wilmington",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:491709230": [
+      {
+        "id": "way:491709230",
+        "state": "NC",
+        "name": "Renaissance Park Golf Course",
+        "town": "Charlotte",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:506818224": [
+      {
+        "id": "way:506818224",
+        "state": "NC",
+        "name": "Duck Woods Country Club",
+        "town": "Southern Shores",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:511819252": [
+      {
+        "id": "way:511819252",
+        "state": "NC",
+        "name": "Pebble Creek Golf Golf Course",
+        "town": "Indian Trail",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:524540524": [
+      {
+        "id": "way:524540524",
+        "state": "NC",
+        "name": "Landfall Country Club Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:529335387": [
+      {
+        "id": "way:529335387",
+        "state": "NC",
+        "name": "Sugar Mountain Golf Course",
+        "town": "Sugar Mountain",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:529821198": [
+      {
+        "id": "way:529821198",
+        "state": "NC",
+        "name": "Linville Golf Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:530118417": [
+      {
+        "id": "way:530118417",
+        "state": "NC",
+        "name": "Mountain Glen Golf Club",
+        "town": "Newland",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:546696194": [
+      {
+        "id": "way:546696194",
+        "state": "NC",
+        "name": "Olde Fort Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:547432927": [
+      {
+        "id": "way:547432927",
+        "state": "NC",
+        "name": "Northwoods Disc Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:548191779": [
+      {
+        "id": "way:548191779",
+        "state": "NC",
+        "name": "Warrenton Golf Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:560378403": [
+      {
+        "id": "way:560378403",
+        "state": "NC",
+        "name": "Tryon Country Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:566740090": [
+      {
+        "id": "way:566740090",
+        "state": "NC",
+        "name": "Paschal Golf Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:568350024": [
+      {
+        "id": "way:568350024",
+        "state": "NC",
+        "name": "Covington Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:570398442": [
+      {
+        "id": "way:570398442",
+        "state": "NC",
+        "name": "Starmount Forest Country Club",
+        "town": "Greensboro",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:621356530": [
+      {
+        "id": "way:621356530",
+        "state": "NC",
+        "name": "Golf Range & Pro Shop",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:621357182": [
+      {
+        "id": "way:621357182",
+        "state": "NC",
+        "name": "Golf Practice Range",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:623273811": [
+      {
+        "id": "way:623273811",
+        "state": "NC",
+        "name": "Sunset Hills",
+        "town": "Charlotte",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:627467512": [
+      {
+        "id": "way:627467512",
+        "state": "NC",
+        "name": "Par 3 Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:627467854": [
+      {
+        "id": "way:627467854",
+        "state": "NC",
+        "name": "Bur-Mil Driving Range",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:643124259": [
+      {
+        "id": "way:643124259",
+        "state": "NC",
+        "name": "Falls Village Golf Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:651639775": [
+      {
+        "id": "way:651639775",
+        "state": "NC",
+        "name": "Ironplay",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:652536132": [
+      {
+        "id": "way:652536132",
+        "state": "NC",
+        "name": "Jefferson Landing",
+        "town": "Jefferson",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:652546866": [
+      {
+        "id": "way:652546866",
+        "state": "NC",
+        "name": "New River Country Club",
+        "town": "Sparta",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:652556726": [
+      {
+        "id": "way:652556726",
+        "state": "NC",
+        "name": "Stone Mountain Golf Club",
+        "town": "Traphill",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:652924457": [
+      {
+        "id": "way:652924457",
+        "state": "NC",
+        "name": "Trillium Links",
+        "town": "Cashiers",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:659436484": [
+      {
+        "id": "way:659436484",
+        "state": "NC",
+        "name": "Carmel Country Club",
+        "town": "Charlotte",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:675848624": [
+      {
+        "id": "way:675848624",
+        "state": "NC",
+        "name": "Dan Valley Golf Course",
+        "town": "Stoneville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:721195485": [
+      {
+        "id": "way:721195485",
+        "state": "NC",
+        "name": "Plymouth Country Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:722999470": [
+      {
+        "id": "way:722999470",
+        "state": "NC",
+        "name": "Sequoyah National Golf Club",
+        "town": "Whittier",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:723774476": [
+      {
+        "id": "way:723774476",
+        "state": "NC",
+        "name": "Apple Valley Golf Course",
+        "town": "Lake Lure",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:727270850": [
+      {
+        "id": "way:727270850",
+        "state": "NC",
+        "name": "Lynrock Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:727270851": [
+      {
+        "id": "way:727270851",
+        "state": "NC",
+        "name": "Lynrock Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:768400467": [
+      {
+        "id": "way:768400467",
+        "state": "NC",
+        "name": "Forest City Municipal Golf Course",
+        "town": "Forest City",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:768697554": [
+      {
+        "id": "way:768697554",
+        "state": "NC",
+        "name": "Cleveland Country Club",
+        "town": "Shelby",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:798995040": [
+      {
+        "id": "way:798995040",
+        "state": "NC",
+        "name": "Eagles Chase Golf Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:844109202": [
+      {
+        "id": "way:844109202",
+        "state": "NC",
+        "name": "Country Hills Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:844687890": [
+      {
+        "id": "way:844687890",
+        "state": "NC",
+        "name": "Star Hill",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:844710542": [
+      {
+        "id": "way:844710542",
+        "state": "NC",
+        "name": "The Cradle",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:845405482": [
+      {
+        "id": "way:845405482",
+        "state": "NC",
+        "name": "Pinehurst No. 4",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:877659537": [
+      {
+        "id": "way:877659537",
+        "state": "NC",
+        "name": "Quail Hollow Club",
+        "town": "Charlotte",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:881174475": [
+      {
+        "id": "way:881174475",
+        "state": "NC",
+        "name": "Catawba Creek Golf Course",
+        "town": "Gastonia",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:894766284": [
+      {
+        "id": "way:894766284",
+        "state": "NC",
+        "name": "Lake Winds Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:905877392": [
+      {
+        "id": "way:905877392",
+        "state": "NC",
+        "name": "Randy's Golf Center and Range",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:911711494": [
+      {
+        "id": "way:911711494",
+        "state": "NC",
+        "name": "Cleghorn Golf & Sports Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:923410945": [
+      {
+        "id": "way:923410945",
+        "state": "NC",
+        "name": "Wildcat Cliffs Country Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:923410948": [
+      {
+        "id": "way:923410948",
+        "state": "NC",
+        "name": "Old Edward's Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:988176951": [
+      {
+        "id": "way:988176951",
+        "state": "NC",
+        "name": "Dr. Charles L. Sifford Golf Course",
+        "town": "Charlotte",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:995713262": [
+      {
+        "id": "way:995713262",
+        "state": "NC",
+        "name": "Knobbs Creek Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:998199584": [
+      {
+        "id": "way:998199584",
+        "state": "NC",
+        "name": "Elk River Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1000504279": [
+      {
+        "id": "way:1000504279",
+        "state": "NC",
+        "name": "Deep Springs Golf Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1026675410": [
+      {
+        "id": "way:1026675410",
+        "state": "NC",
+        "name": "Twin Oaks Golf Course",
+        "town": "Statesville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1034946285": [
+      {
+        "id": "way:1034946285",
+        "state": "NC",
+        "name": "Mill Creek Country Club",
+        "town": "Franklin",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1075632933": [
+      {
+        "id": "way:1075632933",
+        "state": "NC",
+        "name": "Cramer Mountain Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1096155485": [
+      {
+        "id": "way:1096155485",
+        "state": "NC",
+        "name": "Paradise Valley",
+        "town": "Charlotte",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1097408907": [
+      {
+        "id": "way:1097408907",
+        "state": "NC",
+        "name": "Sound of Freedom Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1104673360": [
+      {
+        "id": "way:1104673360",
+        "state": "NC",
+        "name": "Tanglewood Championship Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1118217095": [
+      {
+        "id": "way:1118217095",
+        "state": "NC",
+        "name": "Corolla Adventure Part",
+        "town": "Corolla",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1118933887": [
+      {
+        "id": "way:1118933887",
+        "state": "NC",
+        "name": "The Pointe Golf Club",
+        "town": "Powells Point",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1122038193": [
+      {
+        "id": "way:1122038193",
+        "state": "NC",
+        "name": "The Pines",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1168981258": [
+      {
+        "id": "way:1168981258",
+        "state": "NC",
+        "name": "Meadowlands",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1196861933": [
+      {
+        "id": "way:1196861933",
+        "state": "NC",
+        "name": "Greesnboro National Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1311249269": [
+      {
+        "id": "way:1311249269",
+        "state": "NC",
+        "name": "Minnesott Golf, Yatch, and Country Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1324234643": [
+      {
+        "id": "way:1324234643",
+        "state": "NC",
+        "name": "Sandy Ridge Country Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1334902352": [
+      {
+        "id": "way:1334902352",
+        "state": "NC",
+        "name": "The Golf Village",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1339714702": [
+      {
+        "id": "way:1339714702",
+        "state": "NC",
+        "name": "Reems Creek Golf Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1358696570": [
+      {
+        "id": "way:1358696570",
+        "state": "NC",
+        "name": "Pinehurst No. 2",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1373151328": [
+      {
+        "id": "way:1373151328",
+        "state": "NC",
+        "name": "Peachtree Hills Country Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1420847006": [
+      {
+        "id": "way:1420847006",
+        "state": "NC",
+        "name": "Tot Hill Farm",
+        "town": "Asheboro",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1446821767": [
+      {
+        "id": "way:1446821767",
+        "state": "NC",
+        "name": "Jacksonville Country Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1456132658": [
+      {
+        "id": "way:1456132658",
+        "state": "NC",
+        "name": "Gillespie Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1509166537": [
+      {
+        "id": "way:1509166537",
+        "state": "NC",
+        "name": "Softgolf",
+        "town": "Clemmons",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1509573612": [
+      {
+        "id": "way:1509573612",
+        "state": "NC",
+        "name": "Eagle Point Golf Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1509582682": [
+      {
+        "id": "way:1509582682",
+        "state": "NC",
+        "name": "Main Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1509582683": [
+      {
+        "id": "way:1509582683",
+        "state": "NC",
+        "name": "Par 3 Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1545506615": [
+      {
+        "id": "way:1545506615",
+        "state": "NC",
+        "name": "Occano",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1545511574": [
+      {
+        "id": "way:1545511574",
+        "state": "NC",
+        "name": "Cutter Creek Golf Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1550646771": [
+      {
+        "id": "way:1550646771",
+        "state": "NC",
+        "name": "Mill Creek",
+        "town": "Mebane",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1554369793": [
+      {
+        "id": "way:1554369793",
+        "state": "NC",
+        "name": "Pinehurst No. 10",
+        "town": "Aberdeen",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1554946857": [
+      {
+        "id": "way:1554946857",
+        "state": "NC",
+        "name": "Rock Creek Golf Club",
+        "town": "North Wilkesboro",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1555149379": [
+      {
+        "id": "way:1555149379",
+        "state": "NC",
+        "name": "Old North State Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1560528758": [
+      {
+        "id": "way:1560528758",
+        "state": "NC",
+        "name": "Carolina National Golf Club",
+        "town": "Bolivia",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1567463294": [
+      {
+        "id": "way:1567463294",
+        "state": "NC",
+        "name": "Southern Wayne Country Club",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1569464414": [
+      {
+        "id": "way:1569464414",
+        "state": "NC",
+        "name": "The Golf Club at Eagle Creek",
+        "town": "Moyock",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1571774323": [
+      {
+        "id": "way:1571774323",
+        "state": "NC",
+        "name": "Pind Knolls GC",
+        "town": "Kernersville",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1573427576": [
+      {
+        "id": "way:1573427576",
+        "state": "NC",
+        "name": "The Cardinal by Pete Dye",
+        "town": "Greensboro",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1573513994": [
+      {
+        "id": "way:1573513994",
+        "state": "NC",
+        "name": "Bryan Park Golf Course",
+        "town": null,
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "way:1585561469": [
+      {
+        "id": "way:1585561469",
+        "state": "NC",
+        "name": "Hemlock Golf Club",
+        "town": "Walnut Cove",
+        "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
       }
     ]
   }
