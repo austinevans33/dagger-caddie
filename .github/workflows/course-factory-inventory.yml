@@ -6,6 +6,7 @@ on:
       - 'scripts/course-factory-extract.py'
       - 'docs/course-factory/us-inventory.json'
       - 'docs/course-factory/release-evidence.json'
+      - 'docs/course-factory/source-exceptions.json'
       - 'tests/kingdom-course-inventory.test.mjs'
       - '.github/workflows/course-factory-inventory.yml'
   workflow_dispatch:
@@ -56,7 +57,7 @@ jobs:
           done < review/partitions.tsv
           rm -f review/source.json
       - name: Report candidate inventory without releasing changes
-        run: node scripts/course-factory-inventory.mjs --inventory review/observations.json --preflight review/course-readiness.json --qualification docs/course-factory/release-evidence.json > review/inventory-report.json
+        run: node scripts/course-factory-inventory.mjs --inventory review/observations.json --preflight review/course-readiness.json --qualification docs/course-factory/release-evidence.json --exceptions docs/course-factory/source-exceptions.json > review/inventory-report.json
       - uses: actions/upload-artifact@v4
         with:
           name: course-factory-review

@@ -4,8 +4,8 @@ import {readFile,rename,writeFile} from 'node:fs/promises';
 import {parseArgs} from 'node:util';
 import {founderFactoryInventory,founderCatalogRecords,founderMapRecord} from '../app/61f9e9de0a/founders-verified-scorecards.js';
 
-const {values:{state,region,snapshot,sha,source,inventory,preflight,qualification},positionals}=parseArgs({
-  options:Object.fromEntries(['state','region','snapshot','sha','source','inventory','preflight','qualification'].map(key=>[key,{type:'string'}])),
+const {values:{state,region,snapshot,sha,source,inventory,preflight,qualification,exceptions},positionals}=parseArgs({
+  options:Object.fromEntries(['state','region','snapshot','sha','source','inventory','preflight','qualification','exceptions'].map(key=>[key,{type:'string'}])),
 });
 if(positionals.length||!inventory)throw Error('Provide --inventory and optionally a pinned regional snapshot');
 const states=new Set('AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' '));
@@ -114,16 +114,27 @@ const reviewed=curated.filter(item=>!state||courseState(item)===state).map(item=
     mapped>0||row.partialHoles?.length?'partially-mapped':'scorecard-only';
   const evidence=qualificationEvidence.get(item.id);
   return {id:item.id,name:item.name,region:item.region,scorecardReady:item.scorecardReady,
-    ghostReady:row?.ghostReady??null,mapping,partialHoles:row?.partialHoles??[],
+    ghostReady:row?.ghostReady??null,mapping,mappedHoles:mapped??null,holeCount:row?.holeCount??null,partialHoles:row?.partialHoles??[],
     releaseQualification:row?.ghostReady&&evidence?.mapping===mapping?evidence:'unrecorded'};
 });
+const exceptionRows=exceptions?JSON.parse(await readFile(exceptions,'utf8')):[];
+if(!Array.isArray(exceptionRows)||exceptionRows.some(row=>!curated.some(item=>item.id===row.courseId)||
+   !['geometry','scorecard'].includes(row.kind)||!row.reason?.trim()||!Array.isArray(row.holes)||
+   row.holes.some(hole=>!Number.isInteger(hole)||hole<1||hole>18)))
+  throw Error('Invalid course source exception');
+const selectedIds=new Set(reviewed.map(row=>row.id));
+const sourceExceptions=exceptionRows.filter(row=>selectedIds.has(row.courseId));
+const geometryBlocked=new Set(sourceExceptions.filter(row=>row.kind==='geometry').map(row=>row.courseId));
+const mappingQueue=reviewed.filter(row=>row.scorecardReady&&row.mapping!=='fully-mapped'&&!geometryBlocked.has(row.id));
 const scope=queue.filter(item=>!state||item.state===state);
 console.log(JSON.stringify({
   inventoryCoverage:'sampled regional input, not a national census',
   imports:Object.values(database.imports),
   counts:{osmNamedFeatures:scope.length,exactCatalogLinks:scope.filter(r=>r.status==='catalog-linked').length,
     identityReview:scope.filter(r=>r.status==='identity-review').length,scorecardReady:reviewed.filter(r=>r.scorecardReady).length,
+    mappedHoles:preflight?reviewed.reduce((total,row)=>total+(row.mappedHoles??0),0):null,
+    partialHoles:preflight?reviewed.reduce((total,row)=>total+row.partialHoles.length,0):null,
     ghostReady:reviewed.filter(r=>r.ghostReady).length,partiallyMapped:reviewed.filter(r=>r.mapping==='partially-mapped').length,
     fullyMapped:reviewed.filter(r=>r.mapping==='fully-mapped').length,releaseQualifiedIndividually:reviewed.filter(r=>r.releaseQualification!=='unrecorded').length},
-  discoveryQueue:scope,reviewed,
+  discoveryQueue:scope,mappingQueue,sourceExceptions,reviewed,
 },null,2));

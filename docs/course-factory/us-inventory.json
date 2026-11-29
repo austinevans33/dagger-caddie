@@ -51,6 +51,14 @@
       "sha": "c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3",
       "namedFeatures": 407,
       "upstreamSha256": "023c703c9fef728ef34c69aa58cd661db0e66a7746788ab6091a9f7fe47190c9"
+    },
+    "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7": {
+      "state": "SC",
+      "region": "south-carolina-state",
+      "source": "https://download.geofabrik.de/north-america/us/south-carolina/south-carolina-261127.osm.pbf",
+      "sha": "04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7",
+      "namedFeatures": 288,
+      "upstreamSha256": "3d1a9dade9f29c31ce9ad707b57b7ca9eb5b88e08a55c17a6f7967796d5f004c"
     }
   },
   "observations": {
@@ -77,6 +85,13 @@
         "name": "The Preserve at Verdae Golf Club",
         "town": null,
         "importId": "SC:greenville:706e363bdd507d744e38d8f4e3f90216f5420f8fa0058342a10dac528d96fee5"
+      },
+      {
+        "id": "relation:5342203",
+        "state": "SC",
+        "name": "The Preserve at Verdae Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
       }
     ],
     "relation:143005": [
@@ -3792,6 +3807,13 @@
         "name": "Country Club of the Carolinas",
         "town": "Marvin",
         "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      },
+      {
+        "id": "relation:4869657",
+        "state": "SC",
+        "name": "Country Club of the Carolinas",
+        "town": "Marvin",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
       }
     ],
     "relation:4869863": [
@@ -6978,6 +7000,2580 @@
         "name": "Hemlock Golf Club",
         "town": "Walnut Cove",
         "importId": "NC:north-carolina-state:c5763c6c1b3fe6eb377d82b9c9bcab5447a095051a0a2b1471fbf0a3d3b5f4e3"
+      }
+    ],
+    "node:4215571066": [
+      {
+        "id": "node:4215571066",
+        "state": "SC",
+        "name": "Mount Atlanticus Miniature Golf",
+        "town": "Myrtle Beach",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "node:5476183829": [
+      {
+        "id": "node:5476183829",
+        "state": "SC",
+        "name": "Brad Sill Golf Center",
+        "town": "Spartanburg",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "node:6347487385": [
+      {
+        "id": "node:6347487385",
+        "state": "SC",
+        "name": "Old South Golf Links",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "node:6400945707": [
+      {
+        "id": "node:6400945707",
+        "state": "SC",
+        "name": "Cross Creek Plantation Golf",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "node:6708490229": [
+      {
+        "id": "node:6708490229",
+        "state": "SC",
+        "name": "Tidewater Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "node:9515825349": [
+      {
+        "id": "node:9515825349",
+        "state": "SC",
+        "name": "Windsor at Walhalla",
+        "town": "Walhalla",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "node:10057335286": [
+      {
+        "id": "node:10057335286",
+        "state": "SC",
+        "name": "Turtle Point Golf Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "node:10057340459": [
+      {
+        "id": "node:10057340459",
+        "state": "SC",
+        "name": "Bulls Bay Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "node:10143661565": [
+      {
+        "id": "node:10143661565",
+        "state": "SC",
+        "name": "Moss Creek",
+        "town": "Hilton Head Island",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "node:10263889820": [
+      {
+        "id": "node:10263889820",
+        "state": "SC",
+        "name": "Long Cove Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "node:10964381633": [
+      {
+        "id": "node:10964381633",
+        "state": "SC",
+        "name": "Cherokee Plantation",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "node:11184915746": [
+      {
+        "id": "node:11184915746",
+        "state": "SC",
+        "name": "Crescent Pointe Golf Club",
+        "town": "Bluffton",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "node:14013653408": [
+      {
+        "id": "node:14013653408",
+        "state": "SC",
+        "name": "Local Fairway",
+        "town": "Simpsonville",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "node:14225512240": [
+      {
+        "id": "node:14225512240",
+        "state": "SC",
+        "name": "Edgewater Golf Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:3049285": [
+      {
+        "id": "relation:3049285",
+        "state": "SC",
+        "name": "Southern Oaks",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:3535586": [
+      {
+        "id": "relation:3535586",
+        "state": "SC",
+        "name": "Burning Ridge Golf Club",
+        "town": "Conway",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:3543724": [
+      {
+        "id": "relation:3543724",
+        "state": "SC",
+        "name": "The Country Club of South Carolina",
+        "town": "Florence",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:3972899": [
+      {
+        "id": "relation:3972899",
+        "state": "SC",
+        "name": "Solina Golf Club",
+        "town": "West Columbia",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:3972900": [
+      {
+        "id": "relation:3972900",
+        "state": "SC",
+        "name": "Mount Vintage Golf Course",
+        "town": "North Augusta",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:3973157": [
+      {
+        "id": "relation:3973157",
+        "state": "SC",
+        "name": "Crowfield Golf Club",
+        "town": "Goose Creek",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:3973158": [
+      {
+        "id": "relation:3973158",
+        "state": "SC",
+        "name": "Secession Golf Club",
+        "town": "Beaufort",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:3973159": [
+      {
+        "id": "relation:3973159",
+        "state": "SC",
+        "name": "The Plantation Course at Edisto Beach",
+        "town": "Edisto Beach",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:3973680": [
+      {
+        "id": "relation:3973680",
+        "state": "SC",
+        "name": "Grande Dunes Members Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:3973681": [
+      {
+        "id": "relation:3973681",
+        "state": "SC",
+        "name": "Grande Dunes Resort Course",
+        "town": "Myrtle Beach",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:3973684": [
+      {
+        "id": "relation:3973684",
+        "state": "SC",
+        "name": "Prestwick Country Club",
+        "town": "Surfside Beach",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:4084654": [
+      {
+        "id": "relation:4084654",
+        "state": "SC",
+        "name": "Legends Golf and Resort",
+        "town": "Myrtle Beach",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:4291603": [
+      {
+        "id": "relation:4291603",
+        "state": "SC",
+        "name": "Houndslake Country Club",
+        "town": "Aiken",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:4291604": [
+      {
+        "id": "relation:4291604",
+        "state": "SC",
+        "name": "Midland Valley Golf Club",
+        "town": "Graniteville",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:4292231": [
+      {
+        "id": "relation:4292231",
+        "state": "SC",
+        "name": "Reserve Club at Woodside",
+        "town": "Aiken",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:4292233": [
+      {
+        "id": "relation:4292233",
+        "state": "SC",
+        "name": "Woodside Country Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:4292301": [
+      {
+        "id": "relation:4292301",
+        "state": "SC",
+        "name": "Aiken Golf Club",
+        "town": "Aiken",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:4292367": [
+      {
+        "id": "relation:4292367",
+        "state": "SC",
+        "name": "Cedar Creek Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:4600462": [
+      {
+        "id": "relation:4600462",
+        "state": "SC",
+        "name": "Paris Mountain Country Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:4607221": [
+      {
+        "id": "relation:4607221",
+        "state": "SC",
+        "name": "3's Greenville Golf & Gril",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:4663796": [
+      {
+        "id": "relation:4663796",
+        "state": "SC",
+        "name": "Holly Tree Country Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:4720982": [
+      {
+        "id": "relation:4720982",
+        "state": "SC",
+        "name": "Furman University Golf Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:4813858": [
+      {
+        "id": "relation:4813858",
+        "state": "SC",
+        "name": "Harbour Town Golf Links",
+        "town": "Hilton Head Island",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:4853882": [
+      {
+        "id": "relation:4853882",
+        "state": "SC",
+        "name": "Wachesaw East Golf Club",
+        "town": "Murrells Inlet",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:4853927": [
+      {
+        "id": "relation:4853927",
+        "state": "SC",
+        "name": "Wachesaw Plantation Club",
+        "town": "Murrells Inlet",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:4854436": [
+      {
+        "id": "relation:4854436",
+        "state": "SC",
+        "name": "Blackmoor Golf Club",
+        "town": "Murrells Inlet",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:4854545": [
+      {
+        "id": "relation:4854545",
+        "state": "SC",
+        "name": "Indigo Creek Golf Club",
+        "town": "Murrells Inlet",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:4854547": [
+      {
+        "id": "relation:4854547",
+        "state": "SC",
+        "name": "International Club of Myrtle Beach",
+        "town": "Murrells Inlet",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:4855534": [
+      {
+        "id": "relation:4855534",
+        "state": "SC",
+        "name": "Tradition Golf Club",
+        "town": "Pawleys Island",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:4855578": [
+      {
+        "id": "relation:4855578",
+        "state": "SC",
+        "name": "Willbrook Plantation",
+        "town": "Pawleys Island",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:4855642": [
+      {
+        "id": "relation:4855642",
+        "state": "SC",
+        "name": "Litchfield Country Club",
+        "town": "Pawleys Island",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:4855658": [
+      {
+        "id": "relation:4855658",
+        "state": "SC",
+        "name": "The River Club",
+        "town": "Pawleys Island",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:4856438": [
+      {
+        "id": "relation:4856438",
+        "state": "SC",
+        "name": "True Blue Golf Plantation",
+        "town": "Pawleys Island",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:4856858": [
+      {
+        "id": "relation:4856858",
+        "state": "SC",
+        "name": "Heritage Club",
+        "town": "Pawleys Island",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:4856975": [
+      {
+        "id": "relation:4856975",
+        "state": "SC",
+        "name": "Founders Club at Pawleys Island",
+        "town": "Pawleys Island",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:4858194": [
+      {
+        "id": "relation:4858194",
+        "state": "SC",
+        "name": "Debordieu Club",
+        "town": "Georgetown",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:4859698": [
+      {
+        "id": "relation:4859698",
+        "state": "SC",
+        "name": "Wedgefield Plantation",
+        "town": "Georgetown",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:4869730": [
+      {
+        "id": "relation:4869730",
+        "state": "SC",
+        "name": "Springfield Golf Club",
+        "town": "Fort Mill",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:5087171": [
+      {
+        "id": "relation:5087171",
+        "state": "SC",
+        "name": "Thornblade",
+        "town": "Greer",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:5170961": [
+      {
+        "id": "relation:5170961",
+        "state": "SC",
+        "name": "Charwood Country Club",
+        "town": "West Columbia",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:5172168": [
+      {
+        "id": "relation:5172168",
+        "state": "SC",
+        "name": "The Windermere Club",
+        "town": "Blythewood",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:5176258": [
+      {
+        "id": "relation:5176258",
+        "state": "SC",
+        "name": "Woodcreek",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:5176745": [
+      {
+        "id": "relation:5176745",
+        "state": "SC",
+        "name": "The Woodlands Golf & Country Club",
+        "town": "Columbia",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:5176746": [
+      {
+        "id": "relation:5176746",
+        "state": "SC",
+        "name": "WildeWood",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:6306411": [
+      {
+        "id": "relation:6306411",
+        "state": "SC",
+        "name": "The Carolina Country Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:6334051": [
+      {
+        "id": "relation:6334051",
+        "state": "SC",
+        "name": "Hartsville Country Club",
+        "town": "Hartsville",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:6343167": [
+      {
+        "id": "relation:6343167",
+        "state": "SC",
+        "name": "The Sea Pines Resort",
+        "town": "Hilton Head Island",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:6345786": [
+      {
+        "id": "relation:6345786",
+        "state": "SC",
+        "name": "Sea Pines Country Club",
+        "town": "Hilton Head Island",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:6486348": [
+      {
+        "id": "relation:6486348",
+        "state": "SC",
+        "name": "Smithfields Country Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:6544171": [
+      {
+        "id": "relation:6544171",
+        "state": "SC",
+        "name": "Arrowhead Country Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:6668912": [
+      {
+        "id": "relation:6668912",
+        "state": "SC",
+        "name": "Cherokee Valley Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:6894046": [
+      {
+        "id": "relation:6894046",
+        "state": "SC",
+        "name": "Palmetto Hall - Arthur Hills Golf Course",
+        "town": "Hilton Head Island",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:6894047": [
+      {
+        "id": "relation:6894047",
+        "state": "SC",
+        "name": "Palmetto Hall - Robert Cupp Golf Course",
+        "town": "Hilton Head Island",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:6894681": [
+      {
+        "id": "relation:6894681",
+        "state": "SC",
+        "name": "River Birch Golf Course",
+        "town": "Bamberg",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:6896939": [
+      {
+        "id": "relation:6896939",
+        "state": "SC",
+        "name": "Greenwood Country Club",
+        "town": "Greenwood",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:6900943": [
+      {
+        "id": "relation:6900943",
+        "state": "SC",
+        "name": "Coosaw Creek Country Club",
+        "town": "North Charleston",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:6900944": [
+      {
+        "id": "relation:6900944",
+        "state": "SC",
+        "name": "Wescott Golf Club",
+        "town": "North Charleston",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:6902259": [
+      {
+        "id": "relation:6902259",
+        "state": "SC",
+        "name": "The Valley at Eastport Golf Club",
+        "town": "Little River",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:6904781": [
+      {
+        "id": "relation:6904781",
+        "state": "SC",
+        "name": "The Traces Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:6967289": [
+      {
+        "id": "relation:6967289",
+        "state": "SC",
+        "name": "The Walker Course at Clemson University",
+        "town": "Clemson",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:7120902": [
+      {
+        "id": "relation:7120902",
+        "state": "SC",
+        "name": "Cobbs Glen Country Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:7161187": [
+      {
+        "id": "relation:7161187",
+        "state": "SC",
+        "name": "Melrose",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:7169116": [
+      {
+        "id": "relation:7169116",
+        "state": "SC",
+        "name": "Golden Bear Golf Club at Indigo Run",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:7170065": [
+      {
+        "id": "relation:7170065",
+        "state": "SC",
+        "name": "Shipyard Golf Club",
+        "town": "Hilton Head Island",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:7207945": [
+      {
+        "id": "relation:7207945",
+        "state": "SC",
+        "name": "Willow Creek Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:7535886": [
+      {
+        "id": "relation:7535886",
+        "state": "SC",
+        "name": "Green Valley Country Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:7787440": [
+      {
+        "id": "relation:7787440",
+        "state": "SC",
+        "name": "Golden Hills Golf & Country Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:8150801": [
+      {
+        "id": "relation:8150801",
+        "state": "SC",
+        "name": "Santee Cooper Country Club",
+        "town": "Santee",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:8259406": [
+      {
+        "id": "relation:8259406",
+        "state": "SC",
+        "name": "May River Golf Course",
+        "town": "Bluffton",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:9107398": [
+      {
+        "id": "relation:9107398",
+        "state": "SC",
+        "name": "River Hills Country Club",
+        "town": "Lake Wylie",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:9123138": [
+      {
+        "id": "relation:9123138",
+        "state": "SC",
+        "name": "Carolina Lakes Golf Club",
+        "town": "Indian Land",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:9123392": [
+      {
+        "id": "relation:9123392",
+        "state": "SC",
+        "name": "Tega Cay Golf Club",
+        "town": "Tega Cay",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:9379553": [
+      {
+        "id": "relation:9379553",
+        "state": "SC",
+        "name": "The Club at Pine Forest",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:10392057": [
+      {
+        "id": "relation:10392057",
+        "state": "SC",
+        "name": "Lakeside Country Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:10736457": [
+      {
+        "id": "relation:10736457",
+        "state": "SC",
+        "name": "Sage Valley Golf Club",
+        "town": "Graniteville",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:10751999": [
+      {
+        "id": "relation:10751999",
+        "state": "SC",
+        "name": "Palmetto Golf Club",
+        "town": "Aiken",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:12192210": [
+      {
+        "id": "relation:12192210",
+        "state": "SC",
+        "name": "The Rock Golf Course And Resort",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:12343575": [
+      {
+        "id": "relation:12343575",
+        "state": "SC",
+        "name": "The Reserve Golf Club",
+        "town": "Pawleys Island",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:13114506": [
+      {
+        "id": "relation:13114506",
+        "state": "SC",
+        "name": "Palmetto Dunes - George Fazio Golf Course",
+        "town": "Hilton Head",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:13115398": [
+      {
+        "id": "relation:13115398",
+        "state": "SC",
+        "name": "Palmetto Dunes - Arthur Hills Golf Course",
+        "town": "Hilton Head",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:13116136": [
+      {
+        "id": "relation:13116136",
+        "state": "SC",
+        "name": "Palmetto Dunes - Robert Trent Jones Golf Course",
+        "town": "Hilton Head",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:13170336": [
+      {
+        "id": "relation:13170336",
+        "state": "SC",
+        "name": "Spanish Wells Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:13195802": [
+      {
+        "id": "relation:13195802",
+        "state": "SC",
+        "name": "Bear Creek Golf Club",
+        "town": "Hilton Head Island",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:13220332": [
+      {
+        "id": "relation:13220332",
+        "state": "SC",
+        "name": "Port Royal Barony Golf Course",
+        "town": "Hilton Head Island",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:13220333": [
+      {
+        "id": "relation:13220333",
+        "state": "SC",
+        "name": "Port Royal Planter's Row Golf Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:13220334": [
+      {
+        "id": "relation:13220334",
+        "state": "SC",
+        "name": "Port Royal Robber's Row Golf Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:13222486": [
+      {
+        "id": "relation:13222486",
+        "state": "SC",
+        "name": "Oyster Reef Golf Club",
+        "town": "Hilton Head Island",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:13307194": [
+      {
+        "id": "relation:13307194",
+        "state": "SC",
+        "name": "Dolphin Head Golf Club",
+        "town": "Hilton Head Island",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:13325467": [
+      {
+        "id": "relation:13325467",
+        "state": "SC",
+        "name": "Wexford Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:13815103": [
+      {
+        "id": "relation:13815103",
+        "state": "SC",
+        "name": "Carolina Lakes",
+        "town": "Sumter",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:14263165": [
+      {
+        "id": "relation:14263165",
+        "state": "SC",
+        "name": "Monticello Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:14263359": [
+      {
+        "id": "relation:14263359",
+        "state": "SC",
+        "name": "Tara Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:14319019": [
+      {
+        "id": "relation:14319019",
+        "state": "SC",
+        "name": "Musgrove Mill Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:14512834": [
+      {
+        "id": "relation:14512834",
+        "state": "SC",
+        "name": "Love Course",
+        "town": "North Myrtle Beach",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:15021389": [
+      {
+        "id": "relation:15021389",
+        "state": "SC",
+        "name": "Rolling Green Golf Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:15080397": [
+      {
+        "id": "relation:15080397",
+        "state": "SC",
+        "name": "Chanticleer Golf Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:15320784": [
+      {
+        "id": "relation:15320784",
+        "state": "SC",
+        "name": "Links O'Tryon",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:15511185": [
+      {
+        "id": "relation:15511185",
+        "state": "SC",
+        "name": "The Club at Brookstone",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:15567391": [
+      {
+        "id": "relation:15567391",
+        "state": "SC",
+        "name": "River Falls Plantation",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:15614278": [
+      {
+        "id": "relation:15614278",
+        "state": "SC",
+        "name": "Ocean Creek Golf Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:15683093": [
+      {
+        "id": "relation:15683093",
+        "state": "SC",
+        "name": "Sun City - Okatie Creek Golf Club",
+        "town": "Bluffton",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:15694805": [
+      {
+        "id": "relation:15694805",
+        "state": "SC",
+        "name": "Sun City - Argent Lakes Golf Course",
+        "town": "Hardeeville",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:15700840": [
+      {
+        "id": "relation:15700840",
+        "state": "SC",
+        "name": "Sun City - Hidden Cypress Golf Club",
+        "town": "Bluffton",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:15701177": [
+      {
+        "id": "relation:15701177",
+        "state": "SC",
+        "name": "Dunes West Golf Club",
+        "town": "Mount Pleasant",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:15718108": [
+      {
+        "id": "relation:15718108",
+        "state": "SC",
+        "name": "Greer Golf",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:15854546": [
+      {
+        "id": "relation:15854546",
+        "state": "SC",
+        "name": "Links At Lakewood",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:15879002": [
+      {
+        "id": "relation:15879002",
+        "state": "SC",
+        "name": "Moss Creek South Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:15990693": [
+      {
+        "id": "relation:15990693",
+        "state": "SC",
+        "name": "Moss Creek North Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:16215475": [
+      {
+        "id": "relation:16215475",
+        "state": "SC",
+        "name": "Rose Hill Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:16311883": [
+      {
+        "id": "relation:16311883",
+        "state": "SC",
+        "name": "Champion's Retreat",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:16664075": [
+      {
+        "id": "relation:16664075",
+        "state": "SC",
+        "name": "Pickens Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:16865271": [
+      {
+        "id": "relation:16865271",
+        "state": "SC",
+        "name": "Moree's Cheraw Country Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:16865291": [
+      {
+        "id": "relation:16865291",
+        "state": "SC",
+        "name": "Cheraw State Park Golf Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:17001917": [
+      {
+        "id": "relation:17001917",
+        "state": "SC",
+        "name": "Olde Beaufort Golf Club",
+        "town": "Beaufort",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:17298281": [
+      {
+        "id": "relation:17298281",
+        "state": "SC",
+        "name": "Country Club of Hilton Head",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:17432587": [
+      {
+        "id": "relation:17432587",
+        "state": "SC",
+        "name": "Long Cove Club",
+        "town": "Hilton Head Island",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:17444811": [
+      {
+        "id": "relation:17444811",
+        "state": "SC",
+        "name": "Pinecrest Golf Club",
+        "town": "Bluffton",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:17647608": [
+      {
+        "id": "relation:17647608",
+        "state": "SC",
+        "name": "Kiawah Island Golf Resort - The Ocean Course",
+        "town": "Kiawah Island",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:17702344": [
+      {
+        "id": "relation:17702344",
+        "state": "SC",
+        "name": "Kiawah Island Club - River Course",
+        "town": "St Johns",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:17747241": [
+      {
+        "id": "relation:17747241",
+        "state": "SC",
+        "name": "Golf at Glassy",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:17929710": [
+      {
+        "id": "relation:17929710",
+        "state": "SC",
+        "name": "Surf Golf & Beach Club",
+        "town": "North Myrtle Beach",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:18709414": [
+      {
+        "id": "relation:18709414",
+        "state": "SC",
+        "name": "Wyboo Golf Club",
+        "town": "Manning",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:18805126": [
+      {
+        "id": "relation:18805126",
+        "state": "SC",
+        "name": "Wild Wing Golf Course",
+        "town": "Conway",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:18885507": [
+      {
+        "id": "relation:18885507",
+        "state": "SC",
+        "name": "Myrtlewood Golf Club",
+        "town": "Myrtle Beach",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:19312274": [
+      {
+        "id": "relation:19312274",
+        "state": "SC",
+        "name": "Fox Run Country Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:19354754": [
+      {
+        "id": "relation:19354754",
+        "state": "SC",
+        "name": "Legend Oaks Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:20083298": [
+      {
+        "id": "relation:20083298",
+        "state": "SC",
+        "name": "Snee Farm Country Club",
+        "town": "Mount Pleasant",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:20458489": [
+      {
+        "id": "relation:20458489",
+        "state": "SC",
+        "name": "Shadowmoss Golf & Country Club",
+        "town": "Charleston",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:20784189": [
+      {
+        "id": "relation:20784189",
+        "state": "SC",
+        "name": "Timberlake Country Club",
+        "town": "Chapin",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:20976978": [
+      {
+        "id": "relation:20976978",
+        "state": "SC",
+        "name": "Daniel Island Club",
+        "town": "Daniel Island",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:21179319": [
+      {
+        "id": "relation:21179319",
+        "state": "SC",
+        "name": "Hackler Course at Coastal Carolina University",
+        "town": "Conway",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:21179704": [
+      {
+        "id": "relation:21179704",
+        "state": "SC",
+        "name": "Norman Course",
+        "town": "North Myrtle Beach",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:21256379": [
+      {
+        "id": "relation:21256379",
+        "state": "SC",
+        "name": "Fox Creek Golf Club",
+        "town": "Lydia",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:21296706": [
+      {
+        "id": "relation:21296706",
+        "state": "SC",
+        "name": "River Hills Golf Club",
+        "town": "Little River",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:21318950": [
+      {
+        "id": "relation:21318950",
+        "state": "SC",
+        "name": "Hampton Hall Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:21431346": [
+      {
+        "id": "relation:21431346",
+        "state": "SC",
+        "name": "Oak Point Golf Course",
+        "town": "Johns Island",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:21460708": [
+      {
+        "id": "relation:21460708",
+        "state": "SC",
+        "name": "Turtle Point Golf Course",
+        "town": "Kiawah Island",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:21463088": [
+      {
+        "id": "relation:21463088",
+        "state": "SC",
+        "name": "Kiawah Island Club - Cassique",
+        "town": "Kiawah Island",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:21584339": [
+      {
+        "id": "relation:21584339",
+        "state": "SC",
+        "name": "Redbank Plantation Golf Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:21976014": [
+      {
+        "id": "relation:21976014",
+        "state": "SC",
+        "name": "Green River Country Club",
+        "town": "Chesterfield",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:22182965": [
+      {
+        "id": "relation:22182965",
+        "state": "SC",
+        "name": "Aberdeen Country Club",
+        "town": "Longs",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "relation:22228386": [
+      {
+        "id": "relation:22228386",
+        "state": "SC",
+        "name": "Long Bay Club",
+        "town": "Longs",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:23375416": [
+      {
+        "id": "way:23375416",
+        "state": "SC",
+        "name": "The Wizard / Man O' War Golf Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:31246141": [
+      {
+        "id": "way:31246141",
+        "state": "SC",
+        "name": "Pine Lakes Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:39012624": [
+      {
+        "id": "way:39012624",
+        "state": "SC",
+        "name": "Patriot Point Links on Charleston Harbor",
+        "town": "Mount Pleasant",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:42232557": [
+      {
+        "id": "way:42232557",
+        "state": "SC",
+        "name": "Lakeview Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:42234970": [
+      {
+        "id": "way:42234970",
+        "state": "SC",
+        "name": "Riverside Golf Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:47957655": [
+      {
+        "id": "way:47957655",
+        "state": "SC",
+        "name": "Whispering Pines Golf Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:50781920": [
+      {
+        "id": "way:50781920",
+        "state": "SC",
+        "name": "Cane Patch Driving Range",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:51183791": [
+      {
+        "id": "way:51183791",
+        "state": "SC",
+        "name": "King's North at Myrtle Beach National",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:51183829": [
+      {
+        "id": "way:51183829",
+        "state": "SC",
+        "name": "MB National Kings North GC",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:56002609": [
+      {
+        "id": "way:56002609",
+        "state": "SC",
+        "name": "Rivertown Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:56013111": [
+      {
+        "id": "way:56013111",
+        "state": "SC",
+        "name": "RiverTowne Country Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:89134563": [
+      {
+        "id": "way:89134563",
+        "state": "SC",
+        "name": "Wrenwoods Golf Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:107916285": [
+      {
+        "id": "way:107916285",
+        "state": "SC",
+        "name": "The River Golf Club",
+        "town": "North Augusta",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:119314032": [
+      {
+        "id": "way:119314032",
+        "state": "SC",
+        "name": "Haig Point",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:119314033": [
+      {
+        "id": "way:119314033",
+        "state": "SC",
+        "name": "Bloody Point",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:120857847": [
+      {
+        "id": "way:120857847",
+        "state": "SC",
+        "name": "Winthrop University Golf Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:186167483": [
+      {
+        "id": "way:186167483",
+        "state": "SC",
+        "name": "Country Club of Charleston",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:229090643": [
+      {
+        "id": "way:229090643",
+        "state": "SC",
+        "name": "Boscobel Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:249711638": [
+      {
+        "id": "way:249711638",
+        "state": "SC",
+        "name": "River Chase Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:256496935": [
+      {
+        "id": "way:256496935",
+        "state": "SC",
+        "name": "The Country Club of Spartanburg",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:256496936": [
+      {
+        "id": "way:256496936",
+        "state": "SC",
+        "name": "The Creek Golf Club",
+        "town": "Spartanburg",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:256496937": [
+      {
+        "id": "way:256496937",
+        "state": "SC",
+        "name": "Pine Lake Golf Course",
+        "town": "Anderson",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:264249677": [
+      {
+        "id": "way:264249677",
+        "state": "SC",
+        "name": "Tupelo Bay",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:274561261": [
+      {
+        "id": "way:274561261",
+        "state": "SC",
+        "name": "Cobblestone Park Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:298860940": [
+      {
+        "id": "way:298860940",
+        "state": "SC",
+        "name": "Charleston Municipal Golf Course",
+        "town": "Charleston",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:342121973": [
+      {
+        "id": "way:342121973",
+        "state": "SC",
+        "name": "TPC of Myrtle Beach",
+        "town": "Murrells Inlet",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:342217465": [
+      {
+        "id": "way:342217465",
+        "state": "SC",
+        "name": "The Reserve Golf Club",
+        "town": "Pawleys Island",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:342296678": [
+      {
+        "id": "way:342296678",
+        "state": "SC",
+        "name": "Caledonia Golf & Fish Club",
+        "town": "Pawleys Island",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:343252465": [
+      {
+        "id": "way:343252465",
+        "state": "SC",
+        "name": "Fort Mill Golf Club",
+        "town": "Fort Mill",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:346677631": [
+      {
+        "id": "way:346677631",
+        "state": "SC",
+        "name": "Fort Jackson Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:346677943": [
+      {
+        "id": "way:346677943",
+        "state": "SC",
+        "name": "Forest Lake Club",
+        "town": "Columbia",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:346679463": [
+      {
+        "id": "way:346679463",
+        "state": "SC",
+        "name": "Charwood Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:346680330": [
+      {
+        "id": "way:346680330",
+        "state": "SC",
+        "name": "Spring Valley Country Club",
+        "town": "Columbia",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:346883925": [
+      {
+        "id": "way:346883925",
+        "state": "SC",
+        "name": "Columbia Country Club",
+        "town": "Blythewood",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:347300116": [
+      {
+        "id": "way:347300116",
+        "state": "SC",
+        "name": "Camden Country Club",
+        "town": "Camden",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:347301022": [
+      {
+        "id": "way:347301022",
+        "state": "SC",
+        "name": "Pine Creek Golf Course (formerly White Pines)",
+        "town": "Camden",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:347400960": [
+      {
+        "id": "way:347400960",
+        "state": "SC",
+        "name": "Oak Hills Golf Club",
+        "town": "Columbia",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:347401283": [
+      {
+        "id": "way:347401283",
+        "state": "SC",
+        "name": "Northwoods Golf Club",
+        "town": "Columbia",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:389811800": [
+      {
+        "id": "way:389811800",
+        "state": "SC",
+        "name": "Carolina Springs Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:426236254": [
+      {
+        "id": "way:426236254",
+        "state": "SC",
+        "name": "Beaver Creek Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:426236265": [
+      {
+        "id": "way:426236265",
+        "state": "SC",
+        "name": "Darlington Country Club",
+        "town": "Darlington",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:426706338": [
+      {
+        "id": "way:426706338",
+        "state": "SC",
+        "name": "Marlboro Country Club",
+        "town": "Bennettsville",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:427272166": [
+      {
+        "id": "way:427272166",
+        "state": "SC",
+        "name": "Diamondback Golf Club",
+        "town": "Loris",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:433067128": [
+      {
+        "id": "way:433067128",
+        "state": "SC",
+        "name": "Cliffs Valley Golf Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:436763242": [
+      {
+        "id": "way:436763242",
+        "state": "SC",
+        "name": "Eagle Nest Golf Club",
+        "town": "Little River",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:440277605": [
+      {
+        "id": "way:440277605",
+        "state": "SC",
+        "name": "Yeaman's Hall Club Golf Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:443970086": [
+      {
+        "id": "way:443970086",
+        "state": "SC",
+        "name": "Mountain Park Golf",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:449459652": [
+      {
+        "id": "way:449459652",
+        "state": "SC",
+        "name": "World Tour Golf Links",
+        "town": "Myrtle Beach",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:467379371": [
+      {
+        "id": "way:467379371",
+        "state": "SC",
+        "name": "Hillcrest Golf Club",
+        "town": "Orangeburg",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:467380602": [
+      {
+        "id": "way:467380602",
+        "state": "SC",
+        "name": "Orangeburg Country Club",
+        "town": "Orangeburg",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:467784856": [
+      {
+        "id": "way:467784856",
+        "state": "SC",
+        "name": "Summerville Country Club",
+        "town": "Summerville",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:467809352": [
+      {
+        "id": "way:467809352",
+        "state": "SC",
+        "name": "Swamp Fox Golf Club",
+        "town": "Kingstree",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:467861969": [
+      {
+        "id": "way:467861969",
+        "state": "SC",
+        "name": "Glen Dornoch Waterway Golf Links",
+        "town": "Little River",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:468494268": [
+      {
+        "id": "way:468494268",
+        "state": "SC",
+        "name": "Cherokee National Golf & Recreation Club",
+        "town": "Gaffney",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:469318713": [
+      {
+        "id": "way:469318713",
+        "state": "SC",
+        "name": "Saluda Valley Golf Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:479391650": [
+      {
+        "id": "way:479391650",
+        "state": "SC",
+        "name": "Arcadian Shores Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:481063767": [
+      {
+        "id": "way:481063767",
+        "state": "SC",
+        "name": "Ware Shoals Golf Course",
+        "town": "Ware Shoals",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:490557723": [
+      {
+        "id": "way:490557723",
+        "state": "SC",
+        "name": "Woodfin Ridge Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:496938624": [
+      {
+        "id": "way:496938624",
+        "state": "SC",
+        "name": "Cokesbury Hills Golf Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:510568920": [
+      {
+        "id": "way:510568920",
+        "state": "SC",
+        "name": "BOHO Links",
+        "town": "Chapin",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:533932097": [
+      {
+        "id": "way:533932097",
+        "state": "SC",
+        "name": "Country Club of Newberry",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:544655871": [
+      {
+        "id": "way:544655871",
+        "state": "SC",
+        "name": "Keowee Springs Golf Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:545007839": [
+      {
+        "id": "way:545007839",
+        "state": "SC",
+        "name": "Country Club of Lexington",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:550173291": [
+      {
+        "id": "way:550173291",
+        "state": "SC",
+        "name": "Mid Carolina Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:550263925": [
+      {
+        "id": "way:550263925",
+        "state": "SC",
+        "name": "Riverside Golf Center Driving Range",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:551174330": [
+      {
+        "id": "way:551174330",
+        "state": "SC",
+        "name": "Spring Lake Country Club",
+        "town": "York",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:552660265": [
+      {
+        "id": "way:552660265",
+        "state": "SC",
+        "name": "Par Tee Golf Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:556244710": [
+      {
+        "id": "way:556244710",
+        "state": "SC",
+        "name": "Hidden Valley Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:558856087": [
+      {
+        "id": "way:558856087",
+        "state": "SC",
+        "name": "Shadow Creek",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:559879644": [
+      {
+        "id": "way:559879644",
+        "state": "SC",
+        "name": "Rolling S Golf Club",
+        "town": "Waterloo",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:566305450": [
+      {
+        "id": "way:566305450",
+        "state": "SC",
+        "name": "Sedgewood Country Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:567169255": [
+      {
+        "id": "way:567169255",
+        "state": "SC",
+        "name": "Indian Trail Golf Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:620707151": [
+      {
+        "id": "way:620707151",
+        "state": "SC",
+        "name": "Williston Country Club",
+        "town": "Williston",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:673443352": [
+      {
+        "id": "way:673443352",
+        "state": "SC",
+        "name": "Country Club of Gaffney",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:675252211": [
+      {
+        "id": "way:675252211",
+        "state": "SC",
+        "name": "The Club at Pine Forest",
+        "town": "Summerville",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:675740475": [
+      {
+        "id": "way:675740475",
+        "state": "SC",
+        "name": "Berkeley Country Club",
+        "town": "Moncks Corner",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:731798323": [
+      {
+        "id": "way:731798323",
+        "state": "SC",
+        "name": "Village Greens Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:793663795": [
+      {
+        "id": "way:793663795",
+        "state": "SC",
+        "name": "Dunes Golf & Beach Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:794207118": [
+      {
+        "id": "way:794207118",
+        "state": "SC",
+        "name": "Crystal Lake Golf Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:795361583": [
+      {
+        "id": "way:795361583",
+        "state": "SC",
+        "name": "Quixote Club",
+        "town": "Sumter",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:845841072": [
+      {
+        "id": "way:845841072",
+        "state": "SC",
+        "name": "Ponderosa Country Club",
+        "town": "Leesville",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:899566240": [
+      {
+        "id": "way:899566240",
+        "state": "SC",
+        "name": "Old Tabby Golf Links",
+        "town": "Okatie",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:923024379": [
+      {
+        "id": "way:923024379",
+        "state": "SC",
+        "name": "Florence Country Club",
+        "town": "Florence",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:982977711": [
+      {
+        "id": "way:982977711",
+        "state": "SC",
+        "name": "Belfair",
+        "town": "Bluffton",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1021787817": [
+      {
+        "id": "way:1021787817",
+        "state": "SC",
+        "name": "The Legends Golf Course",
+        "town": "Port Royal",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1026447221": [
+      {
+        "id": "way:1026447221",
+        "state": "SC",
+        "name": "Linrick Golf Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1039165261": [
+      {
+        "id": "way:1039165261",
+        "state": "SC",
+        "name": "Lancaster Golf Club",
+        "town": "Lancaster",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1050923454": [
+      {
+        "id": "way:1050923454",
+        "state": "SC",
+        "name": "Chickasaw Point Golf Club",
+        "town": "Westminster",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1073537426": [
+      {
+        "id": "way:1073537426",
+        "state": "SC",
+        "name": "Beech Creek Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1076170500": [
+      {
+        "id": "way:1076170500",
+        "state": "SC",
+        "name": "Broomsedge Golf Club",
+        "town": "Rembert",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1079477764": [
+      {
+        "id": "way:1079477764",
+        "state": "SC",
+        "name": "Kershaw Golf Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1103541760": [
+      {
+        "id": "way:1103541760",
+        "state": "SC",
+        "name": "Beachwood Golf Club",
+        "town": "North Myrtle Beach",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1112557736": [
+      {
+        "id": "way:1112557736",
+        "state": "SC",
+        "name": "The Links at Stono Ferry",
+        "town": "Hollywood",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1132017715": [
+      {
+        "id": "way:1132017715",
+        "state": "SC",
+        "name": "Chalk Mine Golf Course at USC Aiken",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1136827104": [
+      {
+        "id": "way:1136827104",
+        "state": "SC",
+        "name": "Palmetto Hills Golf Club",
+        "town": "Spartanburg",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1155278258": [
+      {
+        "id": "way:1155278258",
+        "state": "SC",
+        "name": "Three Pines Country Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1157739503": [
+      {
+        "id": "way:1157739503",
+        "state": "SC",
+        "name": "Hampton Country Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1160805065": [
+      {
+        "id": "way:1160805065",
+        "state": "SC",
+        "name": "Cherry Hill Country Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1225477974": [
+      {
+        "id": "way:1225477974",
+        "state": "SC",
+        "name": "White Plains Country Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1266822694": [
+      {
+        "id": "way:1266822694",
+        "state": "SC",
+        "name": "Chesnee Country Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1266856594": [
+      {
+        "id": "way:1266856594",
+        "state": "SC",
+        "name": "Chester Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1268610056": [
+      {
+        "id": "way:1268610056",
+        "state": "SC",
+        "name": "Old South Golf Links",
+        "town": "Bluffton",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1268618715": [
+      {
+        "id": "way:1268618715",
+        "state": "SC",
+        "name": "Hilton Head National Golf Club",
+        "town": "Bluffton",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1270907190": [
+      {
+        "id": "way:1270907190",
+        "state": "SC",
+        "name": "Chechessee Creek Club",
+        "town": "Okatie",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1378455502": [
+      {
+        "id": "way:1378455502",
+        "state": "SC",
+        "name": "The Aero Club Short Course",
+        "town": "Myrtle Beach",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1454066262": [
+      {
+        "id": "way:1454066262",
+        "state": "SC",
+        "name": "Congaree Golf Club",
+        "town": "Ridgeland",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1456927218": [
+      {
+        "id": "way:1456927218",
+        "state": "SC",
+        "name": "Olde Eight Golf Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1456939716": [
+      {
+        "id": "way:1456939716",
+        "state": "SC",
+        "name": "Wild Dunes - Links Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1457968701": [
+      {
+        "id": "way:1457968701",
+        "state": "SC",
+        "name": "Wild Dunes - Harbor Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1462368486": [
+      {
+        "id": "way:1462368486",
+        "state": "SC",
+        "name": "The Tree Farm",
+        "town": "Batesburg",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1519743912": [
+      {
+        "id": "way:1519743912",
+        "state": "SC",
+        "name": "Heathland Golf Course",
+        "town": "Myrtle Beach",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1519743913": [
+      {
+        "id": "way:1519743913",
+        "state": "SC",
+        "name": "Parkland Golf Course",
+        "town": "Myrtle Beach",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1523242093": [
+      {
+        "id": "way:1523242093",
+        "state": "SC",
+        "name": "Moorland Golf Course",
+        "town": "Myrtle Beach",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1526862539": [
+      {
+        "id": "way:1526862539",
+        "state": "SC",
+        "name": "Crossroads Golf Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1526862543": [
+      {
+        "id": "way:1526862543",
+        "state": "SC",
+        "name": "Anson Point Golf Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1545867727": [
+      {
+        "id": "way:1545867727",
+        "state": "SC",
+        "name": "Sweetwater Country Club",
+        "town": "Barnwell",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1546596624": [
+      {
+        "id": "way:1546596624",
+        "state": "SC",
+        "name": "Old Barnwell",
+        "town": "Aiken",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1552130543": [
+      {
+        "id": "way:1552130543",
+        "state": "SC",
+        "name": "Seabrook Island Club - Ocean Winds",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1552133154": [
+      {
+        "id": "way:1552133154",
+        "state": "SC",
+        "name": "Seabrook Island Club - Crooked Oaks",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1554507690": [
+      {
+        "id": "way:1554507690",
+        "state": "SC",
+        "name": "Azalea Sands Golf Club",
+        "town": "North Myrtle Beach",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1557222314": [
+      {
+        "id": "way:1557222314",
+        "state": "SC",
+        "name": "Osprey Point Golf Course",
+        "town": "Kiawah Island",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1557505692": [
+      {
+        "id": "way:1557505692",
+        "state": "SC",
+        "name": "Cougar Point Golf Course",
+        "town": "Kiawah Island",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1563177593": [
+      {
+        "id": "way:1563177593",
+        "state": "SC",
+        "name": "Edgewater Golf Course",
+        "town": "Lancaster",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1563818322": [
+      {
+        "id": "way:1563818322",
+        "state": "SC",
+        "name": "Sergeant Jasper Golf Club",
+        "town": "Ridgeland",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1563931880": [
+      {
+        "id": "way:1563931880",
+        "state": "SC",
+        "name": "Dogwood Hills Golf Course",
+        "town": "Walterboro",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1564107426": [
+      {
+        "id": "way:1564107426",
+        "state": "SC",
+        "name": "Calhoun Hills Golf Complex",
+        "town": "St. Matthews",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1564274246": [
+      {
+        "id": "way:1564274246",
+        "state": "SC",
+        "name": "Currahee Club",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1568388169": [
+      {
+        "id": "way:1568388169",
+        "state": "SC",
+        "name": "Bulls Bay Golf Club",
+        "town": "Awendaw",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1570536863": [
+      {
+        "id": "way:1570536863",
+        "state": "SC",
+        "name": "Palmetto Dunes - Robert Trent Jones Golf Course",
+        "town": null,
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
+      }
+    ],
+    "way:1582246276": [
+      {
+        "id": "way:1582246276",
+        "state": "SC",
+        "name": "Old Sawmill Golf Club",
+        "town": "Ridgeville",
+        "importId": "SC:south-carolina-state:04b3e99f47c94936b5c5088c84f1fc7e08829a3c32f5a55cf19e08c434a0d4c7"
       }
     ]
   }
