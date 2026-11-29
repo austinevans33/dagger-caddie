@@ -162,3 +162,19 @@ test('a confirmed group Dare opens a proposal without writing a challenge result
   assert.equal(allHeartClubRecord(storage).length,0);
   assert.equal(storage.getItem('dcc_side_bets_local_r66_v1'),null);
 });
+
+test('Sawgrass 18 offers the documented final-round Jerry Pate birdie under the existing offer controls',()=>{
+ const storage=memory();
+ const [course]=founderCatalogRecords('TPC Sawgrass');
+ const [tee]=founderTeesForCourse(course);
+ assert(saveActiveRound(storage,{course,tee,holeNumber:18},1700000000200));
+ const active=readActiveRound(storage),card=startSoloCard(storage);
+ assert.equal(allHeartRoundOffer(storage,active,card,{gate:()=>false}),null);
+ const offer=allHeartRoundOffer(storage,active,card,force);
+ assert.equal(offer.moment.type,'legend');
+ assert.match(offer.moment.description,/Jerry Pate made 3 here/);
+ assert.equal(offer.moment.sourceUrl,'https://www.theplayers.com/past-champions/jerry-pate-1982');
+ assert.equal(offer.moment.targetStrokes,3);
+ assert(respondToAllHeart(storage,card,offer,true));
+ assert.equal(completeAllHeartHole(storage,saveSoloScore(storage,3),18).outcome,'matched');
+});
