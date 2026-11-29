@@ -1,6 +1,6 @@
 # Accept Kingdom Launch on iPhone
 
-**The release candidate is PR #120 at `2ae7161e69e2e93799182fe522e83a70c4917d46`.** Its production gate and live staging rehearsal passed. Keep the existing shortcut installed.
+**The release candidate is PR #120 at `2ae7161e69e2e93799182fe522e83a70c4917d46`.** Its production gate and live staging rehearsal passed. [Promotion PR #124](https://github.com/austinevans33/dagger-caddie/pull/124) targets main with the identical candidate bytes. Keep the existing shortcut installed.
 
 ## Open the private rehearsal
 
@@ -22,6 +22,10 @@ For desktop rehearsal use `http://127.0.0.1:8766/dagger-caddie/`. The private re
 | AI Caddy | Confirm your signed-in Caddy returns one reply on the original installed shortcut. The separate rehearsal checks the local Yardage Book handoff with service connections blocked. |
 
 The standalone rehearsal and existing-shortcut checks cover different origins. The repository release gate also requires an approved device-scoped, origin-preserving rehearsal of the candidate with the actual shortcut and owner test account. This launcher cannot provide that origin. Record that manual acceptance with the release approver.
+
+## Send feedback
+
+Reply in this thread with **iPhone model and iOS**, **step**, and **what happened**. A screenshot is useful if it excludes account details, room invite codes, and wager information. A successful pass can be recorded as **#124 iPhone pass** with your device and iOS version.
 
 ## Promote and roll back
 
