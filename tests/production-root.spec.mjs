@@ -797,3 +797,30 @@ test('Cup De Diesel Nips trip follows ordinary score entry and survives reload',
   await expect(trip.locator('#dcc-trip-select')).toHaveText('Cup De Diesel Nips');
   await expect(trip.locator('#dcc-trip-ranks')).toContainText('Austin · 0/1 rounds · 1 holes posted');
 });
+
+test('The Invitational compares live scorecard holes with a local match-play opponent',async({page})=>{
+  await checkInRock(page,'Gold · 6728 yards');
+  await page.locator('#dccHomeScorecard').click();
+  await page.locator('.dcc-paper-close').click();
+  await page.locator('#tab-play').click();
+  const trip=page.locator('#dcc-trip-championship');
+  await page.getByRole('button',{name:'The Invitational',exact:true}).click();
+  await trip.getByText('Plan a championship',{exact:true}).click();
+  await trip.getByRole('textbox',{name:'Championship name'}).fill('The Weekend Cup');
+  await trip.locator('textarea[name="players"]').fill('Austin\nBen');
+  await trip.getByRole('button',{name:'Add current course'}).click();
+  await trip.locator('select[name="format"]').selectOption('match');
+  await trip.getByRole('button',{name:'Create trip'}).click();
+  await trip.getByRole('button',{name:'Link my scorecard'}).click();
+  await trip.locator('select[name="player"]').selectOption('p1');
+  await trip.getByLabel('Strokes',{exact:true}).fill('5');
+  await trip.getByRole('button',{name:'Post score'}).click();
+  await expect(trip.locator('#dcc-trip-ranks')).toContainText('0 holes posted');
+  await trip.getByRole('button',{name:'Back to Clubhouse'}).click();
+  await page.locator('#dccHomeScorecard').click();
+  await page.getByRole('button',{name:'Pencil 4 strokes for hole 1',exact:true}).click();
+  await page.locator('.dcc-paper-close').click();
+  await page.locator('#tab-play').click();
+  await page.getByRole('button',{name:'The Invitational',exact:true}).click();
+  await expect(trip.locator('#dcc-trip-ranks')).toContainText('1 holes posted');
+});

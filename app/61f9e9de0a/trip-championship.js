@@ -2,7 +2,7 @@ import {readActiveRound} from './starters-desk-session.js';
 import {readSoloCard, soloPlayOrder, summarizeSoloCard} from './solo-scorecard.js';
 
 const KEY='dcc_trip_championship_v1';
-const FORMATS=['gross','net','team-gross','team-net'];
+const FORMATS=['gross','net','team-gross','team-net','match'];
 const clean=value=>String(value??'').trim();
 
 export function createChampionship({name,format,players,rounds},id){
@@ -17,6 +17,7 @@ export function createChampionship({name,format,players,rounds},id){
   if(format.startsWith('team-')&&!team)throw Error('Assign every player a team.');
   return {id:'p'+i,name,team,allowance};
  });
+ if(format==='match'&&roster.length!==2)throw Error('Head-to-head match play needs exactly two players.');
  if(new Set(roster.map(p=>p.name.toLowerCase())).size!==roster.length)throw Error('Player names must be unique.');
  if(format.startsWith('team-')){
   const sizes=new Map();
@@ -33,7 +34,9 @@ export function createChampionship({name,format,players,rounds},id){
    throw Error('Every round needs a valid date, course and 9 or 18 holes.');
   if(startHole!==undefined&&(!Number.isInteger(startHole)||startHole<1||startHole>18))
    throw Error('Starting holes must be from 1 to 18.');
-  return {id:'r'+i,date,course,holes,...(startHole!==undefined?{startHole}:{})};
+  const round={id:'r'+i,date,course,holes,...(startHole!==undefined?{startHole}:{})};
+  if(format==='match')matchPlayOrder(round);
+  return round;
  });
  return {id,name,format,players:roster,rounds:itinerary,results:{},bindings:{},archived:false};
 }
@@ -66,6 +69,7 @@ function getSlot(trip,roundId,playerId){
 export function postChampionshipScore(trip,roundId,playerId,gross){
  const round=getSlot(trip,roundId,playerId),key=slot(roundId,playerId);
  if(trip.bindings[key])throw Error('Edit this score on the linked scorecard.');
+ if(trip.format==='match')throw Error('Post hole scores for match play.');
  if(!Number.isInteger(gross)||gross<round.holes||gross>round.holes*15)throw Error('Enter a valid completed gross total.');
  return {...trip,results:{...trip.results,[key]:{gross,holes:round.holes,source:'manual'}}};
 }
@@ -93,6 +97,9 @@ export function bindChampionshipCard(storage,trip,roundId,playerId){
   throw Error('This scorecard is already linked to another player or round.');
  if(trip.bindings[key]&&trip.bindings[key]!==current.identity)throw Error('That slot already has a linked scorecard.');
  if(trip.results[key]?.source==='manual')throw Error('That slot already has a manually posted score.');
+ const order=soloPlayOrder(current.card,current.active.selection.course.holeCount);
+ if(trip.format==='match'&&JSON.stringify(order)!==JSON.stringify(matchPlayOrder(round)))
+  throw Error('Match play scorecards must use the scheduled hole order.');
  return syncChampionshipCard(storage,{...trip,bindings:{...trip.bindings,[key]:current.identity}});
 }
 
@@ -106,6 +113,12 @@ export function syncChampionshipCard(storage,trip){
   const round=trip.rounds.find(row=>row.id===key.split(':')[0]);
   const summary=summarizeSoloCard(current.card);
   const result=summary.length===round?.holes?{gross:summary.total,holes:summary.count,source:'scorecard'}:null;
+  if(result&&trip.format==='match'){
+   const order=soloPlayOrder(current.card,current.active.selection.course.holeCount);
+   if(JSON.stringify(order)!==JSON.stringify(matchPlayOrder(round)))continue;
+   result.strokes=Object.fromEntries(order.filter(hole=>Number.isInteger(current.card.scores[hole-1]))
+     .map(hole=>[hole,current.card.scores[hole-1]]));
+  }
   if(JSON.stringify(results[key]??null)===JSON.stringify(result))continue;
   if(result)results[key]=result;
   else delete results[key];
@@ -115,6 +128,7 @@ export function syncChampionshipCard(storage,trip){
 }
 
 export function championshipStandings(trip){
+ if(trip.format==='match')return matchPlayStandings(trip);
  const groups=new Map(),nets=trip.format.endsWith('net'),teams=trip.format.startsWith('team-');
  for(const player of trip.players){
   const key=teams?player.team.toLowerCase():player.id;
@@ -154,4 +168,43 @@ export function archiveChampionship(trip){
 export function createNextEdition(trip,config,id){
  if(!trip.archived)throw Error('Archive this championship before starting the next edition.');
  return {...createChampionship(config,id),seriesId:trip.seriesId??trip.id,previousEditionId:trip.id};
+}
+
+export function matchPlayOrder(round){
+ const first=round.startHole??1;
+ if(round.holes===9&&first===10)return Array.from({length:9},(_,index)=>10+index);
+ if(first>round.holes)throw Error('A nine-hole match starts within holes 1 to 9, or on 10 for the back nine.');
+ return Array.from({length:round.holes},(_,index)=>(first-1+index)%round.holes+1);
+}
+
+export function postChampionshipHole(trip,roundId,playerId,hole,strokes){
+ const round=getSlot(trip,roundId,playerId),key=slot(roundId,playerId);
+ if(trip.format!=='match')throw Error('Choose a match-play championship.');
+ if(trip.bindings[key])throw Error('Edit this score on the linked scorecard.');
+ if(!matchPlayOrder(round).includes(hole)||!Number.isInteger(strokes)||strokes<1||strokes>15)
+  throw Error('Choose a scheduled hole and enter 1 to 15 strokes.');
+ const scores={...trip.results[key]?.strokes,[hole]:strokes};
+ const all=Object.values(scores);
+ return {...trip,results:{...trip.results,[key]:{strokes:scores,holes:all.length,gross:all.reduce((sum,value)=>sum+value,0),source:'manual'}}};
+}
+
+function matchPlayStandings(trip){
+ const rows=trip.players.map(player=>({name:player.name,complete:0,holes:0,total:0}));
+ for(const round of trip.rounds){
+  const scores=trip.players.map(player=>trip.results[slot(round.id,player.id)]?.strokes??{});
+  let played=0,lead=0;
+  for(const hole of matchPlayOrder(round)){
+   const a=scores[0][hole],b=scores[1][hole];
+   if(!Number.isInteger(a)||!Number.isInteger(b))continue;
+   played++;lead+=Math.sign(b-a);
+  }
+  for(const row of rows)row.holes+=played;
+  if(played!==round.holes&&Math.abs(lead)<=round.holes-played)continue;
+  for(const row of rows)row.complete++;
+  rows[0].total+=lead>0?1:lead===0?.5:0;
+  rows[1].total+=lead<0?1:lead===0?.5:0;
+ }
+ rows.sort((a,b)=>b.total-a.total||a.name.localeCompare(b.name));
+ return rows.map((row,index)=>({...row,total:row.complete?row.total:null,
+  rank:row.complete?(rows[0].total===row.total?1:index+1):null}));
 }

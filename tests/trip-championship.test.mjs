@@ -68,3 +68,22 @@ test('a shotgun start matches the ordinary scorecard and an annual edition reset
  assert.deepEqual(next.results,{});
  assert.deepEqual(next.players,trip.players);
 });
+
+test('rotated head-to-head play counts compared holes only and records a clinched match',async()=>{
+ const {postChampionshipHole,matchPlayOrder}=await import('../app/61f9e9de0a/trip-championship.js');
+ const storage=memory();
+ saveActiveRound(storage,selection,1760000000000);
+ startSoloCard(storage);
+ const round={...rounds[0],startHole:18};
+ assert.deepEqual(matchPlayOrder(round).slice(0,3),[18,1,2]);
+ let trip=bindChampionshipCard(storage,createChampionship({name:'Cup',format:'match',players,rounds:[round]},'trip'),'r0','p0');
+ trip=postChampionshipHole(trip,'r0','p1',18,5);
+ assert.equal(championshipStandings(trip)[0].holes,0);
+ assert.throws(()=>archiveChampionship(trip),/Complete every/);
+ for(const hole of matchPlayOrder(round).slice(0,10)){
+  saveSoloScore(storage,4);
+  trip=postChampionshipHole(syncChampionshipCard(storage,trip),'r0','p1',hole,5);
+ }
+ assert.deepEqual(championshipStandings(trip).map(row=>[row.name,row.holes,row.total]),[['Austin',10,1],['Ben',10,0]]);
+ assert.deepEqual(archiveChampionship(trip).champions,['Austin']);
+});
