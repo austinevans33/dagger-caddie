@@ -136,3 +136,17 @@ test('only completed All Heart receipts from the bound ordinary scorecard enter 
  assert.deepEqual(synced.allHeart,[{...receipt,roundId:'r0',playerId:'p0'}]);
  assert.equal(syncChampionshipCard(storage,synced),synced);
 });
+
+test('the Honors Board keeps annual champions and lifetime finishes within their own series',async()=>{
+ const {seriesHonors}=await import('../app/61f9e9de0a/trip-championship.js');
+ const config={name:'Cup',format:'gross',players,rounds:[rounds[0]]};
+ const finish=(trip,a,b)=>archiveChampionship(postChampionshipScore(postChampionshipScore(trip,'r0','p0',a),'r0','p1',b));
+ const first=finish(createChampionship(config,'2026'),72,73);
+ const nextConfig={...config,rounds:[{...config.rounds[0],date:'2027-10-01'}]};
+ const second=finish(createNextEdition(first,nextConfig,'2027'),76,71);
+ const other=finish(createChampionship(config,'other-cup'),70,73);
+ const current=createNextEdition(second,nextConfig,'2028');
+ const honors=seriesHonors([first,second,other,current],current);
+ assert.deepEqual(honors.editions.map(row=>[row.id,row.champions]),[['2027',['Ben']],['2026',['Austin']]]);
+ assert.deepEqual(honors.lifetime.map(row=>[row.name,row.titles,row.editions,row.bestFinish]),[['Austin',1,2,1],['Ben',1,2,1]]);
+});

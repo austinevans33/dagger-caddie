@@ -1,5 +1,5 @@
 import {readActiveRound} from './starters-desk-session.js';
-import {BOUNTY_TYPES,archiveChampionship,bindChampionshipCard,championshipStandings,claimTripBounty,confirmTripBounty,createTripBounty,createChampionship,createNextEdition,matchPlayOrder,postChampionshipHole,postChampionshipScore,readChampionships,replaceIncompleteCard,saveChampionship,syncChampionshipCard} from './trip-championship.js';
+import {BOUNTY_TYPES,archiveChampionship,bindChampionshipCard,championshipStandings,claimTripBounty,confirmTripBounty,createTripBounty,createChampionship,createNextEdition,matchPlayOrder,postChampionshipHole,postChampionshipScore,readChampionships,replaceIncompleteCard,saveChampionship,seriesHonors,syncChampionshipCard} from './trip-championship.js';
 
 export function mountTripChampionship({doc,storage,target}){
  if(!target||doc.getElementById('dcc-trip-championship'))return;
@@ -52,6 +52,10 @@ export function mountTripChampionship({doc,storage,target}){
     <button type="submit">Add bounty</button>
    </form>
   </details>
+  <details id="dcc-trip-history" hidden><summary>Honors Board</summary>
+   <ul id="dcc-trip-editions" aria-label="Past champions"></ul>
+   <ol id="dcc-trip-lifetime" aria-label="Lifetime standings"></ol>
+  </details>
  </section>
  <p role="status" id="dcc-trip-status"></p>`;
  const $=id=>panel.querySelector('#dcc-trip-'+id);
@@ -75,6 +79,12 @@ export function mountTripChampionship({doc,storage,target}){
   $('honors').hidden=!trip.archived;
   $('honors').textContent=trip.archived?'Champions · '+(trip.champions??championshipStandings(trip).filter(row=>row.rank===1).map(row=>row.name)).join(', '):'';
   $('next').hidden=!trip.archived;
+  const honors=seriesHonors(all,trip);
+  $('history').hidden=!honors.editions.length;
+  $('editions').replaceChildren(...honors.editions.map(edition=>textItem(
+   edition.date.slice(0,4)+' · '+edition.name+' · '+edition.champions.join(', '))));
+  $('lifetime').replaceChildren(...honors.lifetime.map(row=>textItem(
+   row.name+' · '+row.division+' · '+row.titles+' titles · '+row.editions+' editions · Best finish #'+row.bestFinish)));
   $('itinerary').replaceChildren(...trip.rounds.map(round=>textItem(round.date+' · '+round.course+' · '+round.holes+' holes'+(round.startHole?' · Start on '+round.startHole:''))));
   $('ranks').replaceChildren(...championshipStandings(trip).map(row=>textItem(
    (row.rank?'#'+row.rank+' · ':'')+row.name+' · '+row.complete+'/'+trip.rounds.length+' rounds'+

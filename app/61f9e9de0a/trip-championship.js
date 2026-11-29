@@ -285,3 +285,23 @@ function linkedAllHeartRecords(storage,trip,identity){
  }
  return changed?[...records.values()]:trip.allHeart;
 }
+
+export function seriesHonors(trips,trip){
+ const series=trip.seriesId??trip.id, lifetime=new Map();
+ const editions=trips.filter(row=>row.archived&&(row.seriesId??row.id)===series)
+  .sort((a,b)=>b.rounds[0].date.localeCompare(a.rounds[0].date)||a.name.localeCompare(b.name))
+  .map(row=>{
+   const rankings=championshipStandings(row),champions=rankings.filter(rank=>rank.rank===1).map(rank=>rank.name);
+   const division=row.format.startsWith('team-')?'Team':'Individual';
+   for(const rank of rankings){
+    if(!Number.isInteger(rank.rank))continue;
+    const key=division+':'+rank.name.toLowerCase();
+    const prior=lifetime.get(key)??{division,name:rank.name,editions:0,titles:0,bestFinish:rank.rank};
+    lifetime.set(key,{...prior,editions:prior.editions+1,titles:prior.titles+(rank.rank===1?1:0),
+     bestFinish:Math.min(prior.bestFinish,rank.rank)});
+   }
+   return {id:row.id,name:row.name,date:row.rounds[0].date,champions};
+  });
+ return {editions,lifetime:[...lifetime.values()].sort((a,b)=>a.division.localeCompare(b.division)||
+  b.titles-a.titles||a.bestFinish-b.bestFinish||b.editions-a.editions||a.name.localeCompare(b.name))};
+}

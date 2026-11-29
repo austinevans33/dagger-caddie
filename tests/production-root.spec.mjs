@@ -831,3 +831,29 @@ test('The Invitational compares live scorecard holes with a local match-play opp
   await expect(trip.locator('#dcc-trip-ranks')).toContainText('1 holes posted');
   await expect(trip.locator('#dcc-trip-bounty-list')).toContainText('3 strokes on par 4');
 });
+
+test('The Invitational saves champions and reuses the roster for the next edition',async({page})=>{
+  await checkInRock(page,'Gold · 6728 yards');
+  await page.locator('#tab-play').click();
+  await page.getByRole('button',{name:'The Invitational',exact:true}).click();
+  const trip=page.locator('#dcc-trip-championship');
+  await trip.getByText('Plan a championship',{exact:true}).click();
+  await trip.getByRole('textbox',{name:'Championship name'}).fill('Pine Valley Cup');
+  await trip.locator('textarea[name="players"]').fill('Austin\nBen');
+  await trip.getByRole('button',{name:'Add current course'}).click();
+  await trip.getByRole('button',{name:'Create trip'}).click();
+  const scoring=trip.locator('#dcc-trip-scoring');
+  for(const [player,gross] of [['p0','73'],['p1','75']]){
+    await scoring.locator('select[name="player"]').selectOption(player);
+    await scoring.getByRole('spinbutton',{name:'Completed gross for another player'}).fill(gross);
+    await scoring.getByRole('button',{name:'Post score'}).click();
+  }
+  page.once('dialog',dialog=>dialog.accept());
+  await scoring.getByRole('button',{name:'Archive championship'}).click();
+  await trip.getByText('Honors Board',{exact:true}).click();
+  await expect(trip.getByRole('list',{name:'Past champions'})).toContainText('Pine Valley Cup · Austin');
+  await expect(trip.getByRole('list',{name:'Lifetime standings'})).toContainText('Austin · Individual · 1 titles');
+  await trip.getByRole('button',{name:'Start next edition'}).click();
+  await expect(trip.getByRole('textbox',{name:'Championship name'})).toHaveValue('Pine Valley Cup');
+  await expect(trip.locator('textarea[name="players"]')).toHaveValue(/Austin.*\nBen/);
+});
