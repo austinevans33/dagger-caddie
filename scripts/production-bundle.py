@@ -14,7 +14,15 @@ HOTFIX_FILES = frozenset({"app/61f9e9de0a/clubhouse-home.js", "app/61f9e9de0a/cl
 LEGACY = "390b501ffd0b923c6b009ca70509e32319b2e032"
 # Reviewable successor pin. Every changed runtime byte comes from this immutable source.
 SUCCESSOR = "d9bc012add5d3ffddf292eb19351d3a49130c77c"
-PRE_RELEASE = "3dacb664d905fc1cadde811b17b2fc131c8e7653"
+PRE_RELEASE = "8a07777e19c26529d1adccbc0296961977e7b3a4"
+KINGDOM_SOURCE = "227f400e0c358c6abda06f70fa5efa17b6e712dd"
+GAMEPLAY_SOURCE = "daa3da1216430076328afc918686e6ee3b64c0e0"
+HEART_SOURCE = "00b6fa3f70f12d2164df630cf1b87ccb417e6ee7"
+NC_BATCH_SOURCE = "f1c1b52b7f30674dcddf0cb9a20ce723e7dc75cf"
+NC_BATCH_02_SOURCE = "ec0838e9916214393d05f0b9749a799f851dfc55"
+KINGDOM_TWO_SOURCE = "a90d0375beb4877fa36fdabbb6e7a89ba8e87fe2"
+KINGDOM_NC_SOURCE = "501a493d6f77b5895702a7354926df93d6050a43"
+KINGDOM_ROOMS_AND_ART_SOURCE = "bf1152075f6c5f120450c106b480d080a8b5105e"
 VERDAE_SOURCE = "8701933596c6abc0f7861e182a0214e8c187966b"
 SUCCESSOR_FILES = frozenset({
     "index.html",
@@ -29,6 +37,58 @@ SUCCESSOR_FILES = frozenset({
 })
 
 SUCCESSOR_NEW_FILES = frozenset({"app/61f9e9de0a/course-art/shining-rock-northbridge-ma.json"})
+
+# Exact runtime delta from the integrated, reviewable source commit.
+KINGDOM_REPLACEMENTS = frozenset({
+    "index.html",
+    "ghost-preview.html",
+    "app/61f9e9de0a/founders-verified-scorecards.js",
+    "app/61f9e9de0a/house-ghost-ledger.js",
+    "app/61f9e9de0a/house-ghost-playback.js",
+    "app/61f9e9de0a/house-ghost-round.js",
+    "app/61f9e9de0a/ledger-settlement.js",
+    "app/61f9e9de0a/solo-scorecard.js",
+})
+KINGDOM_ADDITIONS = frozenset({
+    "app/61f9e9de0a/course-factory-acquisition.js",
+    "app/61f9e9de0a/course-factory-batch.js",
+    "app/61f9e9de0a/round-hole-order.js",
+})
+
+GAMEPLAY_REPLACEMENTS = frozenset({
+    "index.html",
+    "app/61f9e9de0a/ghost-partial-archive.js",
+    "app/61f9e9de0a/ledger-settlement.js",
+    "app/61f9e9de0a/paper-to-game-prefill.js",
+    "app/61f9e9de0a/solo-scorecard-ui.js",
+    "app/61f9e9de0a/solo-scorecard.js",
+    "app/61f9e9de0a/starters-desk-ui.js",
+})
+
+HEART_ADDITIONS = frozenset({
+    "app/61f9e9de0a/all-heart-inround.js",
+    "app/61f9e9de0a/all-heart-journal.js",
+    "app/61f9e9de0a/all-heart-moment-card.js",
+    "app/61f9e9de0a/all-heart-moments.js",
+    "app/61f9e9de0a/all-heart-receipts.js",
+    "app/61f9e9de0a/legendary-adaptations.js",
+    "app/61f9e9de0a/matchbook.js",
+})
+HEART_REPLACEMENT = "app/61f9e9de0a/solo-scorecard-ui.js"
+
+NC_BATCH_CATALOG = "app/61f9e9de0a/north-carolina-course-factory.js"
+NC_BATCH_ART = frozenset({
+    "app/61f9e9de0a/course-art/the-woods-whispering-pines-nc.json",
+    "app/61f9e9de0a/course-art/mill-creek-mebane-nc.json",
+    "app/61f9e9de0a/course-art/hillandale-durham-nc.json",
+})
+
+NC_BATCH_02_ART = frozenset({
+    "app/61f9e9de0a/course-art/greensboro-national-summerfield-nc.json",
+    "app/61f9e9de0a/course-art/12-oaks-holly-springs-nc.json",
+    "app/61f9e9de0a/course-art/hope-valley-durham-nc.json",
+    "app/61f9e9de0a/course-art/country-hills-gibsonville-nc.json",
+})
 
 LIVE = "https://austinevans33.github.io/dagger-caddie/"
 PREFIX = "app/" + STAGED[:10] + "/"
@@ -85,7 +145,40 @@ def expected_files():
     for path in (PREFIX + "south-carolina-course-factory.js", PREFIX + "opengolf-catalog.js"):
         assert path in bundle
         bundle[path] = object_bytes(VERDAE_SOURCE, path)
-    bundle[PREFIX + "source-sha.txt"] = (VERDAE_SOURCE + "\n").encode()
+    assert KINGDOM_REPLACEMENTS <= bundle.keys()
+    assert KINGDOM_ADDITIONS.isdisjoint(bundle)
+    for path in KINGDOM_REPLACEMENTS | KINGDOM_ADDITIONS:
+        bundle[path] = object_bytes(KINGDOM_SOURCE, path)
+    assert GAMEPLAY_REPLACEMENTS <= bundle.keys()
+    for path in GAMEPLAY_REPLACEMENTS:
+        bundle[path] = object_bytes(GAMEPLAY_SOURCE, path)
+    assert HEART_REPLACEMENT in bundle and HEART_ADDITIONS.isdisjoint(bundle)
+    for path in HEART_ADDITIONS | {HEART_REPLACEMENT}:
+        bundle[path] = object_bytes(HEART_SOURCE, path)
+    assert NC_BATCH_CATALOG in bundle and NC_BATCH_ART.isdisjoint(bundle)
+    for path in NC_BATCH_ART | {NC_BATCH_CATALOG}:
+        bundle[path] = object_bytes(NC_BATCH_SOURCE, path)
+    assert NC_BATCH_02_ART.isdisjoint(bundle)
+    for path in NC_BATCH_02_ART | {NC_BATCH_CATALOG}:
+        bundle[path] = object_bytes(NC_BATCH_02_SOURCE, path)
+    kingdom_two_replacements = {
+        NC_BATCH_CATALOG, PREFIX + "all-heart-journal.js", PREFIX + "ai-chat.js",
+        PREFIX + "caddy-environment-policy.js", PREFIX + "round-environment.js",
+        PREFIX + "shot-record-context.js", PREFIX + "starters-desk-session.js",
+        PREFIX + "starters-desk-ui.js",
+    }
+    measured_dispersion = PREFIX + "measured-shot-dispersion.js"
+    assert kingdom_two_replacements <= bundle.keys() and measured_dispersion not in bundle
+    for path in kingdom_two_replacements | {measured_dispersion}:
+        bundle[path] = object_bytes(KINGDOM_TWO_SOURCE, path)
+    bundle[NC_BATCH_CATALOG] = object_bytes(KINGDOM_NC_SOURCE, NC_BATCH_CATALOG)
+    room_and_art_updates = {NC_BATCH_CATALOG, PREFIX + "all-heart-journal.js",
+        PREFIX + "all-heart-inround.js", PREFIX + "money-room.js"}
+    seven_lakes = PREFIX + "course-art/seven-lakes-west-end-nc.json"
+    assert room_and_art_updates <= bundle.keys() and seven_lakes not in bundle
+    for path in room_and_art_updates | {seven_lakes}:
+        bundle[path] = object_bytes(KINGDOM_ROOMS_AND_ART_SOURCE, path)
+    bundle[PREFIX + "source-sha.txt"] = (KINGDOM_ROOMS_AND_ART_SOURCE + "\n").encode()
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 
