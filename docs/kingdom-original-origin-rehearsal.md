@@ -19,3 +19,7 @@ Verify using python3 scripts/production-bundle.py --verify-live from the candida
 Owner baseline evidence: On November 29, 2026, the owner confirmed that the existing production iPhone shortcut opened and showed the existing profile and saved round. Candidate acceptance and temporary publication authorization remain pending.
 
 Hosted baseline verification passed. A parallel read-only comparison using the candidate verifier's baseline path set, original-asset pins and cache-busted public URLs matched all 147 responses byte-for-byte. Main and PR #124 still matched the listed SHAs. Recheck refs before publishing.
+
+## Attended rehearsal result
+
+Candidate publication af6ad5283ef82b1075be460fb1d3504becf822e1 (Pages run 46584627709) matched all 166 live responses. Five-minute owner window expired without a result received. Rollback d277c3f079a3d7042b5d5ef368abb6545d5fb2de restored tree 355f4baf7cef10f7c3f2a3071c517984cd6b3411 and all 147 baseline responses matched on the original URL. Rollback Pages run 46585427524. Physical candidate acceptance remains unconfirmed. The one-rehearsal authorization was used.
