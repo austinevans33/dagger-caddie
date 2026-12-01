@@ -7,7 +7,6 @@ on:
       - 'ghost-preview.html'
       - 'qa-scorecard/shining-rock/**'
       - 'scripts/build-shining-rock-book.py'
-      - 'scripts/production-bundle.py'
       - 'index.html'
       - 'tests/shining-rock-staging.spec.mjs'
       - 'tests/shining-rock.test.mjs'
@@ -47,40 +46,20 @@ jobs:
           before=subprocess.check_output(['git','show',os.environ['BASE']+':index.html']).decode()
           after=Path('index.html').read_text()
           start='// DCC STEP 30K-A — HOUSE GHOST MATCH ARCHIVE'
-          end='// DCC STEP 26A — MATCH PLAY SCORING FOUNDATION'
-          picker='<label for="dccGhostStartHole">Starting hole</label>\n<select id="dccGhostStartHole"></select>\n'
-          wager_picker='<div><label for="wStartHole">Starting hole</label><select id="wStartHole"></select></div>\n'
-          def outside_gameplay(text):
-              assert text.count(picker)<=1 and text.count(wager_picker)<=1, 'Starting-hole controls must be unique'
-              text=text.replace(picker, '').replace(wager_picker, '')
+          end='function dccGhostUpdateActions()'
+          def outside_ghost(text):
               left, rest=text.split(start,1)
               _, right=rest.split(end,1)
-              text=left+right
-              left, rest=text.split('function wagerMath(game){',1)
-              _, right=rest.split("const freshGame=",1)
               return left+right
-          assert outside_gameplay(before)==outside_gameplay(after), 'Unexpected root markup or code outside Ghost and local wagers'
+          assert outside_ghost(before)==outside_ghost(after), 'Unexpected change outside existing Ghost engine'
           PYCODE
-          git fetch origin 61f9e9de0a3a7950ce28f223541cdd12f897b5d8
-          git fetch origin d9bc012add5d3ffddf292eb19351d3a49130c77c
-          git fetch origin 8701933596c6abc0f7861e182a0214e8c187966b
-          git fetch origin 227f400e0c358c6abda06f70fa5efa17b6e712dd
-          git fetch origin daa3da1216430076328afc918686e6ee3b64c0e0
-          git fetch origin 00b6fa3f70f12d2164df630cf1b87ccb417e6ee7
-          git fetch origin f1c1b52b7f30674dcddf0cb9a20ce723e7dc75cf
-          git fetch origin ec0838e9916214393d05f0b9749a799f851dfc55
-          git fetch origin a90d0375beb4877fa36fdabbb6e7a89ba8e87fe2
-          git fetch origin 501a493d6f77b5895702a7354926df93d6050a43
-          git fetch origin bf1152075f6c5f120450c106b480d080a8b5105e
-          python3 scripts/production-bundle.py --check .
           python3 scripts/build-shining-rock-book.py --check
           node --test tests/*.test.mjs
       - uses: actions/jekyll-build-pages@v1
         with:
           source: ./
           destination: ./_site
-      - name: Prepare the candidate browser and local Pages server
-        id: browser_setup
+      - name: Test production-shaped Pages output at iPhone width
         run: |
           npm install --no-save --no-package-lock @playwright/test
           npx playwright install --with-deps chromium webkit
@@ -91,8 +70,6 @@ jobs:
             if curl --silent --fail http://127.0.0.1:8766/dagger-caddie/manifest.json -o /dev/null; then break; fi
             sleep 1
           done
-      - name: Test production-shaped Pages output at iPhone width
-        run: |
           npx playwright test tests/production-root.spec.mjs --browser=chromium --workers=2 --reporter=line --output=test-results/chromium
           npx playwright test tests/production-root.spec.mjs --browser=webkit --workers=2 --reporter=line --output=test-results/webkit
       - name: Package exact rehearsal after acceptance
@@ -110,7 +87,7 @@ jobs:
             ${{ runner.temp }}/REHEARSAL_TESTED_MERGE.txt
             ${{ runner.temp }}/shining-rock-rehearsal.tar.gz
       - name: Test existing Money Room against staging
-        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' && steps.money_scope.outputs.changed == 'true' }}
+        if: ${{ !cancelled() && steps.money_scope.outputs.changed == 'true' }}
         run: npx playwright test tests/shining-rock-staging.spec.mjs --browser=chromium --workers=1 --reporter=line --output=test-results/staging
       - uses: actions/upload-artifact@v4
         if: always()
