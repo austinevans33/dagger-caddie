@@ -1,0 +1,17 @@
+name: Read Pages publishing configuration
+on:
+  push:
+    branches: [ops/pages-readonly-preflight]
+permissions:
+  pages: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify branch-root publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/pages" > "$RUNNER_TEMP/pages.json"
+          jq '{html_url,build_type,source,status}' "$RUNNER_TEMP/pages.json"
+          jq -e '.source.branch == "main" and .source.path == "/" and .build_type == "legacy" and .html_url == "https://austinevans33.github.io/dagger-caddie/"' "$RUNNER_TEMP/pages.json"
