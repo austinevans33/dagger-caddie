@@ -44,3 +44,23 @@ export function treasurySummary(trip) {
   }
   return {obligations:[...obligations.values()],balances};
 }
+
+// Pair outstanding debts and credits in stable account order for offline settlement.
+export function treasurySettlement(trip) {
+  const {balances} = treasurySummary(trip);
+  const accounts = Object.keys(balances).sort();
+  const creditors = accounts.filter(id => balances[id] > 0);
+  const transfers = [];
+  let next = 0;
+  for (const from of accounts) {
+    while (balances[from] < 0) {
+      const to = creditors[next];
+      const cents = Math.min(-balances[from], balances[to]);
+      transfers.push({from, to, cents});
+      balances[from] += cents;
+      balances[to] -= cents;
+      if (balances[to] === 0) next++;
+    }
+  }
+  return transfers;
+}

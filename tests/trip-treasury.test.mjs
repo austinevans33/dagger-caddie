@@ -15,3 +15,15 @@ test('local collections retain partial payments, corrections and duplicate recei
  assert.equal(treasurySummary(trip).obligations[0].status,'paid');
  assert.equal(trip.treasury.length,4);
 });
+
+test('offline settlement nets three obligations across players and excludes disputed amounts',async()=>{
+ const {treasurySettlement}=await import('../app/61f9e9de0a/trip-treasury.js');
+ let trip={players:['p2','p0','p1'].map(id=>({id}))};
+ for(const [from,to,cents,status] of [['p0','p1',900,'confirmed'],['p1','p2',650,'confirmed'],['p2','p0',100,'confirmed'],['p0','club',300,'disputed']]){
+  const id=from+'-'+to;
+  trip=recordTreasuryEvent(trip,{type:'terms',id,obligation:id,from,to,cents,status,kind:'expense',note:'Cart share'});
+ }
+ const expected=[{from:'p0',to:'p1',cents:250},{from:'p0',to:'p2',cents:550}];
+ assert.deepEqual(treasurySettlement(trip),expected);
+ assert.deepEqual(treasurySettlement(JSON.parse(JSON.stringify(trip))),expected);
+});
