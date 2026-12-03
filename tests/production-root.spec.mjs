@@ -689,11 +689,46 @@ test('Caddy shot logging keeps measured dispersion separate from target yardage'
     await page.locator('#aiShotQuality [data-quality="Good"]').click();
     await page.locator('#aiRecordShot').click();
   }
-  await expect(page.locator('.dcc-shot-measurements [role="status"]')).toHaveText('3 measured shots · Carry 155–161 yd · Lateral -8 to 6 yd');
+  await expect(page.locator('#dccMeasuredSummary')).toContainText('3 measured shots · Carry 155–161 yd · Lateral -8 to 6 yd · Median carry 159 yd');
   const records=await page.evaluate(()=>JSON.parse(localStorage.getItem('dagger_shot_log')));
   expect(records.map(row=>row.yards)).toEqual([175,175,175]);
   expect(records.map(row=>row.measurement.carryYards)).toEqual([155,159,161]);
   expect(records.every(row=>Number.isSafeInteger(row.courseContext?.roundSelectedAt))).toBe(true);
+  await page.getByText('Import launch-monitor CSV',{exact:true}).click();
+  const sample='club,carry_yards,lateral_yards\n7 Iron,149,-5\n7 Iron,151,0\n7 Iron,163,2';
+  const importButton=page.getByRole('button',{name:'Import measured shots',exact:true});
+  await page.locator('#dccLaunchMonitorCsv').fill(sample);
+  await importButton.click();
+  await expect(page.locator('#dccLaunchMonitorImportStatus')).toHaveText('Imported 3 measured shots.');
+  await expect(page.locator('#dccMeasuredSummary')).toContainText('6 measured shots · Carry 149–163 yd');
+  await page.locator('#dccLaunchMonitorCsv').fill(sample);
+  await importButton.click();
+  await expect(page.locator('#dccLaunchMonitorImportStatus')).toHaveText('These measured shots were already imported.');
+  const imported=await page.evaluate(()=>JSON.parse(localStorage.getItem('dagger_shot_log')).slice(3));
+  expect(imported).toHaveLength(3);
+  expect(imported.every(row=>row.courseContext===undefined&&row.yards===undefined)).toBe(true);
+  await page.getByText('Choose a launch-monitor CSV',{exact:true}).click();
+  await page.getByLabel('Export file').setInputFiles({name:'session.csv',mimeType:'text/csv',
+    buffer:Buffer.from('Club,Carry,Side,Total\n7i,156,-2,190')});
+  await page.getByLabel('Club column').selectOption('0');
+  await page.getByLabel('Carry column').selectOption('1');
+  await page.getByLabel('Signed lateral column').selectOption('2');
+  await page.getByLabel('Export units').selectOption('yards');
+  await page.getByRole('button',{name:'Review measurements'}).click();
+  await expect(page.getByText('1 measured shots for 7 Iron. Ready to save.')).toBeVisible();
+  await page.getByRole('button',{name:'Save reviewed shots'}).click();
+  await expect(page.getByText('Imported 1 measured shots.')).toBeVisible();
+  await page.getByText('Review imported shots',{exact:true}).click();
+  await page.getByLabel('Imported shot').selectOption('3');
+  const review=page.getByText('Review imported shots',{exact:true}).locator('..');
+  await review.getByLabel('Carry (yards)',{exact:true}).fill('165');
+  await review.getByRole('button',{name:'Save correction'}).click();
+  await expect(page.locator('#dccMeasuredSummary')).toContainText('Carry 149–165 yd');
+  await page.getByLabel('Imported shot').selectOption('3');
+  page.once('dialog',dialog=>dialog.accept());
+  await review.getByRole('button',{name:'Delete imported shot'}).click();
+  await expect(page.locator('#dccMeasuredSummary')).toContainText('6 measured shots · Carry 149–163 yd');
+
 });
 
 for (const round of [
@@ -856,4 +891,27 @@ test('The Invitational saves champions and reuses the roster for the next editio
   await trip.getByRole('button',{name:'Start next edition'}).click();
   await expect(trip.getByRole('textbox',{name:'Championship name'})).toHaveValue('Pine Valley Cup');
   await expect(trip.locator('textarea[name="players"]')).toHaveValue(/Austin.*\nBen/);
+});
+
+test('Furman checks in, scores and plays Ghost from its six-tee published scorecard',async({page})=>{
+  await page.addInitScript(()=>localStorage.setItem('dagger_setup_complete','true'));
+  await page.goto(launch);
+  await page.locator('#dcc-starter-query').fill('Furman');
+  await page.locator('#dcc-starter-search').click();
+  await page.locator('#dcc-starter-results button').filter({hasText:'Furman University Golf Course'}).click();
+  const tees=page.locator('#dcc-starter-tees');
+  await expect(tees).toContainText('Purple · 7162 yards');
+  for(const label of ['Black · 6600 yards','White · 6039 yards','White/Gold · 5727 yards','Gold · 5230 yards','Lavender · 4837 yards']){
+    await expect(tees).toContainText(label);
+  }
+  await tees.selectOption({label:'White/Gold · 5727 yards'});
+  await page.locator('#dcc-starter-checkin').click();
+  await page.locator('#dccHomeScorecard').click();
+  await page.getByRole('button',{name:'Pencil 4 strokes for hole 1',exact:true}).click();
+  const scores=await page.evaluate(()=>JSON.parse(localStorage.getItem('dcc_solo_scorecard_v1')).scores);
+  expect(scores[0]).toBe(4);
+  await page.goto(launch+'ghost-preview.html?hole=1');
+  await expect(page.locator('#summary')).toContainText('Furman University Golf Course · White/Gold');
+  await page.locator('#next').click();
+  await expect(page.locator('#progress')).toContainText('1 stroke played');
 });
