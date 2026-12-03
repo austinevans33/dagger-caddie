@@ -37,7 +37,13 @@ export function measuredClubProfile(shots,club) {
   const carry=measured.map(shot=>shot.carryYards).sort((a,b)=>a-b);
   const lateral=measured.map(shot=>shot.lateralYards).sort((a,b)=>a-b);
   const middle=values=>(values[Math.floor((values.length-1)/2)]+values[Math.floor(values.length/2)])/2;
-  return {count:measured.length,typicalCarry:middle(carry),typicalLateral:middle(lateral),
+  const quartile=(values,fraction)=>{
+    const index=(values.length-1)*fraction, lower=Math.floor(index);
+    return values[lower]+(values[Math.ceil(index)]-values[lower])*(index-lower);
+  };
+  const middleHalf=values=>[quartile(values,.25),quartile(values,.75)];
+  return {carryMiddleHalf:middleHalf(carry),lateralMiddleHalf:middleHalf(lateral),
+    count:measured.length,typicalCarry:middle(carry),typicalLateral:middle(lateral),
     sample:measured.length<3?'too few shots for dispersion':measured.length<10?'small sample':
       measured.length<25?'moderate sample':'larger sample'};
 }

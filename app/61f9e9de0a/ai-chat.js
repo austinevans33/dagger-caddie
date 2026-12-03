@@ -72,6 +72,11 @@ function savedClubProfile(){
  try{const profile=JSON.parse(localStorage.getItem('dagger_profile')||'[]');return Array.isArray(profile)?profile:[];}
  catch{return [];}
 }
+function currentClubBaseline(profile,target){
+ let shots=[];
+ try{shots=JSON.parse(localStorage.getItem('dagger_shot_log')||'[]');}catch{}
+ return buildCaddyClubBaseline(profile,target,shots);
+}
 function renderCaddyConditions(loading=false){
  if(!conditionsUI)return;
  const active=readActiveRound(localStorage);
@@ -79,7 +84,7 @@ function renderCaddyConditions(loading=false){
  const safe=safeCaddyEnvironment(active,activeRoundEnvironment,roundEnvironmentFetchedAt);
  const data=describeCaddyConditions(active?{...active,holeNumber:selectedHole||active.selection.holeNumber}:null,safe,{fetchedAt:roundEnvironmentFetchedAt,loading});
  const target=golferConfirmedTarget?document.getElementById('yards')?.value:null;
- data.clubBaseline=golferConfirmedTarget?formatCaddyClubBaseline(buildCaddyClubBaseline(savedClubProfile(),target)):
+ data.clubBaseline=golferConfirmedTarget?formatCaddyClubBaseline(currentClubBaseline(savedClubProfile(),target)):
   'Enter your actual target yardage to compare your saved club carries.';
  conditionsUI.render(data);
  conditionsUI.setLoading(loading);
@@ -345,6 +350,7 @@ reviewForm.querySelector('button[type=button]').addEventListener('click',()=>{
 });
 reviewPanel.addEventListener('toggle',()=>{if(reviewPanel.open)showMeasuredShotHistory();});
 function showMeasuredShotHistory(){
+ renderCaddyConditions();
  try{
   const shots=JSON.parse(localStorage.getItem('dagger_shot_log')||'[]'),club=$('aiShotClub').value;
   importedClubShots=shots.filter(row=>row.club===club&&row.source==='launch-monitor-import'&&row.measurement);
@@ -705,6 +711,8 @@ function context(){
   if(observations)clubs='Launch-monitor measurements (left is negative): '+typical+' | Sample ranges: '+observations+' | Saved carries: '+clubs;
   if(misses)clubs+=' | Recorded direction outcomes: '+misses;
  }catch{}
+ const comparison=golferConfirmedTarget?currentClubBaseline(profile,$('yards')?.value):null;
+ if(comparison?.source==='player-bag-comparison')clubs=formatCaddyClubBaseline(comparison)+' | '+clubs;
  clubs=clubs.slice(0,1200);
 let money='';try{money=$('roomStandings')?.textContent?.slice(0,300)||'';}catch{}
 const active=readActiveRound(localStorage);

@@ -182,3 +182,38 @@ test('a recovered shotgun championship ignores gaps and post-clinch holes before
  assert.deepEqual(next.results,{});
  assert.deepEqual(seriesHonors(readChampionships(storage),next).editions.map(row=>row.champions),[['Austin']]);
 });
+
+test('mixed gross, net and shotgun matches crown individual and team points leaders after corrections',async()=>{
+ const {mixedCompetition,postChampionshipHole,seriesHonors}=await import('../app/61f9e9de0a/trip-championship.js');
+ const roster=[...players,{name:'Ray',team:'Blue',allowance:0},{name:'Jay',team:'Green',allowance:1}];
+ const schedule=['gross','net','match'].map((format,i)=>({...rounds[0],date:'2026-12-0'+(i+1),startHole:18,format}));
+ const config={name:'Cup De Diesel Nips',format:'mixed',players:roster,rounds:schedule};
+ const storage=memory();
+ let trip=createChampionship(config,'mixed-2026');
+ saveActiveRound(storage,selection,1760000000000);
+ startSoloCard(storage);
+ trip=bindChampionshipCard(storage,trip,'r0','p0');
+ for(let i=0;i<18;i++)saveSoloScore(storage,4);
+ trip=syncChampionshipCard(storage,trip);
+ for(const [roundId,totals] of [['r0',[null,73,81,80]],['r1',[80,75,80,80]]]){
+  totals.forEach((score,i)=>{if(score!==null)trip=postChampionshipScore(trip,roundId,'p'+i,score);});
+ }
+ trip=postChampionshipScore(trip,'r0','p2',80);
+ for(const hole of [1,2,3,4,5,6,7,8,9,18]){
+  trip=postChampionshipHole(trip,'r2','p0',hole,4);
+  trip=postChampionshipHole(trip,'r2','p1',hole,5);
+  if(hole===9)assert.equal(championshipStandings(trip).find(row=>row.name==='Austin').complete,2);
+ }
+ for(let hole=1;hole<=18;hole++){
+  for(const id of ['p2','p3'])trip=postChampionshipHole(trip,'r2',id,hole,4);
+ }
+ saveChampionship(storage,trip);
+ trip=readChampionships(storage)[0];
+ const {individuals,teams}=mixedCompetition(trip);
+ assert.deepEqual(individuals.map(row=>[row.name,row.total,row.rank]),[['Austin',2.5,1],['Jay',2,2],['Ray',1,3],['Ben',.5,4]]);
+ assert.deepEqual(teams.map(row=>[row.name,row.total]),[['Blue',3.5],['Green',2.5]]);
+ const finished=archiveChampionship(trip);
+ const next=createNextEdition(finished,config,'mixed-2027');
+ assert.deepEqual(seriesHonors([finished,next],next).editions[0].champions,['Austin']);
+ assert.equal(mixedCompetition(next).individuals[0].total,null);
+});

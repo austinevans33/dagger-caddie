@@ -1,5 +1,5 @@
 import {readActiveRound} from './starters-desk-session.js';
-import {BOUNTY_TYPES,archiveChampionship,bindChampionshipCard,championshipStandings,claimTripBounty,confirmTripBounty,createTripBounty,createChampionship,createNextEdition,matchPlayOrder,postChampionshipHole,postChampionshipScore,readChampionships,replaceIncompleteCard,saveChampionship,seriesHonors,syncChampionshipCard} from './trip-championship.js';
+import {BOUNTY_TYPES,archiveChampionship,bindChampionshipCard,championshipStandings,claimTripBounty,confirmTripBounty,createTripBounty,createChampionship,createNextEdition,matchPlayOrder,postChampionshipHole,postChampionshipScore,readChampionships,replaceIncompleteCard,saveChampionship,seriesHonors,mixedCompetition,syncChampionshipCard} from './trip-championship.js';
 
 export function mountTripChampionship({doc,storage,target}){
  if(!target||doc.getElementById('dcc-trip-championship'))return;
@@ -12,7 +12,8 @@ export function mountTripChampionship({doc,storage,target}){
  <details><summary>Plan a championship</summary>
  <form id="dcc-trip-create">
   <label>Championship name <input name="name" placeholder="Championship name" required maxlength="80"></label>
-  <label>Format <select name="format"><option value="gross">Individual gross</option><option value="net">Individual net</option><option value="team-gross">Team gross</option><option value="team-net">Team net</option><option value="match">Head-to-head match play</option></select></label>
+  <label>Format <select name="format"><option value="gross">Individual gross</option><option value="net">Individual net</option><option value="team-gross">Team gross</option><option value="team-net">Team net</option><option value="match">Head-to-head match play</option><option value="mixed">Mixed team and individual points</option></select></label>
+  <p id="dcc-trip-points-help" hidden>Enter two equal teams. The first player on each team faces the first on the other team, and so on. Each pairing awards one point for a win or half for a tie. Most outright wins breaks a points tie, then honors are shared. Add gross, net or match after each starting hole. Gross is the default.</p>
   <label>Players, one per line as name | playing handicap | team
    <textarea name="players" rows="3" placeholder="Austin | 9 | Blue" required></textarea>
   </label>
@@ -26,6 +27,7 @@ export function mountTripChampionship({doc,storage,target}){
  <section id="dcc-trip-hq" hidden aria-label="Tournament HQ">
   <h3>Tournament HQ</h3><p id="dcc-trip-honors" hidden></p><button type="button" id="dcc-trip-next" class="btn-secondary" hidden>Start next edition</button><ul id="dcc-trip-itinerary"></ul>
   <ol id="dcc-trip-ranks" aria-label="Championship standings"></ol>
+  <ol id="dcc-trip-team-ranks" aria-label="Team points"></ol>
   <form id="dcc-trip-scoring">
    <label>Round <select name="round"></select></label>
    <label>Player <select name="player"></select></label>
@@ -85,17 +87,18 @@ export function mountTripChampionship({doc,storage,target}){
    edition.date.slice(0,4)+' · '+edition.name+' · '+edition.champions.join(', '))));
   $('lifetime').replaceChildren(...honors.lifetime.map(row=>textItem(
    row.name+' · '+row.division+' · '+row.titles+' titles · '+row.editions+' editions · Best finish #'+row.bestFinish)));
-  $('itinerary').replaceChildren(...trip.rounds.map(round=>textItem(round.date+' · '+round.course+' · '+round.holes+' holes'+(round.startHole?' · Start on '+round.startHole:''))));
+  $('itinerary').replaceChildren(...trip.rounds.map(round=>textItem(round.date+' · '+round.course+' · '+round.holes+' holes'+(round.format?' · '+round.format:'')+(round.startHole?' · Start on '+round.startHole:''))));
   $('ranks').replaceChildren(...championshipStandings(trip).map(row=>textItem(
    (row.rank?'#'+row.rank+' · ':'')+row.name+' · '+row.complete+'/'+trip.rounds.length+' rounds'+
-   (row.total===null?'': ' · '+row.total+(trip.format==='match'?' match points':trip.format.endsWith('net')?' net':' gross'))+' · '+row.holes+' holes posted'
+   (row.total===null?'': ' · '+row.total+(trip.format==='mixed'?' points':trip.format==='match'?' match points':trip.format.endsWith('net')?' net':' gross'))+' · '+row.holes+' holes posted'
   )));
+  $('team-ranks').replaceChildren(...(trip.format==='mixed'?mixedCompetition(trip).teams.map(team=>textItem('#'+team.rank+' · '+team.name+' · '+team.total+' team points')):[]));
   scoreForm.hidden=trip.archived;
   fill(roundSelect,trip.rounds.map(round=>option(round.id,round.date+' · '+round.course)),roundSelect.value);
   fill(playerSelect,trip.players.map(player=>option(player.id,player.name)),playerSelect.value);
   const key=roundSelect.value+':'+playerSelect.value;
   const round=trip.rounds.find(row=>row.id===roundSelect.value);
-  const match=trip.format==='match';
+  const match=(round.format??trip.format)==='match';
   $('match').hidden=$('match').disabled=!match;
   $('gross').hidden=scoreForm.elements.gross.disabled=match;
   if(match)fill(scoreForm.elements.hole,matchPlayOrder(round).map(hole=>option(hole,'Hole '+hole)),scoreForm.elements.hole.value);
@@ -151,11 +154,13 @@ export function mountTripChampionship({doc,storage,target}){
   form.closest('details').open=true;
   fields.name.value=previousEdition.name;
   fields.format.value=previousEdition.format;
+  $('points-help').hidden=previousEdition.format!=='mixed';
   fields.players.value=previousEdition.players.map(player=>[player.name,player.allowance,player.team].join(' | ')).join('\n');
   fields.rounds.value='';
   fields.rounds.focus();
   status.textContent='Roster and format copied. Add the new itinerary.';
  }));
+ $('create').elements.format.addEventListener('change',event=>{$('points-help').hidden=event.target.value!=='mixed';});
  $('create').addEventListener('submit',event=>{
   event.preventDefault();
   run(()=>{
@@ -163,7 +168,7 @@ export function mountTripChampionship({doc,storage,target}){
    const config={
     name:fields.name.value,format:fields.format.value,
     players:lines(fields.players.value).map(([name,allowance,team])=>({name,allowance:allowance?Number(allowance):0,team})),
-    rounds:lines(fields.rounds.value).map(([date,course,holes,start])=>({date,course,holes:Number(holes),startHole:start?Number(start):undefined}))
+    rounds:lines(fields.rounds.value).map(([date,course,holes,start,format])=>({date,course,format,holes:Number(holes),startHole:start?Number(start):undefined}))
    };
    const id=crypto.randomUUID();
    save(previousEdition?createNextEdition(previousEdition,config,id):createChampionship(config,id));
@@ -199,7 +204,8 @@ export function mountTripChampionship({doc,storage,target}){
   run(()=>{
    const trip=active(),roundId=roundSelect.value,playerId=playerSelect.value;
    const {gross,hole,strokes}=scoreForm.elements;
-   save(trip.format==='match'?postChampionshipHole(trip,roundId,playerId,Number(hole.value),Number(strokes.value)):
+   const round=trip.rounds.find(row=>row.id===roundId);
+   save((round.format??trip.format)==='match'?postChampionshipHole(trip,roundId,playerId,Number(hole.value),Number(strokes.value)):
     postChampionshipScore(trip,roundId,playerId,Number(gross.value)));
    strokes.value='';
    scoreForm.elements.gross.value='';

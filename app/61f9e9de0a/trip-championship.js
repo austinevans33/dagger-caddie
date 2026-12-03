@@ -4,7 +4,7 @@ import {readCourseScorecard} from './active-course-context.js';
 import {readSoloCard, soloPlayOrder, summarizeSoloCard} from './solo-scorecard.js';
 
 const KEY='dcc_trip_championship_v1';
-const FORMATS=['gross','net','team-gross','team-net','match'];
+const FORMATS=['gross','net','team-gross','team-net','match','mixed'];
 const clean=value=>String(value??'').trim();
 
 export function createChampionship({name,format,players,rounds},id){
@@ -16,20 +16,21 @@ export function createChampionship({name,format,players,rounds},id){
   name=clean(name);team=clean(team);
   if(!name||name.length>50||team.length>50||!Number.isInteger(allowance)||allowance< -10||allowance>54)
    throw Error('Enter player names and whole-number playing handicaps from -10 to 54.');
-  if(format.startsWith('team-')&&!team)throw Error('Assign every player a team.');
+  if((format.startsWith('team-')||format==='mixed')&&!team)throw Error('Assign every player a team.');
   return {id:'p'+i,name,team,allowance};
  });
  if(format==='match'&&roster.length!==2)throw Error('Head-to-head match play needs exactly two players.');
  if(new Set(roster.map(p=>p.name.toLowerCase())).size!==roster.length)throw Error('Player names must be unique.');
- if(format.startsWith('team-')){
+ if(format.startsWith('team-')||format==='mixed'){
   const sizes=new Map();
   for(const player of roster){
    const key=player.team.toLowerCase();
    sizes.set(key,(sizes.get(key)??0)+1);
   }
+  if(format==='mixed'&&sizes.size!==2)throw Error('Mixed points needs two equally sized teams.');
   if(sizes.size<2||new Set(sizes.values()).size!==1)throw Error('Use two or more equally sized teams for a team total.');
  }
- const itinerary=rounds.map(({date,course,holes,startHole},i)=>{
+ const itinerary=rounds.map(({date,course,holes,startHole,format:roundFormat},i)=>{
   date=clean(date);course=clean(course);
   if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||
      new Date(date).toISOString().slice(0,10)!==date||!course||course.length>100||![9,18].includes(holes))
@@ -37,7 +38,11 @@ export function createChampionship({name,format,players,rounds},id){
   if(startHole!==undefined&&(!Number.isInteger(startHole)||startHole<1||startHole>18))
    throw Error('Starting holes must be from 1 to 18.');
   const round={id:'r'+i,date,course,holes,...(startHole!==undefined?{startHole}:{})};
-  if(format==='match')matchPlayOrder(round);
+  if(format==='mixed'){
+   round.format=roundFormat||'gross';
+   if(!['gross','net','match'].includes(round.format))throw Error('Mixed rounds use gross, net or match.');
+  }
+  if((round.format??format)==='match')matchPlayOrder(round);
   return round;
  });
  return {id,name,format,players:roster,rounds:itinerary,results:{},bindings:{},archived:false};
@@ -71,7 +76,7 @@ function getSlot(trip,roundId,playerId){
 export function postChampionshipScore(trip,roundId,playerId,gross){
  const round=getSlot(trip,roundId,playerId),key=slot(roundId,playerId);
  if(trip.bindings[key])throw Error('Edit this score on the linked scorecard.');
- if(trip.format==='match')throw Error('Post hole scores for match play.');
+ if((round.format??trip.format)==='match')throw Error('Post hole scores for match play.');
  if(!Number.isInteger(gross)||gross<round.holes||gross>round.holes*15)throw Error('Enter a valid completed gross total.');
  return {...trip,results:{...trip.results,[key]:{gross,holes:round.holes,source:'manual'}}};
 }
@@ -100,7 +105,7 @@ export function bindChampionshipCard(storage,trip,roundId,playerId){
  if(trip.bindings[key]&&trip.bindings[key]!==current.identity)throw Error('That slot already has a linked scorecard.');
  if(trip.results[key]?.source==='manual')throw Error('That slot already has a manually posted score.');
  const order=soloPlayOrder(current.card,current.active.selection.course.holeCount);
- if(trip.format==='match'&&JSON.stringify(order)!==JSON.stringify(matchPlayOrder(round)))
+ if((round.format??trip.format)==='match'&&JSON.stringify(order)!==JSON.stringify(matchPlayOrder(round)))
   throw Error('Match play scorecards must use the scheduled hole order.');
  return syncChampionshipCard(storage,{...trip,bindings:{...trip.bindings,[key]:current.identity}});
 }
@@ -115,7 +120,7 @@ export function syncChampionshipCard(storage,trip){
   const round=trip.rounds.find(row=>row.id===key.split(':')[0]);
   const summary=summarizeSoloCard(current.card);
   const result=summary.length===round?.holes?{gross:summary.total,holes:summary.count,source:'scorecard'}:null;
-  if(result&&trip.format==='match'){
+  if(result&&(round.format??trip.format)==='match'){
    const order=soloPlayOrder(current.card,current.active.selection.course.holeCount);
    if(JSON.stringify(order)!==JSON.stringify(matchPlayOrder(round)))continue;
    result.strokes=Object.fromEntries(order.filter(hole=>Number.isInteger(current.card.scores[hole-1]))
@@ -132,6 +137,7 @@ export function syncChampionshipCard(storage,trip){
 }
 
 export function championshipStandings(trip){
+ if(trip.format==='mixed')return mixedCompetition(trip).individuals;
  if(trip.format==='match')return matchPlayStandings(trip);
  const groups=new Map(),nets=trip.format.endsWith('net'),teams=trip.format.startsWith('team-');
  for(const player of trip.players){
@@ -151,6 +157,44 @@ export function championshipStandings(trip){
   return {name,complete,holes,total:complete?total:null};
  }).sort((a,b)=>b.complete-a.complete||(a.total??0)-(b.total??0)||a.name.localeCompare(b.name));
  return ranks.map(row=>({...row,rank:row.complete?ranks.findIndex(other=>other.complete===row.complete&&other.total===row.total)+1:null}));
+}
+
+// Each scheduled pairing offers one point across all three scoring formats.
+export function mixedCompetition(trip){
+ const teams=new Map();
+ for(const player of trip.players){
+  const key=player.team.toLowerCase();
+  if(!teams.has(key))teams.set(key,{name:player.team,players:[],total:0,wins:0});
+  teams.get(key).players.push(player);
+ }
+ const [first,second]=teams.values();
+ const individuals=new Map(trip.players.map(player=>[player.name,
+  {name:player.name,holes:0,complete:0,total:0,wins:0}]));
+ for(let i=0;i<first.players.length;i++){
+  const players=[first.players[i],second.players[i]];
+  for(const round of trip.rounds){
+   const pairing=championshipStandings({...trip,format:round.format,players,rounds:[round]});
+   const decided=pairing.every(row=>row.complete===1);
+   const tied=decided&&pairing[0].total===pairing[1].total;
+   for(const row of pairing){
+    const individual=individuals.get(row.name);
+    individual.holes+=row.holes;
+    if(!decided)continue;
+    const points=tied?0.5:Number(row.rank===1);
+    const team=row.name===players[0].name?first:second;
+    individual.total+=points;
+    team.total+=points;
+    individual.complete++;
+    if(points===1){individual.wins++;team.wins++;}
+   }
+  }
+ }
+ function rank(rows){
+  rows.sort((a,b)=>b.total-a.total||b.wins-a.wins||a.name.localeCompare(b.name));
+  return rows.map(row=>({...row,rank:rows.findIndex(other=>row.total===other.total&&row.wins===other.wins)+1}));
+ }
+ return {individuals:rank([...individuals.values()]).map(row=>row.complete?row:{...row,rank:null,total:null}),
+  teams:rank([...teams.values()].map(({name,total,wins})=>({name,total,wins})))};
 }
 
 export function replaceIncompleteCard(trip,roundId,playerId){
@@ -185,7 +229,7 @@ export function matchPlayOrder(round){
 
 export function postChampionshipHole(trip,roundId,playerId,hole,strokes){
  const round=getSlot(trip,roundId,playerId),key=slot(roundId,playerId);
- if(trip.format!=='match')throw Error('Choose a match-play championship.');
+ if((round.format??trip.format)!=='match')throw Error('Choose a match-play championship.');
  if(trip.bindings[key])throw Error('Edit this score on the linked scorecard.');
  if(!matchPlayOrder(round).includes(hole)||!Number.isInteger(strokes)||strokes<1||strokes>15)
   throw Error('Choose a scheduled hole and enter 1 to 15 strokes.');

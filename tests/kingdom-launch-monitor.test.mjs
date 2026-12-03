@@ -36,7 +36,7 @@ test('measured club profiles expose medians and guarded sample size labels',asyn
  const {measuredClubProfile}=await import('../app/61f9e9de0a/measured-shot-dispersion.js');
  const rows=[146,151,165].map((carryYards,i)=>({club:'7 Iron',measurement:{source:'launch-monitor',carryYards,lateralYards:[-7,-4,8][i]}}));
  assert.deepEqual(measuredClubProfile([...rows,{club:'7 Iron',yards:200}],'7 Iron'),{
-  count:3,typicalCarry:151,typicalLateral:-4,sample:'small sample'
+  carryMiddleHalf:[148.5,158],lateralMiddleHalf:[-5.5,2],count:3,typicalCarry:151,typicalLateral:-4,sample:'small sample'
  });
 });
 
@@ -49,4 +49,18 @@ test('correction retains import identity and deletion removes the measurement fr
  assert.equal(mergeLaunchMonitorBatch(updated,batch).count,0);
  assert.throws(()=>reviseImportedMeasurement(batch,id,{carryYards:0,lateralYards:3}),/valid measured/);
  assert.deepEqual(reviseImportedMeasurement(updated,id,null),[]);
+});
+
+test('target selection uses measured median, excludes simulation and preserves sparse-club estimates',async()=>{
+ const {buildCaddyClubBaseline,formatCaddyClubBaseline}=await import('../app/61f9e9de0a/caddy-club-baseline.js');
+ const bag=[{name:'7 Iron',manualCarry:185},{name:'8 Iron',manualCarry:150}];
+ const shots=[151,152,153,154,200].map(carryYards=>({club:'7 Iron',measurement:{source:'launch-monitor',carryYards,lateralYards:6}}));
+ shots.push({club:'7 Iron',measurement:{source:'ghost',carryYards:200,lateralYards:-10}});
+ const choice=buildCaddyClubBaseline(bag,154,shots);
+ assert.equal(choice.choices[0].name,'7 Iron');
+ assert.equal(choice.choices[0].carry,153);
+ assert.match(formatCaddyClubBaseline(choice),/middle half 152–154 yd, 6 yd right/);
+ assert.match(formatCaddyClubBaseline(choice),/8 Iron 150 yd saved carry/);
+ assert.equal(buildCaddyClubBaseline(bag,154,shots.slice(0,4)).choices[0].name,'8 Iron');
+ assert.equal(buildCaddyClubBaseline(bag,null,shots),null);
 });
