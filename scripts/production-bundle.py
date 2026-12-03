@@ -195,7 +195,23 @@ def expected_files():
     assert legacy_replacements <= bundle.keys() and not (legacy_additions & bundle.keys())
     for path in legacy_replacements | legacy_additions:
         bundle[path] = object_bytes(KINGDOM_LEGACY_SOURCE, path)
-    bundle[PREFIX + "source-sha.txt"] = (KINGDOM_LEGACY_SOURCE + "\n").encode()
+    ascendant_source = "c48eb150e2285a1e5b14652bdcaca8f1c1ca956f"
+    for path in (
+        'app/61f9e9de0a/ai-chat.js',
+        'app/61f9e9de0a/caddy-club-baseline.js',
+        'app/61f9e9de0a/founders-verified-scorecards.js',
+        'app/61f9e9de0a/ghost-partial-archive.js',
+        'app/61f9e9de0a/launch-monitor-import.js',
+        'app/61f9e9de0a/measured-shot-dispersion.js',
+        'app/61f9e9de0a/north-carolina-course-factory.js',
+        'app/61f9e9de0a/south-carolina-course-factory.js',
+        'app/61f9e9de0a/trip-championship-ui.js',
+        'app/61f9e9de0a/trip-championship.js',
+        'app/61f9e9de0a/yardage-caddy-handoff.js',
+        'yardage-preview.html',
+    ):
+        bundle[path] = object_bytes(ascendant_source, path)
+    bundle[PREFIX + "source-sha.txt"] = (ascendant_source + "\n").encode()
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 
