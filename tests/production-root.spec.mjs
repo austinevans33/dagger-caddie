@@ -865,6 +865,22 @@ test('The Invitational compares live scorecard holes with a local match-play opp
   await page.getByRole('button',{name:'The Invitational',exact:true}).click();
   await expect(trip.locator('#dcc-trip-ranks')).toContainText('1 holes posted');
   await expect(trip.locator('#dcc-trip-bounty-list')).toContainText('3 strokes on par 4');
+  await trip.getByText('Club Treasury',{exact:true}).click();
+  const treasury=trip.locator('#dcc-trip-treasury-form');
+  await treasury.getByLabel('Entry',{exact:true}).selectOption('bounty');
+  await treasury.getByLabel('Dollars').fill('12.50');
+  await treasury.getByLabel('Description').fill('Opening birdie award');
+  await treasury.getByRole('button',{name:'Record entry'}).click();
+  await expect(trip.locator('#dcc-trip-treasury-settlement')).toContainText('Club purse pays Austin $12.50');
+  page.once('dialog',dialog=>dialog.accept('12.50'));
+  await trip.getByRole('button',{name:'Record payment',exact:true}).click();
+  await expect(trip.locator('#dcc-trip-treasury-balances')).toHaveText('All square');
+  await page.reload();
+  await page.locator('#tab-play').click();
+  await page.getByRole('button',{name:'The Invitational',exact:true}).click();
+  await trip.getByText('Club Treasury',{exact:true}).click();
+  await expect(trip.locator('#dcc-trip-treasury-balances')).toHaveText('All square');
+
 });
 
 test('The Invitational saves champions and reuses the roster for the next edition',async({page})=>{

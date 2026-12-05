@@ -9,3 +9,7 @@ Local results are 161 Node checks, one Python cache test and the immutable check
 Course Factory preflight starts and ends at 47 playable and Ghost-ready, 483 fully mapped holes, 16 fully mapped courses and 12 partially mapped courses. The successor carries the existing Furman and Lonnie Poole cards. No new coverage beyond #125 was qualified.
 
 Next integrate local Treasury organizer actions and exercise a full championship including payment confirmation and recovery in both browser engines. Additional course qualification, Ghost simulation and All Heart expansion remain open. #114 remains gated on authorized read-only access to deployed staging rules. No staging writes were attempted.
+
+## Local Tournament HQ Treasury
+
+The preceding #128 head 29c2c8c9f009466f7d7d83a679f4ceaa9380b906 passed all four Actions workflows including promotion 47092326477 and course rehearsal 47092326651. Treasury runtime a655a880de8625d6f3992e47859ec12d220997be adds roster expense splits, prize allocations, confirmed bounty awards, commitments, corrections, receipt reversal and trip-wide offline payments. Archived championships retain their records. 162 Node tests passed including penny conservation, duplicate net receipt rejection and reversal after recovery. The updated browser scenario exercises a scored birdie through bounty payment and reload. Check the new head's gates separately. Outstanding acceptance includes the complete three-round mixed-format financial rehearsal. Course coverage and release authorization are as above.

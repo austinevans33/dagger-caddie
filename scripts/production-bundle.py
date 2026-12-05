@@ -195,7 +195,7 @@ def expected_files():
     assert legacy_replacements <= bundle.keys() and not (legacy_additions & bundle.keys())
     for path in legacy_replacements | legacy_additions:
         bundle[path] = object_bytes(KINGDOM_LEGACY_SOURCE, path)
-    ascendant_source = "c48eb150e2285a1e5b14652bdcaca8f1c1ca956f"
+    ascendant_source = "a655a880de8625d6f3992e47859ec12d220997be"
     for path in (
         'app/61f9e9de0a/ai-chat.js',
         'app/61f9e9de0a/caddy-club-baseline.js',
@@ -207,6 +207,7 @@ def expected_files():
         'app/61f9e9de0a/south-carolina-course-factory.js',
         'app/61f9e9de0a/trip-championship-ui.js',
         'app/61f9e9de0a/trip-championship.js',
+        'app/61f9e9de0a/trip-treasury.js',
         'app/61f9e9de0a/yardage-caddy-handoff.js',
         'yardage-preview.html',
     ):
