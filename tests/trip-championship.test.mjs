@@ -212,8 +212,25 @@ test('mixed gross, net and shotgun matches crown individual and team points lead
  const {individuals,teams}=mixedCompetition(trip);
  assert.deepEqual(individuals.map(row=>[row.name,row.total,row.rank]),[['Austin',2.5,1],['Jay',2,2],['Ray',1,3],['Ben',.5,4]]);
  assert.deepEqual(teams.map(row=>[row.name,row.total]),[['Blue',3.5],['Green',2.5]]);
- const finished=archiveChampionship(trip);
- const next=createNextEdition(finished,config,'mixed-2027');
- assert.deepEqual(seriesHonors([finished,next],next).editions[0].champions,['Austin']);
+ const {createTripBounty,claimTripBounty,confirmTripBounty,postTreasuryEvents}=await import('../app/61f9e9de0a/trip-championship.js');
+ const {treasurySettlement,treasurySummary,splitTreasuryAmount}=await import('../app/61f9e9de0a/trip-treasury.js');
+ trip=createTripBounty(trip,{id:'pin',kind:'pin',title:'Closest on 18',criteria:'Measured from cup',roundId:'r2',playerId:'p0',hole:18});
+ trip=confirmTripBounty(claimTripBounty(trip,'pin','4 feet'),'pin');
+ saveChampionship(storage,trip);
+ const obligation=(id,from,to,cents,kind)=>({id,obligation:id,from,to,cents,kind,type:'terms',status:'confirmed',note:id});
+ const expenses=splitTreasuryAmount(4001,roster.map((_,i)=>'p'+i)).filter(row=>row.id!=='p1')
+  .map(row=>obligation('lodging-'+row.id,row.id,'p1',row.cents,'expense'));
+ trip=postTreasuryEvents(storage,trip.id,[...expenses,obligation('champion','club','p0',5000,'purse'),
+  obligation('side-bet','p0','p2',1100,'side-bet'),obligation('bounty:pin','club',trip.bounties[0].playerId,1200,'bounty')]);
+ const finished=saveChampionship(storage,archiveChampionship(trip));
+ const transfers=treasurySettlement(finished);
+ assert.ok(transfers.length>0);
+ postTreasuryEvents(storage,trip.id,transfers.map((row,i)=>({...row,id:'receipt-'+i,type:'net-payment',note:'Confirmed in person'})));
+ const recovered=readChampionships(storage)[0];
+ assert.ok(Object.values(treasurySummary(recovered).balances).every(value=>value===0));
+ const next=saveChampionship(storage,createNextEdition(recovered,{...config,rounds:schedule.map(round=>({...round,date:round.date.replace('2026','2027')}))},'mixed-2027'));
+ assert.deepEqual(next.players,recovered.players);
+ assert.deepEqual(treasurySettlement(next),[]);
+ assert.deepEqual(seriesHonors(readChampionships(storage),next).editions[0].champions,['Austin']);
  assert.equal(mixedCompetition(next).individuals[0].total,null);
 });
