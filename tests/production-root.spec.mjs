@@ -867,7 +867,7 @@ test('The Invitational compares live scorecard holes with a local match-play opp
   await expect(trip.locator('#dcc-trip-bounty-list')).toContainText('3 strokes on par 4');
   await trip.getByText('Club Treasury',{exact:true}).click();
   const treasury=trip.locator('#dcc-trip-treasury-form');
-  await treasury.getByLabel('Entry',{exact:true}).selectOption('bounty');
+  await treasury.locator('select[name="kind"]').selectOption('bounty');
   await treasury.getByLabel('Dollars').fill('12.50');
   await treasury.getByLabel('Description').fill('Opening birdie award');
   await treasury.getByRole('button',{name:'Record entry'}).click();
