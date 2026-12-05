@@ -942,8 +942,7 @@ test('Furman checks in, scores and plays Ghost from its six-tee published scorec
 });
 
 test('Trip Architect turns a natural-language Pinehurst request into editable saved rounds',async({page},testInfo)=>{
- await page.addInitScript(()=>localStorage.setItem('dagger_setup_complete','true'));
- await page.goto(launch);
+ await checkInRock(page,'Gold · 6728 yards');
  await page.locator('#tab-play').click();
  const capture=name=>page.screenshot({path:testInfo.outputPath(name+'.png')});
  await expect(page.getByRole('button',{name:'The Invitational',exact:true})).toBeVisible();
