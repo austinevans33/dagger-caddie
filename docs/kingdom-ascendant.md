@@ -13,3 +13,7 @@ Next integrate local Treasury organizer actions and exercise a full championship
 ## Local Tournament HQ Treasury
 
 The preceding #128 head 29c2c8c9f009466f7d7d83a679f4ceaa9380b906 passed all four Actions workflows including promotion 47092326477 and course rehearsal 47092326651. Treasury runtime a655a880de8625d6f3992e47859ec12d220997be adds roster expense splits, prize allocations, confirmed bounty awards, commitments, corrections, receipt reversal and trip-wide offline payments. Archived championships retain their records. 162 Node tests passed including penny conservation, duplicate net receipt rejection and reversal after recovery. The updated browser scenario exercises a scored birdie through bounty payment and reload. Check the new head's gates separately. Outstanding acceptance includes the complete three-round mixed-format financial rehearsal. Course coverage and release authorization are as above.
+
+## Pinehurst acquisition
+
+Successor runtime 171201070abfac2d4ea176bf8716373b50a47806 includes nine official Pinehurst Resort books (Nos. 1, 2 and 4–10). See docs/course-factory/pinehurst-intake.md for individual source hashes, tees and two excluded No. 2 rows. Runtime preflight increased from 47 to 56 playable and Ghost-ready courses. Fully mapped holes stayed at 483. These nine books use scorecard-only Ghost. All 162 Node tests and the immutable bundle check passed. New browser rehearsal includes the local Treasury award and payment flow. Production status and the spent rehearsal authorization are unchanged.
