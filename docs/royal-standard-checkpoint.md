@@ -1,0 +1,7 @@
+# Royal Standard checkpoint
+
+PR #128 at e706c4da287cc55a6132c04e4404ea4ad8078551 is the recommended permanent candidate. Four exact-head workflows passed, including promotion 47473684429 and browser course rehearsal 47473684416. It incorporates the protected #124 runtime and is mergeable against current main d277c3f079a3d7042b5d5ef368abb6545d5fb2de. The anticipated merged tree is c755e30b35f495362418601296b95c43c3cc9977. #124's original checkout was restored following its single rehearsal. No candidate acceptance was received during that window. The production index matched the baseline byte hash again. See kingdom-original-origin-rehearsal.md for the full prior rollback verification.
+
+Permanent production publication requires explicit owner approval of the exact #128 head, with immediate original-shortcut checks and rollback on failure. Revert the single release commit and verify the restored tree and hosted baseline bytes. No production change was made in this phase.
+
+Visual PR #129 at f13196f548271c3cd51da4f20c3f40a226591373 adds a shared stylesheet to refine the Clubhouse, Starter’s Desk and scorecard. The first pass implements shared colors and hierarchy, typography and target sizes. All 162 Node tests passed locally. Local Chromium could not launch because its binary is missing. Mobile Chromium and WebKit screenshot pairs are configured in the visual PR workflow. Review those captures before qualifying a visual release. Next implement the deeper home hierarchy and active-round recovery presentation.
