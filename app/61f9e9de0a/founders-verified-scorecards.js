@@ -1,3 +1,4 @@
+import {pinehurstCourses} from './pinehurst-course-factory.js';
 // Curated founder course books, separate from OpenGolfAPI identity.
 // Never alias another course from just its name; Founder course IDs are exact.
 // King’s Grant holes are from its club-published scorecard. Quail Ridge's
@@ -263,7 +264,7 @@ const founders=Object.freeze([
 
 ]);
 const sum=values=>values.reduce((n,x)=>n+x,0);
-const courseBooks=Object.freeze([...founders,...floridaCourses,...northCarolinaCourses,...southCarolinaCourses]);
+const courseBooks=Object.freeze([...founders,...floridaCourses,...northCarolinaCourses,...southCarolinaCourses,...pinehurstCourses]);
 const courseBooksById=new Map(courseBooks.map(course=>[course.id,course]));
 if(courseBooksById.size!==courseBooks.length)throw Error('Duplicate course book identity');
 for(const founder of courseBooks){
