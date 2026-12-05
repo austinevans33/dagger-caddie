@@ -358,7 +358,8 @@ test('a completed Ghost loss can be recorded through the existing manual ticket 
     await page.locator('#dccGhostPlayerScore').fill(String(ghost+1));
     await expect(page.locator('#dccGhostPlayerScore')).toHaveValue(String(ghost+1));
     await expect(page.locator('#dccGhostRecord')).toBeEnabled();
-    await page.locator('#dccGhostRecord').press('Enter');
+    await page.locator('#dccGhostRecord').scrollIntoViewIfNeeded();
+    await page.locator('#dccGhostRecord').click();
     await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('dcc_house_ghost_draft_v1'))?.holes.length)).toBe(hole);
     await expect(page.locator('#dccGhostPosition')).toContainText(hole===10?'10&8':hole+' UP');
   }
