@@ -1,3 +1,4 @@
+import {recordTreasuryEvent} from './trip-treasury.js';
 import {readActiveRound} from './starters-desk-session.js';
 import {allHeartClubRecord} from './all-heart-journal.js';
 import {readCourseScorecard} from './active-course-context.js';
@@ -65,6 +66,15 @@ export function saveChampionship(storage,trip){
  }
  storage.setItem(KEY,JSON.stringify({version:1,trips}));
  return trip;
+}
+// Only the financial journal may be updated after the competition is archived.
+export function postTreasuryEvents(storage, tripId, events) {
+ const trips=readChampionships(storage);
+ const index=trips.findIndex(trip=>trip.id===tripId);
+ if(index<0)throw Error('Choose a saved championship.');
+ trips[index]=events.reduce(recordTreasuryEvent,trips[index]);
+ storage.setItem(KEY,JSON.stringify({version:1,trips}));
+ return trips[index];
 }
 const slot=(roundId,playerId)=>roundId+':'+playerId;
 function getSlot(trip,roundId,playerId){

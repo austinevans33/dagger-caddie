@@ -1,5 +1,6 @@
+import {parseTreasuryAmount,splitTreasuryAmount,treasurySettlement,treasurySummary} from './trip-treasury.js';
 import {readActiveRound} from './starters-desk-session.js';
-import {BOUNTY_TYPES,archiveChampionship,bindChampionshipCard,championshipStandings,claimTripBounty,confirmTripBounty,createTripBounty,createChampionship,createNextEdition,matchPlayOrder,postChampionshipHole,postChampionshipScore,readChampionships,replaceIncompleteCard,saveChampionship,seriesHonors,mixedCompetition,syncChampionshipCard} from './trip-championship.js';
+import {postTreasuryEvents,BOUNTY_TYPES,archiveChampionship,bindChampionshipCard,championshipStandings,claimTripBounty,confirmTripBounty,createTripBounty,createChampionship,createNextEdition,matchPlayOrder,postChampionshipHole,postChampionshipScore,readChampionships,replaceIncompleteCard,saveChampionship,seriesHonors,mixedCompetition,syncChampionshipCard} from './trip-championship.js';
 
 export function mountTripChampionship({doc,storage,target}){
  if(!target||doc.getElementById('dcc-trip-championship'))return;
@@ -54,6 +55,17 @@ export function mountTripChampionship({doc,storage,target}){
     <button type="submit">Add bounty</button>
    </form>
   </details>
+  <details><summary>Club Treasury</summary>
+   <p id="dcc-trip-treasury-balances"></p><ul id="dcc-trip-treasury-settlement"></ul>
+   <form id="dcc-trip-treasury-form">
+    <label>Entry <select name="kind"><option value="commitment">Commitment</option><option value="purse">Prize allocation</option><option value="expense-split">Expense split across roster</option><option value="expense">Individual expense</option><option value="side-bet">Side bet</option><option value="bounty">Confirmed bounty award</option></select></label>
+    <select aria-label="Confirmed bounty" name="bounty" hidden></select>
+    <label>Owed by <select name="from"></select></label><label>Payable to <select name="to"></select></label>
+    <label>Dollars <input name="amount" inputmode="decimal" required></label>
+    <label>Description <input name="note" maxlength="120" required></label><button type="submit">Record entry</button>
+   </form>
+   <ul id="dcc-trip-treasury-entries"></ul><details><summary>Payment history and corrections</summary><ol id="dcc-trip-treasury-audit"></ol></details>
+  </details>
   <details id="dcc-trip-history" hidden><summary>Honors Board</summary>
    <ul id="dcc-trip-editions" aria-label="Past champions"></ul>
    <ol id="dcc-trip-lifetime" aria-label="Lifetime standings"></ol>
@@ -71,6 +83,97 @@ export function mountTripChampionship({doc,storage,target}){
   if(remember&&[...select.options].some(item=>item.value===remember))select.value=remember;
  }
  fill(bountyForm.elements.kind,Object.entries(BOUNTY_TYPES).map(([id,label])=>option(id,label)));
+ function renderTreasury(trip){
+  const form=$('treasury-form'),fields=form.elements;
+  const names=new Map([['club','Club purse'],...trip.players.map(p=>[p.id,p.name])]);
+  const accounts=[...names].map(([id,name])=>option(id,name));
+  fill(fields.from,accounts,fields.from.value);
+  fill(fields.to,[...names].map(([id,name])=>option(id,name)),fields.to.value||trip.players[0].id);
+  const {obligations,balances}=treasurySummary(trip);
+  const money=cents=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(cents/100);
+  function action(label,fn){
+   const b=doc.createElement('button');b.type='button';b.textContent=label;
+   b.addEventListener('click',()=>run(fn));return b;
+  }
+  const post=event=>postTreasuryEvents(storage,trip.id,[{...event,id:crypto.randomUUID()}]);
+  const askAmount=(label,cents)=>{
+   const value=doc.defaultView.prompt(label,(cents/100).toFixed(2));
+   return value===null?null:parseTreasuryAmount(value);
+  };
+  $('treasury-balances').textContent=Object.entries(balances).filter(([,v])=>v).map(([id,v])=>
+   names.get(id)+(v<0?' owes ':' receives ')+money(Math.abs(v))).join(' · ')||'All square';
+  $('treasury-settlement').replaceChildren(...treasurySettlement(trip).map(row=>{
+   const item=textItem(names.get(row.from)+' pays '+names.get(row.to)+' '+money(row.cents));
+   item.append(' ',action('Record payment',()=>{
+    const cents=askAmount('Amount actually paid',row.cents);
+    if(cents!==null)post({...row,cents,type:'net-payment',note:'Offline settlement received'});
+   }));return item;
+  }));
+  const netting=trip.treasury?.some(row=>row.type==='net-payment'&&!trip.treasury.some(rev=>rev.receipt===row.id));
+  $('treasury-entries').replaceChildren(...obligations.map(row=>{
+   const item=textItem(row.note+' · '+names.get(row.from)+' → '+names.get(row.to)+' · '+money(row.cents)+' · '+row.status);
+   const change=(status,cents,note)=>post({type:'terms',obligation:row.obligation,from:row.from,to:row.to,kind:row.kind,status,cents,note});
+   if(row.status==='pending'||row.status==='disputed')item.append(' ',action('Confirm',()=>change('confirmed',row.cents,row.note)));
+   if(row.status==='confirmed'&&!netting)item.append(' ',action('Record collection',()=>{
+    const cents=askAmount('Amount actually received',row.cents-row.paid);
+    if(cents!==null)post({type:'payment',obligation:row.obligation,cents,note:row.note});
+   }));
+   item.append(' ',action('Correct amount',()=>{
+    const cents=askAmount('Correct total obligation',row.cents);
+    if(cents===null)return;
+    const note=doc.defaultView.prompt('Reason for correction');
+    if(note!==null)change(row.status==='paid'?'confirmed':row.status,cents,note);
+   }));
+   if(!row.paid&&row.status!=='withdrawn')for(const status of ['disputed','withdrawn']){
+    item.append(' ',action(status==='disputed'?'Dispute':'Withdraw',()=>{
+     const note=doc.defaultView.prompt('Reason');if(note!==null)change(status,row.cents,note);
+    }));
+   }
+   return item;
+  }));
+  const events=trip.treasury??[];
+  $('treasury-audit').replaceChildren(...events.map(row=>{
+   const original=events.find(e=>e.id===row.receipt);
+   const entry=original??row,terms=events.find(e=>e.type==='terms'&&e.obligation===entry.obligation);
+   const item=textItem([row.type,names.get(entry.from??terms?.from),names.get(entry.to??terms?.to),money(entry.cents),row.status,row.note].filter(Boolean).join(' · '));
+   if(['payment','net-payment'].includes(row.type)&&!events.some(e=>e.receipt===row.id))item.append(' ',action('Reverse receipt',()=>{
+    const note=doc.defaultView.prompt('Reason for reversing this receipt');
+    if(note!==null)post({type:'reverse',receipt:row.id,note});
+   }));
+   return item;
+  }));
+  fields.kind.onchange=()=>{
+   const kind=fields.kind.value;
+   fields.bounty.hidden=kind!=='bounty';
+   fields.from.closest('label').hidden=['expense-split','bounty','purse'].includes(kind);
+   fields.to.closest('label').hidden=['bounty','commitment'].includes(kind);
+   if(kind==='purse')fields.from.value='club';
+   if(kind==='commitment'&&fields.from.value==='club')fields.from.value=trip.players[0].id;
+   if(kind==='commitment')fields.to.value='club';
+  };
+  fill(fields.bounty,(trip.bounties??[]).filter(row=>row.claim?.confirmed).map(row=>option(row.id,row.title)),fields.bounty.value);
+  fields.kind.onchange();
+  form.onsubmit=e=>{
+   e.preventDefault();run(()=>{
+    const cents=parseTreasuryAmount(fields.amount.value),kind=fields.kind.value;
+    const from=fields.from.value,to=fields.to.value,note=fields.note.value.trim();
+    const group=crypto.randomUUID();
+    let terms=[{from,to,cents,kind,obligation:group}];
+    if(kind==='expense-split'){
+     const shares=splitTreasuryAmount(cents,trip.players.map(p=>p.id));
+     terms=shares.filter(row=>row.id!==to&&row.cents).map(row=>({from:row.id,to,cents:row.cents,kind:'expense',obligation:group+':'+row.id}));
+    }else if(kind==='bounty'){
+     const bounty=trip.bounties?.find(row=>row.id===fields.bounty.value&&row.claim?.confirmed);
+     if(!bounty)throw Error('Choose a confirmed bounty.');
+     const obligation='bounty:'+bounty.id;
+     if((active().treasury??[]).some(row=>row.obligation===obligation))throw Error('This bounty already has an award.');
+     terms=[{from:'club',to:bounty.playerId,cents,kind,obligation}];
+    }
+    postTreasuryEvents(storage,trip.id,terms.map(row=>({...row,type:'terms',id:crypto.randomUUID(),note,status:kind==='commitment'?'pending':'confirmed'})));
+    fields.amount.value='';fields.note.value='';status.textContent='Treasury updated.';
+   });
+  };
+ }
  function render(){
   const all=readChampionships(storage);
   fill(picker,all.map(trip=>option(trip.id,trip.name+(trip.archived?' · Archived':''))),selected);
@@ -78,6 +181,7 @@ export function mountTripChampionship({doc,storage,target}){
   const trip=all.find(item=>item.id===selected);
   $('hq').hidden=!trip;
   if(!trip)return;
+  renderTreasury(trip);
   $('honors').hidden=!trip.archived;
   $('honors').textContent=trip.archived?'Champions · '+(trip.champions??championshipStandings(trip).filter(row=>row.rank===1).map(row=>row.name)).join(', '):'';
   $('next').hidden=!trip.archived;

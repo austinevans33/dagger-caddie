@@ -27,3 +27,26 @@ test('offline settlement nets three obligations across players and excludes disp
  assert.deepEqual(treasurySettlement(trip),expected);
  assert.deepEqual(treasurySettlement(JSON.parse(JSON.stringify(trip))),expected);
 });
+
+test('audited net receipts, reversals and penny splits conserve balances through archive and recovery',async()=>{
+ const {parseTreasuryAmount,splitTreasuryAmount,treasurySettlement}=await import('../app/61f9e9de0a/trip-treasury.js');
+ const {postTreasuryEvents,saveChampionship,readChampionships}=await import('../app/61f9e9de0a/trip-championship.js');
+ let data;const storage={getItem:()=>data,setItem:(_,value)=>{data=value;}};
+ const trip={id:'cup',players:[{id:'p0'},{id:'p1'},{id:'p2'}],archived:true,champions:['Austin']};
+ saveChampionship(storage,trip);
+ const shares=splitTreasuryAmount(parseTreasuryAmount('10.01'),['p1','p2','p0']);
+ assert.deepEqual(shares.map(s=>s.cents),[334,334,333]);
+ assert.throws(()=>parseTreasuryAmount('2.001'));
+ const events=shares.slice(1).map(s=>({id:s.id,obligation:'stay:'+s.id,type:'terms',kind:'expense',status:'confirmed',from:s.id,to:'p0',cents:s.cents,note:'Lodging'}));
+ let current=postTreasuryEvents(storage,'cup',events);
+ const transfers=treasurySettlement(current);
+ const receipts=transfers.map((row,i)=>({...row,id:'cash'+i,type:'net-payment',note:'Cash received'}));
+ current=postTreasuryEvents(storage,'cup',receipts);
+ assert.deepEqual(treasurySettlement(current),[]);
+ assert.throws(()=>postTreasuryEvents(storage,'cup',[{...receipts[0],id:'duplicate'}]));
+ current=postTreasuryEvents(storage,'cup',[{type:'reverse',id:'undo',receipt:'cash0',note:'Wrong payer'}]);
+ assert.deepEqual(treasurySettlement(current),[transfers[0]]);
+ assert.deepEqual(readChampionships(storage)[0].champions,['Austin']);
+ assert.equal(Object.values(treasurySummary(current).balances).reduce((a,b)=>a+b,0),0);
+ assert.throws(()=>postTreasuryEvents(storage,'cup',[{type:'reverse',id:'again',receipt:'cash0',note:'Duplicate'}]));
+});
