@@ -816,7 +816,10 @@ test('Cup De Diesel Nips trip follows ordinary score entry and survives reload',
   await page.locator('#dcc-trip-open').click();
   await trip.getByText('Plan a championship',{exact:true}).click();
   await trip.getByRole('textbox',{name:'Championship name'}).fill('Cup De Diesel Nips');
-  await trip.locator('textarea[name="players"]').fill('Austin | 8 | Blue\nBen | 3 | Green');
+  await trip.locator('.trip-name').nth(0).fill('Austin');
+  await trip.locator('.trip-name').nth(1).fill('Ben');
+  await trip.locator('.trip-handicap').nth(0).fill('8');
+  await trip.locator('.trip-handicap').nth(1).fill('3');
   await trip.getByRole('button',{name:'Add current course'}).click();
   await trip.locator('select[name="format"]').selectOption('net');
   await trip.getByRole('button',{name:'Create trip'}).click();
@@ -845,7 +848,8 @@ test('The Invitational compares live scorecard holes with a local match-play opp
   await page.getByRole('button',{name:'The Invitational',exact:true}).click();
   await trip.getByText('Plan a championship',{exact:true}).click();
   await trip.getByRole('textbox',{name:'Championship name'}).fill('The Weekend Cup');
-  await trip.locator('textarea[name="players"]').fill('Austin\nBen');
+  await trip.locator('.trip-name').nth(0).fill('Austin');
+  await trip.locator('.trip-name').nth(1).fill('Ben');
   await trip.getByRole('button',{name:'Add current course'}).click();
   await trip.locator('select[name="format"]').selectOption('match');
   await trip.getByRole('button',{name:'Create trip'}).click();
@@ -893,7 +897,8 @@ test('The Invitational saves champions and reuses the roster for the next editio
   const trip=page.locator('#dcc-trip-championship');
   await trip.getByText('Plan a championship',{exact:true}).click();
   await trip.getByRole('textbox',{name:'Championship name'}).fill('Pine Valley Cup');
-  await trip.locator('textarea[name="players"]').fill('Austin\nBen');
+  await trip.locator('.trip-name').nth(0).fill('Austin');
+  await trip.locator('.trip-name').nth(1).fill('Ben');
   await trip.getByRole('button',{name:'Add current course'}).click();
   await trip.getByRole('button',{name:'Create trip'}).click();
   const scoring=trip.locator('#dcc-trip-scoring');
@@ -909,7 +914,8 @@ test('The Invitational saves champions and reuses the roster for the next editio
   await expect(trip.getByRole('list',{name:'Lifetime standings'})).toContainText('Austin · Individual · 1 titles');
   await trip.getByRole('button',{name:'Start next edition'}).click();
   await expect(trip.getByRole('textbox',{name:'Championship name'})).toHaveValue('Pine Valley Cup');
-  await expect(trip.locator('textarea[name="players"]')).toHaveValue(/Austin.*\nBen/);
+  await expect(trip.locator('.trip-name').nth(0)).toHaveValue('Austin');
+  await expect(trip.locator('.trip-name').nth(1)).toHaveValue('Ben');
 });
 
 test('Furman checks in, scores and plays Ghost from its six-tee published scorecard',async({page})=>{
@@ -933,4 +939,43 @@ test('Furman checks in, scores and plays Ghost from its six-tee published scorec
   await expect(page.locator('#summary')).toContainText('Furman University Golf Course · White/Gold');
   await page.locator('#next').click();
   await expect(page.locator('#progress')).toContainText('1 stroke played');
+});
+
+test('Trip Architect turns a natural-language Pinehurst request into editable saved rounds',async({page},testInfo)=>{
+ await checkInRock(page,'Gold · 6728 yards');
+ await page.locator('#tab-play').click();
+ const capture=name=>page.screenshot({path:testInfo.outputPath(name+'.png')});
+ await expect(page.getByRole('button',{name:'The Invitational',exact:true})).toBeVisible();
+ await capture('01-clubhouse-entry');
+ await page.getByRole('button',{name:'The Invitational',exact:true}).click();
+ const trip=page.getByRole('dialog',{name:'The Invitational'});
+ await capture('02-invitational');
+ await trip.getByText('Trip Architect',{exact:true}).click();
+ await trip.getByLabel('Describe your golf trip').fill('A four-day Pinehurst trip starting 2027-04-12 for eight players, three rounds, $500 per person for golf.');
+ await capture('03-trip-architect');
+ await trip.getByRole('button',{name:'Find itinerary options'}).click();
+ await expect(trip.getByRole('button',{name:'Use itinerary'})).toHaveCount(2);
+ await expect(trip.locator('#dcc-trip-options')).toContainText('Green fees and availability are unverified');
+ await capture('04-itinerary-options');
+ await trip.getByRole('button',{name:'Use itinerary'}).first().click();
+ await expect(trip.locator('.trip-name')).toHaveCount(8);
+ await trip.locator('.trip-name').first().fill('Austin');
+ await trip.locator('.trip-name').first().scrollIntoViewIfNeeded();
+ await capture('05-players');
+ await expect(trip.locator('.trip-date').first()).toHaveValue('2027-04-12');
+ await trip.locator('.trip-search').first().fill('Pinehurst No. 10');
+ await trip.locator('.trip-course').first().selectOption('pinehurst-no-10-nc');
+ await trip.locator('.trip-start').first().selectOption('10');
+ await capture('06-round-configuration');
+ await trip.getByRole('button',{name:'Create trip'}).click();
+ await expect(trip.locator('#dcc-trip-itinerary')).toContainText('Pinehurst No. 10');
+ await trip.getByRole('heading',{name:'Tournament HQ'}).scrollIntoViewIfNeeded();
+ await capture('07-tournament-hq');
+ await page.reload();
+ await page.locator('#tab-play').click();
+ await page.getByRole('button',{name:'The Invitational',exact:true}).click();
+ await expect(trip.locator('#dcc-trip-itinerary')).toContainText('Pinehurst No. 10');
+ const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('dcc_trip_championship_v1')));
+ expect(JSON.stringify(saved)).toContain('"golfBudget":500');
+ expect(JSON.stringify(saved)).toContain('"courseId":"pinehurst-no-10-nc"');
 });
