@@ -8,7 +8,7 @@ const KEY='dcc_trip_championship_v1';
 const FORMATS=['gross','net','team-gross','team-net','match','mixed'];
 const clean=value=>String(value??'').trim();
 
-export function createChampionship({name,format,players,rounds},id){
+export function createChampionship({name,format,players,rounds,brief},id){
  name=clean(name);
  if(!name||name.length>80||!FORMATS.includes(format))throw Error('Enter a trip name and format.');
  if(!Array.isArray(players)||players.length<2||players.length>32)throw Error('Add 2 to 32 players.');
@@ -31,14 +31,14 @@ export function createChampionship({name,format,players,rounds},id){
   if(format==='mixed'&&sizes.size!==2)throw Error('Mixed points needs two equally sized teams.');
   if(sizes.size<2||new Set(sizes.values()).size!==1)throw Error('Use two or more equally sized teams for a team total.');
  }
- const itinerary=rounds.map(({date,course,holes,startHole,format:roundFormat},i)=>{
+ const itinerary=rounds.map(({date,course,courseId,teeId,holes,startHole,format:roundFormat},i)=>{
   date=clean(date);course=clean(course);
   if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||
      new Date(date).toISOString().slice(0,10)!==date||!course||course.length>100||![9,18].includes(holes))
    throw Error('Every round needs a valid date, course and 9 or 18 holes.');
   if(startHole!==undefined&&(!Number.isInteger(startHole)||startHole<1||startHole>18))
    throw Error('Starting holes must be from 1 to 18.');
-  const round={id:'r'+i,date,course,holes,...(startHole!==undefined?{startHole}:{})};
+  const round={id:'r'+i,date,course,holes,...(clean(courseId)?{courseId:clean(courseId)}:{}),...(clean(teeId)?{teeId:clean(teeId)}:{}),...(startHole!==undefined?{startHole}:{})};
   if(format==='mixed'){
    round.format=roundFormat||'gross';
    if(!['gross','net','match'].includes(round.format))throw Error('Mixed rounds use gross, net or match.');
@@ -46,7 +46,7 @@ export function createChampionship({name,format,players,rounds},id){
   if((round.format??format)==='match')matchPlayOrder(round);
   return round;
  });
- return {id,name,format,players:roster,rounds:itinerary,results:{},bindings:{},archived:false};
+ return {id,name,format,players:roster,rounds:itinerary,...(brief?{brief}:{}),results:{},bindings:{},archived:false};
 }
 
 export function readChampionships(storage){
@@ -103,8 +103,9 @@ export function bindChampionshipCard(storage,trip,roundId,playerId){
  const round=getSlot(trip,roundId,playerId),key=slot(roundId,playerId);
  const current=activeCard(storage);
  if(!current)throw Error('Open the ordinary scorecard first.');
- if(clean(current.active.selection.course.name).toLowerCase()!==round.course.toLowerCase())
+ if(round.courseId?current.active.selection.course.providerCourseId!==round.courseId:clean(current.active.selection.course.name).toLowerCase()!==round.course.toLowerCase())
   throw Error('The active course must match the itinerary course name.');
+ if(round.teeId&&current.active.selection.tee.providerTeeId!==round.teeId)throw Error('Match the tee selected for this championship round.');
  if(summarizeSoloCard(current.card).length!==round.holes)throw Error('Match the scorecard length to the trip round.');
  if(round.startHole!==undefined&&soloPlayOrder(current.card,current.active.selection.course.holeCount)[0]!==round.startHole)
   throw Error('Match the scorecard starting hole to the trip round.');

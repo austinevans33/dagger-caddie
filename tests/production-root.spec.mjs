@@ -816,7 +816,10 @@ test('Cup De Diesel Nips trip follows ordinary score entry and survives reload',
   await page.locator('#dcc-trip-open').click();
   await trip.getByText('Plan a championship',{exact:true}).click();
   await trip.getByRole('textbox',{name:'Championship name'}).fill('Cup De Diesel Nips');
-  await trip.locator('textarea[name="players"]').fill('Austin | 8 | Blue\nBen | 3 | Green');
+  await trip.locator('.trip-name').nth(0).fill('Austin');
+  await trip.locator('.trip-name').nth(1).fill('Ben');
+  await trip.locator('.trip-handicap').nth(0).fill('8');
+  await trip.locator('.trip-handicap').nth(1).fill('3');
   await trip.getByRole('button',{name:'Add current course'}).click();
   await trip.locator('select[name="format"]').selectOption('net');
   await trip.getByRole('button',{name:'Create trip'}).click();
@@ -845,7 +848,8 @@ test('The Invitational compares live scorecard holes with a local match-play opp
   await page.getByRole('button',{name:'The Invitational',exact:true}).click();
   await trip.getByText('Plan a championship',{exact:true}).click();
   await trip.getByRole('textbox',{name:'Championship name'}).fill('The Weekend Cup');
-  await trip.locator('textarea[name="players"]').fill('Austin\nBen');
+  await trip.locator('.trip-name').nth(0).fill('Austin');
+  await trip.locator('.trip-name').nth(1).fill('Ben');
   await trip.getByRole('button',{name:'Add current course'}).click();
   await trip.locator('select[name="format"]').selectOption('match');
   await trip.getByRole('button',{name:'Create trip'}).click();
@@ -893,7 +897,8 @@ test('The Invitational saves champions and reuses the roster for the next editio
   const trip=page.locator('#dcc-trip-championship');
   await trip.getByText('Plan a championship',{exact:true}).click();
   await trip.getByRole('textbox',{name:'Championship name'}).fill('Pine Valley Cup');
-  await trip.locator('textarea[name="players"]').fill('Austin\nBen');
+  await trip.locator('.trip-name').nth(0).fill('Austin');
+  await trip.locator('.trip-name').nth(1).fill('Ben');
   await trip.getByRole('button',{name:'Add current course'}).click();
   await trip.getByRole('button',{name:'Create trip'}).click();
   const scoring=trip.locator('#dcc-trip-scoring');
@@ -909,7 +914,8 @@ test('The Invitational saves champions and reuses the roster for the next editio
   await expect(trip.getByRole('list',{name:'Lifetime standings'})).toContainText('Austin · Individual · 1 titles');
   await trip.getByRole('button',{name:'Start next edition'}).click();
   await expect(trip.getByRole('textbox',{name:'Championship name'})).toHaveValue('Pine Valley Cup');
-  await expect(trip.locator('textarea[name="players"]')).toHaveValue(/Austin.*\nBen/);
+  await expect(trip.locator('.trip-name').nth(0)).toHaveValue('Austin');
+  await expect(trip.locator('.trip-name').nth(1)).toHaveValue('Ben');
 });
 
 test('Furman checks in, scores and plays Ghost from its six-tee published scorecard',async({page})=>{

@@ -1,3 +1,4 @@
+import {planTrip,tripCourses} from './trip-architect.js';
 import {parseTreasuryAmount,splitTreasuryAmount,treasurySettlement,treasurySummary} from './trip-treasury.js';
 import {readActiveRound} from './starters-desk-session.js';
 import {postTreasuryEvents,BOUNTY_TYPES,archiveChampionship,bindChampionshipCard,championshipStandings,claimTripBounty,confirmTripBounty,createTripBounty,createChampionship,createNextEdition,matchPlayOrder,postChampionshipHole,postChampionshipScore,readChampionships,replaceIncompleteCard,saveChampionship,seriesHonors,mixedCompetition,syncChampionshipCard} from './trip-championship.js';
@@ -7,22 +8,44 @@ export function mountTripChampionship({doc,storage,target}){
  const panel=doc.createElement('dialog');
  panel.id='dcc-trip-championship';
  panel.setAttribute('aria-label','The Invitational');
+ const styles=doc.createElement('style');
+ styles.textContent=`
+ #dcc-trip-open{font:inherit;min-height:48px;text-align:left}
+ #dcc-trip-open strong{font:700 16px/1.25 Georgia,serif}
+ #dcc-trip-championship{font:15px/1.45 system-ui;padding:clamp(14px,4vw,24px);border:1px solid #c8b890!important;box-sizing:border-box}
+ #dcc-trip-championship h2,#dcc-trip-championship h3,#dcc-trip-championship summary{font-family:Georgia,serif;color:#17372a}
+ #dcc-trip-championship h2{font-size:32px;margin:12px 0}
+ #dcc-trip-championship details{padding:12px 0;border-bottom:1px solid #d7cbb0}
+ #dcc-trip-championship summary{font-size:21px;cursor:pointer;min-height:44px;align-content:center}
+ #dcc-trip-championship label{display:grid;gap:4px;margin:6px 0;min-width:0}
+ #dcc-trip-championship :is(input,select,textarea){width:100%;min-width:0;box-sizing:border-box;min-height:44px;font:16px system-ui;color:#17372a;background:#fffaf0;border:1px solid #b7a985;border-radius:9px;padding:9px}
+ #dcc-trip-championship button{min-height:44px;font:600 14px system-ui;white-space:normal}
+ #dcc-trip-championship .trip-primary{background:#17372a;color:#fffaf0;border-color:#17372a;width:100%}
+ #dcc-trip-championship fieldset.trip-card{min-width:0;margin:12px 0;padding:12px;border:1px solid #c9bb9b;border-radius:12px;background:#fffbf2}
+ .trip-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #dcc-trip-championship :focus-visible{outline:2px solid #766033;outline-offset:2px}
+ `;
+ doc.head.append(styles);
  panel.style.cssText='width:min(92vw,560px);max-height:84dvh;overflow:auto;background:#f3ead7;color:#163b2c;border:2px solid #b79c62;border-radius:18px';
  panel.innerHTML=`
  <button type="button" id="dcc-trip-close" class="btn-secondary">Back to Clubhouse</button>
+ <h2>The Invitational</h2>
+ <details><summary>Trip Architect</summary>
+  <label>Describe your golf trip<textarea id="dcc-trip-brief" rows="4" placeholder="Four days around Pinehurst for eight players, three rounds, $500 per person for golf"></textarea></label>
+  <button id="dcc-trip-plan" type="button" class="trip-primary">Find itinerary options</button>
+  <div id="dcc-trip-options"></div>
+ </details>
  <details><summary>Plan a championship</summary>
  <form id="dcc-trip-create">
   <label>Championship name <input name="name" placeholder="Championship name" required maxlength="80"></label>
   <label>Format <select name="format"><option value="gross">Individual gross</option><option value="net">Individual net</option><option value="team-gross">Team gross</option><option value="team-net">Team net</option><option value="match">Head-to-head match play</option><option value="mixed">Mixed team and individual points</option></select></label>
-  <p id="dcc-trip-points-help" hidden>Enter two equal teams. The first player on each team faces the first on the other team, and so on. Each pairing awards one point for a win or half for a tie. Most outright wins breaks a points tie, then honors are shared. Add gross, net or match after each starting hole. Gross is the default.</p>
-  <label>Players, one per line as name | playing handicap | team
-   <textarea name="players" rows="3" placeholder="Austin | 9 | Blue" required></textarea>
-  </label>
-  <label>Rounds, one per line as YYYY-MM-DD | course name on scorecard | holes | optional starting hole
-   <textarea name="rounds" rows="3" placeholder="2026-12-05 | Shining Rock Golf Club — The Rock | 18" required></textarea>
-  </label>
+  <p id="dcc-trip-points-help" hidden>Enter two equal teams. The first player on each team faces the first on the other team, and so on. Each pairing awards one point for a win or half for a tie. Most outright wins breaks a points tie, then honors are shared. Choose gross, net or match for each round.</p>
+  <h3>Players</h3><div id="dcc-trip-players"></div>
+  <button type="button" id="dcc-trip-add-player">Add player</button>
+  <h3>Itinerary</h3><div id="dcc-trip-rounds"></div>
+  <button type="button" id="dcc-trip-add-round">Add round</button>
   <button type="button" id="dcc-trip-current-course" class="btn-secondary">Add current course</button>
-  <button type="submit" class="btn-secondary">Create trip</button>
+  <button type="submit" class="trip-primary">Create trip</button>
  </form></details>
  <label>Current trip or past championship <select id="dcc-trip-select"></select></label>
  <section id="dcc-trip-hq" hidden aria-label="Tournament HQ">
@@ -242,16 +265,105 @@ export function mountTripChampionship({doc,storage,target}){
  };
  const active=()=>readChampionships(storage).find(trip=>trip.id===selected);
  const save=trip=>{saveChampionship(storage,trip);selected=trip.id;};
- const lines=value=>value.split(/\r?\n/).filter(line=>line.trim()).map(line=>line.split('|').map(item=>item.trim()));
+ const catalog=tripCourses();
+ const players=$('players'),rounds=$('rounds');
+ let brief=null;
+ const today=()=>new Date().toLocaleDateString('sv-SE');
+ function addCard(target,legend,markup){
+  const card=doc.createElement('fieldset');
+  card.className='trip-card';
+  card.innerHTML='<legend>'+legend+'</legend>'+markup+'<button type="button">Remove</button>';
+  card.querySelector('button').onclick=()=>card.remove();
+  target.append(card);
+  return card;
+ }
+ function addPlayer(player={}){
+  if(players.children.length>=32)throw Error('A championship supports up to 32 players.');
+  const card=addCard(players,'Player','<label>Name<input class="trip-name" required maxlength="50"></label><div class="trip-pair"><label>Playing handicap<input class="trip-handicap" type="number" min="-10" max="54" step="1" required></label><label>Team<select class="trip-team"></select></label></div>');
+  card.querySelector('.trip-name').value=player.name??'';
+  card.querySelector('.trip-handicap').value=player.allowance??0;
+  const team=card.querySelector('.trip-team');
+  const names=[...new Set(['Blue','Green','Gold','White',player.team].filter(Boolean))];
+  team.append(option('','Individual'),...names.map(name=>option(name,name)));
+  team.value=player.team??'';
+ }
+ function addRound(round={}){
+  if(rounds.children.length>=12)throw Error('A championship supports up to 12 rounds.');
+  const card=addCard(rounds,'Round','<label>Date<input class="trip-date" type="date" required></label><label>Find a course<input type="search" class="trip-search"></label><label>Course<select class="trip-course" required></select></label><label>Tee<select class="trip-tee"></select></label><div class="trip-pair"><label>Format<select class="trip-format"><option value="gross">Gross</option><option value="net">Net</option><option value="match">Match play</option></select></label><label>Starting hole<select class="trip-start"></select></label></div>');
+  const find=selector=>card.querySelector(selector);
+  const selected=find('.trip-course');
+  const local={id:round.courseId??round.course,name:round.course,region:'',holeCount:round.holes??18,tees:[]};
+  const entries=round.course&&!catalog.some(row=>row.id===local.id||row.name===local.name)?[...catalog,local]:catalog;
+  const initial=entries.find(row=>row.id===round.courseId||row.name===round.course)?.id;
+  function refresh(){
+   const course=entries.find(row=>row.id===selected.value);
+   fill(find('.trip-tee'),[option('','Decide later'),...(course?.tees??[]).map(tee=>option(tee.providerTeeId,tee.name+' · '+tee.totalYards+' yd'))],find('.trip-tee').value);
+   fill(find('.trip-start'),Array.from({length:course?.holeCount??18},(_,index)=>option(String(index+1),String(index+1))),find('.trip-start').value);
+  }
+  function search(remember){
+   const query=find('.trip-search').value.trim().toLowerCase();
+   const matches=entries.filter(row=>row.id===remember||(row.name+' '+row.region).toLowerCase().includes(query));
+   fill(selected,[option('','Choose course'),...matches.map(row=>option(row.id,row.name))],remember);
+   refresh();
+  }
+  card.readRound=()=>{
+   const course=entries.find(row=>row.id===selected.value);
+   if(!course)throw Error('Choose a course for every round.');
+   return {date:find('.trip-date').value,course:course.name,courseId:course.id,teeId:find('.trip-tee').value,holes:course.holeCount,startHole:Number(find('.trip-start').value),format:find('.trip-format').value};
+  };
+  find('.trip-date').value=round.date??today();
+  find('.trip-format').value=round.format??'gross';
+  search(initial);
+  find('.trip-tee').value=round.teeId??'';
+  find('.trip-start').value=String(round.startHole??1);
+  selected.onchange=()=>{find('.trip-tee').value='';refresh();};
+  find('.trip-search').oninput=()=>search(selected.value);
+ }
+ $('add-player').onclick=()=>run(()=>addPlayer());
+ $('add-round').onclick=()=>run(()=>addRound());
+ $('plan').onclick=()=>run(()=>{
+  $('options').replaceChildren();
+  const intent=planTrip($('brief').value,catalog);
+  const summary=doc.createElement('p');
+  summary.textContent=intent.group+' players · '+intent.rounds+' rounds · '+intent.duration+' days'+(intent.golfBudget?' · Golf budget $'+intent.golfBudget+' per person':'');
+  $('options').append(summary);
+  for(const proposal of intent.options){
+   const item=doc.createElement('fieldset');
+   item.className='trip-card';
+   const title=doc.createElement('legend');
+   title.textContent=proposal.name;
+   const details=doc.createElement('p');
+   details.textContent=proposal.reason+'. Green fees and availability are unverified.';
+   const list=doc.createElement('ol');
+   list.append(...proposal.courses.map(course=>textItem(course.name+' · '+course.teeCount+' tees · Scorecard and Ghost ready')));
+   const choose=doc.createElement('button');
+   choose.type='button';choose.textContent='Use itinerary';
+   choose.onclick=()=>run(()=>{
+    const {options,...requirements}=intent;
+    brief=requirements;previousEdition=null;
+    const form=$('create');
+    form.closest('details').open=true;
+    form.elements.name.value=intent.place+' Invitational';
+    form.elements.format.value='gross';
+    $('points-help').hidden=true;
+    players.replaceChildren();rounds.replaceChildren();
+    for(let i=0;i<intent.group;i++)addPlayer({name:'Player '+(i+1)});
+    proposal.courses.forEach((course,index)=>{
+     const date=intent.start?new Date(Date.parse(intent.start)+86400000*index).toISOString().slice(0,10):'';
+     addRound({course:course.name,courseId:course.id,date});
+    });
+    form.elements.name.focus();
+   });
+   item.append(title,details,list,choose);
+   $('options').append(item);
+  }
+ });
  $('current-course').addEventListener('click',()=>run(()=>{
-  const active=readActiveRound(storage);
-  if(!active)throw Error('Pick a course in Starter’s Desk first.');
-  const now=new Date();
-  const date=[now.getFullYear(),now.getMonth()+1,now.getDate()].map(value=>String(value).padStart(2,'0')).join('-');
-  const course=active.selection.course;
-  const field=$('create').elements.rounds;
-  field.value=[field.value.trim(),date+' | '+course.name+' | '+(course.holeCount??18)].filter(Boolean).join('\n');
+  const current=readActiveRound(storage)?.selection;
+  if(!current)throw Error('Pick a course in Starter’s Desk first.');
+  addRound({course:current.course.name,courseId:current.course.providerCourseId,holes:current.course.holeCount,teeId:current.tee.providerTeeId});
  }));
+ addPlayer();addPlayer();
  $('next').addEventListener('click',()=>run(()=>{
   previousEdition=active();
   const form=$('create'),fields=form.elements;
@@ -259,9 +371,10 @@ export function mountTripChampionship({doc,storage,target}){
   fields.name.value=previousEdition.name;
   fields.format.value=previousEdition.format;
   $('points-help').hidden=previousEdition.format!=='mixed';
-  fields.players.value=previousEdition.players.map(player=>[player.name,player.allowance,player.team].join(' | ')).join('\n');
-  fields.rounds.value='';
-  fields.rounds.focus();
+  brief=null;
+  players.replaceChildren();rounds.replaceChildren();
+  previousEdition.players.forEach(addPlayer);
+  $('add-round').focus();
   status.textContent='Roster and format copied. Add the new itinerary.';
  }));
  $('create').elements.format.addEventListener('change',event=>{$('points-help').hidden=event.target.value!=='mixed';});
@@ -271,12 +384,12 @@ export function mountTripChampionship({doc,storage,target}){
    const fields=event.currentTarget.elements;
    const config={
     name:fields.name.value,format:fields.format.value,
-    players:lines(fields.players.value).map(([name,allowance,team])=>({name,allowance:allowance?Number(allowance):0,team})),
-    rounds:lines(fields.rounds.value).map(([date,course,holes,start,format])=>({date,course,format,holes:Number(holes),startHole:start?Number(start):undefined}))
+    players:[...players.children].map(card=>({name:card.querySelector('.trip-name').value,allowance:Number(card.querySelector('.trip-handicap').value),team:card.querySelector('.trip-team').value})),
+    rounds:[...rounds.children].map(card=>card.readRound()),brief
    };
    const id=crypto.randomUUID();
    save(previousEdition?createNextEdition(previousEdition,config,id):createChampionship(config,id));
-   previousEdition=null;
+   previousEdition=null;brief=null;
    status.textContent='Championship saved on this device.';
   });
  });
@@ -333,7 +446,7 @@ export function mountTripChampionship({doc,storage,target}){
  doc.addEventListener('dcc:solo-hole-change',synchronize);
  const open=doc.createElement('button');
  open.id='dcc-trip-open';open.type='button';open.className='dcc-home-course';
- open.textContent='The Invitational';
+ open.innerHTML='<span><strong>The Invitational</strong></span><span aria-hidden="true">›</span>';
  open.addEventListener('click',()=>{synchronize();panel.showModal();});
  $('close').addEventListener('click',()=>panel.close());
  target.insertAdjacentElement('beforebegin',open);
