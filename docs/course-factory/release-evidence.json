@@ -1,0 +1,23 @@
+[
+  {
+    "courseId": "shining-rock-northbridge-ma",
+    "head": "2ae7161e69e2e93799182fe522e83a70c4917d46",
+    "run": "https://github.com/austinevans33/dagger-caddie/actions/runs/46205253530",
+    "mapping": "fully-mapped",
+    "checks": "18 shared reference drawings, selected tee, fast and shot-by-shot Ghost, mobile scoring and live staging room"
+  },
+  {
+    "courseId": "seven-lakes-west-end-nc",
+    "head": "2ae7161e69e2e93799182fe522e83a70c4917d46",
+    "run": "https://github.com/austinevans33/dagger-caddie/actions/runs/46205253530",
+    "mapping": "partially-mapped",
+    "checks": "18 reference routes across both browsers, partial Hole 7, published Black tee yardage and Hole 16 mapped reference Ghost"
+  },
+  {
+    "courseId": "the-preserve-at-verdae-greenville-sc",
+    "head": "2ae7161e69e2e93799182fe522e83a70c4917d46",
+    "run": "https://github.com/austinevans33/dagger-caddie/actions/runs/46205253530",
+    "mapping": "scorecard-only",
+    "checks": "18 verified card pages and full Ghost match, saved round recovery and Ledger"
+  }
+]

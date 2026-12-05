@@ -1,0 +1,52 @@
+[
+  {
+    "courseId": "neuse-clayton-nc",
+    "kind": "geometry",
+    "holes": [
+      8
+    ],
+    "reason": "The mapped route leaves the course boundary. Confirm routing with a club or aerial source."
+  },
+  {
+    "courseId": "pine-island-charlotte-nc",
+    "kind": "geometry",
+    "holes": [
+      2,
+      3,
+      4,
+      7
+    ],
+    "reason": "Mapped route and par assignments conflict with the official scorecard."
+  },
+  {
+    "courseId": "carolina-colours-new-bern-nc",
+    "kind": "geometry",
+    "holes": [
+      7,
+      16
+    ],
+    "reason": "Hole 7 mapped par conflicts with the club card. Hole 16 fairway assignment is unresolved."
+  },
+  {
+    "courseId": "lonnie-poole-raleigh-nc",
+    "kind": "geometry",
+    "holes": [
+      3,
+      4,
+      6
+    ],
+    "reason": "Holes 4 and 6 share a tee polygon. Fairway assignment is unresolved on 3 and 6."
+  },
+  {
+    "courseId": "lonnie-poole-raleigh-nc",
+    "kind": "scorecard",
+    "holes": [],
+    "reason": "Gray back-nine hole values sum to 2,804 yards. The printed back nine reads 2,795. Other verified tees remain playable."
+  },
+  {
+    "courseId": "furman-university-greenville-sc",
+    "kind": "geometry",
+    "holes": [],
+    "reason": "The pinned OSM course-boundary view has no numbered hole routes and lacks one mapped green. Obtain independent hole assignments before using any shapes."
+  }
+]

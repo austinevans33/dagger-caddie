@@ -1,0 +1,65 @@
+name: Course Factory regional intake
+on:
+  pull_request:
+    paths:
+      - 'scripts/course-factory-inventory.mjs'
+      - 'scripts/course-factory-extract.py'
+      - 'docs/course-factory/us-inventory.json'
+      - 'docs/course-factory/release-evidence.json'
+      - 'docs/course-factory/source-exceptions.json'
+      - 'tests/kingdom-course-inventory.test.mjs'
+      - '.github/workflows/course-factory-inventory.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '19 11 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: course-factory-inventory-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify the catalog and resumable inventory
+        run: |
+          node --test tests/kingdom-course-inventory.test.mjs
+          mkdir review
+          node scripts/kingdom-course-preflight.mjs --checkpoint review/preflight.json > review/course-readiness.json
+          cp docs/course-factory/us-inventory.json review/observations.json
+      - name: Refresh reviewed import partitions
+        if: github.event_name != 'pull_request'
+        run: |
+          touch review/source-exceptions.txt
+          jq -r '.imports[] | [.state, .region, .source] | @tsv' review/observations.json | sort -u > review/partitions.tsv
+          while IFS=$'\t' read -r state region source; do
+            case "$source" in
+              'https://api.openstreetmap.org/api/0.6/map.json?bbox='*) ;;
+              'https://download.geofabrik.de/north-america/us/'*) continue ;;
+              *) echo "Unrecognized source: $state $region" >> review/source-exceptions.txt; continue ;;
+            esac
+            if curl --proto =https --silent --show-error --fail --max-time 35 "$source" -o review/source.json; then
+              pin=$(sha256sum review/source.json | cut -d ' ' -f 1)
+              if ! node scripts/course-factory-inventory.mjs --inventory review/observations.json --state "$state" --region "$region" --source "$source" --snapshot review/source.json --sha "$pin" > /dev/null; then
+                echo "Rejected snapshot: $state $region" >> review/source-exceptions.txt
+              fi
+            else
+              echo "Source unavailable: $state $region" >> review/source-exceptions.txt
+            fi
+          done < review/partitions.tsv
+          rm -f review/source.json
+      - name: Report candidate inventory without releasing changes
+        run: node scripts/course-factory-inventory.mjs --inventory review/observations.json --preflight review/course-readiness.json --qualification docs/course-factory/release-evidence.json --exceptions docs/course-factory/source-exceptions.json > review/inventory-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: course-factory-review
+          path: review/
+          retention-days: 14
