@@ -258,6 +258,34 @@ test('direct Ghost recording freezes Shining Rock context and rejects a double s
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('dcc_house_ghost_draft_v1')))).toEqual(draft);
 });
 
+test('a nine-hole Ghost match can start on 18 and resume across the turn', async ({page}) => {
+  await checkInRock(page, 'Gold · 6728 yards');
+  await openOriginalGhost(page);
+  await page.locator('#dccGhostLength').selectOption('9');
+  const start = page.locator('#dccGhostStartHole');
+  await start.selectOption('18');
+  await expect(page.locator('#dccGhostAutoPar')).toContainText('HOLE 18 · PAR 4');
+  await page.locator('#dccGhostPlay').click();
+  await expect(start).toBeDisabled();
+
+  const frame = page.frameLocator('#dccGhostPlayback iframe');
+  await expect(frame.locator('#headline')).toContainText('Hole 18 · Par 4');
+  await page.reload();
+  await openOriginalGhost(page);
+  await expect(start).toHaveValue('18');
+  await expect(start).toBeDisabled();
+  await expect(frame.locator('#headline')).toContainText('Hole 18 · Par 4');
+  const draft = () => page.evaluate(() => JSON.parse(localStorage.getItem('dcc_house_ghost_draft_v1')));
+  const {pending} = await draft();
+  await page.locator('#dccGhostPlayerScore').fill(String(pending.ghost));
+  await page.locator('#dccGhostRecord').click();
+  await expect(page.locator('#dccGhostHistory')).toContainText('HOLE 18 · PAR 4');
+  await expect(page.locator('#dccGhostAutoPar')).toContainText('HOLE 1 · PAR 4');
+  expect((await draft()).holes[0].holeNumber).toBe(18);
+  await page.locator('#dccGhostUndo').click();
+  await expect(page.locator('#dccGhostAutoPar')).toContainText('HOLE 18 · PAR 4');
+});
+
 test('existing local ticket resolves manually and requires explicit payment confirmation',async ({page,browser})=>{
   await checkInRock(page,'Gold · 6728 yards');
   let confirmPayment=false;
@@ -268,9 +296,11 @@ test('existing local ticket resolves manually and requires explicit payment conf
   await page.locator('#dccPropMe').fill('QA Golfer');
   await page.locator('#dccPropOther').fill('QA Opponent');
   await page.locator('#dccPropStake').fill('5');
+  await page.locator('#dccPropHole').fill('18');
   await page.locator('#dccPropOdds').fill('2');
   await page.locator('#dccPropForm button[type=submit]').click();
   const ticket=page.locator('#dccPropList article').first();
+  await expect(ticket).toContainText('Hole 18');
   await expect(ticket).toContainText('OPEN');
   await expect(page.locator('#dccSimpleNet')).toHaveText('$0.00');
   // Independent phone storage proves the supported local ticket has no remote acceptance.
@@ -322,7 +352,13 @@ test('a completed Ghost loss can be recorded through the existing manual ticket 
     await page.locator('#dccGhostPlay').click();
     await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('dcc_house_ghost_draft_v1'))?.pending?.hole)).toBe(hole);
     const ghost=await page.evaluate(()=>JSON.parse(localStorage.getItem('dcc_house_ghost_draft_v1')).pending.ghost);
+    const playback=page.frameLocator('#dccGhostPlayback iframe');
+    await expect(playback.locator('#headline')).toContainText('Hole '+hole+' · Par');
+
     await page.locator('#dccGhostPlayerScore').fill(String(ghost+1));
+    await expect(page.locator('#dccGhostPlayerScore')).toHaveValue(String(ghost+1));
+    await expect(page.locator('#dccGhostRecord')).toBeEnabled();
+    await page.locator('#dccGhostRecord').scrollIntoViewIfNeeded();
     await page.locator('#dccGhostRecord').click();
     await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('dcc_house_ghost_draft_v1'))?.holes.length)).toBe(hole);
     await expect(page.locator('#dccGhostPosition')).toContainText(hole===10?'10&8':hole+' UP');
@@ -362,9 +398,11 @@ test('all Shining Rock book pages share reviewed geometry with original Ghost pl
       await page.screenshot({path:testInfo.outputPath('shining-rock-18-yardage-book.png'),fullPage:true});
     }
     await page.locator('#watchGhost').click();
-    await expect(page.locator('#ghostHoleSketch .route-mark')).toHaveAttribute('d',geometry);
+    await expect(page.locator('#headline')).toContainText('Hole '+hole+' ·', {timeout:12000});
+    await expect(page.locator('#ghostHoleSketch .route-mark')).toHaveAttribute('d',geometry,{timeout:12000});
     await page.locator('#next').click();
     await expect(page.locator('#traces .dcc-ghost-tracer')).toHaveCount(1);
+    if(hole===1) await expect(page.locator('#shots li').first()).toContainText('Simulated landing in mapped fairway');
   }
 });
 
@@ -416,6 +454,7 @@ test('Verdae uses the existing scorecard, Yardage Book, original Ghost and Ledge
   await book.close();
 
   await openOriginalGhost(page);
+  await page.locator('#dccGhostStartHole').selectOption('1');
   for(let hole=1;hole<=18;hole++){
     await expect(page.locator('#dccGhostAutoPar')).toContainText('HOLE '+hole+' · PAR '+pars[hole-1]);
     await page.locator('#dccGhostPlay').click();
@@ -454,4 +493,444 @@ test('Verdae uses the existing scorecard, Yardage Book, original Ghost and Ledge
   await expect(page.locator('#dccSimpleNet')).toHaveText('+$10.00');
   await ticket.locator('[data-paid="1"]').click();
   await expect(ticket).toContainText('marked paid');
+});
+
+test('shotgun solo check-in drives mid-round Ghost and local wager scoring by physical hole',async ({page})=>{
+  page.on('dialog',dialog=>dialog.accept());
+  await page.addInitScript(()=>localStorage.setItem('dagger_setup_complete','true'));
+  await page.goto(launch);
+  await page.locator('#dcc-starter-query').fill('Shining Rock');
+  await page.locator('#dcc-starter-search').click();
+  await page.locator('#dcc-starter-results button').filter({hasText:'The Rock'}).click();
+  await page.locator('#dcc-starter-tees').selectOption({label:'Gold · 6728 yards'});
+  await page.locator('#dcc-starter-start').selectOption('18');
+  await page.locator('#dcc-starter-checkin').click();
+  await page.locator('#dccHomeScorecard').click();
+  await page.getByRole('button',{name:'Pencil 4 strokes for hole 18'}).click();
+  await expect(page.locator('#dcc-paper-progress')).toContainText('HOLE 1');
+  await page.locator('#dcc-paper-dialog .dcc-paper-close').click();
+  await page.reload();
+  await openOriginalGhost(page);
+  await expect(page.locator('#dccGhostStartHole')).toHaveValue('1');
+  await page.locator('#dccGhostStartHole').selectOption('18');
+  await page.locator('#dccGhostPlay').click();
+  await expect(page.frameLocator('#dccGhostPlayback iframe').locator('#headline')).toContainText('Hole 18 · Par 4');
+
+  await page.locator('#tab-play').click();
+  await page.locator('[data-dcc-go="ticket"]').click();
+  const wager=page.locator('#newWagers');
+  if(!await wager.evaluate(node=>node.open))await wager.locator('summary').click();
+  await expect(page.locator('#wStartHole')).toHaveValue('1');
+  await page.locator('#wStartHole').selectOption('18');
+  await page.locator('#wFormat').selectOption('nassau');
+  await page.locator('#wStart').click();
+  await expect(page.locator('#wHole')).toHaveText('18');
+  await page.locator('#dccPaperGamePlayer').selectOption('0');
+  await page.locator('#dccPaperGameUse').click();
+  await expect(page.locator('#ws0')).toHaveValue('4');
+  await page.locator('#ws1').fill('5');
+  await page.locator('#wSaveHole').click();
+  await expect(page.locator('#wHole')).toHaveText('1');
+  await expect(page.locator('#wLead')).toContainText('3 matches pending');
+  await page.locator('#wFinish').click();
+  await expect(page.locator('#wStatus')).toContainText('3 unsettled matches');
+  await page.locator('#wUndoHole').click();
+  await expect(page.locator('#wHole')).toHaveText('18');
+  await page.reload();
+  await page.locator('#tab-play').click();
+  await page.locator('[data-dcc-go="ticket"]').click();
+  if(!await wager.evaluate(node=>node.open))await wager.locator('summary').click();
+  await expect(page.locator('#wHole')).toHaveText('18');
+});
+
+test('All Heart appears on the scorecard-only Verdae book and keeps the accepted challenge through reload',async ({page})=>{
+  await page.addInitScript(()=>localStorage.setItem('dagger_setup_complete','true'));
+  await page.goto(launch);
+  await page.locator('#dcc-starter-query').fill('Verdae');
+  await page.locator('#dcc-starter-search').click();
+  await page.locator('#dcc-starter-results button').filter({hasText:'Greenville, SC'}).click();
+  await page.locator('#dcc-starter-tees').selectOption({label:'Black · 7104 yards'});
+  await page.locator('#dcc-starter-start').selectOption('12');
+  await page.locator('#dcc-starter-checkin').click();
+  // Pick an eligible draw in this isolated QA browser. The shipped UI has no force switch.
+  await page.evaluate(async ()=>{
+    const {naturalAllHeartGate}=await import('./app/61f9e9de0a/all-heart-journal.js');
+    const key='dcc_active_round_course_v1',active=JSON.parse(localStorage.getItem(key));
+    const prefix=active.selection.course.providerCourseId+'|'+active.selection.tee.providerTeeId+'|';
+    for(let delta=1;delta<=1000;delta++){
+      if(!naturalAllHeartGate(prefix+(active.selectedAt+delta),12))continue;
+      active.selectedAt+=delta;
+      localStorage.setItem(key,JSON.stringify(active));
+      return;
+    }
+    throw Error('Could not qualify a deterministic test draw');
+  });
+  await page.reload();
+  await page.locator('#dccHomeScorecard').click();
+  const moment=page.getByRole('region',{name:'All Heart Moment'});
+  await expect(moment).toContainText('ALL HEART. NO EXCUSES.');
+  await moment.getByRole('button',{name:'Take the challenge'}).click();
+  await expect(page.getByRole('region',{name:'Accepted All Heart challenge'})).toContainText('Target 4 strokes');
+  await page.reload();
+  await page.locator('#dccHomeScorecard').click();
+  await expect(page.getByRole('region',{name:'Accepted All Heart challenge'})).toContainText('Hole 12');
+  await page.getByRole('button',{name:'Pencil 4 strokes for hole 12'}).click();
+  await page.getByText('All Heart Club Record',{exact:true}).click();
+  await expect(page.locator('#dccAllHeartRecord li')).toContainText('Hole 12 · MATCHED THE CHALLENGE. 4 strokes');
+  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('dcc_side_bets_local_r66_v1')||'[]'))).toEqual([]);
+});
+test('previously reviewed NC courses expose real art or an honest scorecard fallback',async ({page})=>{
+  await page.addInitScript(()=>localStorage.setItem('dagger_setup_complete','true'));
+  await page.goto(launch);
+  await page.locator('#dcc-starter-query').fill('The Woods Golf Club');
+  await page.locator('#dcc-starter-search').click();
+  await page.locator('#dcc-starter-results button').filter({hasText:'Whispering Pines, NC'}).click();
+  await page.locator('#dcc-starter-tees').selectOption({label:'Oak · 6070 yards'});
+  await page.locator('#dcc-starter-checkin').click();
+  await page.locator('#dccHomeScorecard').click();
+  await page.getByRole('button',{name:'Pencil 4 strokes for hole 1'}).click();
+  await page.locator('#dcc-paper-dialog .dcc-paper-close').click();
+  await page.goto(launch+'yardage-preview.html?hole=1');
+  await expect(page.locator('#mapYards')).toHaveText('362 yds');
+  const sketch=page.locator('.field-sketch .route-mark');
+  await expect(sketch).toHaveCount(1);
+  const route=await sketch.getAttribute('d');
+  await page.locator('#watchGhost').click();
+  await expect(page.locator('#ghostHoleSketch .route-mark')).toHaveAttribute('d',route);
+  await page.locator('#next').click();
+  await expect(page.locator('#traces .dcc-ghost-tracer')).toHaveCount(1);
+});
+
+test('Country Hills plays from the official tee card using the reviewed drawing', async ({page}) => {
+  await page.addInitScript(() => localStorage.setItem('dagger_setup_complete', 'true'));
+  await page.goto(launch);
+  await page.locator('#dcc-starter-query').fill('Country Hills Golf Course');
+  await page.locator('#dcc-starter-search').click();
+  await page.locator('#dcc-starter-results button').filter({hasText:'Gibsonville, NC'}).click();
+  await page.locator('#dcc-starter-tees').selectOption({label:'Blue · 5873 yards'});
+  await page.locator('#dcc-starter-checkin').click();
+  await page.locator('#dccHomeScorecard').click();
+  await page.getByRole('button', {name:'Pencil 4 strokes for hole 1'}).click();
+  await page.locator('#dcc-paper-dialog .dcc-paper-close').click();
+  await page.goto(launch + 'yardage-preview.html?hole=1');
+  await expect(page.locator('#mapYards')).toHaveText('385 yds');
+  const sketch = page.locator('.field-sketch .route-mark');
+  await expect(sketch).toHaveCount(1);
+  const route = await sketch.getAttribute('d');
+  await page.locator('#watchGhost').click();
+  await expect(page.locator('#ghostHoleSketch .route-mark')).toHaveAttribute('d', route);
+  await page.locator('#next').click();
+  await expect(page.locator('#traces .dcc-ghost-tracer')).toHaveCount(1);
+});
+for (const course of [
+  {query:'Pine Island Country Club', region:'Charlotte, NC', tee:'Blue · 6377 yards', hole:2, par:5, yards:493},
+]) {
+  test(course.query + ' uses its verified card and Ghost while geometry is withheld', async ({page}) => {
+    await page.addInitScript(() => localStorage.setItem('dagger_setup_complete', 'true'));
+    await page.goto(launch);
+    await page.locator('#dcc-starter-query').fill(course.query);
+    await page.locator('#dcc-starter-search').click();
+    await page.locator('#dcc-starter-results button').filter({hasText:course.region}).click();
+    await page.locator('#dcc-starter-tees').selectOption({label:course.tee});
+    await page.locator('#dcc-starter-checkin').click();
+    await page.goto(launch + 'yardage-preview.html?hole=' + course.hole);
+    await expect(page.locator('#mapYards')).toHaveText(course.yards + ' yds');
+    await expect(page.locator('#mapPar')).toHaveText('Par ' + course.par);
+    await expect(page.locator('.geometry-label')).toHaveText('Hole ' + course.hole + ' · Scorecard notes');
+    await page.locator('#watchGhost').click();
+    await expect(page.locator('#headline')).toContainText('Hole ' + course.hole + ' · Par ' + course.par);
+    await expect(page.locator('#ghostMapStatus')).toContainText('No mapped hole outlines available');
+    await page.locator('#next').click();
+    await expect(page.locator('#traces .dcc-ghost-tracer')).toHaveCount(1);
+  });
+}
+test('Sawgrass 17 shows the sourced exact-hole Legend and writes the Club Record', async ({page}) => {
+  await page.addInitScript(() => localStorage.setItem('dagger_setup_complete', 'true'));
+  await page.goto(launch);
+  await page.locator('#dcc-starter-query').fill('TPC Sawgrass');
+  await page.locator('#dcc-starter-search').click();
+  await page.locator('#dcc-starter-results button').filter({hasText:'Ponte Vedra Beach, FL'}).click();
+  await page.locator('#dcc-starter-tees').selectOption({label:'The Players · 7245 yards'});
+  await page.locator('#dcc-starter-start').selectOption('17');
+  await page.locator('#dcc-starter-checkin').click();
+  await page.evaluate(async () => {
+    const {naturalAllHeartGate} = await import('./app/61f9e9de0a/all-heart-journal.js');
+    const key = 'dcc_active_round_course_v1', active = JSON.parse(localStorage.getItem(key));
+    const prefix = active.selection.course.providerCourseId + '|' + active.selection.tee.providerTeeId + '|';
+    for (let delta = 1; delta <= 1000; delta++) {
+      if (!naturalAllHeartGate(prefix + (active.selectedAt + delta),17)) continue;
+      active.selectedAt += delta;
+      localStorage.setItem(key, JSON.stringify(active));
+      return;
+    }
+    throw Error('Could not qualify a deterministic test draw');
+  });
+  await page.reload();
+  await page.locator('#dccHomeScorecard').click();
+  const moment = page.getByRole('region',{name:'All Heart Moment'});
+  await expect(moment).toContainText('Tiger Woods made 2 here');
+  await moment.getByRole('button',{name:'Take the challenge'}).click();
+  await expect(page.getByRole('region',{name:'Accepted All Heart challenge'})).toContainText('Target 2 strokes');
+  await page.getByRole('button',{name:'Pencil 2 strokes for hole 17'}).click();
+  await page.getByText('All Heart Club Record',{exact:true}).click();
+  await expect(page.locator('#dccAllHeartRecord li')).toContainText('Hole 17 · MATCHED THE CHALLENGE. 2 strokes');
+});
+test('Caddy shot logging keeps measured dispersion separate from target yardage',async({page})=>{
+  await page.addInitScript(()=>localStorage.setItem('dagger_profile',JSON.stringify([{name:'7 Iron',n:3,carry:155}])));
+  await checkInRock(page,'Gold · 6728 yards');
+  await page.goto(launch+'yardage-preview.html?hole=1');
+  await page.waitForFunction(()=>typeof document.getElementById('askHoleCaddy')?.onclick==='function');
+  await page.locator('#askHoleCaddy').click();
+  await expect(page.locator('#aiInput')).toBeVisible();
+  await page.locator('#dccTurnShotLog').click();
+  await page.getByText('Add launch-monitor measurements',{exact:true}).click();
+  await page.locator('#aiShotClub').selectOption('7 Iron');
+  for(const [carry,lateral] of [[155,-8],[159,0],[161,6]]){
+    await page.locator('#aiShotYards').fill('175');
+    await page.locator('#dccMeasuredCarry').fill(String(carry));
+    await page.locator('#dccMeasuredLateral').fill(String(lateral));
+    await page.locator('#aiShotQuality [data-quality="Good"]').click();
+    await page.locator('#aiRecordShot').click();
+  }
+  await expect(page.locator('#dccMeasuredSummary')).toContainText('3 measured shots · Carry 155–161 yd · Lateral -8 to 6 yd · Median carry 159 yd');
+  const records=await page.evaluate(()=>JSON.parse(localStorage.getItem('dagger_shot_log')));
+  expect(records.map(row=>row.yards)).toEqual([175,175,175]);
+  expect(records.map(row=>row.measurement.carryYards)).toEqual([155,159,161]);
+  expect(records.every(row=>Number.isSafeInteger(row.courseContext?.roundSelectedAt))).toBe(true);
+  await page.getByText('Import launch-monitor CSV',{exact:true}).click();
+  const sample='club,carry_yards,lateral_yards\n7 Iron,149,-5\n7 Iron,151,0\n7 Iron,163,2';
+  const importButton=page.getByRole('button',{name:'Import measured shots',exact:true});
+  await page.locator('#dccLaunchMonitorCsv').fill(sample);
+  await importButton.click();
+  await expect(page.locator('#dccLaunchMonitorImportStatus')).toHaveText('Imported 3 measured shots.');
+  await expect(page.locator('#dccMeasuredSummary')).toContainText('6 measured shots · Carry 149–163 yd');
+  await page.locator('#dccLaunchMonitorCsv').fill(sample);
+  await importButton.click();
+  await expect(page.locator('#dccLaunchMonitorImportStatus')).toHaveText('These measured shots were already imported.');
+  const imported=await page.evaluate(()=>JSON.parse(localStorage.getItem('dagger_shot_log')).slice(3));
+  expect(imported).toHaveLength(3);
+  expect(imported.every(row=>row.courseContext===undefined&&row.yards===undefined)).toBe(true);
+  await page.getByText('Choose a launch-monitor CSV',{exact:true}).click();
+  await page.getByLabel('Export file').setInputFiles({name:'session.csv',mimeType:'text/csv',
+    buffer:Buffer.from('Club,Carry,Side,Total\n7i,156,-2,190')});
+  await page.getByLabel('Club column').selectOption('0');
+  await page.getByLabel('Carry column').selectOption('1');
+  await page.getByLabel('Signed lateral column').selectOption('2');
+  await page.getByLabel('Export units').selectOption('yards');
+  await page.getByRole('button',{name:'Review measurements'}).click();
+  await expect(page.getByText('1 measured shots for 7 Iron. Ready to save.')).toBeVisible();
+  await page.getByRole('button',{name:'Save reviewed shots'}).click();
+  await expect(page.getByText('Imported 1 measured shots.')).toBeVisible();
+  await page.getByText('Review imported shots',{exact:true}).click();
+  await page.getByLabel('Imported shot').selectOption('3');
+  const review=page.getByText('Review imported shots',{exact:true}).locator('..');
+  await review.getByLabel('Carry (yards)',{exact:true}).fill('165');
+  await review.getByRole('button',{name:'Save correction'}).click();
+  await expect(page.locator('#dccMeasuredSummary')).toContainText('Carry 149–165 yd');
+  await page.getByLabel('Imported shot').selectOption('3');
+  page.once('dialog',dialog=>dialog.accept());
+  await review.getByRole('button',{name:'Delete imported shot'}).click();
+  await expect(page.locator('#dccMeasuredSummary')).toContainText('6 measured shots · Carry 149–163 yd');
+
+});
+
+for (const round of [
+  {course:'Shining Rock', region:'The Rock', tee:'Gold · 6728 yards', date:'2026-11-01T13:00:00Z',
+    par:[4,4,5,4,3,4,4,3,5,4,4,3,5,4,3,5,4,4], offers:[7]},
+  {course:'Verdae', region:'Greenville, SC', tee:'Black · 7104 yards', date:'2026-11-02T13:00:00Z',
+    par:[4,3,4,4,5,3,4,4,5,4,3,4,4,5,3,4,4,5], offers:[1,11]},
+]) {
+  test(round.course + ' surfaces natural All Heart offers during a full round', async ({page}) => {
+    test.setTimeout(90000);
+    await page.clock.setFixedTime(new Date(round.date));
+    await page.addInitScript(() => localStorage.setItem('dagger_setup_complete', 'true'));
+    await page.goto(launch);
+    await page.locator('#dcc-starter-query').fill(round.course);
+    await page.locator('#dcc-starter-search').click();
+    await page.locator('#dcc-starter-results button').filter({hasText:round.region}).click();
+    await page.locator('#dcc-starter-tees').selectOption({label:round.tee});
+    await page.locator('#dcc-starter-checkin').click();
+    await page.locator('#dccHomeScorecard').click();
+    const offered = [];
+    const moment = page.getByRole('region',{name:'All Heart Moment',exact:true});
+    for (const [index,par] of round.par.entries()) {
+      const hole = index + 1;
+      const score = par + (hole % 3 === 1 ? 1 : 0);
+      const pencil = page.getByRole('button',{name:'Pencil ' + score + ' strokes for hole ' + hole,exact:true});
+      await expect(pencil).toBeVisible();
+      if (await moment.count()) {
+        offered.push(hole);
+        if (offered.length === 1) {
+          await moment.getByRole('button',{name:'Take the challenge'}).click();
+          await page.reload();
+          await page.locator('#dccHomeScorecard').click();
+          await expect(page.getByRole('region',{name:'Accepted All Heart challenge'})).toContainText('Hole ' + hole);
+        } else {
+          await moment.getByRole('button',{name:'Not this hole'}).click();
+          await expect(moment).toHaveCount(0);
+        }
+      }
+      await pencil.click();
+    }
+    expect(offered).toEqual(round.offers);
+    await page.getByText('All Heart Club Record',{exact:true}).click();
+    await expect(page.locator('#dccAllHeartRecord li')).toHaveCount(1);
+    await expect(page.locator('#dccAllHeartRecord li')).toContainText('Hole ' + round.offers[0] + ' ·');
+    await expect(page.locator('#dcc-paper-launch')).toContainText('18/18 HOLES SCORED');
+  });
+}
+
+test('Seven Lakes loads all 18 reference drawings and keeps Hole 16 Black yardage distinct', async ({page}) => {
+  test.setTimeout(90000);
+  await page.addInitScript(() => localStorage.setItem('dagger_setup_complete', 'true'));
+  await page.goto(launch);
+  await page.locator('#dcc-starter-query').fill('Seven Lakes Golf Club');
+  await page.locator('#dcc-starter-search').click();
+  await page.locator('#dcc-starter-results button').filter({hasText:'West End, NC'}).click();
+  await page.locator('#dcc-starter-tees').selectOption({label:'Black · 6856 yards'});
+  await page.locator('#dcc-starter-checkin').click();
+  await page.goto(launch+'yardage-preview.html?hole=1');
+  const yards = [520,387,424,374,184,390,199,583,417,146,531,409,379,355,531,188,402,437];
+  for (const [index, distance] of yards.entries()) {
+    await page.locator('#hole').selectOption(String(index+1));
+    await expect(page.locator('#mapYards')).toHaveText(distance+' yds');
+    await expect(page.locator('.field-sketch .route-mark')).toHaveAttribute('d',/^M/);
+  }
+  await page.locator('#hole').selectOption('16');
+  await expect(page.locator('#mapYards')).toHaveText('188 yds');
+  await expect(page.locator('.geometry-foot')).toContainText('mapped forward tee pad');
+  const route = await page.locator('.field-sketch .route-mark').getAttribute('d');
+  await page.locator('#watchGhost').click();
+  await expect(page.locator('#ghostHoleSketch .route-mark')).toHaveAttribute('d',route);
+  await expect(page.locator('#ghostMapStatus')).toContainText('does not start at the selected tee');
+  await page.locator('#next').click();
+  await expect(page.locator('#traces .dcc-ghost-tracer')).toHaveCount(1);
+});
+
+test('Cup De Diesel Nips trip follows ordinary score entry and survives reload',async({page})=>{
+  await checkInRock(page,'Gold · 6728 yards');
+  await page.locator('#dccHomeScorecard').click();
+  await page.locator('.dcc-paper-close').click();
+  await page.locator('#tab-play').click();
+  const trip=page.locator('#dcc-trip-championship');
+  await page.locator('#dcc-trip-open').click();
+  await trip.getByText('Plan a championship',{exact:true}).click();
+  await trip.getByRole('textbox',{name:'Championship name'}).fill('Cup De Diesel Nips');
+  await trip.locator('textarea[name="players"]').fill('Austin | 8 | Blue\nBen | 3 | Green');
+  await trip.getByRole('button',{name:'Add current course'}).click();
+  await trip.locator('select[name="format"]').selectOption('net');
+  await trip.getByRole('button',{name:'Create trip'}).click();
+  await trip.getByRole('button',{name:'Link my scorecard'}).click();
+  await expect(trip.getByRole('status')).toContainText('Linked');
+  await trip.getByRole('button',{name:'Back to Clubhouse'}).click();
+  await page.locator('#dccHomeScorecard').click();
+  await page.getByRole('button',{name:'Pencil 4 strokes for hole 1',exact:true}).click();
+  await page.locator('.dcc-paper-close').click();
+  await page.locator('#tab-play').click();
+  await page.locator('#dcc-trip-open').click();
+  await expect(trip.locator('#dcc-trip-ranks')).toContainText('Austin · 0/1 rounds · 1 holes posted');
+  await page.reload();
+  await page.locator('#tab-play').click();
+  await page.locator('#dcc-trip-open').click();
+  await expect(trip.locator('#dcc-trip-select')).toHaveText('Cup De Diesel Nips');
+  await expect(trip.locator('#dcc-trip-ranks')).toContainText('Austin · 0/1 rounds · 1 holes posted');
+});
+
+test('The Invitational compares live scorecard holes with a local match-play opponent',async({page})=>{
+  await checkInRock(page,'Gold · 6728 yards');
+  await page.locator('#dccHomeScorecard').click();
+  await page.locator('.dcc-paper-close').click();
+  await page.locator('#tab-play').click();
+  const trip=page.locator('#dcc-trip-championship');
+  await page.getByRole('button',{name:'The Invitational',exact:true}).click();
+  await trip.getByText('Plan a championship',{exact:true}).click();
+  await trip.getByRole('textbox',{name:'Championship name'}).fill('The Weekend Cup');
+  await trip.locator('textarea[name="players"]').fill('Austin\nBen');
+  await trip.getByRole('button',{name:'Add current course'}).click();
+  await trip.locator('select[name="format"]').selectOption('match');
+  await trip.getByRole('button',{name:'Create trip'}).click();
+  await trip.getByRole('button',{name:'Link my scorecard'}).click();
+  await trip.locator('#dcc-trip-scoring select[name="player"]').selectOption('p1');
+  await trip.getByLabel('Strokes',{exact:true}).fill('5');
+  await trip.getByRole('button',{name:'Post score'}).click();
+  await expect(trip.locator('#dcc-trip-ranks')).toContainText('0 holes posted');
+  await trip.getByText('Bounty Board',{exact:true}).click();
+  const bounty=trip.locator('#dcc-trip-bounty-create');
+  await bounty.getByRole('textbox',{name:'Challenge',exact:true}).fill('Opening birdie');
+  await bounty.getByRole('spinbutton',{name:'Physical hole'}).fill('1');
+  await bounty.getByRole('button',{name:'Add bounty'}).click();
+  await expect(trip.locator('#dcc-trip-bounty-list')).toContainText('Waiting for a linked scorecard birdie');
+  await trip.getByRole('button',{name:'Back to Clubhouse'}).click();
+  await page.locator('#dccHomeScorecard').click();
+  await page.getByRole('button',{name:'Pencil 3 strokes for hole 1',exact:true}).click();
+  await page.locator('.dcc-paper-close').click();
+  await page.locator('#tab-play').click();
+  await page.getByRole('button',{name:'The Invitational',exact:true}).click();
+  await expect(trip.locator('#dcc-trip-ranks')).toContainText('1 holes posted');
+  await expect(trip.locator('#dcc-trip-bounty-list')).toContainText('3 strokes on par 4');
+  await trip.getByText('Club Treasury',{exact:true}).click();
+  const treasury=trip.locator('#dcc-trip-treasury-form');
+  await treasury.locator('select[name="kind"]').selectOption('bounty');
+  await treasury.getByLabel('Dollars').fill('12.50');
+  await treasury.getByLabel('Description').fill('Opening birdie award');
+  await treasury.getByRole('button',{name:'Record entry'}).click();
+  await expect(trip.locator('#dcc-trip-treasury-settlement')).toContainText('Club purse pays Austin $12.50');
+  page.once('dialog',dialog=>dialog.accept('12.50'));
+  await trip.getByRole('button',{name:'Record payment',exact:true}).click();
+  await expect(trip.locator('#dcc-trip-treasury-balances')).toHaveText('All square');
+  await page.reload();
+  await page.locator('#tab-play').click();
+  await page.getByRole('button',{name:'The Invitational',exact:true}).click();
+  await trip.getByText('Club Treasury',{exact:true}).click();
+  await expect(trip.locator('#dcc-trip-treasury-balances')).toHaveText('All square');
+
+});
+
+test('The Invitational saves champions and reuses the roster for the next edition',async({page})=>{
+  await checkInRock(page,'Gold · 6728 yards');
+  await page.locator('#tab-play').click();
+  await page.getByRole('button',{name:'The Invitational',exact:true}).click();
+  const trip=page.locator('#dcc-trip-championship');
+  await trip.getByText('Plan a championship',{exact:true}).click();
+  await trip.getByRole('textbox',{name:'Championship name'}).fill('Pine Valley Cup');
+  await trip.locator('textarea[name="players"]').fill('Austin\nBen');
+  await trip.getByRole('button',{name:'Add current course'}).click();
+  await trip.getByRole('button',{name:'Create trip'}).click();
+  const scoring=trip.locator('#dcc-trip-scoring');
+  for(const [player,gross] of [['p0','73'],['p1','75']]){
+    await scoring.locator('select[name="player"]').selectOption(player);
+    await scoring.getByRole('spinbutton',{name:'Completed gross for another player'}).fill(gross);
+    await scoring.getByRole('button',{name:'Post score'}).click();
+  }
+  page.once('dialog',dialog=>dialog.accept());
+  await scoring.getByRole('button',{name:'Archive championship'}).click();
+  await trip.getByText('Honors Board',{exact:true}).click();
+  await expect(trip.getByRole('list',{name:'Past champions'})).toContainText('Pine Valley Cup · Austin');
+  await expect(trip.getByRole('list',{name:'Lifetime standings'})).toContainText('Austin · Individual · 1 titles');
+  await trip.getByRole('button',{name:'Start next edition'}).click();
+  await expect(trip.getByRole('textbox',{name:'Championship name'})).toHaveValue('Pine Valley Cup');
+  await expect(trip.locator('textarea[name="players"]')).toHaveValue(/Austin.*\nBen/);
+});
+
+test('Furman checks in, scores and plays Ghost from its six-tee published scorecard',async({page})=>{
+  await page.addInitScript(()=>localStorage.setItem('dagger_setup_complete','true'));
+  await page.goto(launch);
+  await page.locator('#dcc-starter-query').fill('Furman');
+  await page.locator('#dcc-starter-search').click();
+  await page.locator('#dcc-starter-results button').filter({hasText:'Furman University Golf Course'}).click();
+  const tees=page.locator('#dcc-starter-tees');
+  await expect(tees).toContainText('Purple · 7162 yards');
+  for(const label of ['Black · 6600 yards','White · 6039 yards','White/Gold · 5727 yards','Gold · 5230 yards','Lavender · 4837 yards']){
+    await expect(tees).toContainText(label);
+  }
+  await tees.selectOption({label:'White/Gold · 5727 yards'});
+  await page.locator('#dcc-starter-checkin').click();
+  await page.locator('#dccHomeScorecard').click();
+  await page.getByRole('button',{name:'Pencil 4 strokes for hole 1',exact:true}).click();
+  const scores=await page.evaluate(()=>JSON.parse(localStorage.getItem('dcc_solo_scorecard_v1')).scores);
+  expect(scores[0]).toBe(4);
+  await page.goto(launch+'ghost-preview.html?hole=1');
+  await expect(page.locator('#summary')).toContainText('Furman University Golf Course · White/Gold');
+  await page.locator('#next').click();
+  await expect(page.locator('#progress')).toContainText('1 stroke played');
 });

@@ -1,3 +1,4 @@
+import {mountTripChampionship} from './trip-championship-ui.js';
 /* Dagger Clubhouse: navigation facade only. Do not own scoring, bets or round state. */
 import {readYardageHole} from './yardage-navigation.js';
 import {founderCatalogRecords,founderTeesForCourse} from './founders-verified-scorecards.js';
@@ -68,6 +69,7 @@ function mount(){
  <footer class="dcc-home-heritage" aria-label="Dagger Country Club heritage seal"><img src="dcc-approved-seal.png" alt="Dagger Country Club circular seal — As It Lies" loading="lazy"></footer>
 `;
  caddy.parentNode.insertBefore(section,caddy);
+ mountTripChampionship({doc:document,storage:localStorage,target:section.querySelector('.dcc-home-heritage')});
  // A real source-backed course/tee picker. Never fabricate course identities.
  const search=section.querySelector('#dccHomeCourseSearch');
  const courses=section.querySelector('#dccHomeCourseSelect');

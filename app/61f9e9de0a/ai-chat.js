@@ -1,14 +1,15 @@
+import {parseLaunchMonitorCsv,launchMonitorBatch,mergeLaunchMonitorBatch,readMonitorExport,mapMonitorExport,reviseImportedMeasurement} from './launch-monitor-import.js';
 import {mountSoloScorecard} from './solo-scorecard-ui.js?v=scorecard-screen-21';
 import {readSoloCard} from './solo-scorecard.js?v=premium-paper-9';
 import {buildCaddyTarget} from './caddy-target-policy.js';
-import {getRoundEnvironment} from './round-environment.js?v=location-shapes-23';
-import {yardageSelectionKey} from './yardage-navigation.js';
-import {readActiveRound} from './starters-desk-session.js';
-import {sameCourseSelection} from './course-identity.js';
+import {getRoundEnvironment} from './round-environment.js';
+import {yardageDraftHoleForRound} from './yardage-caddy-handoff.js';
+import {readActiveRound,sameActiveRound} from './starters-desk-session.js';
 import {createCaddyCourseBriefing} from './caddy-course-briefing.js?v=weather-cache-22';
 import {buildCaddyCourseFacts} from './caddy-course-facts.js?v=weather-cache-22';
 import {needsCaddyEnvironmentRefresh,safeCaddyEnvironment} from './caddy-environment-policy.js?v=weather-cache-22';
 import {createShotRecordContext,recordedMissNotes} from './shot-record-context.js?v=friday-book-1';
+import {normalizeShotMeasurement,measuredClubDispersion,describeMeasuredBag,measuredClubProfile,describeTypicalMeasuredShots} from './measured-shot-dispersion.js';
 import {buildCaddyClubBaseline,formatCaddyClubBaseline} from './caddy-club-baseline.js';
 import {describeCaddyConditions,mountCaddyConditions} from './caddy-conditions-ui.js?v=weather-cache-22';
 import {mountStartersDesk} from './starters-desk-ui.js?v=weather-cache-22';
@@ -48,7 +49,7 @@ let conversation=[],working=false,authPromise=null;
 let activeRoundEnvironment=null;
 let roundEnvironmentFetchedAt=0;
 let roundEnvironmentLoading=null;
-let roundEnvironmentLoadingSelection=null;
+let roundEnvironmentLoadingRound=null;
 let conditionsUI=null;
 let golferConfirmedTarget=false;
 let yardageDraftContext=null;
@@ -71,6 +72,11 @@ function savedClubProfile(){
  try{const profile=JSON.parse(localStorage.getItem('dagger_profile')||'[]');return Array.isArray(profile)?profile:[];}
  catch{return [];}
 }
+function currentClubBaseline(profile,target){
+ let shots=[];
+ try{shots=JSON.parse(localStorage.getItem('dagger_shot_log')||'[]');}catch{}
+ return buildCaddyClubBaseline(profile,target,shots);
+}
 function renderCaddyConditions(loading=false){
  if(!conditionsUI)return;
  const active=readActiveRound(localStorage);
@@ -78,7 +84,7 @@ function renderCaddyConditions(loading=false){
  const safe=safeCaddyEnvironment(active,activeRoundEnvironment,roundEnvironmentFetchedAt);
  const data=describeCaddyConditions(active?{...active,holeNumber:selectedHole||active.selection.holeNumber}:null,safe,{fetchedAt:roundEnvironmentFetchedAt,loading});
  const target=golferConfirmedTarget?document.getElementById('yards')?.value:null;
- data.clubBaseline=golferConfirmedTarget?formatCaddyClubBaseline(buildCaddyClubBaseline(savedClubProfile(),target)):
+ data.clubBaseline=golferConfirmedTarget?formatCaddyClubBaseline(currentClubBaseline(savedClubProfile(),target)):
   'Enter your actual target yardage to compare your saved club carries.';
  conditionsUI.render(data);
  conditionsUI.setLoading(loading);
@@ -87,12 +93,11 @@ async function refreshCaddyRoundEnvironment(){
  const active=readActiveRound(localStorage);
  if(!active){activeRoundEnvironment=null;roundEnvironmentFetchedAt=0;renderCaddyConditions();return null;}
  // Share in-flight requests only for the same course and tee, never a previous round.
- if(roundEnvironmentLoading&&roundEnvironmentLoadingSelection&&sameCourseSelection(active.selection,roundEnvironmentLoadingSelection))return roundEnvironmentLoading;
- const selection=active.selection;
+ if(roundEnvironmentLoading&&roundEnvironmentLoadingRound&&sameActiveRound(active,roundEnvironmentLoadingRound))return roundEnvironmentLoading;
  renderCaddyConditions(true);
  const pending=getRoundEnvironment({storage:localStorage}).then(result=>{
   const current=readActiveRound(localStorage);
-  if(current&&result.selection&&sameCourseSelection(current.selection,result.selection)&&result.state!=='selection-changed'){
+  if(sameActiveRound(current,result)&&result.state!=='selection-changed'){
    activeRoundEnvironment=result;
    roundEnvironmentFetchedAt=Date.now();
    renderCaddyConditions();
@@ -101,11 +106,11 @@ async function refreshCaddyRoundEnvironment(){
   }
   if(!current){activeRoundEnvironment=null;roundEnvironmentFetchedAt=0;}
   return null;
- }).catch(()=>{const current=readActiveRound(localStorage);if(current&&sameCourseSelection(current.selection,selection)){activeRoundEnvironment=null;roundEnvironmentFetchedAt=0;}return null;});
+ }).catch(()=>{const current=readActiveRound(localStorage);if(sameActiveRound(current,active)){activeRoundEnvironment=null;roundEnvironmentFetchedAt=0;}return null;});
  roundEnvironmentLoading=pending;
- roundEnvironmentLoadingSelection=selection;
+ roundEnvironmentLoadingRound=active;
  try{return await pending;}
- finally{if(roundEnvironmentLoading===pending){roundEnvironmentLoading=null;roundEnvironmentLoadingSelection=null;}renderCaddyConditions();}
+ finally{if(roundEnvironmentLoading===pending){roundEnvironmentLoading=null;roundEnvironmentLoadingRound=null;}renderCaddyConditions();}
 }
 document.addEventListener('dcc:yardage-caddy-context',event=>{
  resetCaddyTarget();
@@ -116,7 +121,7 @@ document.addEventListener('dcc:course-cleared',()=>{activeRoundEnvironment=null;
 document.addEventListener('dcc:course-selected',()=>{activeRoundEnvironment=null;roundEnvironmentFetchedAt=0;caddyTargetHole=readSoloCard(localStorage)?.hole??null;resetCaddyTarget();void refreshCaddyRoundEnvironment();});
 document.addEventListener('dcc:round-environment',event=>{
  const incoming=event.detail,active=readActiveRound(localStorage);
- if(active&&incoming?.selection&&sameCourseSelection(active.selection,incoming.selection)){activeRoundEnvironment=incoming;roundEnvironmentFetchedAt=Date.now();renderCaddyConditions();}
+ if(sameActiveRound(active,incoming)){activeRoundEnvironment=incoming;roundEnvironmentFetchedAt=Date.now();renderCaddyConditions();}
 });
 conditionsUI=mountCaddyConditions({onRefresh:refreshCaddyRoundEnvironment});
 document.getElementById('yards')?.addEventListener('input',()=>{golferConfirmedTarget=true;renderCaddyConditions();});
@@ -190,6 +195,202 @@ const shotReport = {
   status: document.getElementById('aiShotStatus')
 };
 
+const measuredFields=document.createElement('details');
+measuredFields.className='dcc-shot-measurements';
+const measuredSummary=document.createElement('summary');
+measuredSummary.textContent='Add launch-monitor measurements';
+measuredFields.append(measuredSummary);
+const numericField=(id,text,min,max)=>{
+ const label=document.createElement('label'),input=document.createElement('input');
+ label.htmlFor=id;
+ label.textContent=text;
+ input.id=id;
+ input.type='number';
+ input.inputMode='decimal';
+ input.min=String(min);
+ input.max=String(max);
+ input.step='any';
+ measuredFields.append(label,input);
+ return input;
+};
+const measuredCarry=numericField('dccMeasuredCarry','Measured carry (yards)',1,700);
+const measuredLateral=numericField('dccMeasuredLateral','Measured lateral (yards, left is negative)',-300,300);
+const measuredSummaryOutput=document.createElement('p');
+measuredSummaryOutput.id='dccMeasuredSummary';
+measuredSummaryOutput.setAttribute('role','status');
+measuredFields.append(measuredSummaryOutput);
+const importPanel=document.createElement('details');
+const importSummary=document.createElement('summary');
+importSummary.textContent='Import launch-monitor CSV';
+const importLabel=document.createElement('label');
+importLabel.htmlFor='dccLaunchMonitorCsv';
+importLabel.textContent='Paste club,carry_yards,lateral_yards. Match your bag names. Left is negative.';
+const importCsv=document.createElement('textarea');
+importCsv.id=importLabel.htmlFor;
+importCsv.rows=4;
+const importButton=document.createElement('button');
+importButton.type='button';
+importButton.textContent='Import measured shots';
+const importResult=document.createElement('p');
+importResult.id='dccLaunchMonitorImportStatus';
+importResult.setAttribute('role','status');
+importPanel.append(importSummary,importLabel,importCsv,importButton,importResult);
+measuredFields.append(importPanel);
+importButton.addEventListener('click',async()=>{
+ importButton.disabled=true;
+ try{
+  const bag=savedClubProfile().map(club=>club.name).filter(name=>typeof name==='string');
+  const batch=await launchMonitorBatch(parseLaunchMonitorCsv(importCsv.value,bag));
+  const key='dagger_shot_log';
+  const merged=mergeLaunchMonitorBatch(JSON.parse(localStorage.getItem(key)||'[]'),batch);
+  if(merged.count)localStorage.setItem(key,JSON.stringify(merged.shots));
+  importCsv.value='';
+  importResult.textContent=merged.count?('Imported '+merged.count+' measured shots.'):'These measured shots were already imported.';
+  showMeasuredShotHistory();
+ }catch(error){importResult.textContent=error.message;}
+ finally{importButton.disabled=false;}
+});
+
+$('aiShotYards').parentElement.parentElement.after(measuredFields);
+const filePanel=document.createElement('details');
+filePanel.innerHTML=`<summary>Choose a launch-monitor CSV</summary>
+<label>Export file <input type="file" accept=".csv,text/csv"></label>
+<label>Club column <select data-field="club"></select></label>
+<label>Carry column <select data-field="carry"></select></label>
+<label>Signed lateral column (left is negative) <select data-field="lateral"></select></label>
+<label>Export units <select data-field="units"><option value="">Choose units</option><option value="yards">Yards</option><option value="meters">Meters</option></select></label>
+<button type="button">Review measurements</button><p role="status"></p>`;
+importPanel.after(filePanel);
+const fileInput=filePanel.querySelector('input'),fileAction=filePanel.querySelector('button');
+const fileStatus=filePanel.querySelector('p'),selects=[...filePanel.querySelectorAll('select')];
+const fields=selects.filter(select=>select.dataset.field!=='units');
+let fileVersion=0,exportTable=null,reviewed=null;
+function resetReview(){reviewed=null;fileAction.textContent='Review measurements';fileStatus.textContent='';}
+for(const select of selects)select.addEventListener('change',resetReview);
+fileInput.addEventListener('change',async()=>{
+ const version=++fileVersion,file=fileInput.files[0];
+ exportTable=null;resetReview();
+ for(const field of fields)field.replaceChildren();
+ selects.at(-1).value='';
+ if(!file)return;
+ try{
+  if(file.size>256_000)throw Error('Use a CSV of up to 256 KB.');
+  const table=readMonitorExport(await file.text());
+  if(version!==fileVersion)return;
+  exportTable=table;
+  for(const field of fields){
+   field.add(new Option('Choose a column',''));
+   table.headers.forEach((label,index)=>field.add(new Option(label,String(index))));
+  }
+ }catch(error){if(version===fileVersion)fileStatus.textContent=error.message;}
+});
+fileAction.addEventListener('click',async()=>{
+ fileAction.disabled=true;
+ try{
+  if(!exportTable)throw Error('Choose an exported CSV file.');
+  if(!reviewed){
+   const bag=savedClubProfile().map(club=>club.name).filter(name=>typeof name==='string');
+   const mapping=Object.fromEntries(selects.map(select=>[select.dataset.field,
+     select.dataset.field==='units'?select.value:select.value===''?NaN:Number(select.value)]));
+   reviewed=mapMonitorExport(exportTable,mapping,bag);
+   const clubs=[...new Set(reviewed.map(row=>row.club))].join(', ');
+   fileStatus.textContent=reviewed.length+' measured shots for '+clubs+'. Ready to save.';
+   fileAction.textContent='Save reviewed shots';
+   return;
+  }
+  const current=reviewed;
+  const batch=await launchMonitorBatch(current);
+  if(current!==reviewed)return;
+  const key='dagger_shot_log';
+  const merged=mergeLaunchMonitorBatch(JSON.parse(localStorage.getItem(key)||'[]'),batch);
+  if(merged.count)localStorage.setItem(key,JSON.stringify(merged.shots));
+  resetReview();
+  fileStatus.textContent=merged.count?'Imported '+merged.count+' measured shots.':'These measured shots were already imported.';
+  showMeasuredShotHistory();
+ }catch(error){fileStatus.textContent=error.message;}
+ finally{fileAction.disabled=false;}
+});
+const reviewPanel=document.createElement('details');
+reviewPanel.innerHTML='<summary>Review imported shots</summary><p>Choose a club above to review its imports.</p>';
+const shotPicker=document.createElement('select');
+shotPicker.setAttribute('aria-label','Imported shot');
+const reviewForm=document.createElement('form');
+reviewForm.innerHTML='<label>Carry (yards) <input name="carry" type="number" min="1" max="700" step="any" required></label><label>Signed lateral (yards) <input name="lateral" type="number" min="-300" max="300" step="any" required></label><button type="submit">Save correction</button> <button type="button">Delete imported shot</button>';
+const correctionStatus=document.createElement('p');
+correctionStatus.setAttribute('role','status');
+reviewPanel.append(shotPicker,reviewForm,correctionStatus);
+filePanel.after(reviewPanel);
+let importedClubShots=[];
+function showSelectedImport(){
+ const shot=importedClubShots[Number(shotPicker.value)];
+ reviewForm.hidden=!shot;
+ if(!shot)return;
+ reviewForm.elements.carry.value=shot.measurement.carryYards;
+ reviewForm.elements.lateral.value=shot.measurement.lateralYards;
+}
+function saveImportChange(measurement){
+ try{
+  const shot=importedClubShots[Number(shotPicker.value)];
+  if(!shot)return;
+  const key='dagger_shot_log';
+  const saved=JSON.parse(localStorage.getItem(key)||'[]');
+  const revised=reviseImportedMeasurement(saved,{batch:shot.launchMonitorBatch,row:shot.launchMonitorRow},measurement);
+  localStorage.setItem(key,JSON.stringify(revised));
+  showMeasuredShotHistory();
+  correctionStatus.textContent=measurement?'Measurement corrected.':'Imported shot deleted.';
+ }catch(error){correctionStatus.textContent=error.message;}
+}
+shotPicker.addEventListener('change',showSelectedImport);
+reviewForm.addEventListener('submit',event=>{
+ event.preventDefault();
+ saveImportChange({carryYards:reviewForm.elements.carry.valueAsNumber,lateralYards:reviewForm.elements.lateral.valueAsNumber});
+});
+reviewForm.querySelector('button[type=button]').addEventListener('click',()=>{
+ if(window.confirm('Delete this imported shot?'))saveImportChange(null);
+});
+reviewPanel.addEventListener('toggle',()=>{if(reviewPanel.open)showMeasuredShotHistory();});
+function showMeasuredShotHistory(){
+ renderCaddyConditions();
+ try{
+  const shots=JSON.parse(localStorage.getItem('dagger_shot_log')||'[]'),club=$('aiShotClub').value;
+  importedClubShots=shots.filter(row=>row.club===club&&row.source==='launch-monitor-import'&&row.measurement);
+  shotPicker.replaceChildren(...importedClubShots.map((row,index)=>new Option(
+    (index+1)+'. '+row.measurement.carryYards+' yd carry, '+row.measurement.lateralYards+' yd lateral',index)));
+  shotPicker.hidden=!importedClubShots.length;
+  showSelectedImport();
+  const result=measuredClubDispersion(shots,club),profile=measuredClubProfile(shots,club);
+  const fmt=n=>String(Math.round(n*10)/10);
+  measuredSummaryOutput.textContent=result
+   ?result.count+' measured shots · Carry '+result.carry.map(fmt).join('–')+' yd · Lateral '+result.lateral.map(fmt).join(' to ')+' yd · Median carry '+fmt(profile.typicalCarry)+' yd · Median lateral '+fmt(profile.typicalLateral)+' yd · '+profile.sample
+   :'Record three measured shots with this club to see its dispersion.';
+ }catch{measuredSummaryOutput.textContent='Measured shot history is unavailable.';}
+}
+$('aiShotClub').addEventListener('change',showMeasuredShotHistory);
+measuredFields.addEventListener('toggle',()=>{if(measuredFields.open)showMeasuredShotHistory();});
+
+function mountCaddyTurnShotLog(){
+ const heading=$('dccCaddyTurnHead'),report=$('aiShotReport');
+ if(!heading||!report||$('dccTurnShotLog'))return;
+ const shotContainer=()=>report.closest('.dcc-r75-tools')||report;
+ const button=document.createElement('button');
+ button.type='button';
+ button.id='dccTurnShotLog';
+ button.className='btn-secondary';
+ button.textContent='Record a shot';
+ button.style.gridColumn='1 / -1';
+ button.setAttribute('aria-controls','aiShotReport');
+ heading.querySelector('.dcc-caddy-turn-top').append(button);
+ button.addEventListener('click',()=>{
+  shotContainer().style.setProperty('display','block','important');
+  report.open=true;
+  report.scrollIntoView({block:'nearest'});
+ });
+ $('tab-play')?.addEventListener('click',()=>shotContainer().style.removeProperty('display'));
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountCaddyTurnShotLog,{once:true});
+else mountCaddyTurnShotLog();
+window.addEventListener('load',mountCaddyTurnShotLog,{once:true});
+
 function updateShotReport() {
   shotReport.quality.forEach(button => {
     const selected = button.dataset.quality === shotQuality;
@@ -242,6 +443,14 @@ updateShotReport();
 
 shotReport.record.addEventListener('click', () => {
   if (!shotQuality) return;
+  const hasMeasurement=!!(measuredCarry.value||measuredLateral.value);
+  const measurement=hasMeasurement&&measuredCarry.value&&measuredLateral.value&&normalizeShotMeasurement({
+    source:'launch-monitor',carryYards:measuredCarry.valueAsNumber,lateralYards:measuredLateral.valueAsNumber
+  });
+  if(hasMeasurement&&(!measurement||!$('aiShotClub').value)){
+    shotReport.status.textContent='Select a club and enter both measured distances, or clear both fields.';
+    return;
+  }
 
   const activeShotRound=readActiveRound(localStorage);
   const shotHole=Number(caddyDraftHole(activeShotRound)??readSoloCard(localStorage)?.hole??activeShotRound?.selection?.holeNumber);
@@ -259,6 +468,7 @@ yards: Number(document.getElementById('aiShotYards').value) || null,
 caddie: activeCaddie(),
 source: 'ai-chat',
 courseContext:shotCourseContext,
+...(measurement?{measurement}:{}),
 date: new Date().toISOString()
 
   };
@@ -279,6 +489,9 @@ shotHorizontal = null;
 shotVertical = null;
 
 document.getElementById('aiShotYards').value = '';
+measuredCarry.value='';
+measuredLateral.value='';
+showMeasuredShotHistory();
 
 updateShotReport();
 
@@ -484,16 +697,22 @@ function add(role,content){
   }
 }
 function caddyDraftHole(active){
- return yardageDraftContext?.selectionKey===yardageSelectionKey(active?.selection)?yardageDraftContext?.holeNumber:null;
+ return yardageDraftHoleForRound(yardageDraftContext,active);
 }
 function context(){
  const profile=savedClubProfile().filter(club=>typeof club?.name==='string');
  let clubs=profile.map(x=>`${x.name}: ${x.manualCarry??x.carry??'?'} yd`).join(', ').slice(0,900);
  try{
   const shots=JSON.parse(localStorage.getItem('dagger_shot_log')||'[]');
-  const misses=recordedMissNotes(shots,profile.map(club=>club.name)).join('; ');
+  const clubNames=profile.map(club=>club.name);
+  const observations=describeMeasuredBag(shots,clubNames);
+  const typical=describeTypicalMeasuredShots(shots,clubNames);
+  const misses=recordedMissNotes(Array.isArray(shots)?shots.filter(shot=>shot?.source!=='launch-monitor-import'):[],clubNames).join('; ');
+  if(observations)clubs='Launch-monitor measurements (left is negative): '+typical+' | Sample ranges: '+observations+' | Saved carries: '+clubs;
   if(misses)clubs+=' | Recorded direction outcomes: '+misses;
  }catch{}
+ const comparison=golferConfirmedTarget?currentClubBaseline(profile,$('yards')?.value):null;
+ if(comparison?.source==='player-bag-comparison')clubs=formatCaddyClubBaseline(comparison)+' | '+clubs;
  clubs=clubs.slice(0,1200);
 let money='';try{money=$('roomStandings')?.textContent?.slice(0,300)||'';}catch{}
 const active=readActiveRound(localStorage);

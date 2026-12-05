@@ -1,3 +1,4 @@
+import {pinehurstCourses} from './pinehurst-course-factory.js';
 // Curated founder course books, separate from OpenGolfAPI identity.
 // Never alias another course from just its name; Founder course IDs are exact.
 // King’s Grant holes are from its club-published scorecard. Quail Ridge's
@@ -263,7 +264,7 @@ const founders=Object.freeze([
 
 ]);
 const sum=values=>values.reduce((n,x)=>n+x,0);
-const courseBooks=Object.freeze([...founders,...floridaCourses,...northCarolinaCourses,...southCarolinaCourses]);
+const courseBooks=Object.freeze([...founders,...floridaCourses,...northCarolinaCourses,...southCarolinaCourses,...pinehurstCourses]);
 const courseBooksById=new Map(courseBooks.map(course=>[course.id,course]));
 if(courseBooksById.size!==courseBooks.length)throw Error('Duplicate course book identity');
 for(const founder of courseBooks){
@@ -274,6 +275,10 @@ for(const founder of courseBooks){
   if(tee.yards.length!==count||tee.yards.some(y=>!Number.isInteger(y)||y<50||y>800))throw Error('Invalid founder tee '+founder.id+':'+color);
   if(tee.par&&(tee.par.length!==count||tee.par.some(p=>![3,4,5,6].includes(p))))throw Error('Invalid tee-specific par '+founder.id+':'+color);
   if(tee.handicap&&(tee.handicap.length!==count||new Set(tee.handicap).size!==count))throw Error('Invalid tee stroke index '+founder.id+':'+color);
+  if(tee.handicapWomen&&(tee.handicapWomen.length!==count||
+     new Set(tee.handicapWomen).size!==count||tee.handicapWomen.some(value=>!Number.isInteger(value)||value<1||value>count)))
+   throw Error('Invalid tee women’s stroke index '+founder.id+':'+color);
+  if(tee.handicapWomen)Object.freeze(tee.handicapWomen);
   tee.totalYards=sum(tee.yards);
   Object.freeze(tee.yards);if(tee.provenance)Object.freeze(tee.provenance);if(tee.par)Object.freeze(tee.par);if(tee.handicap)Object.freeze(tee.handicap);Object.freeze(tee);
  }
@@ -309,7 +314,7 @@ export function founderVerifiedScorecard(selection){
  const holes=f.par.map((par,index)=>Object.freeze({
   number:index+1,par:tee.par?.[index]??par,yards:tee.yards[index],
   ...((tee.handicap||f.handicapMen)?.length?{handicapMen:(tee.handicap||f.handicapMen)[index]}:{}),
-  ...(f.handicapWomen?.length?{handicapWomen:f.handicapWomen[index]}:{}),
+  ...((tee.handicapWomen||f.handicapWomen)?.length?{handicapWomen:(tee.handicapWomen||f.handicapWomen)[index]}:{}),
   hazards:Object.freeze([])
  }));
  return Object.freeze({version:1,selection,holes:Object.freeze(holes),source:tee.source||f.source,
@@ -318,4 +323,30 @@ export function founderVerifiedScorecard(selection){
 export function founderMapRecord(course){
  const f=exactFounder(course);
  return f?.map||null;
+}
+
+// Batch-safe inventory: verified scorecard records and map readiness, without fabricating geometry.
+export function founderFactoryInventory(){
+ return Object.freeze(courseBooks.map(book=>Object.freeze({
+  id:book.id,name:book.name,region:book.region,holeCount:book.holeCount??18,
+  teeCount:Object.keys(book.tees).length,
+  scorecardReady:true,
+  yardageBookStatus:book.map?.status??'unmapped',
+  mapFile:book.map?.status==='bundled-reviewed-osm'?book.map.file:null,
+  ghostScorecardReady:true
+ })));
+}
+
+// Produce one canonical, sourced tee per course for batch artwork preflight.
+// Prefer the pinned geometry audit tee; never infer a missing scorecard.
+export function founderFactoryEntries(){
+ return Object.freeze(courseBooks.map(book=>{
+  const course={provider:founderProvider,providerCourseId:book.id,name:book.name,region:book.region,...(book.holeCount?{holeCount:book.holeCount}:{})};
+  const tees=founderTeesForCourse(course);
+  const tee=tees.find(t=>t.providerTeeId===book.map?.auditTee)??tees[0];
+  const selection={course,tee,holeNumber:1};
+  const card=founderVerifiedScorecard(selection);
+  if(!card)throw Error('Missing canonical factory scorecard: '+book.id);
+  return Object.freeze({selection,holes:card.holes,source:card.source,provenance:card.provenance});
+ }));
 }
