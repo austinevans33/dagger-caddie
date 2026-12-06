@@ -214,6 +214,9 @@ def expected_files():
     ):
         bundle[path] = object_bytes(ascendant_source, path)
     bundle[PREFIX + "source-sha.txt"] = (ascendant_source + "\n").encode()
+    royal_source = "78a975cc1b256e00f9ab794e33583f0f729cba9c"
+    for path in ("index.html", "royal-standard.css"):
+        bundle[path] = object_bytes(royal_source, path)
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 
