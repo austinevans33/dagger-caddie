@@ -59,6 +59,9 @@ jobs:
               left, rest=text.split('function wagerMath(game){',1)
               _, right=rest.split("const freshGame=",1)
               return left+right
+          royal_link = '<link rel="stylesheet" href="royal-standard.css">\n'
+          assert after.count(royal_link) <= 1
+          after = after.replace(royal_link, '')
           assert outside_gameplay(before)==outside_gameplay(after), 'Unexpected root markup or code outside Ghost and local wagers'
           PYCODE
           git fetch origin 61f9e9de0a3a7950ce28f223541cdd12f897b5d8
@@ -77,6 +80,7 @@ jobs:
           git fetch origin 1742a6301262874fb91f36d06416b9be2a1f6014
           git fetch origin 171201070abfac2d4ea176bf8716373b50a47806
           git fetch origin 83ce905809b30b884c4cf354875105a588b2afbe
+          git fetch origin 78a975cc1b256e00f9ab794e33583f0f729cba9c
           python3 scripts/production-bundle.py --check .
           python3 scripts/build-shining-rock-book.py --check
           node --test tests/*.test.mjs
