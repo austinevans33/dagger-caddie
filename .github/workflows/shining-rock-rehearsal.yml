@@ -83,6 +83,8 @@ jobs:
           git fetch origin 83ce905809b30b884c4cf354875105a588b2afbe
           git fetch origin 5a8a5b233a09498058680883618db4baa109d6f2
           git fetch origin 621544b65299346b368910a0718989c9698c049b
+          git fetch origin 360fcd5718b15b5e0ea09ce223cdb46e4d127baf
+          git fetch origin 1dfc50e71a41f5a23de8c0d5fc117010f3693ad8
           python3 scripts/production-bundle.py --check .
           python3 scripts/build-shining-rock-book.py --check
           node --test tests/*.test.mjs
