@@ -213,7 +213,10 @@ def expected_files():
         'yardage-preview.html',
     ):
         bundle[path] = object_bytes(ascendant_source, path)
-    bundle[PREFIX + "source-sha.txt"] = (ascendant_source + "\n").encode()
+    invitational_source = "83ce905809b30b884c4cf354875105a588b2afbe"
+    for filename in ("trip-architect.js", "trip-championship.js", "trip-championship-ui.js"):
+        bundle[PREFIX + filename] = object_bytes(invitational_source, PREFIX + filename)
+    bundle[PREFIX + "source-sha.txt"] = (invitational_source + "\n").encode()
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 
