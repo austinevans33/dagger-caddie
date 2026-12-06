@@ -168,9 +168,9 @@
 }
 #dccClubhouseHome .dcc-home-score-copy strong {
   color: white;
-  font: 700 23px/1.15 var(--royal-ui);
+  font: 700 20px/1.15 var(--royal-ui);
 }
-#dccClubhouseHome .dcc-home-score-copy small,
+#dccClubhouseHome .dcc-current-round .dcc-home-score-copy small,
 #dccClubhouseHome .dcc-home-score-icon { color: #d0dfd5; }
 #dccClubhouseHome .dcc-home-hole { background: #ffffff1a; color: #fff; }
 #dccClubhouseHome .dcc-home-view { margin-top: 3px; color: #d0dfd5; }
