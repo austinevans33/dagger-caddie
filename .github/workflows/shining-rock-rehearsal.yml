@@ -60,7 +60,8 @@ jobs:
               _, right=rest.split("const freshGame=",1)
               return left+right
           royal_link = '<link rel="stylesheet" href="royal-standard.css">\n'
-          assert after.count(royal_link) <= 1
+          assert before.count(royal_link) <= 1 and after.count(royal_link) <= 1
+          before = before.replace(royal_link, '')
           after = after.replace(royal_link, '')
           assert outside_gameplay(before)==outside_gameplay(after), 'Unexpected root markup or code outside Ghost and local wagers'
           PYCODE
