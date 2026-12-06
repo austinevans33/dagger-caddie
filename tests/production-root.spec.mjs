@@ -830,6 +830,9 @@ test('Cup De Diesel Nips trip follows ordinary score entry and survives reload',
   await page.getByRole('button',{name:'Pencil 4 strokes for hole 1',exact:true}).click();
   await page.locator('.dcc-paper-close').click();
   await page.locator('#tab-play').click();
+  await expect(page.locator('#dccHomeScorecard')).toContainText('Resume round');
+  await expect(page.locator('#dccHomeScoreStatus')).toContainText('1/18 holes');
+  await expect(page.locator('#dccHomeUpcoming')).toContainText('Cup De Diesel Nips');
   await page.locator('#dcc-trip-open').click();
   await expect(trip.locator('#dcc-trip-ranks')).toContainText('Austin · 0/1 rounds · 1 holes posted');
   await page.reload();

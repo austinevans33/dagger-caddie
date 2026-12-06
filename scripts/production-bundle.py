@@ -220,6 +220,7 @@ def expected_files():
     royal_source = "78a975cc1b256e00f9ab794e33583f0f729cba9c"
     for path in ("index.html", "royal-standard.css"):
         bundle[path] = object_bytes(royal_source, path)
+    bundle[PREFIX + "clubhouse-home.js"] = object_bytes("360fcd5718b15b5e0ea09ce223cdb46e4d127baf", PREFIX + "clubhouse-home.js")
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 
