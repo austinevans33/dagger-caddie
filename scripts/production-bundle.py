@@ -217,7 +217,7 @@ def expected_files():
     for filename in ("trip-architect.js", "trip-championship.js", "trip-championship-ui.js"):
         bundle[PREFIX + filename] = object_bytes(invitational_source, PREFIX + filename)
     bundle[PREFIX + "source-sha.txt"] = (invitational_source + "\n").encode()
-    royal_source = "78a975cc1b256e00f9ab794e33583f0f729cba9c"
+    royal_source = "5a8a5b233a09498058680883618db4baa109d6f2"
     for path in ("index.html", "royal-standard.css"):
         bundle[path] = object_bytes(royal_source, path)
     assert all(STAGE_PROJECT not in value for value in bundle.values())
