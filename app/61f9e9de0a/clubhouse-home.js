@@ -34,13 +34,15 @@ function mount(){
  section.setAttribute('aria-label','Dagger Country Club Clubhouse shortcuts');
  if(!document.getElementById('dcc-home-score-style'))document.head.insertAdjacentHTML('beforeend',"<style id=\"dcc-home-score-style\">\n.dcc-home-score{width:100%;min-height:84px;margin:14px 0;display:flex;align-items:center;gap:12px;text-align:left;background:#d2ac6d!important;color:#153729!important;border:1px solid #d4b778!important;border-radius:17px!important;padding:15px 18px!important;box-shadow:0 3px 0 #9e814e66;cursor:pointer}\n.dcc-home-score-icon{font:700 28px Georgia,serif;color:#163b2b;flex:0 0 auto}\n.dcc-home-score-copy{display:grid;gap:3px;min-width:0;flex:1}\n.dcc-home-score-copy strong{font:700 25px Georgia,serif;color:#153729}\n.dcc-home-score-copy small{font:13px/1.35 system-ui;color:#345040}\n.dcc-home-score-arrow{font:32px Georgia,serif}\n.dcc-home-score:focus-visible{outline:3px solid #f4e5bb;outline-offset:3px}\n@media(max-width:370px){.dcc-home-score{padding:13px!important;min-height:73px}.dcc-home-score-copy strong{font-size:22px}}\n</style>");
  section.innerHTML=`
- <header class="dcc-home-header"><div><div class="dcc-home-kicker">DAGGER COUNTRY CLUB</div><h2>The Clubhouse</h2></div><img class="dcc-home-seal" src="dcc-approved-seal.png" alt="Dagger Country Club circular seal"></header>
- <p id="dccHomeUpcoming" hidden></p>
+ <header class="dcc-home-header"><div><div class="dcc-home-kicker">Dagger Country Club</div><h2>The Clubhouse</h2></div><img class="dcc-home-seal" src="dcc-approved-seal.png" alt="Dagger Country Club circular seal"></header>
+ <section class="dcc-current-round" aria-label="Your round">
+ <button class="dcc-home-score" id="dccHomeScorecard" type="button" data-dcc-go="score"><span class="dcc-home-score-icon" aria-hidden="true">✎</span><span class="dcc-home-score-copy"><strong>Scorecard</strong><small id="dccHomeScoreStatus">Your round, one score at a time</small></span><span class="dcc-home-score-arrow" aria-hidden="true">›</span></button>
  <a class="dcc-home-feature" id="dccHomeYardage" href="yardage-preview.html?hole=1">
   <span class="dcc-home-line"><strong class="dcc-home-feature-title">Yardage Book</strong><span id="dccHomeHole" class="dcc-home-hole">HOLE 1</span></span>
   <span class="dcc-home-view"><span>View the hole</span><span aria-hidden="true">›</span></span>
  </a>
- <button class="dcc-home-score" id="dccHomeScorecard" type="button" data-dcc-go="score"><span class="dcc-home-score-icon" aria-hidden="true">✎</span><span class="dcc-home-score-copy"><strong>Scorecard</strong><small id="dccHomeScoreStatus">Your round, one score at a time</small></span><span class="dcc-home-score-arrow" aria-hidden="true">›</span></button>
+ </section>
+ <p id="dccHomeUpcoming" hidden></p>
  <div class="dcc-home-grid">
   <button class="dcc-home-tile" type="button" data-dcc-go="games"><span class="dcc-home-tile-icon" aria-hidden="true">♜</span><span class="dcc-home-tile-name">Games</span><span class="dcc-home-tile-caption">Your matches</span></button>
   <button class="dcc-home-tile" type="button" data-dcc-go="ghost"><span class="dcc-home-tile-icon" aria-hidden="true">♧</span><span class="dcc-home-tile-name">House Ghost</span><span class="dcc-home-tile-caption">Play the house</span></button>

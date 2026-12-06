@@ -117,3 +117,79 @@
 @media (min-width: 650px) {
   #dccClubhouseHome .dcc-home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
 }
+
+/* Modern Heritage. One round module leads a quiet, high-contrast Clubhouse. */
+#dccClubhouseHome {
+  --club-body: #f7f7f2;
+  --club-ink: #1b2320;
+  --club-muted: #52605a;
+  --club-rule: #d8ded7;
+  color: var(--club-ink);
+  background: var(--club-body);
+}
+#dccClubhouseHome .dcc-home-header {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  padding: 4px 0 18px;
+}
+#dccClubhouseHome .dcc-home-header h2 {
+  font: 700 clamp(26px, 7vw, 36px)/1.08 var(--royal-ui);
+  letter-spacing: -.045em;
+  color: var(--club-ink);
+}
+#dccClubhouseHome .dcc-home-kicker {
+  font: 600 12px/1.25 var(--royal-ui);
+  letter-spacing: 0;
+  color: var(--club-muted);
+}
+#dccClubhouseHome .dcc-home-seal {
+  width: 48px;
+  height: 48px;
+  mix-blend-mode: normal;
+}
+.dcc-current-round {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--royal-forest);
+  border-radius: 18px;
+  padding: 8px 14px;
+}
+#dccClubhouseHome .dcc-current-round :is(.dcc-home-score,.dcc-home-feature) {
+  background: transparent !important;
+  color: white !important;
+  margin: 0;
+  padding: 12px 4px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+#dccClubhouseHome .dcc-current-round .dcc-home-feature {
+  border-top: 1px solid #fff3 !important;
+}
+#dccClubhouseHome .dcc-home-score-copy strong {
+  color: white;
+  font: 700 23px/1.15 var(--royal-ui);
+}
+#dccClubhouseHome .dcc-home-score-copy small,
+#dccClubhouseHome .dcc-home-score-icon { color: #d0dfd5; }
+#dccClubhouseHome .dcc-home-hole { background: #ffffff1a; color: #fff; }
+#dccClubhouseHome .dcc-home-view { margin-top: 3px; color: #d0dfd5; }
+#dccClubhouseHome .dcc-home-feature-title { font-size: 15px; }
+#dccClubhouseHome #dccHomeUpcoming {
+  padding: 12px 0;
+  margin: 0;
+  font: 600 13px/1.4 var(--royal-ui);
+  color: var(--club-muted);
+}
+#dccClubhouseHome :is(.dcc-home-tile,.dcc-home-course,.dcc-home-money,.dcc-home-handicap) {
+  background: transparent;
+  color: var(--club-ink);
+  border: 0;
+  border-bottom: 1px solid var(--club-rule);
+  border-radius: 0;
+  box-shadow: none;
+}
+#dccClubhouseHome :is(.dcc-home-tile-caption,small,.dcc-home-money small) { color: var(--club-muted); }
+#dccClubhouseHome :is(.dcc-home-tile-icon,.dcc-home-course>span:last-child) { color: #6d5935; }
+#dccClubhouseHome .dcc-home-heritage { border-color: var(--club-rule); }
+#dccClubhouseHome .dcc-home-heritage img { mix-blend-mode: normal; width: 64px; }
