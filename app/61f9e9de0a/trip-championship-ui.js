@@ -1,4 +1,4 @@
-import {planTrip,tripCourses} from './trip-architect.js';
+import {planTrip,tripCourses,tripCourseAccess} from './trip-architect.js';
 import {parseTreasuryAmount,splitTreasuryAmount,treasurySettlement,treasurySummary} from './trip-treasury.js';
 import {readActiveRound} from './starters-desk-session.js';
 import {postTreasuryEvents,BOUNTY_TYPES,archiveChampionship,bindChampionshipCard,championshipStandings,claimTripBounty,confirmTripBounty,createTripBounty,createChampionship,createNextEdition,matchPlayOrder,postChampionshipHole,postChampionshipScore,readChampionships,replaceIncompleteCard,saveChampionship,seriesHonors,mixedCompetition,syncChampionshipCard} from './trip-championship.js';
@@ -335,7 +335,21 @@ export function mountTripChampionship({doc,storage,target}){
    const details=doc.createElement('p');
    details.textContent=proposal.reason+'. Green fees and availability are unverified.';
    const list=doc.createElement('ol');
-   list.append(...proposal.courses.map(course=>textItem(course.name+' · '+course.teeCount+' tees · Scorecard and Ghost ready')));
+   if(intent.driveLimit)details.textContent+=' The '+intent.driveLimit+'-hour driving limit is unverified.';
+   list.append(...proposal.courses.map((course,index)=>{
+    const date=intent.datesOfPlay[index];
+    const access=tripCourseAccess(course,date);
+    const row=textItem([date||'Day '+(index+1),course.name,access.label,course.teeCount+' tees','Scorecard and Ghost ready','Price unknown'].join(' · '));
+    if(access.booking){
+     const link=doc.createElement('a');
+     link.href=access.booking;
+     link.textContent='Official tee-time policy';
+     link.target='_blank';
+     link.rel='noopener';
+     row.append(' ',link);
+    }
+    return row;
+   }));
    const choose=doc.createElement('button');
    choose.type='button';choose.textContent='Use itinerary';
    choose.onclick=()=>run(()=>{

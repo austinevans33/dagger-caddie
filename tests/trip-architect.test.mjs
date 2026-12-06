@@ -20,3 +20,9 @@ test('unknown destinations and incompatible round counts are surfaced',()=>{
  assert.throws(()=>planTrip('Two-day Pinehurst trip with three rounds'),/fit/);
  assert.throws(()=>planTrip('Pinehurst 2027-02-30'),/date range/);
 });
+
+test('official Pinehurst access and maintenance constrain itinerary options',()=>{
+ const plan=planTrip('Pinehurst 2027-07-30 for four players, one round, public only.');
+ assert.deepEqual(plan.options.map(option=>option.courses[0].id),['pinehurst-no-3-nc','pinehurst-no-5-nc']);
+ assert.throws(()=>planTrip('Pinehurst 2027-01-10, one round, public only.'),/access requirements/);
+});

@@ -1,5 +1,20 @@
 import {founderFactoryEntries, founderFactoryInventory, founderTeesForCourse} from './founders-verified-scorecards.js';
 
+// Pinehurst Resort publishes the visitor policy and date-specific maintenance windows.
+const pinehurstBooking='https://www.pinehurst.com/golf/';
+const closure2027={1:['07-30','08-08'],2:['05-31','06-09'],4:['07-30','08-09'],
+ 8:['05-31','06-09'],9:['08-02','08-08'],10:['07-05','07-14']};
+
+export function tripCourseAccess(course,date){
+ const match=/^pinehurst-no-(\d+)-nc$/.exec(course.id);
+ if(!match)return {label:'Access unverified',booking:null,closed:false,dayGuest:false};
+ const courseNumber=Number(match[1]),closure=closure2027[courseNumber];
+ const closed=Boolean(date?.startsWith('2027-')&&closure&&date.slice(5)>=closure[0]&&date.slice(5)<=closure[1]);
+ const dayGuest=[1,3,5].includes(courseNumber)&&(!date||+date.slice(5,7)>=4&&+date.slice(5,7)<=10);
+ const label=closed?'Published maintenance closure':dayGuest?'Seasonal day-guest access · book one day ahead':'Member or resort guest access';
+ return {label,booking:pinehurstBooking,closed,dayGuest};
+}
+
 export function tripCourses() {
  const inventory=new Map(founderFactoryInventory().map(row=>[row.id,row]));
  return founderFactoryEntries().map(({selection:{course},source,provenance})=>({
@@ -35,14 +50,36 @@ export function planTrip(prompt,courses=tripCourses()){
  const locations=courses.flatMap(course=>[course.region?.split(',')[0],course.region?.split(',').at(-1)?.trim(),course.name]).filter(value=>value?.length>2);
  const place=[...new Set(locations)].sort((a,b)=>b.length-a.length).find(value=>normalized.includes(value.toLowerCase()));
  if(!place)throw Error('Include a destination from the verified catalog, such as Pinehurst or Fayetteville.');
+ const dayGuest=/public only|day guests? only|without (?:a )?resort stay|no resort stay/i.test(prompt);
+ const driveLimit=quantity(prompt,'\\s*(?:-hour| hours?)(?: of driving| drive| of | from | away)',null);
+ const datesOfPlay=Array.from({length:rounds},(_,i)=>start?new Date(Date.parse(start)+86400000*i).toISOString().slice(0,10):'');
  const matching=courses.filter(course=>(course.name+' '+course.region).toLowerCase().includes(place.toLowerCase()));
- if(matching.length<rounds)throw Error('There are too few distinct verified courses in '+place+' for that many rounds.');
+ function schedule(order){
+  const used=new Set();
+  return datesOfPlay.map(date=>{
+   const course=order.find(row=>{
+    const access=tripCourseAccess(row,date);
+    return !used.has(row.id)&&!access.closed&&(!dayGuest||access.dayGuest);
+   });
+   if(course)used.add(course.id);
+   return course;
+  });
+ }
  const byLength=(a,b)=>Math.max(...a.tees.map(t=>t.totalYards))-Math.max(...b.tees.map(t=>t.totalYards));
  const alphabetical=[...matching].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
- const options=[{name:'Varied course lineup',courses:alphabetical.slice(0,rounds),reason:'Verified courses in '+place}];
- const long=[...matching].sort(byLength).slice(-rounds);
- if(long.some((course,i)=>course.id!==options[0].courses[i].id))
-  options.push({name:'Longer-course lineup',courses:long,reason:'Longest published tees, with the longest course last'});
+ const varied=schedule(alphabetical);
+ if(varied.some(course=>!course))throw Error('Too few verified courses fit the dates and access requirements around '+place+'.');
+ const options=[{name:'Varied course lineup',courses:varied,reason:'Verified courses in '+place}];
+ const long=schedule([...matching].sort((a,b)=>byLength(b,a)));
+ if(long.every(Boolean)){
+  const finale=[...long].sort(byLength);
+  const ordered=finale.every((course,i)=>{
+   const access=tripCourseAccess(course,datesOfPlay[i]);
+   return !access.closed&&(!dayGuest||access.dayGuest);
+  })?finale:long;
+  if(ordered.some((course,i)=>course.id!==varied[i].id))
+   options.push({name:'Longer-course lineup',courses:ordered,reason:'Selected for published tee length'});
+ }
  if(/challenging|difficult|finale/.test(normalized))options.reverse();
- return {prompt,place,group,duration,rounds,start,end,golfBudget,totalBudget,options};
+ return {prompt,place,group,duration,rounds,start,end,golfBudget,totalBudget,dayGuest,driveLimit,datesOfPlay,options};
 }
