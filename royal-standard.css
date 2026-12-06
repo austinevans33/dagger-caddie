@@ -59,3 +59,61 @@
   outline: 2px solid var(--royal-brass);
   outline-offset: 2px;
 }
+
+/* The Clubhouse reads as a short menu on a phone. The round actions lead. */
+#dccClubhouseHome {
+  padding: clamp(12px, 4vw, 22px);
+  border: 0;
+  box-shadow: none;
+  background: var(--royal-forest);
+}
+#dccClubhouseHome .dcc-home-header {
+  padding: 12px 4px 18px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #bda27355;
+  border-radius: 0;
+}
+#dccClubhouseHome .dcc-home-score-copy strong,
+#dccClubhouseHome .dcc-home-feature-title {
+  font: 680 19px/1.25 var(--royal-ui);
+}
+#dccClubhouseHome .dcc-home-score,
+#dccClubhouseHome .dcc-home-feature {
+  min-height: 62px;
+}
+#dccClubhouseHome .dcc-home-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin: 12px 0;
+}
+#dccClubhouseHome .dcc-home-tile {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 2px 12px;
+  align-items: center;
+  min-height: 58px;
+  padding: 9px 6px;
+  border: 0;
+  border-bottom: 1px solid #bda27355;
+  border-radius: 0;
+  background: transparent;
+}
+#dccClubhouseHome .dcc-home-tile-icon {
+  grid-row: span 2;
+  font-size: 20px;
+}
+#dccClubhouseHome .dcc-home-tile-name {
+  margin: 0;
+  font: 620 16px/1.25 var(--royal-ui);
+}
+#dccClubhouseHome .dcc-home-tile-caption { grid-column: 2; }
+#dccClubhouseHome :is(.dcc-home-course, .dcc-home-money, .dcc-home-handicap) strong {
+  font: 650 16px/1.25 var(--royal-ui);
+}
+#dccClubhouseHome :is(.dcc-home-hole, .dcc-home-handicap) {
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 650px) {
+  #dccClubhouseHome .dcc-home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+}
