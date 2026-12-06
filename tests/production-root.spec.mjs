@@ -957,6 +957,9 @@ test('Trip Architect turns a natural-language Pinehurst request into editable sa
  await expect(trip.getByRole('button',{name:'Use itinerary'})).toHaveCount(2);
  await expect(trip.locator('#dcc-trip-options')).toContainText('Green fees and availability are unverified');
  await capture('04-itinerary-options');
+ await trip.getByLabel('Refine this itinerary').fill('$450 per person for golf');
+ await trip.getByRole('button',{name:'Update options'}).click();
+ await expect(trip.locator('#dcc-trip-options')).toContainText('Golf budget $450 per person');
  await trip.getByRole('button',{name:'Use itinerary'}).first().click();
  await expect(trip.locator('.trip-name')).toHaveCount(8);
  await trip.locator('.trip-name').first().fill('Austin');
@@ -976,6 +979,6 @@ test('Trip Architect turns a natural-language Pinehurst request into editable sa
  await page.getByRole('button',{name:'The Invitational',exact:true}).click();
  await expect(trip.locator('#dcc-trip-itinerary')).toContainText('Pinehurst No. 10');
  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('dcc_trip_championship_v1')));
- expect(JSON.stringify(saved)).toContain('"golfBudget":500');
+ expect(JSON.stringify(saved)).toContain('"golfBudget":450');
  expect(JSON.stringify(saved)).toContain('"courseId":"pinehurst-no-10-nc"');
 });
