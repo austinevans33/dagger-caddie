@@ -1,3 +1,5 @@
+import {readSoloCard,summarizeSoloCard} from './solo-scorecard.js';
+import {readChampionships} from './trip-championship.js';
 import {mountTripChampionship} from './trip-championship-ui.js';
 /* Dagger Clubhouse: navigation facade only. Do not own scoring, bets or round state. */
 import {readYardageHole} from './yardage-navigation.js';
@@ -33,6 +35,7 @@ function mount(){
  if(!document.getElementById('dcc-home-score-style'))document.head.insertAdjacentHTML('beforeend',"<style id=\"dcc-home-score-style\">\n.dcc-home-score{width:100%;min-height:84px;margin:14px 0;display:flex;align-items:center;gap:12px;text-align:left;background:#d2ac6d!important;color:#153729!important;border:1px solid #d4b778!important;border-radius:17px!important;padding:15px 18px!important;box-shadow:0 3px 0 #9e814e66;cursor:pointer}\n.dcc-home-score-icon{font:700 28px Georgia,serif;color:#163b2b;flex:0 0 auto}\n.dcc-home-score-copy{display:grid;gap:3px;min-width:0;flex:1}\n.dcc-home-score-copy strong{font:700 25px Georgia,serif;color:#153729}\n.dcc-home-score-copy small{font:13px/1.35 system-ui;color:#345040}\n.dcc-home-score-arrow{font:32px Georgia,serif}\n.dcc-home-score:focus-visible{outline:3px solid #f4e5bb;outline-offset:3px}\n@media(max-width:370px){.dcc-home-score{padding:13px!important;min-height:73px}.dcc-home-score-copy strong{font-size:22px}}\n</style>");
  section.innerHTML=`
  <header class="dcc-home-header"><div><div class="dcc-home-kicker">DAGGER COUNTRY CLUB</div><h2>The Clubhouse</h2></div><img class="dcc-home-seal" src="dcc-approved-seal.png" alt="Dagger Country Club circular seal"></header>
+ <p id="dccHomeUpcoming" hidden></p>
  <a class="dcc-home-feature" id="dccHomeYardage" href="yardage-preview.html?hole=1">
   <span class="dcc-home-line"><strong class="dcc-home-feature-title">Yardage Book</strong><span id="dccHomeHole" class="dcc-home-hole">HOLE 1</span></span>
   <span class="dcc-home-view"><span>View the hole</span><span aria-hidden="true">›</span></span>
@@ -226,7 +229,33 @@ function mount(){
   saveGhostTier();
   ghostTier.addEventListener('change',saveGhostTier);
  }
- window.addEventListener('pageshow',syncHole);
+ const roundStatus=section.querySelector('#dccHomeScoreStatus');
+ const roundTitle=section.querySelector('#dccHomeScorecard strong');
+ const upcoming=section.querySelector('#dccHomeUpcoming');
+ function refreshClubhouse(){
+  syncHole();
+  const active=readActiveRound(localStorage);
+  const selection=active?.selection;
+  const card=readSoloCard(localStorage);
+  const identity=selection?selection.course.providerCourseId+'|'+selection.tee.providerTeeId+'|'+active.selectedAt:null;
+  const progress=card&&card.identity===identity?summarizeSoloCard(card):null;
+  roundTitle.textContent=progress?(progress.complete?'View scorecard':'Resume round'):'Play Golf';
+  roundStatus.textContent=progress?selection.course.name+' · '+progress.count+'/'+progress.length+' holes':
+   selection?selection.course.name+' · '+selection.tee.name:'Choose your course and tees';
+  try{
+   const today=new Date().toLocaleDateString('sv-SE');
+   const next=readChampionships(localStorage).filter(trip=>!trip.archived).flatMap(trip=>
+    trip.rounds.filter(round=>round.date>=today).map(round=>({name:trip.name,date:round.date})))
+    .sort((a,b)=>a.date.localeCompare(b.date))[0];
+   upcoming.hidden=!next;
+   upcoming.textContent=next?'Upcoming · '+next.name+' · '+next.date:'';
+  }catch{upcoming.hidden=true;}
+ }
+ refreshClubhouse();
+ for(const event of ['dcc:solo-hole-change','dcc:course-selected','dcc:course-cleared'])
+  document.addEventListener(event,refreshClubhouse);
+ document.getElementById('tab-play')?.addEventListener('click',refreshClubhouse);
+ window.addEventListener('pageshow',refreshClubhouse);
 
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
