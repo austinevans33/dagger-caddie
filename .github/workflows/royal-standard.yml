@@ -21,7 +21,9 @@ jobs:
       - run: npx playwright install --with-deps chromium webkit
       - run: |
           mkdir royal-screens
-          python3 scripts/rehearsal-http.py . --port 8791 &
+          mkdir -p "$RUNNER_TEMP/royal-public"
+          ln -s "$GITHUB_WORKSPACE" "$RUNNER_TEMP/royal-public/dagger-caddie"
+          python3 scripts/rehearsal-http.py "$RUNNER_TEMP/royal-public" --port 8791 &
           for attempt in {1..20}; do curl -fsS http://127.0.0.1:8791/dagger-caddie/ -o /dev/null && break; sleep 1; done
           node tests/royal-standard.capture.cjs
       - uses: actions/upload-artifact@v4
