@@ -1,12 +1,13 @@
 const {chromium,webkit}=require('playwright');
 const {execFileSync}=require('node:child_process');
-const baseline=execFileSync('git',['show','origin/main:royal-standard.css']);
+const baseline=new Map(['royal-standard.css','app/61f9e9de0a/clubhouse-home.js'].map(path=>[
+ '/dagger-caddie/'+path,execFileSync('git',['show','origin/main:'+path])]));
 (async()=>{
 for(const engine of [chromium,webkit]){
  const browser=await engine.launch({});
  for(const width of [375,430])for(const variant of ['before','after']){
   const page=await browser.newPage({viewport:{width,height:844}});
-  await page.route('**/*',r=>{const url=new URL(r.request().url()); if(url.port==='8791'&&variant==='before'&&url.pathname.endsWith('royal-standard.css'))return r.fulfill({contentType:'text/css',body:baseline}); return url.hostname==='www.gstatic.com'||url.port==='8791'?r.continue():r.abort();});
+  await page.route('**/*',r=>{const url=new URL(r.request().url()); if(url.port==='8791'&&variant==='before'&&baseline.has(url.pathname))return r.fulfill({contentType:url.pathname.endsWith('.css')?'text/css':'text/javascript',body:baseline.get(url.pathname)}); return url.hostname==='www.gstatic.com'||url.port==='8791'?r.continue():r.abort();});
   await page.addInitScript(()=>localStorage.setItem('dagger_setup_complete','true'));
   await page.goto('http://127.0.0.1:8791/dagger-caddie/');
   const capture=async(name,locator)=>{
