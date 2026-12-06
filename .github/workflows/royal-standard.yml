@@ -1,0 +1,33 @@
+name: Royal Standard visual acceptance
+on:
+  pull_request:
+    branches: [integration/kingdom-ascendant]
+    paths:
+      - royal-standard.css
+      - index.html
+      - tests/royal-standard.capture.cjs
+      - .github/workflows/royal-standard.yml
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium webkit
+      - run: |
+          mkdir royal-screens
+          mkdir -p "$RUNNER_TEMP/royal-public"
+          ln -s "$GITHUB_WORKSPACE" "$RUNNER_TEMP/royal-public/dagger-caddie"
+          python3 scripts/rehearsal-http.py "$RUNNER_TEMP/royal-public" --port 8791 &
+          for attempt in {1..20}; do curl -fsS http://127.0.0.1:8791/dagger-caddie/ -o /dev/null && break; sleep 1; done
+          node tests/royal-standard.capture.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: royal-standard-mobile-screens
+          path: royal-screens/
