@@ -1,0 +1,58 @@
+:root{font:15px/1.45 system-ui,sans-serif;color:#141c1a;background:#f4f2ec;--line:#d2d4ca;--mint:#c1eedb;--ink:#151f1e;--teal:#225d53;--muted:#4c5b55}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:660px;margin:auto}
+main>header,.metrics,.lower{padding-inline:20px}
+main>header{padding-top:env(safe-area-inset-top,0px)}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.046em;margin:0}
+h1{font-size:clamp(39px,11vw,63px);line-height:1.05;margin:12px 0 18px}
+h2{font-size:31px;line-height:1.15}
+nav,dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav a,nav button,summary{min-height:44px;display:flex;align-items:center}
+nav a{gap:8px;text-decoration:none;color:inherit}
+nav button,.close{background:transparent;color:var(--teal);border:0;font-weight:680;padding-inline:4px}
+button,select,input,textarea{font:inherit}
+button,select,summary{cursor:pointer}
+button,select,input,textarea{min-height:44px}
+:focus-visible{outline:2px solid #20786c;outline-offset:3px}
+.filters,.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:grid;gap:3px;font-size:13px;font-weight:600;color:var(--muted)}
+select,input,textarea{width:100%;min-width:0;border:1px solid #9ca89e;border-radius:6px;background:#faf9f4;padding:7px 9px;color:#18231f;font-size:16px}
+.session-filter summary{font-size:13px;color:var(--teal)}
+.metrics{border-top:1px solid var(--line);padding-block:14px 18px}
+.metrics>div+div{border-left:1px solid var(--line);padding-left:16px}
+.metrics>div{display:grid;gap:2px}
+.metrics span,.subline{color:var(--muted);font-size:13px}
+.metrics strong{font:400 clamp(34px,9vw,48px)/1 Georgia,serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.dispersion{background:var(--ink);color:#f1f6ed;padding:18px 20px 13px}
+.chart-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.chart-heading span,#chart-reading{color:var(--mint);font-size:12px}
+canvas{width:100%;height:214px;display:block}
+[hidden]{display:none!important}
+#chart-reading{min-height:18px;margin:3px 0 0}
+.lower{padding-block:20px calc(20px + env(safe-area-inset-bottom,0px))}
+.subline{margin:4px 0 10px}
+.gap-row{display:grid;grid-template-columns:minmax(0,1fr) 82px minmax(70px,1fr);width:100%;align-items:center;gap:7px;background:none;border:0;border-top:1px solid var(--line);color:inherit;text-align:left;min-height:48px;padding:4px 0}
+.gap-row small,.shot-row small{display:block;color:var(--muted);font-size:11px}
+.interval{position:relative;height:2px;background:#cad5cc}
+.interval i,.interval b{position:absolute;display:block;background:var(--teal)}
+.interval i{height:2px;left:var(--left);width:var(--width)}
+.interval b{width:8px;height:8px;border-radius:50%;left:var(--median);top:50%;transform:translate(-50%,-50%)}
+summary{list-style:none;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-weight:700}
+details[open]>summary::after{content:'−'}
+#history{margin-top:14px;border-top:1px solid var(--line)}
+.shot-row{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:inherit;padding:8px 0}
+dialog{width:min(100%,500px);max-width:100%;max-height:90dvh;background:#f4f2ec;color:#141c1a;border:0;padding:18px 20px 24px;border-radius:10px;overflow:auto}
+dialog::backdrop{background:#151f1ed0}
+dialog form{display:grid;gap:10px}
+dialog .check{display:flex;align-items:center;gap:8px}
+.check input{min-height:auto;width:18px;height:18px;accent-color:var(--teal)}
+dialog details{margin-top:12px;border-top:1px solid var(--line)}
+.primary{background:var(--teal);color:#fff;border:0;border-radius:6px;font-weight:650}
+#delete-shot{color:#842b23;background:none;border:1px solid var(--line);border-radius:6px}
+#record-status,#edit-status,#lab-error{font-size:13px;color:#842b23}
+#lab-error{padding-inline:20px}
+.chart-summary{color:#c7d7cf;font-size:12px;margin:5px 0 0}
+.chart-summary:empty{display:none}

@@ -46,6 +46,7 @@ function mount(){
   <p id="dccHomeScoreStatus"></p>
   <a class="dcc-home-feature" id="dccHomeYardage" href="yardage-preview.html?hole=1">Yardage Book ${arrow}</a>
  </section>
+ <a class="dcc-performance-lab-link" href="./app/61f9e9de0a/performance-lab.html">Performance Lab ${arrow}</a>
  <p id="dccHomeUpcoming" hidden></p>
  <div id="dccPerformanceTripAnchor" hidden></div>
  <details class="dcc-performance-tools">
