@@ -239,6 +239,16 @@ def expected_files():
         PREFIX + "trip-championship-ui.js",
     ):
         bundle[path] = object_bytes(performance_source, path)
+    vanguard_source = "5e212cf6d44cd0611a4b43688f900ce0f4b2e0d2"
+    for filename in (
+        "clubhouse-home.js",
+        "performance-cockpit.css",
+        "performance-lab.css",
+        "performance-lab.html",
+        "performance-lab.js",
+    ):
+        path = PREFIX + filename
+        bundle[path] = object_bytes(vanguard_source, path)
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 
