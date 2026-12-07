@@ -32,26 +32,33 @@ function mount(){
  section.className='dcc-home';
  section.dataset.tab='play';
  section.setAttribute('aria-label','Dagger Country Club Clubhouse shortcuts');
- if(!document.getElementById('dcc-home-score-style'))document.head.insertAdjacentHTML('beforeend',"<style id=\"dcc-home-score-style\">\n.dcc-home-score{width:100%;min-height:84px;margin:14px 0;display:flex;align-items:center;gap:12px;text-align:left;background:#d2ac6d!important;color:#153729!important;border:1px solid #d4b778!important;border-radius:17px!important;padding:15px 18px!important;box-shadow:0 3px 0 #9e814e66;cursor:pointer}\n.dcc-home-score-icon{font:700 28px Georgia,serif;color:#163b2b;flex:0 0 auto}\n.dcc-home-score-copy{display:grid;gap:3px;min-width:0;flex:1}\n.dcc-home-score-copy strong{font:700 25px Georgia,serif;color:#153729}\n.dcc-home-score-copy small{font:13px/1.35 system-ui;color:#345040}\n.dcc-home-score-arrow{font:32px Georgia,serif}\n.dcc-home-score:focus-visible{outline:3px solid #f4e5bb;outline-offset:3px}\n@media(max-width:370px){.dcc-home-score{padding:13px!important;min-height:73px}.dcc-home-score-copy strong{font-size:22px}}\n</style>");
+ section.classList.add('dcc-performance');
+ const arrow='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>';
  section.innerHTML=`
- <header class="dcc-home-header"><div><div class="dcc-home-kicker">Dagger Country Club</div><h2>The Clubhouse</h2></div><img class="dcc-home-seal" src="dcc-approved-seal.png" alt="Dagger Country Club circular seal"></header>
+ <header class="dcc-home-header"><h2>Clubhouse</h2></header>
+ <div class="dcc-performance-metrics">
+  <button id="dccPerformanceIndex" type="button" data-dcc-go="handicap"><strong>—</strong><span>Handicap index</span></button>
+  <div><strong id="dccPerformanceProgress">—</strong><span>Holes scored</span></div>
+ </div>
  <section class="dcc-current-round" aria-label="Your round">
- <button class="dcc-home-score" id="dccHomeScorecard" type="button" data-dcc-go="score"><span class="dcc-home-score-icon" aria-hidden="true">✎</span><span class="dcc-home-score-copy"><strong>Scorecard</strong><small id="dccHomeScoreStatus">Your round, one score at a time</small></span><span class="dcc-home-score-arrow" aria-hidden="true">›</span></button>
- <a class="dcc-home-feature" id="dccHomeYardage" href="yardage-preview.html?hole=1">
-  <span class="dcc-home-line"><strong class="dcc-home-feature-title">Yardage Book</strong><span id="dccHomeHole" class="dcc-home-hole">HOLE 1</span></span>
-  <span class="dcc-home-view"><span>View the hole</span><span aria-hidden="true">›</span></span>
- </a>
+  <div class="dcc-performance-round-context"><div><span id="dccPerformanceRoundLabel">On the course</span><h3 id="dccPerformanceCourse">Start a round</h3></div><span id="dccHomeHole" hidden></span></div>
+  <button class="dcc-home-score" id="dccHomeScorecard" type="button" data-dcc-go="score"><strong>Play Golf</strong>${arrow}</button>
+  <p id="dccHomeScoreStatus"></p>
+  <a class="dcc-home-feature" id="dccHomeYardage" href="yardage-preview.html?hole=1">Yardage Book ${arrow}</a>
  </section>
  <p id="dccHomeUpcoming" hidden></p>
- <div class="dcc-home-grid">
-  <button class="dcc-home-tile" type="button" data-dcc-go="games"><span class="dcc-home-tile-icon" aria-hidden="true">♜</span><span class="dcc-home-tile-name">Games</span><span class="dcc-home-tile-caption">Your matches</span></button>
-  <button class="dcc-home-tile" type="button" data-dcc-go="ghost"><span class="dcc-home-tile-icon" aria-hidden="true">♧</span><span class="dcc-home-tile-name">House Ghost</span><span class="dcc-home-tile-caption">Play the house</span></button>
-  <button class="dcc-home-tile" type="button" data-dcc-go="ticket"><span class="dcc-home-tile-icon" aria-hidden="true">▣</span><span class="dcc-home-tile-name">Ticket Window</span><span class="dcc-home-tile-caption">Open wagers</span></button>
-  <button class="dcc-home-tile" type="button" data-dcc-go="ledger"><span class="dcc-home-tile-icon" aria-hidden="true">▤</span><span class="dcc-home-tile-name">Ledger</span><span class="dcc-home-tile-caption">Balances &amp; statements</span></button>
- </div>
- <button class="dcc-home-money" type="button" data-dcc-go="money"><span><strong>◉ Live Money Room</strong><small>Start or join · host QR code</small></span><span aria-hidden="true">›</span></button>
- <button class="dcc-home-handicap" type="button" data-dcc-go="handicap"><span><strong>Handicap Index</strong><small>Tap to enter or update your index</small></span><span aria-hidden="true">›</span></button>
- <button class="dcc-home-course" type="button" data-dcc-go="course"><span><strong>Change Course</strong><small>Choose a verified course and tee</small></span><span aria-hidden="true">›</span></button>
+ <div id="dccPerformanceTripAnchor" hidden></div>
+ <details class="dcc-performance-tools">
+  <summary>Club services</summary>
+  <div>
+   <button type="button" data-dcc-go="games">Games</button>
+   <button type="button" data-dcc-go="ghost">House Ghost</button>
+   <button type="button" data-dcc-go="ticket">Ticket Window</button>
+   <button type="button" data-dcc-go="ledger">Ledger</button>
+   <button type="button" data-dcc-go="money">Live Money Room</button>
+   <button type="button" data-dcc-go="course">Change course</button>
+  </div>
+ </details>
  <dialog id="dccHomeHandicapDialog" aria-label="Edit Handicap Index" style="width:min(90vw,400px);max-height:80dvh;overflow:auto;position:relative;padding:24px 20px;border:2px solid #b79c62;border-radius:18px;background:#f3ead7;color:#163b2c">
   <button type="button" id="dccHomeHandicapClose" aria-label="Close handicap editor" style="position:absolute;top:10px;right:10px;width:44px;height:44px;min-height:44px;min-width:44px;max-width:44px;margin:0;padding:0;border:1px solid #b79c62;border-radius:50%;background:#e8dcc2;color:#163b2c;font:normal 26px/1 Georgia,serif;box-shadow:none;-webkit-appearance:none">×</button>
   <h3 style="font:700 27px Georgia,serif;margin:8px 46px 12px 0">Handicap Index</h3>
@@ -71,10 +78,10 @@ function mount(){
   <p id="dccHomeCourseStatus" role="status" style="font:13px system-ui"></p>
   <button id="dccHomeCourseConfirm" type="button" style="width:100%;min-height:48px;background:#d2ac6d;color:#153729;border:1px solid #aa8855;border-radius:10px;font-weight:700">Use This Course</button>
  </dialog>
- <footer class="dcc-home-heritage" aria-label="Dagger Country Club heritage seal"><img src="dcc-approved-seal.png" alt="Dagger Country Club circular seal — As It Lies" loading="lazy"></footer>
+
 `;
  caddy.parentNode.insertBefore(section,caddy);
- mountTripChampionship({doc:document,storage:localStorage,target:section.querySelector('.dcc-home-heritage')});
+ mountTripChampionship({doc:document,storage:localStorage,target:section.querySelector('#dccPerformanceTripAnchor')});
  // A real source-backed course/tee picker. Never fabricate course identities.
  const search=section.querySelector('#dccHomeCourseSearch');
  const courses=section.querySelector('#dccHomeCourseSelect');
@@ -112,7 +119,7 @@ function mount(){
 
  // Retain the entire original header, saved state, and caddy infrastructure.
  // Expose only the approved Clubhouse doors in the home tab.
- document.body.classList.add('dcc-clubhouse-focus');
+ document.body.classList.add('dcc-performance-shell','dcc-clubhouse-focus');
  // An explicit Ask Your Caddy action from the Yardage Book may reveal its
  // existing editable composer; never let a hidden question appear "lost".
  if(document.getElementById('dccYardageCaddyArrival')||document.getElementById('aiInput')?.dataset.yardageDraftContext){
@@ -231,6 +238,20 @@ function mount(){
   saveGhostTier();
   ghostTier.addEventListener('change',saveGhostTier);
  }
+ const icons={
+  play:'M3 10l9-7 9 7v10H3z M9 20v-6h6v6',
+  games:'M7 21V3l11 3-11 4 M4 21h6',
+  bets:'M3 6h18v12H3z M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0'
+ };
+ for(const [id,path] of Object.entries(icons)){
+  const item=document.querySelector('#tab-'+id+' .nav-ico');
+  if(item)item.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';
+ }
+ const index=section.querySelector('#dccPerformanceIndex strong');
+ const indexSource=document.getElementById('dccR106Handicap');
+ function refreshIndex(){index.textContent=indexSource?.textContent.trim().replace(/^HCP\s*/i,'')||'—';}
+ if(indexSource)new MutationObserver(refreshIndex).observe(indexSource,{childList:true,characterData:true,subtree:true});
+ refreshIndex();
  const roundStatus=section.querySelector('#dccHomeScoreStatus');
  const roundTitle=section.querySelector('#dccHomeScorecard strong');
  const upcoming=section.querySelector('#dccHomeUpcoming');
@@ -241,9 +262,13 @@ function mount(){
   const card=readSoloCard(localStorage);
   const identity=selection?selection.course.providerCourseId+'|'+selection.tee.providerTeeId+'|'+active.selectedAt:null;
   const progress=card&&card.identity===identity?summarizeSoloCard(card):null;
-  roundTitle.textContent=progress?(progress.complete?'View scorecard':'Resume round'):'Play Golf';
-  roundStatus.textContent=progress?selection.course.name+' · '+progress.count+'/'+progress.length+' holes':
-   selection?selection.course.name+' · '+selection.tee.name:'Choose your course and tees';
+  const earned=progress&&progress.count>0;
+  roundTitle.textContent=selection?(progress?.complete?'View scorecard':earned?'Resume round':'Open scorecard'):'Play Golf';
+  section.querySelector('#dccPerformanceCourse').textContent=selection?.course.name??'Start a round';
+  section.querySelector('#dccPerformanceRoundLabel').textContent=selection?(progress?.complete?'Round complete':'Current round'):'On the course';
+  section.querySelector('#dccPerformanceProgress').textContent=progress?progress.count+'/'+progress.length:'—';
+  roundStatus.textContent=selection?selection.tee.name+' tees · Hole '+(progress?card.hole:selectedHole()):'Choose your course and tees';
+  section.querySelector('#dccHomeYardage').hidden=!selection;
   try{
    const today=new Date().toLocaleDateString('sv-SE');
    const next=readChampionships(localStorage).filter(trip=>!trip.archived).flatMap(trip=>

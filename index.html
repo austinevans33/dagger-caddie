@@ -4284,6 +4284,7 @@ section[data-tab="bets"] .dcc-action-front,section[data-tab="bets"] .dcc-r57-led
 #dccPropFormWrap[open]{margin-top:12px!important}
 </style>
 <link rel="stylesheet" href="./app/61f9e9de0a/clubhouse-home.css?v=clubhouse-recap-4"/>
+<link rel="stylesheet" href="./app/61f9e9de0a/performance-cockpit.css"/>
 <style>.dcc-yardage-caddy-arrival{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:11px 12px;margin:8px 0;border:1px solid #b79c62;border-radius:10px;background:#ede4cb;color:#183d2f;font:700 13px/1.35 system-ui,sans-serif}.dcc-yardage-caddy-arrival button{min-height:44px;flex-shrink:0;border:1px solid #38634b;background:#183d2f;color:#fff4e1;border-radius:10px;padding:9px;font:700 12px system-ui,sans-serif}</style>
 <link rel="stylesheet" href="royal-standard.css">
 </head>
@@ -10807,7 +10808,13 @@ $('roastOpponent').onclick=()=>{
 };
 </script>
 <script src="./app/61f9e9de0a/money-room.js?v=ledger-layout-1" type="module"></script>
-<script src="./app/61f9e9de0a/ai-chat.js?v=friday-book-1" type="module"></script>
+<script type="module">
+ import {mountStartersDesk} from './app/61f9e9de0a/starters-desk-ui.js?v=weather-cache-22';
+ import {mountSoloScorecard} from './app/61f9e9de0a/solo-scorecard-ui.js?v=performance-1';
+ mountStartersDesk();
+ mountSoloScorecard();
+</script>
+<script src="./app/61f9e9de0a/ai-chat.js?v=performance-1" type="module"></script>
 <script src="./app/61f9e9de0a/golfer-account.js" type="module"></script>
 <script src="./app/61f9e9de0a/golfer-profile.js" type="module"></script>
 <script src="./app/61f9e9de0a/golfer-bag-sync.js" type="module"></script>
@@ -12113,7 +12120,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();</script>
 
 <link rel="stylesheet" href="./app/61f9e9de0a/ledger-layout.css?v=3">
-<script type="module" src="./app/61f9e9de0a/clubhouse-home.js?v=clubhouse-recap-5"></script>
+<script type="module" src="./app/61f9e9de0a/clubhouse-home.js?v=performance-1"></script>
 <script type="module" src="./app/61f9e9de0a/yardage-return.js?v=roundtrip1"></script>
 <script type="module" src="./app/61f9e9de0a/yardage-caddy-arrival.js?v=friday-ledger-2"></script>
 <script type="module" src="./app/61f9e9de0a/round-score-pulse.js?v=score-bridge1"></script>

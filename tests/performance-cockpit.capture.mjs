@@ -1,0 +1,54 @@
+import { chromium,webkit } from 'playwright';
+import assert from 'node:assert/strict';
+import {mkdirSync} from 'node:fs';
+const base=process.env.COCKPIT_BASE_URL??'http://127.0.0.1:8789/';
+const output=process.env.COCKPIT_SCREEN_DIR??'performance-screens';
+mkdirSync(output,{recursive:true});
+const env=process.argv[2]??'chromium';
+let browser;
+try{
+ const type=env==='webkit'?webkit:chromium;
+ browser=await type.launch();
+ for(const width of [375,390,430]){
+  const page=await browser.newPage({viewport:{width,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2});
+  await page.route('**/*',route=>route.request().url().startsWith(base)?route.continue():route.abort());
+  await page.addInitScript(()=>{localStorage.setItem('dagger_setup_complete','true');sessionStorage.setItem('dcc_starter_skipped_session_v1','1');});
+  await page.goto(base);
+  const home=page.locator('#dccClubhouseHome');
+  const play=page.locator('#dccHomeScorecard');
+  const desk=page.locator('#dcc-starter-dialog');
+  await home.waitFor({timeout:6000});
+  await play.tap({timeout:6000});
+  await desk.waitFor({timeout:6000});
+  await desk.locator('#dcc-starter-query').fill('Shining Rock');
+  await desk.locator('#dcc-starter-search').click();
+  await desk.locator('#dcc-starter-results button').filter({hasText:'The Rock'}).click();
+  await desk.locator('#dcc-starter-tees').selectOption({label:'Gold · 6728 yards'});
+  await desk.locator('#dcc-starter-checkin').click();
+  await desk.waitFor({state:'hidden'});
+  await page.locator('#tab-play').click();
+  await play.tap();
+  const dialog=page.locator('#dcc-paper-dialog');
+  await dialog.waitFor();
+  const facts=page.locator('#dccPerformanceHoleTitle');
+  assert.equal(await facts.textContent(),'Hole 1');
+  await page.getByRole('button',{name:'Pencil 4 strokes for hole 1'}).tap();
+  assert.equal(await page.locator('#dccPerformanceHoleTitle').textContent(),'Hole 2');
+  await page.locator('#dcc-paper-prev').tap();
+  assert.equal(await page.locator('#dccPerformanceStrokes').textContent(),'4');
+  assert.ok(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth));
+  await page.locator('#dcc-paper-dialog .dcc-paper-close').tap();
+  await page.reload();
+  await play.waitFor();
+  assert.equal(await page.locator('#dccPerformanceProgress').textContent(),'1/18');
+  if(width===390)await page.screenshot({path:output+'/'+env+'-clubhouse.png'});
+  await play.tap();
+  if(width===390)await page.screenshot({path:output+'/'+env+'-round.png'});
+  await page.locator('#dcc-paper-dialog .dcc-paper-close').tap();
+  await page.locator('#dcc-trip-open').tap();
+  await page.locator('#dcc-trip-championship').waitFor();
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  console.log(env+' '+width+' px passed check-in, round scoring, recovery and Invitational entry');
+  await page.close();
+ }
+}finally{await browser?.close()}

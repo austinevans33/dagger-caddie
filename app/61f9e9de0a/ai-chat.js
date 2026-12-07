@@ -1,5 +1,4 @@
 import {parseLaunchMonitorCsv,launchMonitorBatch,mergeLaunchMonitorBatch,readMonitorExport,mapMonitorExport,reviseImportedMeasurement} from './launch-monitor-import.js';
-import {mountSoloScorecard} from './solo-scorecard-ui.js?v=scorecard-screen-21';
 import {readSoloCard} from './solo-scorecard.js?v=premium-paper-9';
 import {buildCaddyTarget} from './caddy-target-policy.js';
 import {getRoundEnvironment} from './round-environment.js';
@@ -12,7 +11,6 @@ import {createShotRecordContext,recordedMissNotes} from './shot-record-context.j
 import {normalizeShotMeasurement,measuredClubDispersion,describeMeasuredBag,measuredClubProfile,describeTypicalMeasuredShots} from './measured-shot-dispersion.js';
 import {buildCaddyClubBaseline,formatCaddyClubBaseline} from './caddy-club-baseline.js';
 import {describeCaddyConditions,mountCaddyConditions} from './caddy-conditions-ui.js?v=weather-cache-22';
-import {mountStartersDesk} from './starters-desk-ui.js?v=weather-cache-22';
 import {firebaseConfig} from './firebase-config.js';
 import {
   getFirestore,
@@ -923,9 +921,6 @@ document.querySelectorAll('.staff-pick').forEach(b =>
   })
 );
 
-// Opt-in preview until a verified course/tee catalog is available.
-mountStartersDesk();
-mountSoloScorecard();
 // Reopening Dagger must restore the existing check-in without another selection.
 if(readActiveRound(localStorage))refreshCaddyRoundEnvironment();
 

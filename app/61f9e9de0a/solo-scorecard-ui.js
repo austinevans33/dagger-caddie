@@ -72,12 +72,12 @@ export function mountSoloScorecard({doc=document,storage=localStorage}={}){
  if(doc.getElementById('dcc-solo-scorecard'))return;
  const style=doc.createElement('style');style.textContent=paperCSS;doc.head.append(style);
  const card=doc.createElement('section');card.id='dcc-solo-scorecard';
- card.innerHTML=`<div class="dcc-paper-head"><small>AS IT LIES · TO THE STANDARD</small><strong>DAGGER COUNTRY CLUB</strong><div style="font-size:12px;margin-top:4px;letter-spacing:.12em">THE CADDY’S SCORECARD</div></div><div class="dcc-paper-body"><div class="dcc-paper-meta"><span id="dcc-paper-course"></span><label>Round <select id="dcc-paper-length"><option value="18">18 holes</option><option value="9">9 holes</option></select></label></div><div class="dcc-paper-coverage" id="dcc-paper-coverage" role="status" aria-live="polite"><strong>Checking verified hole information…</strong></div><div id="dcc-paper-grid"></div><div class="dcc-paper-total" id="dcc-paper-totals" aria-live="polite"></div><div class="dcc-paper-navigation"><button type="button" id="dcc-paper-prev">← PREV</button><span id="dcc-paper-progress" class="dcc-paper-pencil"></span><button type="button" id="dcc-paper-next">NEXT →</button></div><div id="dccAllHeartMoment" aria-live="polite"></div><div class="dcc-paper-scorebuttons" id="dcc-paper-entries"></div><details id="dccAllHeartRecord"><summary>All Heart Club Record</summary></details><div class="dcc-paper-recap" id="dcc-paper-recap" hidden><strong id="dcc-paper-recap-title"></strong><p id="dcc-paper-recap-copy"></p><small style="display:block;margin-top:8px">Score-based preview · full AI Caddy recap comes with the verified backend</small></div><div class="dcc-paper-actions"><button type="button" id="dcc-paper-copy">Copy Round Card</button><button type="button" id="dcc-paper-new-round">Change Course / New Round</button></div><div id="dcc-paper-copy-status" role="status" aria-live="polite" style="font:11px/1.4 system-ui;color:#34543c;margin-top:5px"></div></div>`;
+ card.innerHTML=`<div class="dcc-paper-body"><h2 id="dccPerformanceHoleTitle">Round</h2><div class="dcc-performance-hole-facts"><span><strong id="dccPerformancePar">—</strong>Par</span><span><strong id="dccPerformanceYards">—</strong>Yards</span><span><strong id="dccPerformanceStrokes">—</strong>Strokes</span></div><div class="dcc-performance-entry" role="group" aria-label="Enter strokes"><div class="dcc-paper-scorebuttons" id="dcc-paper-entries"></div></div><div class="dcc-paper-navigation"><button type="button" id="dcc-paper-prev">← PREV</button><span id="dcc-paper-progress" class="dcc-paper-pencil"></span><button type="button" id="dcc-paper-next">NEXT →</button></div><div id="dccAllHeartMoment" aria-live="polite"></div><a id="dccPerformanceYardage" href="yardage-preview.html">Yardage Book</a><details class="dcc-performance-fullcard"><summary>Full scorecard</summary><div class="dcc-paper-meta"><span id="dcc-paper-course"></span><label>Round <select id="dcc-paper-length"><option value="18">18 holes</option><option value="9">9 holes</option></select></label></div><div class="dcc-paper-coverage" id="dcc-paper-coverage" role="status" aria-live="polite"><strong>Checking verified hole information…</strong></div><div id="dcc-paper-grid"></div><div class="dcc-paper-total" id="dcc-paper-totals" aria-live="polite"></div></details><details id="dccAllHeartRecord"><summary>All Heart Club Record</summary></details><div class="dcc-paper-recap" id="dcc-paper-recap" hidden><strong id="dcc-paper-recap-title"></strong><p id="dcc-paper-recap-copy"></p><small style="display:block;margin-top:8px">Score-based preview · full AI Caddy recap comes with the verified backend</small></div><div class="dcc-paper-actions"><button type="button" id="dcc-paper-copy">Copy Round Card</button><button type="button" id="dcc-paper-new-round">Change Course / New Round</button></div><div id="dcc-paper-copy-status" role="status" aria-live="polite" style="font:11px/1.4 system-ui;color:#34543c;margin-top:5px"></div></div>`;
  const dialog=doc.createElement('dialog');dialog.id='dcc-paper-dialog';
  dialog.setAttribute('aria-label','Dagger Country Club scorecard');
  const bar=doc.createElement('div');bar.className='dcc-paper-dialog-bar';
- const barTitle=doc.createElement('span');barTitle.textContent='THE OFFICIAL SCORECARD';
- const close=doc.createElement('button');close.type='button';close.className='dcc-paper-close';close.textContent='← BACK TO CLUBHOUSE';
+ const barTitle=doc.createElement('span');barTitle.textContent='Live round';
+ const close=doc.createElement('button');close.type='button';close.className='dcc-paper-close';close.textContent='Back to Clubhouse';
  bar.append(barTitle,close);dialog.append(bar,card);doc.body.append(dialog);
  const launch=doc.createElement('button');launch.type='button';launch.id='dcc-paper-launch';
  launch.textContent='OPEN SCORECARD';launch.hidden=true;
@@ -115,6 +115,13 @@ export function mountSoloScorecard({doc=document,storage=localStorage}={}){
   $('dcc-paper-prev').disabled=position<=0;$('dcc-paper-next').disabled=position<0||position>=order.length-1;
   const grid=$('dcc-paper-grid');grid.replaceChildren();
   const allHoles=Array.from({length:18},(_,i)=>scorecard?.holes.find(h=>h.number===i+1)||null);
+  const facts=allHoles[state.hole-1];
+  $('dccPerformanceHoleTitle').textContent='Hole '+state.hole;
+  $('dccPerformancePar').textContent=facts?.par??'—';
+  $('dccPerformanceYards').textContent=facts?.yards??'—';
+  $('dccPerformanceStrokes').textContent=state.scores[state.hole-1]??'—';
+  $('dccPerformanceYardage').href='yardage-preview.html?hole='+state.hole;
+  barTitle.textContent=active.selection.course.name;
   const sumFacts=(facts,key)=>facts.every(h=>h&&Number.isInteger(h[key]))?facts.reduce((n,h)=>n+h[key],0):null;
   const scoreSum=(from,to)=>state.scores.slice(from,to).reduce((n,v)=>n+(Number.isInteger(v)?v:0),0);
   const makeCell=(value,cls='')=>{const d=doc.createElement('div');d.className=cls;d.textContent=value;return d;};
@@ -149,7 +156,9 @@ export function mountSoloScorecard({doc=document,storage=localStorage}={}){
   const entries=$('dcc-paper-entries');entries.replaceChildren();
   for(let score=1;score<=10;score++){
    const b=doc.createElement('button');b.type='button';b.textContent=String(score);
-   if(state.scores[state.hole-1]===score)b.className='selected';
+   const selected=state.scores[state.hole-1]===score;
+   if(selected)b.className='selected';
+   b.setAttribute('aria-pressed',String(selected));
    b.setAttribute('aria-label','Pencil '+score+' strokes for hole '+state.hole);
    b.addEventListener('click',()=>{const next=saveSoloScore(storage,score);if(next){allHeart.scored(active,next,state.hole,scorecard);render();broadcast(next.hole);}});
    entries.append(b);
