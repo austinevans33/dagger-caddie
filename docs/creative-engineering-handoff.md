@@ -55,3 +55,5 @@ The Lab accepts a file or pasted CSV. Canonical CSV still works directly. For ot
 Money Room now retains its local reconnect bookmark until archive storage succeeds. A returning participant can recover a finished match using the matching saved invitation and a confirmed server read. Fresh joins still reject finished rooms. An open-room local snapshot cannot replace a finished result. Staging assertions wait for recoverable local history after reload and still require exactly one archive and the same payouts. The patch needs the deployed two-client check before release.
 
 PR #141 and PR #142 passed their recorded Lab, Caddy/course and course rehearsal CI. The public release remains Renaissance. This slice adds no course coverage. Scope is import and recovery, without a new visual design or Firebase rules changes.
+
+Continued engineering runtime source: `34bce20f0da08070e4706da55768c8a0730df54b`. Local verification: 173 Node tests, four promotion tests, the pinned bundle, and Chromium and WebKit imported the same test export with explicit meter and rpm mapping at 375, 390 and 430 CSS px. Deployed Money Room recovery remains a release gate.
