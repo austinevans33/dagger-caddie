@@ -288,9 +288,12 @@ function mount(){
   if(item)item.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';
  }
  const index=section.querySelector('#dccPerformanceIndex strong');
- const indexSource=document.getElementById('dccR106Handicap');
- function refreshIndex(){index.textContent=indexSource?.textContent.trim().replace(/^HCP\s*/i,'')||'—';}
- if(indexSource)new MutationObserver(refreshIndex).observe(indexSource,{childList:true,characterData:true,subtree:true});
+ const indexObserver=new MutationObserver(refreshIndex);
+ function refreshIndex(){
+  const source=document.getElementById('dccR106Handicap');
+  index.textContent=source?.textContent.trim().replace(/^HCP\s*/i,'')||'—';
+ }
+ if(mast)indexObserver.observe(mast,{childList:true,characterData:true,subtree:true});
  refreshIndex();
  function readHistory(key){
   try{const data=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(data)?data:[];}

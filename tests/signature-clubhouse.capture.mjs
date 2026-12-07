@@ -18,6 +18,7 @@ try {
   const check=async id=>assert.ok(await page.locator(id).evaluate(async i=>{await i.decode();return i.naturalWidth>0&&Math.abs(i.naturalWidth/i.naturalHeight-i.width/i.height)<.04;}));
   await check('.mast .dcc-r62-approved-logo');
   await check('.mast .signature-seal');
+  if(width===390||width===430)await page.screenshot({path:engine+'-clubhouse-'+width+'-empty.png'});
   await page.getByRole('button',{name:'Play Golf'}).tap();
   const desk=page.locator('#dcc-starter-dialog');
   await desk.waitFor();
@@ -32,7 +33,23 @@ try {
   await page.reload();
   await page.getByRole('button',{name:'Resume round'}).waitFor();
   assert.match(await page.locator('#dccHomeScoreStatus').textContent(),/Hole 2.*1\/18/);
-  if(width===390||width===430) await page.screenshot({path:engine+'-clubhouse-'+width+'.png'});
+  if(width===390||width===430) {
+   await page.screenshot({path:engine+'-clubhouse-'+width+'.png'});
+   await page.evaluate(()=>{
+    localStorage.setItem('dcc_solo_round_archive_v1',JSON.stringify([
+     {identity:'visual-test-round-a',card:{length:18,scores:Array(18).fill(4)}},
+     {identity:'visual-test-round-b',card:{length:18,scores:[6,...Array(17).fill(4)]}}
+    ]));
+    document.getElementById('dccR106Handicap').textContent='HCP 9.1';
+    document.getElementById('dccR60MemberHeader').textContent='MEMBER PROFILE · Sample Golfer';
+    document.dispatchEvent(new CustomEvent('dcc:solo-hole-change'));
+   });
+   await page.getByText('Welcome, Sample Golfer.').waitFor();
+   assert.equal(await page.locator('#signatureRecent').textContent(),'73.0');
+   assert.equal(await page.locator('#signatureBest').textContent(),'72');
+   assert.equal(await page.locator('#dccPerformanceIndex strong').textContent(),'9.1');
+   await page.screenshot({path:engine+'-clubhouse-'+width+'-stats-fixture.png'});
+  }
   await dock.getByRole('button',{name:'Invitational'}).tap();
   await page.getByRole('dialog',{name:'The Invitational'}).waitFor();
   await page.locator('#dcc-trip-close').tap();
@@ -40,6 +57,7 @@ try {
   assert.ok(await page.getByRole('button',{name:'Ticket Window'}).isVisible());
   await dock.getByRole('link',{name:'Lab',exact:true}).tap();
   await page.getByRole('heading',{name:'Performance Lab'}).waitFor();
+  if(width===390||width===430)await page.screenshot({path:engine+'-clubhouse-'+width+'-lab-entry.png'});
   await dock.getByRole('link',{name:'Clubhouse'}).tap();
   await page.getByRole('button',{name:'Resume round'}).waitFor();
   assert.deepEqual(errors,[]);
