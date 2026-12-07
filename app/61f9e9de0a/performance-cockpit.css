@@ -214,3 +214,8 @@ body.dcc-performance-shell .trip-course-lineup li {
 body.dcc-performance-shell .trip-course-lineup li span,
 body.dcc-performance-shell .trip-course-lineup li small {color:var(--performance-muted);font-size:12px}
 body.dcc-performance-shell .trip-course-lineup a {color:var(--performance-accent);min-height:44px;display:flex;align-items:center;font-size:13px;width:fit-content}
+#dccClubhouseHome.dcc-performance .dcc-performance-lab-link {
+ display:flex;align-items:center;justify-content:space-between;min-height:48px;
+ color:var(--performance-ink);border-bottom:1px solid var(--performance-rule);
+ text-decoration:none;font:680 15px system-ui;
+}

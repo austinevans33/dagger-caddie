@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Performance Lab · Dagger</title>
+<link rel="stylesheet" href="./performance-lab.css">
+<script type="module" src="./performance-lab.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <nav aria-label="Performance Lab"><a href="../../">← <span>Clubhouse</span></a><button type="button" id="record">Record shots</button></nav>
+  <h1>Performance Lab</h1>
+  <div class="filters">
+    <label>Club <select id="club"></select></label>
+    <label>Sample <select id="sample"><option value="all">All shots</option><option value="marked">Marked shots</option></select></label>
+  </div>
+  <details class="session-filter"><summary>Session and equipment filters</summary><div class="filters">
+    <label>Session <select id="session"></select></label><label>Equipment <select id="equipment"></select></label>
+  </div></details>
+</header>
+<div id="lab-error" role="alert" hidden></div>
+<section class="metrics" aria-label="Club statistics">
+  <div><strong id="median">—</strong><span>Median carry</span></div>
+  <div><strong id="count">0</strong><span>Measured shots</span></div>
+</section>
+<section class="dispersion" aria-labelledby="dispersion-title">
+  <div class="chart-heading"><h2 id="dispersion-title">Carry dispersion</h2><span id="sample-size"></span></div>
+  <canvas id="chart" aria-label="Measured carry and left or right deviation. Exact measurements are listed in Shot history." role="img" hidden></canvas>
+  <p id="chart-empty">Record measured carry and lateral distance to see your dispersion.</p>
+  <p id="chart-reading" aria-live="polite"></p>
+  <p id="chart-summary" class="chart-summary"></p>
+</section>
+<section class="lower" aria-labelledby="gapping-title">
+  <h2 id="gapping-title">Bag gapping</h2>
+  <p class="subline">Median carry and middle 50% of the filtered sample</p>
+  <p class="subline" id="spin"></p>
+  <div id="gapping"></div>
+  <details id="history"><summary>Shot history</summary><div id="shots"></div></details>
+</section>
+</main>
+<dialog id="recording" aria-labelledby="record-title">
+<form id="manual">
+  <header><h2 id="record-title">Record a shot</h2><button type="button" class="close" data-close>Close</button></header>
+  <label>Club <select name="club" required></select></label>
+  <div class="filters"><label>Carry (yd)<input name="carry" type="number" min="1" max="700" step="any" required inputmode="decimal"></label>
+  <label>Lateral (yd)<input name="lateral" type="number" min="-300" max="300" step="any" required inputmode="decimal"></label></div>
+  <small>Left is negative. Use measured distances.</small>
+  <div class="filters"><label>Session type <select name="kind"><option value="practice">Practice</option><option value="simulator">Simulator</option><option value="course">On-course</option></select></label>
+  <label>Backspin (rpm)<input name="spin" type="number" min="0" max="25000" step="any" inputmode="decimal"></label></div>
+  <label>Session name <input name="session" maxlength="60" placeholder="Optional"></label>
+  <label>Equipment configuration <input name="equipment" maxlength="80" placeholder="Optional"></label>
+  <button type="submit" class="primary">Save measurement</button>
+</form>
+<details><summary>Import measured CSV</summary><form id="import">
+  <label>CSV data <textarea name="csv" rows="4" required placeholder="club,carry_yards,lateral_yards"></textarea></label>
+  <label>Session type <select name="kind"><option value="practice">Practice</option><option value="simulator">Simulator</option><option value="course">On-course</option></select></label>
+  <label>Session name <input name="session" maxlength="60" placeholder="Optional"></label>
+  <label>Equipment configuration <input name="equipment" maxlength="80" placeholder="Optional"></label>
+  <button type="submit" class="primary">Import measurements</button>
+</form></details>
+<p id="record-status" role="status"></p>
+</dialog>
+<dialog id="editing" aria-labelledby="edit-title">
+<form id="edit"><header><h2 id="edit-title">Edit shot</h2><button type="button" class="close" data-close>Close</button></header>
+  <div class="filters"><label>Carry (yd)<input name="carry" type="number" min="1" max="700" step="any" required inputmode="decimal"></label>
+  <label>Lateral (yd)<input name="lateral" type="number" min="-300" max="300" step="any" required inputmode="decimal"></label></div>
+  <label class="check"><input name="marked" type="checkbox"> Mark as representative</label>
+  <button type="submit" class="primary">Save changes</button><button type="button" id="delete-shot">Delete shot</button>
+  <p id="edit-status" role="status"></p>
+</form>
+</dialog>
+</body>
+</html>
