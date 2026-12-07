@@ -1,3 +1,4 @@
+import {bagGapping,compareEquipment,filterPerformanceRows,measuredPerformanceRows,performanceSession,summarizePerformance} from './performance-analytics.js';
 import {normalizeShotMeasurement} from './measured-shot-dispersion.js';
 import {launchMonitorBatch,mergeLaunchMonitorBatch,parseLaunchMonitorCsv} from './launch-monitor-import.js';
 
@@ -27,27 +28,14 @@ function options(select,values,emptyLabel){
  if(values.some(([id])=>id===previous))select.value=previous;
 }
 const labelPairs=labels=>[...new Set(labels)].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(label=>[label,label]);
-function group(shot){
- const day=typeof shot.date==='string'&&/^\d{4}-\d\d-\d\d/.test(shot.date)?shot.date.slice(0,10):'Undated';
- return [day,shot.lab?.kind,shot.lab?.session||(!shot.lab&&shot.launchMonitorBatch?'Import '+shot.launchMonitorBatch.slice(0,8):'')].filter(Boolean).join(' · ');
-}
 function metadata(form){
- return {kind:form.elements.kind.value,session:form.elements.session.value.trim(),equipment:form.elements.equipment.value.trim()};
+ return {date:form.elements.date.value,kind:form.elements.kind.value,session:form.elements.session.value.trim(),equipment:form.elements.equipment.value.trim()};
 }
 function validate(fields){
  const result=normalizeShotMeasurement({source:'launch-monitor',carryYards:fields.carry.valueAsNumber,lateralYards:fields.lateral.valueAsNumber});
  if(!result)throw Error('Enter valid measured carry and lateral yardages.');
  return result;
 }
-function sortedStats(values){
- const sorted=[...values].sort((a,b)=>a-b);
- function percentile(fraction){
-  const point=(sorted.length-1)*fraction,lower=Math.floor(point);
-  return sorted[lower]+(sorted[Math.ceil(point)]-sorted[lower])*(point-lower);
- }
- return {median:percentile(.5),low:percentile(.25),high:percentile(.75),count:sorted.length};
-}
-const stats=rows=>sortedStats(rows.map(({measurement})=>measurement.carryYards));
 function directional(value){
  return value===0?'on line':round(Math.abs(value))+' yd '+(value<0?'left':'right');
 }
@@ -88,21 +76,15 @@ function renderChart(rows){
  label.textContent='Dashed line = target. Left is negative. Tap a shot to inspect it.';
 }
 function renderGaps(rows){
- const grouped=new Map();
- for(const row of rows){
-  if(!grouped.has(row.shot.club))grouped.set(row.shot.club,[]);
-  grouped.get(row.shot.club).push(row);
- }
- const profiles=[...grouped].map(([name,shots])=>({name,...stats(shots)})).sort((a,b)=>b.median-a.median);
+ const profiles=bagGapping(rows);
  const min=Math.min(...profiles.map(row=>row.low))-5,max=Math.max(...profiles.map(row=>row.high))+5;
  const percent=value=>100*(value-min)/(max-min)+'%';
- const nodes=profiles.map((row,index)=>{
-  const before=profiles[index-1];
-  const overlap=before?.count>=3&&row.count>=3&&before.low<=row.high;
+ const nodes=profiles.map(row=>{
+
   const button=make('button',undefined,'gap-row');
   button.type='button';
   const name=make('span',row.name);
-  name.append(make('small',row.count<3?'Few shots':overlap?'Ranges overlap':row.count+' shots'));
+  name.append(make('small',row.count<3?'Few shots':row.overlap?'Ranges overlap':row.gap!==null?round(row.gap)+' yd gap':row.count+' shots'));
   const value=make('span',round(row.median)+' yd');
   if(row.count>=3)value.append(make('small',round(row.low)+'–'+round(row.high)+' yd'));
   const interval=make('span',undefined,'interval');
@@ -121,28 +103,32 @@ function renderGaps(rows){
 function render(){
  try{
   const bag=readList('dagger_profile').map(row=>row?.name).filter(name=>typeof name==='string'&&name.trim());
-  const rows=readList(key).flatMap((shot,index)=>{
-   const measurement=normalizeShotMeasurement(shot?.measurement);
-   return measurement&&typeof shot.club==='string'&&shot.club.trim()?[{shot,index,measurement}]:[];
-  });
+  const rows=measuredPerformanceRows(readList(key));
   options(club,labelPairs([...bag,...rows.map(row=>row.shot.club)]),'Choose a club');
   if(!club.value&&rows.length)club.value=rows.at(-1).shot.club;
   options(manual.elements.club,labelPairs(bag),'Choose a bag club');
-  options(session,labelPairs(rows.map(row=>group(row.shot))),'All sessions');
-  options(equipment,labelPairs(rows.flatMap(row=>row.shot.lab?.equipment?[row.shot.lab.equipment]:[])),'All equipment');
-  const subset=rows.filter(({shot})=>(sample.value==='all'||shot.lab?.marked===true)&&
-    (!session.value||group(shot)===session.value)&&(!equipment.value||shot.lab?.equipment===equipment.value));
-  displayed=subset.filter(row=>row.shot.club===club.value);
-  const profile=displayed.length?stats(displayed):null;
+  options(session,labelPairs(rows.map(row=>performanceSession(row.shot))),'All sessions');
+  const configurations=labelPairs(rows.flatMap(row=>typeof row.shot.lab?.equipment==='string'&&row.shot.lab.equipment?[row.shot.lab.equipment]:[]));
+  options(equipment,configurations,'All equipment');
+  for(const id of ['compare-a','compare-b'])options($(id),configurations,'Choose configuration');
+  const criteria={session:session.value,from:$('from').value,to:$('to').value,marked:sample.value==='marked'};
+  const comparable=filterPerformanceRows(rows,criteria);
+  const subset=filterPerformanceRows(comparable,{equipment:equipment.value});
+  displayed=filterPerformanceRows(subset,{club:club.value}).filter(row=>row.shot.club===club.value);
+  const {carry:profile,lateral,spin}=summarizePerformance(displayed);
+  const comparison=compareEquipment(comparable,club.value,$('compare-a').value,$('compare-b').value);
+  $('compare-results').replaceChildren(...(comparison?comparison.map(row=>{
+   const data=row.carry;
+   return make('p',row.equipment+' · '+(data?round(data.median)+' yd median · '+data.count+' shots'+
+    (row.spin?' · '+round(row.spin.median)+' rpm median ('+row.spin.count+' with spin)':''):'No matching shots'));
+  }):[make('p','Choose two configurations for the selected club.','subline')]));
   $('median').textContent=profile?round(profile.median)+' yd':'—';
   $('count').textContent=displayed.length;
   $('sample-size').textContent=displayed.length?(displayed.length<10?'Small sample':displayed.length<25?'Moderate sample':'Larger sample'):'';
-  const lateral=displayed.length?sortedStats(displayed.map(row=>row.measurement.lateralYards)):null;
   $('chart-summary').textContent=profile?.count>=3?
    'Middle 50% carry '+round(profile.low)+'–'+round(profile.high)+' yd · Median miss '+directional(lateral.median):'';
-  const spin=displayed.map(row=>row.shot.lab?.spin).filter(Number.isFinite);
-  $('spin').textContent=spin.length?round(sortedStats(spin).median)+' rpm median backspin · '+spin.length+' of '+displayed.length+' shots with spin':'';
-  $('spin').hidden=!spin.length;
+  $('spin').textContent=spin?round(spin.median)+' rpm median backspin · '+spin.count+' of '+displayed.length+' shots with spin':'';
+  $('spin').hidden=!spin;
   $('lab-error').hidden=true;
   renderChart(displayed);
   renderGaps(subset);
@@ -151,7 +137,7 @@ function render(){
    const spin=Number.isFinite(shot.lab?.spin)?' · '+round(shot.lab.spin)+' rpm':'';
    const button=make('button',round(measurement.carryYards)+' yd carry · '+directional(measurement.lateralYards)+spin,'shot-row');
    button.type='button';
-   button.append(make('small',group(shot)+(shot.lab?.equipment?' · '+shot.lab.equipment:'')+(shot.lab?.marked?' · Marked':'')));
+   button.append(make('small',performanceSession(shot)+(shot.lab?.equipment?' · '+shot.lab.equipment:'')+(shot.lab?.marked?' · Marked':'')));
    button.onclick=()=>beginEdit(row);
    return button;
   });
@@ -177,7 +163,7 @@ function saveEdit(remove){
   render();
  }catch(error){$('edit-status').textContent=error.message;}
 }
-for(const filter of [club,sample,session,equipment])filter.onchange=render;
+for(const filter of [club,sample,session,equipment,$('from'),$('to'),$('compare-a'),$('compare-b')])filter.onchange=render;
 $('record').onclick=()=>{
  manual.elements.club.value=club.value;
  $('record-status').textContent='';
