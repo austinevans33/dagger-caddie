@@ -44,6 +44,7 @@ try {
   await page.locator('#recording').getByRole('button',{name:'Close'}).tap();
   assert.equal(await page.locator('#count').textContent(),'13');
   if(width===390&&process.env.VANGUARD_CAPTURE)await page.screenshot({path:engine+'-lab.png'});
+  await page.getByRole('button',{name:'Equipment',exact:true}).tap();
   await page.getByText('Compare equipment',{exact:true}).tap();
   await page.locator('#compare-a').selectOption('Test set A');
   await page.locator('#compare-b').selectOption('Test set B');
@@ -56,6 +57,7 @@ try {
   await page.locator('#from').fill('');
   await page.locator('#to').fill('');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.getByRole('button',{name:'Sessions',exact:true}).tap();
   await page.getByText('Shot history',{exact:true}).tap();
   const row=page.getByRole('button',{name:/164 yd carry.*6800 rpm/});
   await row.tap();
@@ -73,7 +75,16 @@ try {
    return measuredClubProfile(JSON.parse(localStorage.getItem('dagger_shot_log')),'7 iron');
   });
   assert.equal(caddy.count,13);
+  await page.getByRole('button',{name:'Sessions',exact:true}).tap();
   await page.getByText('Shot history',{exact:true}).tap();
+  await page.getByRole('button',{name:/166 yd carry.*6800 rpm/}).tap();
+  await page.locator('#edit [name=excluded]').check();
+  await page.locator('#edit').getByRole('button',{name:'Save changes'}).tap();
+  assert.equal(await page.locator('#count').textContent(),'0');
+  await page.getByRole('button',{name:/166 yd carry.*Excluded/}).tap();
+  await page.locator('#edit [name=excluded]').uncheck();
+  await page.locator('#edit').getByRole('button',{name:'Save changes'}).tap();
+  assert.equal(await page.locator('#count').textContent(),'1');
   await page.getByRole('button',{name:/166 yd carry.*6800 rpm/}).tap();
   page.once('dialog',dialog=>dialog.accept());
   await page.getByRole('button',{name:'Delete shot'}).tap();
@@ -91,6 +102,9 @@ try {
   await page.getByText('Imported 1 measured shots.').waitFor();
   await page.locator('#recording').getByRole('button',{name:'Close'}).tap();
   await page.locator('#sample').selectOption('all');
+  await page.getByRole('button',{name:'Trends',exact:true}).tap();
+  assert.match(await page.locator('#trend-list').textContent(),/6350 rpm median/);
+  await page.getByRole('button',{name:'Overview',exact:true}).tap();
   assert.match(await page.locator('#spin').textContent(),/6350 rpm median backspin/);
   assert.equal(await page.locator('#count').textContent(),'13');
   console.log(engine,width,'passed Clubhouse, manual entry, CSV deduplication, marked filtering, edit persistence, Caddy data and delete');

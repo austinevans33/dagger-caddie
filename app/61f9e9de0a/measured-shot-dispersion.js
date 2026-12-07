@@ -8,7 +8,7 @@ export function normalizeShotMeasurement(value) {
 
 export function measuredClubDispersion(shots,club) {
   if (!Array.isArray(shots) || typeof club !== 'string' || !club.trim()) return null;
-  const measured = shots.filter(shot=>shot?.club===club)
+  const measured = shots.filter(shot=>shot?.club===club&&shot.lab?.excluded!==true)
     .map(shot=>normalizeShotMeasurement(shot.measurement))
     .filter(Boolean).slice(-30);
   if (measured.length < 3) return null;
@@ -31,7 +31,7 @@ export function describeMeasuredBag(shots,clubNames) {
 
 export function measuredClubProfile(shots,club) {
   if(!Array.isArray(shots)||typeof club!=='string'||!club)return null;
-  const measured=shots.filter(shot=>shot?.club===club)
+  const measured=shots.filter(shot=>shot?.club===club&&shot.lab?.excluded!==true)
     .map(shot=>normalizeShotMeasurement(shot.measurement)).filter(Boolean).slice(-30);
   if(!measured.length)return null;
   const carry=measured.map(shot=>shot.carryYards).sort((a,b)=>a-b);

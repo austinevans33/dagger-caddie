@@ -29,11 +29,11 @@ export function measuredPerformanceRows(shots){
  });
 }
 
-export function filterPerformanceRows(rows,{club='',equipment='',session='',from='',to='',marked=false}={}){
+export function filterPerformanceRows(rows,{club='',equipment='',session='',from='',to='',marked=false,includeExcluded=false}={}){
  if(from&&to&&from>to)throw Error('Start date must come before the end date.');
  return rows.filter(({shot})=>{
   const date=measurementDate(shot);
-  return (!club||shot.club===club)&&(!equipment||shot.lab?.equipment===equipment)&&
+  return (includeExcluded||shot.lab?.excluded!==true)&&(!club||shot.club===club)&&(!equipment||shot.lab?.equipment===equipment)&&
    (!session||performanceSession(shot)===session)&&(!marked||shot.lab?.marked===true)&&
    (!(from||to)||(date&&(!from||date>=from)&&(!to||date<=to)));
  });
@@ -67,4 +67,16 @@ export function compareEquipment(rows,club,first,second){
  return [first,second].map(equipment=>({
   equipment,...summarizePerformance(filterPerformanceRows(rows,{equipment,club}))
  }));
+}
+
+
+export function performanceTrends(rows){
+ const days=new Map();
+ for(const row of rows){
+  const day=measurementDate(row.shot);
+  if(!day)continue;
+  if(!days.has(day))days.set(day,[]);
+  days.get(day).push(row);
+ }
+ return [...days].sort(([a],[b])=>a.localeCompare(b)).map(([date,entries])=>({date,...summarizePerformance(entries)}));
 }

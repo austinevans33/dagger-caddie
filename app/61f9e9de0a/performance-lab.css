@@ -56,3 +56,30 @@ dialog details{margin-top:12px;border-top:1px solid var(--line)}
 #lab-error{padding-inline:20px}
 .chart-summary{color:#c7d7cf;font-size:12px;margin:5px 0 0}
 .chart-summary:empty{display:none}
+
+body.signature-lab-route{background:#061c14;color:#f5edda;--ink:#102d21;--line:#385045;--muted:#b8c6bc;--mint:#9ac77b;--teal:#f5edda;color-scheme:dark}
+.signature-lab-route main>header{padding-inline:16px}
+.lab-mast.signature-hero{margin-inline:-16px;min-height:168px;padding:10px 16px 16px;gap:2px;--signature-hero:url("./signature-fairway-640.webp")}
+.lab-mast h1{margin:3px 0;font-size:44px;color:inherit}
+.lab-brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lab-brand img:first-child{width:min(55%,160px);height:auto}
+.lab-brand img:last-child{width:50px;height:auto}
+.lab-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;border-bottom:1px solid var(--line);padding:6px 0}
+.lab-tabs button{font-size:13px;background:none;color:inherit;border:0;border-radius:22px;padding:0 3px}
+.lab-tabs [aria-pressed=true]{background:#f5edda;color:#061c14}
+.lab-toolbar{display:flex;gap:8px;justify-content:space-between;align-items:center;margin:4px 0}
+.lab-toolbar button{background:#18382b;border:1px solid var(--line);border-radius:10px;color:inherit;padding:0 10px}
+.signature-lab-route :is(input,select,textarea){background:#102d21;color:#f5edda;border-color:var(--line)}
+.signature-lab-route .metrics{border:0;margin:0 16px;padding:8px 0 12px;gap:8px}
+.signature-lab-route .metrics strong{font-size:32px}
+.signature-lab-route .dispersion{margin-inline:16px;border:1px solid var(--line);border-radius:14px;padding:12px}
+.signature-lab-route h2{font-size:25px}
+.signature-lab-route dialog{background:#102d21;color:#f5edda}
+.signature-lab-route dialog .primary{background:#f5edda;color:#061c14}
+.signature-lab-route :is(#delete-shot,#record-status,#edit-status,#lab-error){color:#f28b82}
+.lab-history-row{border-bottom:1px solid var(--line);padding-bottom:8px}
+@media(max-width:374px){.lab-tabs button{font-size:12px}}
+@media(max-width:479px){
+ .signature-lab-route .dispersion canvas{height:176px}
+ .signature-lab-route .metrics{padding-bottom:8px}
+}

@@ -10,8 +10,14 @@
 <body>
 <main>
 <header>
-  <nav aria-label="Performance Lab"><a href="../../">← <span>Clubhouse</span></a><button type="button" id="record">Record shots</button></nav>
-  <h1>Performance Lab</h1>
+  <div class="lab-mast signature-hero">
+   <div class="lab-brand"><img src="../../dcc-brand-transparent.png" width="412" height="160" alt="Dagger Country Club"><img src="../../dcc-approved-seal.png" width="490" height="424" alt="Dagger Country Club circular seal"></div>
+   <h1 aria-label="Performance Lab">The Lab</h1><span class="signature-kicker">Player performance</span>
+  </div>
+  <nav class="lab-tabs" aria-label="Lab views">
+   <button type="button" aria-pressed="true" data-lab-view="overview">Overview</button><button type="button" aria-pressed="false" data-lab-view="sessions">Sessions</button><button type="button" aria-pressed="false" data-lab-view="equipment">Equipment</button><button type="button" aria-pressed="false" data-lab-view="trends">Trends</button>
+  </nav>
+  <div class="lab-toolbar"><span id="lab-bag"></span><button type="button" id="record">Record shots</button></div>
   <div class="filters">
     <label>Club <select id="club"></select></label>
     <label>Sample <select id="sample"><option value="all">All shots</option><option value="marked">Marked shots</option></select></label>
@@ -22,6 +28,7 @@
   </div></details>
 </header>
 <div id="lab-error" role="alert" hidden></div>
+<div id="lab-overview" data-lab-panel>
 <section class="metrics" aria-label="Club statistics">
   <div><strong id="median">—</strong><span>Median carry</span></div>
   <div><strong id="count">0</strong><span>Measured shots</span></div>
@@ -38,12 +45,18 @@
   <p class="subline">Median carry and middle 50% of the filtered sample</p>
   <p class="subline" id="spin"></p>
   <div id="gapping"></div>
+</section>
+</div>
+<section id="lab-equipment" class="lower" data-lab-panel hidden><h2>Equipment</h2>
   <details id="comparison"><summary>Compare equipment</summary>
    <div class="filters"><label>Configuration A <select id="compare-a"></select></label><label>Configuration B <select id="compare-b"></select></label></div>
    <div id="compare-results" aria-live="polite"></div>
   </details>
+</section>
+<section id="lab-sessions" class="lower" data-lab-panel hidden><h2>Sessions</h2><div id="session-history"></div>
   <details id="history"><summary>Shot history</summary><div id="shots"></div></details>
 </section>
+<section id="lab-trends" class="lower" data-lab-panel hidden><h2>Performance trends</h2><p class="subline">Recorded session days · Selected club and filters</p><div id="trend-list"></div></section>
 </main>
 <dialog id="recording" aria-labelledby="record-title">
 <form id="manual">
@@ -84,6 +97,7 @@
   <div class="filters"><label>Carry (yd)<input name="carry" type="number" min="1" max="700" step="any" required inputmode="decimal"></label>
   <label>Lateral (yd)<input name="lateral" type="number" min="-300" max="300" step="any" required inputmode="decimal"></label></div>
   <label class="check"><input name="marked" type="checkbox"> Mark as representative</label>
+  <label class="check"><input name="excluded" type="checkbox"> Exclude from Lab analytics and Caddy</label>
   <button type="submit" class="primary">Save changes</button><button type="button" id="delete-shot">Delete shot</button>
   <p id="edit-status" role="status"></p>
 </form>

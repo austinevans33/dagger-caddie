@@ -28,3 +28,9 @@ Pinned Signature source `9c8ed47a38b1d8cbca6bea7f06a0604b63224c73` fixes the exa
 ## Ascension qualification
 
 PR #144 now targets main and includes the exact functional changes from PR #143. The separately tracked functional PR remains available. The Signature Clubhouse, Lab, Caddy/course and Shining Rock rehearsal passed on the prior stacked head. This review captures empty and active rounds, seeded profile statistics and the Lab entry. Pin the late-handicap fix to runtime source `52ff19d369556a70dbd557dc2036c19ba0a9c410`. The main-target promotion and staging replay are required before release. Rollback remains Renaissance `7f836895aa48efda1d60042e87e65281f54da42b`.
+
+## Assignment 003
+
+The Lab uses the Signature branded hero, four working views and shared dock. Dispersion uses measured lateral X and carry Y with a real zero-side target line. Sessions expose stored history; equipment comparisons retain the existing configuration labels. Trends summarize recorded dates, not fabricated trend points. Existing imports, column mapping, gapping and summaries stay intact. Excluded shots remain reviewable and can be restored. An explicit exclusion also removes that measurement from Caddy’s carry and dispersion inputs.
+
+Local verification: 174 Node tests. Chromium and WebKit at 375, 390 and 430 px passed measured import, equipment comparison, date filtering, history, exclusion and restoration, and mapped spin. The comparison uses saved equipment labels, and does not substitute illustrative equipment profiles. Launch angle acquisition and separate equipment editing are still open. Course preflight remains 56 scorecard/Ghost-ready entries, 16 fully drawn and 483 mapped holes.
