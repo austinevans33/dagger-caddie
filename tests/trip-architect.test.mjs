@@ -40,3 +40,12 @@ test('an itinerary refinement retains the original trip and changes only request
  assert.equal(harder.dayGuest,true);
  assert.throws(()=>refineTrip(harder,'Make it cheaper'),/Try/);
 });
+
+test('itinerary ordering reserves the only open date for a closing course',()=>{
+ const plan=planTrip('Three-day Pinehurst trip starting 2027-07-29 for four players, three rounds, public only.');
+ assert.equal(plan.options.length,2);
+ for(const {courses} of plan.options){
+  assert.equal(courses[0].id,'pinehurst-no-1-nc');
+  assert.equal(new Set(courses.map(course=>course.id)).size,3);
+ }
+});
