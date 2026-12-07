@@ -72,7 +72,7 @@ test('two staging sessions share Shining Rock room scores, corrections and final
       startSoloCard(localStorage);
       setSoloHole(localStorage,17);
     });
-    await page.locator('#tab-play').click();
+    await page.locator('#tab-play:visible, .signature-dock button[aria-current=page]:visible').click();
     await page.locator('#dccHomeScorecard').click();
     const dare=page.getByRole('region',{name:'All Heart Moment',exact:true});
     await dare.getByRole('button',{name:'Open Ticket Window'}).click();
@@ -94,8 +94,8 @@ test('two staging sessions share Shining Rock room scores, corrections and final
     await saveHole(1,6,5);
     await expect(guest.locator('#roomStandings')).toContainText('QA Rock Host: −$1.00');
     await page.reload();await guest.reload();
-    await page.locator('#tab-bets').click();
-    await guest.locator('#tab-bets').click();
+    await page.locator('#tab-bets:visible, [data-dcc-go=quick-money]:visible').click();
+    await guest.locator('#tab-bets:visible, [data-dcc-go=quick-money]:visible').click();
     await expect(page.locator('#roomStatus')).toContainText('LIVE',{timeout:45000});
     await expect(guest.locator('#roomStatus')).toContainText('LIVE',{timeout:45000});
     await expect(guest.locator('#roomStandings')).toContainText('QA Rock Host: −$1.00');

@@ -23,7 +23,7 @@ for(const engine of [chromium,webkit]){
   await desk.locator('#dcc-starter-tees').selectOption({label:'Gold · 6728 yards'});
   await capture('starters-desk',desk);
   await desk.locator('#dcc-starter-checkin').click();
-  await page.locator('#tab-play').click();
+  await page.locator('#tab-play:visible, .signature-dock button[aria-current=page]:visible').click();
   await capture('clubhouse',page.locator('.dcc-home-header'));
   await page.locator('#dccHomeScorecard').click();
   await capture('scorecard',page.locator('.dcc-paper-close'));

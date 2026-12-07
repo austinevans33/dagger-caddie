@@ -153,7 +153,7 @@ async function checkInRock(page, teeLabel) {
 }
 
 async function openOriginalGhost(page) {
-  await page.locator('#tab-games').click();
+  await page.locator('#tab-games:visible, [data-dcc-go=quick-games]:visible').click();
   const solo=page.locator('#dccR91SoloPanel');
   if(!await solo.evaluate(node=>node.open)) await solo.locator('summary').first().click();
   await expect(page.locator('#dccGhostTier')).toBeVisible();
@@ -368,7 +368,7 @@ test('a completed Ghost loss can be recorded through the existing manual ticket 
     await expect(page.locator('#dccGhostPosition')).toContainText(hole===10?'10&8':hole+' UP');
   }
   await expect(page.locator('#dccGhostRecord')).toBeDisabled();
-  await page.locator('#tab-bets').click();
+  await page.locator('#tab-bets:visible, [data-dcc-go=quick-money]:visible').click();
   const ticket=page.locator('#dccPropList article').first();
   // Ghost play records no financial result until the existing result action is used.
   await expect(ticket).toContainText('OPEN');
@@ -484,7 +484,7 @@ test('Verdae uses the existing scorecard, Yardage Book, original Ghost and Ledge
   expect(archives[0].course).toContain('the-preserve-at-verdae-greenville-sc');
   expect(archives[0].holes.map(hole=>hole.par)).toEqual(pars);
 
-  await page.locator('#tab-play').click();
+  await page.locator('#tab-play:visible, .signature-dock button[aria-current=page]:visible').click();
   await page.locator('.dcc-performance-tools summary').click();
   await page.locator('[data-dcc-go="ticket"]').click();
   await page.locator('#dccPropNew').click();
@@ -522,7 +522,7 @@ test('shotgun solo check-in drives mid-round Ghost and local wager scoring by ph
   await page.locator('#dccGhostPlay').click();
   await expect(page.frameLocator('#dccGhostPlayback iframe').locator('#headline')).toContainText('Hole 18 · Par 4');
 
-  await page.locator('#tab-play').click();
+  await page.locator('#tab-play:visible, .signature-dock button[aria-current=page]:visible').click();
   await page.locator('.dcc-performance-tools summary').click();
   await page.locator('[data-dcc-go="ticket"]').click();
   const wager=page.locator('#newWagers');
@@ -544,7 +544,7 @@ test('shotgun solo check-in drives mid-round Ghost and local wager scoring by ph
   await page.locator('#wUndoHole').click();
   await expect(page.locator('#wHole')).toHaveText('18');
   await page.reload();
-  await page.locator('#tab-play').click();
+  await page.locator('#tab-play:visible, .signature-dock button[aria-current=page]:visible').click();
   await page.locator('.dcc-performance-tools summary').click();
   await page.locator('[data-dcc-go="ticket"]').click();
   if(!await wager.evaluate(node=>node.open))await wager.locator('summary').click();
@@ -819,7 +819,7 @@ test('Cup De Diesel Nips trip follows ordinary score entry and survives reload',
   await checkInRock(page,'Gold · 6728 yards');
   await page.locator('#dccHomeScorecard').click();
   await page.locator('.dcc-paper-close').click();
-  await page.locator('#tab-play').click();
+  await page.locator('#tab-play:visible, .signature-dock button[aria-current=page]:visible').click();
   const trip=page.locator('#dcc-trip-championship');
   await page.locator('#dcc-trip-open').click();
   await trip.getByText('Plan a championship',{exact:true}).click();
@@ -837,14 +837,14 @@ test('Cup De Diesel Nips trip follows ordinary score entry and survives reload',
   await page.locator('#dccHomeScorecard').click();
   await page.getByRole('button',{name:'Pencil 4 strokes for hole 1',exact:true}).click();
   await page.locator('.dcc-paper-close').click();
-  await page.locator('#tab-play').click();
+  await page.locator('#tab-play:visible, .signature-dock button[aria-current=page]:visible').click();
   await expect(page.locator('#dccHomeScorecard')).toContainText('Resume round');
   await expect(page.locator('#dccPerformanceProgress')).toHaveText('1/18');
   await expect(page.locator('#dccHomeUpcoming')).toContainText('Cup De Diesel Nips');
   await page.locator('#dcc-trip-open').click();
   await expect(trip.locator('#dcc-trip-ranks')).toContainText('Austin · 0/1 rounds · 1 holes posted');
   await page.reload();
-  await page.locator('#tab-play').click();
+  await page.locator('#tab-play:visible, .signature-dock button[aria-current=page]:visible').click();
   await page.locator('#dcc-trip-open').click();
   await expect(trip.locator('#dcc-trip-select')).toHaveText('Cup De Diesel Nips');
   await expect(trip.locator('#dcc-trip-ranks')).toContainText('Austin · 0/1 rounds · 1 holes posted');
@@ -854,7 +854,7 @@ test('The Invitational compares live scorecard holes with a local match-play opp
   await checkInRock(page,'Gold · 6728 yards');
   await page.locator('#dccHomeScorecard').click();
   await page.locator('.dcc-paper-close').click();
-  await page.locator('#tab-play').click();
+  await page.locator('#tab-play:visible, .signature-dock button[aria-current=page]:visible').click();
   const trip=page.locator('#dcc-trip-championship');
   await page.getByRole('button',{name:'The Invitational',exact:true}).click();
   await trip.getByText('Plan a championship',{exact:true}).click();
@@ -879,7 +879,7 @@ test('The Invitational compares live scorecard holes with a local match-play opp
   await page.locator('#dccHomeScorecard').click();
   await page.getByRole('button',{name:'Pencil 3 strokes for hole 1',exact:true}).click();
   await page.locator('.dcc-paper-close').click();
-  await page.locator('#tab-play').click();
+  await page.locator('#tab-play:visible, .signature-dock button[aria-current=page]:visible').click();
   await page.getByRole('button',{name:'The Invitational',exact:true}).click();
   await expect(trip.locator('#dcc-trip-ranks')).toContainText('1 holes posted');
   await expect(trip.locator('#dcc-trip-bounty-list')).toContainText('3 strokes on par 4');
@@ -894,7 +894,7 @@ test('The Invitational compares live scorecard holes with a local match-play opp
   await trip.getByRole('button',{name:'Record payment',exact:true}).click();
   await expect(trip.locator('#dcc-trip-treasury-balances')).toHaveText('All square');
   await page.reload();
-  await page.locator('#tab-play').click();
+  await page.locator('#tab-play:visible, .signature-dock button[aria-current=page]:visible').click();
   await page.getByRole('button',{name:'The Invitational',exact:true}).click();
   await trip.getByText('Club Treasury',{exact:true}).click();
   await expect(trip.locator('#dcc-trip-treasury-balances')).toHaveText('All square');
@@ -903,7 +903,7 @@ test('The Invitational compares live scorecard holes with a local match-play opp
 
 test('The Invitational saves champions and reuses the roster for the next edition',async({page})=>{
   await checkInRock(page,'Gold · 6728 yards');
-  await page.locator('#tab-play').click();
+  await page.locator('#tab-play:visible, .signature-dock button[aria-current=page]:visible').click();
   await page.getByRole('button',{name:'The Invitational',exact:true}).click();
   const trip=page.locator('#dcc-trip-championship');
   await trip.getByText('Plan a championship',{exact:true}).click();
@@ -954,7 +954,7 @@ test('Furman checks in, scores and plays Ghost from its six-tee published scorec
 
 test('Trip Architect turns a natural-language Pinehurst request into editable saved rounds',async({page},testInfo)=>{
  await checkInRock(page,'Gold · 6728 yards');
- await page.locator('#tab-play').click();
+ await page.locator('#tab-play:visible, .signature-dock button[aria-current=page]:visible').click();
  const capture=name=>page.screenshot({path:testInfo.outputPath(name+'.png')});
  await expect(page.getByRole('button',{name:'The Invitational',exact:true})).toBeVisible();
  await capture('01-clubhouse-entry');
@@ -986,7 +986,7 @@ test('Trip Architect turns a natural-language Pinehurst request into editable sa
  await trip.getByRole('heading',{name:'Tournament HQ'}).scrollIntoViewIfNeeded();
  await capture('07-tournament-hq');
  await page.reload();
- await page.locator('#tab-play').click();
+ await page.locator('#tab-play:visible, .signature-dock button[aria-current=page]:visible').click();
  await page.getByRole('button',{name:'The Invitational',exact:true}).click();
  await expect(trip.locator('#dcc-trip-itinerary')).toContainText('Pinehurst No. 10');
  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('dcc_trip_championship_v1')));

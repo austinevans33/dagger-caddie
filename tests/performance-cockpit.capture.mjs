@@ -27,7 +27,7 @@ try{
   if(width===390)await page.screenshot({path:output+'/'+env+'-starter.png'});
   await desk.locator('#dcc-starter-checkin').click();
   await desk.waitFor({state:'hidden'});
-  await page.locator('#tab-play').click();
+  await page.locator('#tab-play:visible, .signature-dock button[aria-current=page]:visible').click();
   await play.tap();
   const dialog=page.locator('#dcc-paper-dialog');
   await dialog.waitFor();
