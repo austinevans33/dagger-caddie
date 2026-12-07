@@ -45,7 +45,7 @@ export async function recoverRoom({storage, uid, incoming, readRoom, isCurrent})
   try {
     const room = await readRoom(bookmark.id);
     if (!isCurrent()) return null;
-    if (!room || room.archived || room.invite !== bookmark.invite) {
+    if (!room || room.invite !== bookmark.invite) {
       forgetRoom(storage, uid, bookmark.id);
       return null;
     }
@@ -55,4 +55,17 @@ export async function recoverRoom({storage, uid, incoming, readRoom, isCurrent})
     if (['permission-denied', 'not-found'].includes(error.code)) forgetRoom(storage, uid, bookmark.id);
     throw error;
   }
+}
+
+
+// Store a server result before dropping the bookmark needed to recover it.
+export function saveRoomArchive(storage, record) {
+  const key = 'dagger_room_archives';
+  const archives = JSON.parse(storage.getItem(key) || '[]');
+  if (!Array.isArray(archives)) throw Error('Local match history is unreadable.');
+  const index = archives.findIndex(entry => entry?.roomId === record.roomId);
+  if (index < 0) archives.push(record);
+  else if (archives[index].archived && !record.archived) return;
+  else archives[index] = {...record, ended: archives[index].archived ? archives[index].ended : record.ended};
+  storage.setItem(key, JSON.stringify(archives));
 }

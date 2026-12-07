@@ -1,6 +1,6 @@
 import {bagGapping,compareEquipment,filterPerformanceRows,measuredPerformanceRows,performanceSession,summarizePerformance} from './performance-analytics.js';
 import {normalizeShotMeasurement} from './measured-shot-dispersion.js';
-import {launchMonitorBatch,mergeLaunchMonitorBatch,parseLaunchMonitorCsv} from './launch-monitor-import.js';
+import {launchMonitorBatch,mergeLaunchMonitorBatch,parseLaunchMonitorCsv,readMonitorExport,mapMonitorExport} from './launch-monitor-import.js';
 
 const key='dagger_shot_log';
 const $=id=>document.getElementById(id);
@@ -183,16 +183,58 @@ manual.onsubmit=event=>{
   $('recording').close();render();
  }catch(error){$('record-status').textContent=error.message;}
 };
+let mappedTable=null;
+function clearMapping(){
+ mappedTable=null;
+ $('lab-mapping').hidden=true;
+}
+importer.elements.csv.addEventListener('input',clearMapping);
+$('lab-csv-file').onchange=async event=>{
+ const file=event.target.files[0];
+ if(!file)return;
+ try{
+  if(file.size>256000)throw Error('Use a CSV of up to 256 KB.');
+  const contents=await file.text();
+  if(event.target.files[0]!==file)return;
+  importer.elements.csv.value=contents;
+  clearMapping();
+  $('record-status').textContent='File loaded. Map columns for nonstandard exports.';
+ }catch(error){$('record-status').textContent=error.message;}
+};
+$('lab-map').onclick=()=>{
+ try{
+  mappedTable=readMonitorExport(importer.elements.csv.value);
+  const fields=importer.elements;
+  const columns=mappedTable.headers.map((name,index)=>[String(index),name]);
+  for(const key of ['mapClub','mapCarry','mapLateral','mapSpin']){
+   fields[key].value='';
+   options(fields[key],columns,key==='mapSpin'?'Skip backspin':'Choose column');
+  }
+  fields.mapUnits.value='';
+  $('lab-mapping').hidden=false;
+  $('record-status').textContent='';
+ }catch(error){clearMapping();$('record-status').textContent=error.message;}
+};
+function importRows(names){
+ if(!mappedTable)return parseLaunchMonitorCsv(importer.elements.csv.value,names);
+ const fields=importer.elements;
+ const column=name=>fields[name].value===''?null:Number(fields[name].value);
+ return mapMonitorExport(mappedTable,{
+  club:column('mapClub'),carry:column('mapCarry'),lateral:column('mapLateral'),
+  units:fields.mapUnits.value,spin:column('mapSpin')
+ },names);
+}
 importer.onsubmit=async event=>{
  event.preventDefault();
- const submit=importer.querySelector('button');
+ const submit=event.submitter??importer.querySelector('[type=submit]');
  submit.disabled=true;
  try{
   const names=Array.from(manual.elements.club.options,row=>row.value).filter(Boolean);
-  const batch=(await launchMonitorBatch(parseLaunchMonitorCsv(importer.elements.csv.value,names)))
-   .map(shot=>({...shot,lab:metadata(importer)}));
+  const sessionDetails=metadata(importer);
+  const batch=(await launchMonitorBatch(importRows(names)))
+   .map(shot=>({...shot,lab:{...shot.lab,...sessionDetails}}));
   const merged=mergeLaunchMonitorBatch(readList(key),batch);
-  if(merged.count){write(merged.shots);importer.elements.csv.value='';}
+  if(merged.count){write(merged.shots);importer.elements.csv.value='';$('lab-csv-file').value='';clearMapping();}
   $('record-status').textContent=merged.count?'Imported '+merged.count+' measured shots.':'These shots are already in your history.';
   render();
  }catch(error){$('record-status').textContent=error.message;}

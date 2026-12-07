@@ -60,11 +60,21 @@
   <button type="submit" class="primary">Save measurement</button>
 </form>
 <details><summary>Import measured CSV</summary><form id="import">
+  <label>Open CSV file <input type="file" id="lab-csv-file" accept=".csv,text/csv"></label>
   <label>CSV data <textarea name="csv" rows="4" required placeholder="club,carry_yards,lateral_yards"></textarea></label>
   <label>Session type <select name="kind"><option value="practice">Practice</option><option value="simulator">Simulator</option><option value="course">On-course</option></select></label>
   <label>Session date <input type="date" name="date"></label>
   <label>Session name <input name="session" maxlength="60" placeholder="Optional"></label>
   <label>Equipment configuration <input name="equipment" maxlength="80" placeholder="Optional"></label>
+  <button type="button" id="lab-map">Map export columns</button>
+  <fieldset id="lab-mapping" hidden>
+   <legend>Export columns</legend>
+   <label>Club <select name="mapClub"></select></label>
+   <label>Carry <select name="mapCarry"></select></label>
+   <label>Signed lateral <select name="mapLateral"></select></label>
+   <label>Distance units <select name="mapUnits"><option value="">Confirm units</option><option value="yards">Yards</option><option value="meters">Meters</option></select></label>
+   <label>Backspin (rpm) <select name="mapSpin"></select></label>
+  </fieldset>
   <button type="submit" class="primary">Import measurements</button>
 </form></details>
 <p id="record-status" role="status"></p>

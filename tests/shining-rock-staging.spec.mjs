@@ -108,9 +108,12 @@ test('two staging sessions share Shining Rock room scores, corrections and final
     await expect(guest.locator('#roomFinalPayouts')).toContainText('QA Rock Guest+$1.00');
     for(const client of [page,guest]){
       await client.reload();
-      const archives=await client.evaluate(()=>JSON.parse(localStorage.getItem('dagger_room_archives')||'[]'));
-      expect(archives.filter(record=>record.roomId===code.split(':')[0])).toHaveLength(1);
-      const record=archives.find(record=>record.roomId===code.split(':')[0]);
+      const localResults=()=>client.evaluate(id=>{
+        const archives=JSON.parse(localStorage.getItem('dagger_room_archives')||'[]');
+        return archives.filter(record=>record.roomId===id);
+      },code.split(':')[0]);
+      await expect.poll(async()=>(await localResults()).length,{timeout:30000}).toBe(1);
+      const [record]=await localResults();
       expect(record.payouts).toEqual([-1,1]);
       expect(record.round.selection.course.providerCourseId).toBe('shining-rock-northbridge-ma');
       expect(record.roundIdentity).toBe(record.round.selection.course.providerCourseId+'|gold|'+record.round.selectedAt);

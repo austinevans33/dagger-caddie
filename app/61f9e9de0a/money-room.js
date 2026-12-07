@@ -6,7 +6,7 @@ import {firebaseConfig} from './firebase-config.js';
 import {readActiveRound} from './starters-desk-session.js';
 import {createRoomSession,singleFlight,invitationFrom} from './room-session.js';
 import {createInvitationSharing, drawInvitationQr} from './invitation-qr.js';
-import {rememberRoom,forgetRoom,recoverRoom,readWithDeadline} from './room-recovery.js';
+import {rememberRoom,forgetRoom,recoverRoom,readWithDeadline,saveRoomArchive} from './room-recovery.js';
 const roomStore={getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value),removeItem:key=>localStorage.removeItem(key)};
 const invitationSharing=createInvitationSharing();
 
@@ -232,13 +232,11 @@ $('roomHole').onchange=()=>{if(room)buildInputs(Number($('roomHole').value));};
 function archiveLocal(){
  if(!room||!roomId)return;
  try{
-  const k='dagger_room_archives',old=JSON.parse(localStorage.getItem(k)||'[]');
-  const item={...room,roomId,ended:Date.now(),payouts:compute(room).totals};
-  const i=old.findIndex(v=>v.roomId===roomId);
-  if(i>=0)old[i]=item;else old.push(item);
-  localStorage.setItem(k,JSON.stringify(old));renderMatchHistory();
+  saveRoomArchive(roomStore,{...room,roomId,ended:Date.now(),payouts:compute(room).totals});
+  renderMatchHistory();
   window.dispatchEvent(new CustomEvent('dagger:money-room-archive-updated',{detail:{roomId,archived:!!room.archived}}));
- }catch(e){status('Match ended, but this phone could not save a local copy: '+e.message);}
+  return true;
+ }catch(e){status('Match ended, but this phone could not save a local copy: '+e.message);return false;}
 }
 function settlementLabel(model,x){
  const pending=model.format==='skins'?(x.skinsPending?' · later skins pending earlier hole scores':x.carry>1?' · '+(x.carry-1)+' carried skin(s) unawarded':''):'';
@@ -293,7 +291,7 @@ function renderMatchHistory(){
 function roomLink(){const url=new URL(window.location.href);url.search='';url.hash='';url.searchParams.set('room',roomId);url.searchParams.set('invite',invite);return url.toString();}
 function parseInvite(input){return invitationFrom(input)||{id:'',code:''};}
 const rand=(size)=>{const a=new Uint8Array(size);crypto.getRandomValues(a);return [...a].map(b=>b.toString(16).padStart(2,'0')).join('');};
-async function connect(id){
+async function connect(id,{recovering=false}={}){
  if(roomUnsub)roomUnsub();
  roomUnsub=null;
  // A previous room's controls must never survive the gap while connecting
@@ -360,11 +358,13 @@ async function connect(id){
     }
     roomServerFresh=true;
     room=snap.data();
-    if(!firstConfirmed&&room.archived){fail(Error('This Money Room has already finished. Ask the host for a new QR code.'));return;}
+    if(recovering&&room.invite!==invite){fail(Error('The saved invitation no longer matches this room.'));return;}
+    if(!firstConfirmed&&room.archived&&!recovering){fail(Error('This Money Room has already finished. Ask the host for a new QR code.'));return;}
     firstConfirmed=true;
-    if(room.archived){archiveLocal();forgetRoom(roomStore,uid,id);}
+    const archived=room.archived&&archiveLocal();
+    if(archived)forgetRoom(roomStore,uid,id);
     render();
-    status('LIVE · Server-confirmed room · '+roomLabel());
+    if(!room.archived||archived)status('LIVE · Server-confirmed room · '+roomLabel());
     succeed();
    },error=>{if(firstConfirmed)disconnect('Live room disconnected: '+error.message+'. Scoring has stopped.');else fail(error);});
    roomUnsub=unsubscribe;
@@ -441,7 +441,7 @@ const shareInvite=async(qr=false)=>{if(!roomId){status('Create or join a room fi
 }catch{status('Copy the room link manually: '+roomLink());}};
 $('roomCopy').onclick=singleFlight(()=>shareInvite(false));
 $('roomShareCurrent').onclick=singleFlight(()=>shareInvite(true));
-$('roomLocalArchive').onclick=()=>{if(!room)return;archiveLocal();status('Saved a snapshot in this phone’s local archives.');};
+$('roomLocalArchive').onclick=()=>{if(!room||!archiveLocal())return;status('Saved a snapshot in this phone’s local archives.');};
 renderMatchHistory();
 // One save in flight per host phone; update only the selected hole so a stale
 // listener snapshot cannot overwrite another hole's scores.
@@ -559,7 +559,7 @@ async function restoreSavedRoom(){
   if(!saved||!isCurrent())return false;
   user=auth.currentUser;invite=saved.bookmark.invite;room=saved.room;
   $('roomMe').value=saved.bookmark.name;$('roomCode').value=saved.bookmark.id+':'+invite;
-  await connect(saved.bookmark.id);focusMoneyRoom();return true;
+  await connect(saved.bookmark.id,{recovering:true});focusMoneyRoom();return true;
  }catch(error){
   if(isCurrent())status('Could not restore the active room: '+error.message+'. Reconnect or use your invitation to rejoin.');
   return null;

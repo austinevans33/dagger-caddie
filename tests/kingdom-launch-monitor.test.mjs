@@ -64,3 +64,14 @@ test('target selection uses measured median, excludes simulation and preserves s
  assert.equal(buildCaddyClubBaseline(bag,154,shots.slice(0,4)).choices[0].name,'8 Iron');
  assert.equal(buildCaddyClubBaseline(bag,null,shots),null);
 });
+
+test('explicitly mapped RPM is retained and absent rows remain absent',async()=>{
+ const {readMonitorExport,mapMonitorExport}=await import('../app/61f9e9de0a/launch-monitor-import.js');
+ const table=readMonitorExport('Club,Carry,Side,Backspin RPM,Spin Axis\n7i,160,-4,6400,0\n7i,165,3,,2');
+ const mapping={club:0,carry:1,lateral:2,spin:3,units:'yards'};
+ const rows=mapMonitorExport(table,mapping,['7 iron']);
+ assert.equal(rows[0].lab.spin,6400);
+ assert.equal(rows[1].lab,undefined);
+ assert.throws(()=>mapMonitorExport(table,{...mapping,spin:4},['7 iron']),/backspin/);
+ assert.throws(()=>mapMonitorExport(table,{...mapping,spin:1},['7 iron']),/separate/);
+});

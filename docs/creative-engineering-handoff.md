@@ -47,3 +47,11 @@ The analytics module is DOM-independent. It accepts the existing shared local me
 170 Node tests pass, including recorded-vs-simulated separation, sparse spin samples, sample selection, date boundaries and equipment separation. Browser replay covers manual entry, import deduplication, comparisons, dates, editing, deletion, reload and the shared Caddy measured profile. No course production, real payment, shared-room write or production release was performed in this slice. Next engineering task is explicit optional measurement mapping and tested, configurable Caddy equipment selection without discarding the golfer’s historical records.
 
 Runtime source for Dual Command is `39a7f2b6f5f7421b5e61c6669bbb4d7a36cc99d2`. Chromium and WebKit each reproduced the fixture at 375, 390 and 430 CSS px with local-only traffic. Local immutable bundle verification includes the new analytics module. Shared staging failure is tracked in Actions run `47824828676`. The archive failure needs investigation of the confirmed archive snapshot and storage persistence on each client before another release run.
+
+## Continued engineering
+
+The Lab accepts a file or pasted CSV. Canonical CSV still works directly. For other layouts, map club, measured carry and signed lateral columns and confirm yards or meters. Backspin in rpm is optional. Blank spin is absent and invalid values are rejected. The measured shot log and session labels remain local.
+
+Money Room now retains its local reconnect bookmark until archive storage succeeds. A returning participant can recover a finished match using the matching saved invitation and a confirmed server read. Fresh joins still reject finished rooms. An open-room local snapshot cannot replace a finished result. Staging assertions wait for recoverable local history after reload and still require exactly one archive and the same payouts. The patch needs the deployed two-client check before release.
+
+PR #141 and PR #142 passed their recorded Lab, Caddy/course and course rehearsal CI. The public release remains Renaissance. This slice adds no course coverage. Scope is import and recovery, without a new visual design or Firebase rules changes.

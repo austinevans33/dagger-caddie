@@ -78,6 +78,21 @@ try {
   page.once('dialog',dialog=>dialog.accept());
   await page.getByRole('button',{name:'Delete shot'}).tap();
   assert.equal(await page.locator('#count').textContent(),'0');
+  await page.getByRole('button',{name:'Record shots'}).tap();
+  await page.getByText('Import measured CSV',{exact:true}).tap();
+  await page.locator('#lab-csv-file').setInputFiles({name:'monitor.csv',mimeType:'text/csv',
+   buffer:Buffer.from('Club,Carry Meters,Side Meters,Backspin RPM\n7i,150,-3,6350')});
+  await page.getByText('File loaded. Map columns for nonstandard exports.').waitFor();
+  await page.getByRole('button',{name:'Map export columns'}).tap();
+  for(const [name,value] of [['mapClub','0'],['mapCarry','1'],['mapLateral','2'],['mapSpin','3'],['mapUnits','meters']]){
+   await page.locator('[name='+name+']').selectOption(value);
+  }
+  await page.getByRole('button',{name:'Import measurements'}).tap();
+  await page.getByText('Imported 1 measured shots.').waitFor();
+  await page.locator('#recording').getByRole('button',{name:'Close'}).tap();
+  await page.locator('#sample').selectOption('all');
+  assert.match(await page.locator('#spin').textContent(),/6350 rpm median backspin/);
+  assert.equal(await page.locator('#count').textContent(),'13');
   console.log(engine,width,'passed Clubhouse, manual entry, CSV deduplication, marked filtering, edit persistence, Caddy data and delete');
   await page.close();
  }

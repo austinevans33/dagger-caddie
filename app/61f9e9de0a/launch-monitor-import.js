@@ -69,14 +69,16 @@ export function readMonitorExport(text) {
   return {headers,shots};
 }
 
-export function mapMonitorExport(table,{club,carry,lateral,units},bag) {
-  const columns=[club,carry,lateral];
-  if(new Set(columns).size!==3||columns.some(i=>!Number.isInteger(i)||i<0||i>=table.headers.length))
-    throw Error('Choose separate club, carry and lateral columns.');
+export function mapMonitorExport(table,{club,carry,lateral,units,spin=null},bag) {
+  const columns=spin===null?[club,carry,lateral]:[club,carry,lateral,spin];
+  if(new Set(columns).size!==columns.length||columns.some(i=>!Number.isInteger(i)||i<0||i>=table.headers.length))
+    throw Error('Choose separate measurement columns.');
   if(!/\bcarry\b/i.test(table.headers[carry])||/\b(total|side|lateral)\b/i.test(table.headers[carry]))
     throw Error('Choose a measured carry column. Total and side are separate fields.');
   if(!/\b(side|lateral|offline|off.line)\b/i.test(table.headers[lateral]))
     throw Error('Choose a signed side or lateral column.');
+  if(spin!==null&&(!/\b(?:backspin|spin(?:[ _-]+rate)?)\b/i.test(table.headers[spin])||/\b(?:axis|side|lateral)\b/i.test(table.headers[spin])))
+    throw Error('Choose a measured backspin or spin-rate column in rpm.');
   if(!['yards','meters'].includes(units))throw Error('Confirm the export distance units.');
   const normalize=name=>name.trim().toLowerCase().replace(/^([1-9])\s*(?:i|iron)$/,'$1 iron');
   const bagByLabel=new Map();
@@ -89,7 +91,10 @@ export function mapMonitorExport(table,{club,carry,lateral,units},bag) {
     const name=bagByLabel.get(normalize(row[club]));
     const measurement=normalizeShotMeasurement({source:'launch-monitor',carryYards:distance(row[carry]),lateralYards:distance(row[lateral])});
     if(!name||!measurement)throw Error('Check bag names, signed lateral and carry on shot '+(index+1)+'.');
-    return {club:name,measurement};
+    if(spin===null||row[spin]==='')return {club:name,measurement};
+    const rpm=NUMBER.test(row[spin])?Number(row[spin]):NaN;
+    if(!Number.isFinite(rpm)||rpm<0||rpm>25000)throw Error('Check spin in rpm on shot '+(index+1)+'.');
+    return {club:name,measurement,lab:{spin:rpm}};
   });
 }
 
