@@ -1,6 +1,11 @@
+import {applySignature,signatureDock} from './signature-system.js';
 import {bagGapping,compareEquipment,filterPerformanceRows,measuredPerformanceRows,performanceSession,summarizePerformance} from './performance-analytics.js';
 import {normalizeShotMeasurement} from './measured-shot-dispersion.js';
 import {launchMonitorBatch,mergeLaunchMonitorBatch,parseLaunchMonitorCsv,readMonitorExport,mapMonitorExport} from './launch-monitor-import.js';
+
+applySignature(document);
+document.body.classList.add('signature-lab-route');
+document.body.append(signatureDock(document,{base:'../../',current:'lab'}));
 
 const key='dagger_shot_log';
 const $=id=>document.getElementById(id);

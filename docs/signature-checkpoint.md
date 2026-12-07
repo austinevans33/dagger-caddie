@@ -1,0 +1,24 @@
+# Signature implementation checkpoint
+
+Governing package: Dagger Signature Design Bible 1.0 and Operation Signature Work Prompt. Read both in full and reviewed all 19 numbered originals. Design references remain outside the runtime. Public Pages HTML matches Renaissance `7f836895aa48efda1d60042e87e65281f54da42b` byte for byte. Rollback target for a successor release is that verified tree. The independently tracked functional candidate is PR #143 at `44e45cdc61d4f967a73b2b86f62652ce96296f5a`. Two GitHub checks returned startup failure without jobs. The promotion and Lab runs were queued at this observation. No production authorization has been applied.
+
+## Implemented slice
+
+Assignments 001 and 002 in progress. The Signature primitives supply the specified forest, ivory and brass tokens, typography, branded header treatment and five-destination dock. The Clubhouse connects existing account and records, 18-hole gross scores, current round and handicap. The four quick actions lead to existing Caddy, Lab, Games and Money Room. The Invitational and completed Ghost rivalry are shown from saved state. The dock is reused on the current Lab route. Other on-course surfaces still use their existing interfaces.
+
+The primary 001-2 and compatible 002 references dictated the editorial greeting, service row and prominent round action. The genuine original logo and seal replace mockup graphics. The account control stays reachable. The mobile version uses the specified consolidated dock and stacks services at 320 pixels. The production application omits screenshot chrome, sample names and fabricated values. The fictional landscape is decorative and never described as Shining Rock or any real course.
+
+## Asset manifest
+
+| ID | Source and usage | Runtime files |
+| --- | --- | --- |
+| Dagger wordmark | Existing approved transparent original, preserved byte-for-byte. Alt text identifies Dagger Country Club. | `dcc-brand-transparent.png` (412 × 160) |
+| Dagger seal | Existing approved original artwork, rendered at intrinsic aspect ratio without clipping. Alt text identifies the Dagger Country Club circular seal. | `dcc-approved-seal.png` (490 × 424) |
+| Clubhouse landscape | Original generated fictional golf landscape, created for Dagger. Decorative background. No course claim. | `signature-fairway-640.webp` (640 × 213), `signature-fairway-1200.webp` (1200 × 400) |
+| Navigation icons | Original consistent outline paths in the shared module, hidden from assistive technology because each control already has a label. | `signature-system.js` |
+
+## Acceptance
+
+173 Node tests passed. Actual Chromium and WebKit at 320, 390, 430 and 768 CSS px exercised original image proportions, dock, Shining Rock Gold check-in, stroke entry, reload to the exact hole, Invitational access and Lab navigation. 390 × 844 and 430 × 932 captures were compared to the approved composition. Replaying the journey does not require Firebase. This is an implementation checkpoint, pending creative review, full regression qualification, and deployment authorization.
+
+No new course coverage in this slice. Bundled coverage remains 56 scorecard/Ghost-ready entries, 16 fully drawn entries and 483 mapped holes. Existing shared Money Room final-archive replay remains a separate production gate. Next visual objective is to apply Signature to Assignment 003, using the Lab's existing measured analytics, then carry the dock through the remaining routes.

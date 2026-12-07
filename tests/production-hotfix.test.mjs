@@ -4,10 +4,10 @@ import {readFileSync} from 'node:fs';
 const js=readFileSync('app/61f9e9de0a/clubhouse-home.js','utf8');
 const css=readFileSync('app/61f9e9de0a/clubhouse-home.css','utf8');
 const gate=readFileSync('scripts/production-bundle.py','utf8');
-test('focused Clubhouse retains the original header artwork without repeating the seal',()=>{
+test('focused Clubhouse retains the original header artwork and places the seal once',()=>{
  const index=readFileSync('index.html','utf8');
  assert.match(index,/<img class="dcc-r62-approved-logo" src="dcc-brand-transparent\.png"/);
- assert.doesNotMatch(js,/dcc-approved-seal\.png/);
+ assert.equal((js.match(/dcc-approved-seal\.png/g)||[]).length,1);
 });
 test('course picker uses published records and existing active-round persistence',()=>{
  assert.match(js,/founderCatalogRecords\(search\.value\)/);

@@ -1,0 +1,32 @@
+name: Signature Clubhouse mobile review
+on:
+  pull_request:
+    paths:
+      - 'app/61f9e9de0a/signature-*'
+      - 'app/61f9e9de0a/clubhouse-home.js'
+      - 'tests/signature-clubhouse.capture.mjs'
+      - '.github/workflows/signature-clubhouse.yml'
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          python3 -m http.server 8794 --bind 127.0.0.1 &
+          curl --retry 5 --retry-connrefused --fail --silent --output /dev/null http://127.0.0.1:8794/
+          node tests/signature-clubhouse.capture.mjs ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: signature-clubhouse-${{ matrix.browser }}
+          path: ${{ matrix.browser }}-clubhouse-*.png

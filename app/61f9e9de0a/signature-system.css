@@ -1,0 +1,89 @@
+:root{
+ --signature-canvas:#061c14;--signature-surface:#102d21;--signature-raised:#18382b;
+ --signature-ivory:#f5edda;--signature-muted:#b8c6bc;--signature-brass:#c8a66a;
+ --signature-performance:#9ac77b;--signature-danger:#f28b82;--signature-border:#385045;
+ --signature-editorial:Georgia,serif;--signature-controls:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+ --signature-gutter:16px;--signature-dock:64px;
+}
+.signature-dock{
+ position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:50;
+ box-sizing:border-box;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:0;
+ width:min(100%,720px);min-height:var(--signature-dock);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));
+ background:var(--signature-canvas);color:var(--signature-muted);border-top:1px solid var(--signature-border);
+}
+.signature-dock :is(a,button){
+ box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+ background:none!important;border:0!important;box-shadow:none!important;color:inherit!important;
+ font:600 11px/1.2 var(--signature-controls)!important;min-height:54px;min-width:0;
+ text-decoration:none!important;padding:2px!important;margin:0!important;text-transform:none!important;letter-spacing:0;
+}
+.signature-dock [aria-current=page]{color:var(--signature-brass)!important}
+.signature-dock svg{width:24px;height:24px}
+.signature-dock :focus-visible,.signature-home :focus-visible{
+ outline:2px solid var(--signature-brass);outline-offset:2px
+}
+body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play] nav.tabbar{display:none!important}
+body.dcc-signature-shell:not(.dcc-clubhouse-focus)>.signature-dock,
+body.dcc-signature-shell:not([data-active-tab=play])>.signature-dock{display:none}
+html:has(body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play]),
+html body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play]{background:var(--signature-canvas)!important}
+body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play] .app-shell{padding-inline:0!important}
+body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play] header.mast.dcc-r62-header{
+ min-height:64px!important;gap:12px;padding:6px 16px!important;justify-content:space-between;
+}
+body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play] .mast .dcc-r62-approved-logo{
+ position:static!important;transform:none!important;max-width:65%;width:168px!important;height:auto!important;
+}
+body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play] .mast .signature-seal{
+ width:52px;height:auto;object-fit:contain;margin-left:auto;display:block;
+}
+body.dcc-signature-shell:not(.dcc-clubhouse-focus) .signature-seal,body.dcc-signature-shell:not([data-active-tab=play]) .signature-seal{display:none}
+body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play] #dccR62Account{position:static!important}
+#dccClubhouseHome.signature-home{
+ max-width:660px;width:100%;margin-inline:auto!important;padding:0 0 calc(var(--signature-dock) + 16px)!important;
+ color:var(--signature-ivory);font:16px/23px var(--signature-controls);
+}
+.signature-hero{
+ box-sizing:border-box;display:grid;align-content:center;gap:8px;min-height:154px;
+ background:linear-gradient(90deg,#061c14 3%,#061c14d9 35%,#061c141a 100%),var(--signature-hero,#102d21);
+ background-size:cover;background-position:center;padding:16px;
+}
+.signature-kicker{font:650 12px/16px var(--signature-controls);letter-spacing:.08em;text-transform:uppercase;color:var(--signature-brass)}
+.signature-hero h2{margin:0;color:var(--signature-ivory);font:400 32px/36px var(--signature-editorial)}
+#dccClubhouseHome.signature-home .dcc-performance-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-color:var(--signature-border)}
+#dccClubhouseHome.signature-home .dcc-performance-metrics strong{font:400 clamp(23px,6vw,33px)/1.15 var(--signature-editorial);color:var(--signature-ivory)}
+#dccClubhouseHome.signature-home .dcc-performance-metrics :is(span,button){color:var(--signature-muted)}
+.signature-content{padding:0 var(--signature-gutter)}
+#dccClubhouseHome.signature-home .dcc-current-round{
+ margin:12px 0!important;background:var(--signature-surface)!important;border:1px solid var(--signature-border)!important;
+}
+#dccClubhouseHome.signature-home .dcc-current-round h3{font:400 22px/28px var(--signature-editorial);color:var(--signature-ivory)}
+#dccClubhouseHome.signature-home .dcc-current-round #dccHomeScorecard{
+ background:var(--signature-ivory)!important;color:var(--signature-canvas)!important;
+}
+#dccClubhouseHome.signature-home :is(#dccHomeYardage,#dcc-trip-open,.dcc-performance-lab-link){
+ color:var(--signature-ivory)!important;border-color:var(--signature-border)!important;
+}
+.signature-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#dccClubhouseHome.signature-home .signature-actions :is(a,button){
+ display:grid;justify-items:center;align-content:center;gap:4px;min-width:0;min-height:68px;
+ background:var(--signature-raised)!important;color:var(--signature-ivory);
+ border:1px solid var(--signature-border);border-radius:12px;box-shadow:none;text-decoration:none;
+ font:650 12px/16px var(--signature-controls);padding:4px!important;margin:0;text-align:center;
+}
+.signature-actions svg{color:var(--signature-brass);width:24px;height:24px}
+.signature-home .signature-rivalry{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;margin:12px 0;padding:12px;
+ text-align:left;background:var(--signature-surface);color:var(--signature-ivory);border:1px solid var(--signature-border);border-radius:12px}
+.signature-home .signature-rivalry[hidden]{display:none}
+@media(max-width:374px){.signature-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.signature-lab-route main{padding-bottom:calc(var(--signature-dock) + env(safe-area-inset-bottom,0px))}
+@media(prefers-reduced-motion:reduce){.signature-home *,.signature-dock *{scroll-behavior:auto!important;transition:none!important}}
+.signature-hero{--signature-hero:url("./signature-fairway-640.webp")}
+@media(min-width:560px){.signature-hero{--signature-hero:url("./signature-fairway-1200.webp")}}
+body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play] .app-shell>.content{padding-inline:0!important}
+body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play] #dccR62Account{font-size:11px!important;padding:6px 8px!important}
+.signature-upcoming{margin-top:16px}
+#dccClubhouseHome.signature-home .signature-upcoming #dcc-trip-open{margin-top:1px!important}
+#dccClubhouseHome.signature-home .signature-actions :is(a,button){overflow-wrap:anywhere}
+#dccClubhouseHome.signature-home .dcc-current-round{padding:12px 16px!important}
+#dccClubhouseHome.signature-home .dcc-current-round #dccHomeScorecard{padding-inline:12px!important}
