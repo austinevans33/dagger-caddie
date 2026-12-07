@@ -18,6 +18,7 @@
   </div>
   <details class="session-filter"><summary>Session and equipment filters</summary><div class="filters">
     <label>Session <select id="session"></select></label><label>Equipment <select id="equipment"></select></label>
+    <label>From <input id="from" type="date"></label><label>Through <input id="to" type="date"></label>
   </div></details>
 </header>
 <div id="lab-error" role="alert" hidden></div>
@@ -37,6 +38,10 @@
   <p class="subline">Median carry and middle 50% of the filtered sample</p>
   <p class="subline" id="spin"></p>
   <div id="gapping"></div>
+  <details id="comparison"><summary>Compare equipment</summary>
+   <div class="filters"><label>Configuration A <select id="compare-a"></select></label><label>Configuration B <select id="compare-b"></select></label></div>
+   <div id="compare-results" aria-live="polite"></div>
+  </details>
   <details id="history"><summary>Shot history</summary><div id="shots"></div></details>
 </section>
 </main>
@@ -49,6 +54,7 @@
   <small>Left is negative. Use measured distances.</small>
   <div class="filters"><label>Session type <select name="kind"><option value="practice">Practice</option><option value="simulator">Simulator</option><option value="course">On-course</option></select></label>
   <label>Backspin (rpm)<input name="spin" type="number" min="0" max="25000" step="any" inputmode="decimal"></label></div>
+  <label>Session date <input type="date" name="date"></label>
   <label>Session name <input name="session" maxlength="60" placeholder="Optional"></label>
   <label>Equipment configuration <input name="equipment" maxlength="80" placeholder="Optional"></label>
   <button type="submit" class="primary">Save measurement</button>
@@ -56,6 +62,7 @@
 <details><summary>Import measured CSV</summary><form id="import">
   <label>CSV data <textarea name="csv" rows="4" required placeholder="club,carry_yards,lateral_yards"></textarea></label>
   <label>Session type <select name="kind"><option value="practice">Practice</option><option value="simulator">Simulator</option><option value="course">On-course</option></select></label>
+  <label>Session date <input type="date" name="date"></label>
   <label>Session name <input name="session" maxlength="60" placeholder="Optional"></label>
   <label>Equipment configuration <input name="equipment" maxlength="80" placeholder="Optional"></label>
   <button type="submit" class="primary">Import measurements</button>

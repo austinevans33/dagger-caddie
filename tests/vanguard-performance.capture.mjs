@@ -20,6 +20,7 @@ try {
   await manual.locator('[name=carry]').fill('164');
   await manual.locator('[name=lateral]').fill('-3');
   await manual.locator('[name=spin]').fill('6800');
+  await manual.locator('[name=date]').fill('2026-11-01');
   await manual.locator('[name=equipment]').fill('Test set A');
   await manual.getByRole('button',{name:'Save measurement'}).tap();
   assert.equal(await page.locator('#median').textContent(),'164 yd');
@@ -32,6 +33,7 @@ try {
   }
   await csv.locator('[name=csv]').fill(samples.join('\n'));
   await csv.locator('[name=kind]').selectOption('simulator');
+  await csv.locator('[name=date]').fill('2026-11-02');
   await csv.locator('[name=session]').fill('Simulator fixture');
   await csv.locator('[name=equipment]').fill('Test set B');
   await csv.getByRole('button',{name:'Import measurements'}).tap();
@@ -42,6 +44,17 @@ try {
   await page.locator('#recording').getByRole('button',{name:'Close'}).tap();
   assert.equal(await page.locator('#count').textContent(),'13');
   if(width===390&&process.env.VANGUARD_CAPTURE)await page.screenshot({path:engine+'-lab.png'});
+  await page.getByText('Compare equipment',{exact:true}).tap();
+  await page.locator('#compare-a').selectOption('Test set A');
+  await page.locator('#compare-b').selectOption('Test set B');
+  assert.match(await page.locator('#compare-results').innerText(),/Test set A · 164 yd median · 1 shots/);
+  assert.match(await page.locator('#compare-results').innerText(),/Test set B · 165.5 yd median · 12 shots/);
+  await page.getByText('Session and equipment filters',{exact:true}).tap();
+  await page.locator('#from').fill('2026-11-02');
+  await page.locator('#to').fill('2026-11-02');
+  assert.equal(await page.locator('#count').textContent(),'12');
+  await page.locator('#from').fill('');
+  await page.locator('#to').fill('');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.getByText('Shot history',{exact:true}).tap();
   const row=page.getByRole('button',{name:/164 yd carry.*6800 rpm/});
