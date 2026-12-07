@@ -32,6 +32,7 @@ test('two staging sessions share Shining Rock room scores, corrections and final
     await client.locator('#dcc-starter-results button').filter({hasText:'The Rock'}).click();
     await client.locator('#dcc-starter-tees').selectOption({label:'Gold · 6728 yards'});
     await client.locator('#dcc-starter-checkin').click();
+    await client.locator('.dcc-performance-tools summary').click();
     await client.locator('[data-dcc-go="money"]').click();
     await expect(client.locator('#roomMe')).toBeVisible();
   }

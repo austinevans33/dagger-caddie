@@ -22,7 +22,7 @@ test('installed root and manifest entry use the same release and production Fire
     await expect(page.locator('#dccHomeYardage')).toBeAttached();
     await expect(page.locator('link[rel=manifest]')).toHaveAttribute('href','manifest.json');
     await expect(page.locator('link[rel=apple-touch-icon]')).toHaveAttribute('href','dcc-icon-192.png');
-    await expect(page.locator('#dccClubhouseHome img.dcc-home-seal')).toHaveAttribute('src','dcc-approved-seal.png');
+    await expect(page.locator('header img.dcc-r62-approved-logo')).toHaveAttribute('src','dcc-brand-transparent.png');
     const result=await page.evaluate(async prefix=>{
       const {firebaseConfig}=await import(prefix+'firebase-config.js');
       const {invitationFrom}=await import(prefix+'room-session.js');
@@ -292,6 +292,7 @@ test('existing local ticket resolves manually and requires explicit payment conf
   await checkInRock(page,'Gold · 6728 yards');
   let confirmPayment=false;
   page.on('dialog',dialog=>dialog.message().includes('actually been paid')&&!confirmPayment?dialog.dismiss():dialog.accept());
+  await page.locator('.dcc-performance-tools summary').click();
   await page.locator('[data-dcc-go="ticket"]').click();
   await page.locator('#dccPropNew').click();
   await page.locator('#dccPropText').fill('QA Shining Rock Ghost match');
@@ -340,6 +341,7 @@ test('a completed Ghost loss can be recorded through the existing manual ticket 
   test.setTimeout(120000);
   await checkInRock(page,'Gold · 6728 yards');
   page.on('dialog',dialog=>dialog.accept());
+  await page.locator('.dcc-performance-tools summary').click();
   await page.locator('[data-dcc-go="ticket"]').click();
   await page.locator('#dccPropNew').click();
   await page.locator('#dccPropText').fill('QA Ghost wins this Shining Rock match');
@@ -483,6 +485,7 @@ test('Verdae uses the existing scorecard, Yardage Book, original Ghost and Ledge
   expect(archives[0].holes.map(hole=>hole.par)).toEqual(pars);
 
   await page.locator('#tab-play').click();
+  await page.locator('.dcc-performance-tools summary').click();
   await page.locator('[data-dcc-go="ticket"]').click();
   await page.locator('#dccPropNew').click();
   await page.locator('#dccPropText').fill('QA Verdae round');
@@ -520,6 +523,7 @@ test('shotgun solo check-in drives mid-round Ghost and local wager scoring by ph
   await expect(page.frameLocator('#dccGhostPlayback iframe').locator('#headline')).toContainText('Hole 18 · Par 4');
 
   await page.locator('#tab-play').click();
+  await page.locator('.dcc-performance-tools summary').click();
   await page.locator('[data-dcc-go="ticket"]').click();
   const wager=page.locator('#newWagers');
   if(!await wager.evaluate(node=>node.open))await wager.locator('summary').click();
@@ -541,6 +545,7 @@ test('shotgun solo check-in drives mid-round Ghost and local wager scoring by ph
   await expect(page.locator('#wHole')).toHaveText('18');
   await page.reload();
   await page.locator('#tab-play').click();
+  await page.locator('.dcc-performance-tools summary').click();
   await page.locator('[data-dcc-go="ticket"]').click();
   if(!await wager.evaluate(node=>node.open))await wager.locator('summary').click();
   await expect(page.locator('#wHole')).toHaveText('18');
@@ -834,7 +839,7 @@ test('Cup De Diesel Nips trip follows ordinary score entry and survives reload',
   await page.locator('.dcc-paper-close').click();
   await page.locator('#tab-play').click();
   await expect(page.locator('#dccHomeScorecard')).toContainText('Resume round');
-  await expect(page.locator('#dccHomeScoreStatus')).toContainText('1/18 holes');
+  await expect(page.locator('#dccPerformanceProgress')).toHaveText('1/18');
   await expect(page.locator('#dccHomeUpcoming')).toContainText('Cup De Diesel Nips');
   await page.locator('#dcc-trip-open').click();
   await expect(trip.locator('#dcc-trip-ranks')).toContainText('Austin · 0/1 rounds · 1 holes posted');
