@@ -24,6 +24,7 @@ try{
   await desk.locator('#dcc-starter-search').click();
   await desk.locator('#dcc-starter-results button').filter({hasText:'The Rock'}).click();
   await desk.locator('#dcc-starter-tees').selectOption({label:'Gold · 6728 yards'});
+  if(width===390)await page.screenshot({path:output+'/'+env+'-starter.png'});
   await desk.locator('#dcc-starter-checkin').click();
   await desk.waitFor({state:'hidden'});
   await page.locator('#tab-play').click();
@@ -36,6 +37,9 @@ try{
   assert.equal(await page.locator('#dccPerformanceHoleTitle').textContent(),'Hole 2');
   await page.locator('#dcc-paper-prev').tap();
   assert.equal(await page.locator('#dccPerformanceStrokes').textContent(),'4');
+  assert.equal(await page.locator('#dccPerformanceToPar').textContent(),'E');
+  await page.getByRole('button',{name:'Pencil 5 strokes for hole 1'}).tap();
+  assert.equal(await page.locator('#dccPerformanceToPar').textContent(),'+1');
   assert.ok(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth));
   await page.locator('#dcc-paper-dialog .dcc-paper-close').tap();
   await page.reload();
@@ -46,9 +50,17 @@ try{
   if(width===390)await page.screenshot({path:output+'/'+env+'-round.png'});
   await page.locator('#dcc-paper-dialog .dcc-paper-close').tap();
   await page.locator('#dcc-trip-open').tap();
-  await page.locator('#dcc-trip-championship').waitFor();
+  const trip=page.locator('#dcc-trip-championship');
+  await trip.waitFor();
+  await trip.getByText('Trip Architect',{exact:true}).tap();
+  await trip.locator('#dcc-trip-brief').fill('Three-day Pinehurst trip starting 2027-07-29 for four players, three rounds, public only.');
+  await trip.getByRole('button',{name:'Find itinerary options'}).tap();
+  assert.equal(await trip.getByRole('button',{name:'Use itinerary'}).count(),2);
+  assert.equal(await trip.locator('#dcc-trip-options ol').count(),2);
+  if(width===390)await page.screenshot({path:output+'/'+env+'-invitational.png'});
+  assert.ok(await trip.evaluate(el=>el.scrollWidth<=el.clientWidth));
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  console.log(env+' '+width+' px passed check-in, round scoring, recovery and Invitational entry');
+  console.log(env+' '+width+' px passed check-in, round scoring, correction, recovery and closure-aware itineraries');
   await page.close();
  }
 }finally{await browser?.close()}

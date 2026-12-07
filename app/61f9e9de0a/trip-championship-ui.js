@@ -30,7 +30,7 @@ export function mountTripChampionship({doc,storage,target}){
  panel.innerHTML=`
  <button type="button" id="dcc-trip-close" class="btn-secondary">Back to Clubhouse</button>
  <h2>The Invitational</h2>
- <details><summary>Trip Architect</summary>
+ <details class="trip-architect"><summary>Trip Architect</summary>
   <label>Describe your golf trip<textarea id="dcc-trip-brief" rows="4" placeholder="Four days around Pinehurst for eight players, three rounds, $500 per person for golf"></textarea></label>
   <button id="dcc-trip-plan" type="button" class="trip-primary">Find itinerary options</button>
   <div id="dcc-trip-options"></div>
@@ -341,11 +341,19 @@ export function mountTripChampionship({doc,storage,target}){
    const details=doc.createElement('p');
    details.textContent=proposal.reason+'. Green fees and availability are unverified.';
    const list=doc.createElement('ol');
+   list.className='trip-course-lineup';
    if(intent.driveLimit)details.textContent+=' The '+intent.driveLimit+'-hour driving limit is unverified.';
    list.append(...proposal.courses.map((course,index)=>{
     const date=intent.datesOfPlay[index];
     const access=tripCourseAccess(course,date);
-    const row=textItem([date||'Day '+(index+1),course.name,access.label,course.teeCount+' tees','Scorecard and Ghost ready','Price unknown'].join(' · '));
+    const row=doc.createElement('li');
+    const day=doc.createElement('span');
+    day.textContent=date||'Day '+(index+1);
+    const name=doc.createElement('strong');
+    name.textContent=course.name;
+    const readiness=doc.createElement('small');
+    readiness.textContent=access.label+' · '+course.teeCount+' tees · Scorecard and Ghost ready';
+    row.append(day,name,readiness);
     if(access.booking){
      const link=doc.createElement('a');
      link.href=access.booking;

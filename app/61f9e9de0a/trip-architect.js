@@ -55,23 +55,38 @@ export function planTrip(prompt,courses=tripCourses(),adjustments={}){
  const datesOfPlay=Array.from({length:rounds},(_,i)=>start?new Date(Date.parse(start)+86400000*i).toISOString().slice(0,10):'');
  const matching=courses.filter(course=>(course.name+' '+course.region).toLowerCase().includes(place.toLowerCase()));
  function schedule(order){
-  const used=new Set();
-  return datesOfPlay.map(date=>{
-   const course=order.find(row=>{
-    const access=tripCourseAccess(row,date);
-    return !used.has(row.id)&&!access.closed&&(!dayGuest||access.dayGuest);
-   });
-   if(course)used.add(course.id);
-   return course;
-  });
+  const eligible=datesOfPlay.map(date=>order.filter(course=>{
+   const access=tripCourseAccess(course,date);
+   return !access.closed&&(!dayGuest||access.dayGuest);
+  }));
+  const assignments=Array(datesOfPlay.length);
+  const scheduledDay=new Map();
+  // Try to relocate an assigned course's round before giving up an eligible course.
+  function assign(day,visited){
+   for(const course of eligible[day]){
+    if(visited.has(course.id))continue;
+    visited.add(course.id);
+    const occupied=scheduledDay.get(course.id);
+    if(occupied!==undefined&&!assign(occupied,visited))continue;
+    assignments[day]=course;
+    scheduledDay.set(course.id,day);
+    return true;
+   }
+   return false;
+  }
+  // Schedule backwards so earlier dates retain preference when the full trip fits.
+  for(let day=datesOfPlay.length-1;day>=0;day--){
+   if(!assign(day,new Set()))return null;
+  }
+  return assignments;
  }
  const byLength=(a,b)=>Math.max(...a.tees.map(t=>t.totalYards))-Math.max(...b.tees.map(t=>t.totalYards));
  const alphabetical=[...matching].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
  const varied=schedule(alphabetical);
- if(varied.some(course=>!course))throw Error('Too few verified courses fit the dates and access requirements around '+place+'.');
+ if(!varied)throw Error('Too few verified courses fit the dates and access requirements around '+place+'.');
  const options=[{name:'Varied course lineup',courses:varied,reason:'Verified courses in '+place}];
  const long=schedule([...matching].sort((a,b)=>byLength(b,a)));
- if(long.every(Boolean)){
+ if(long){
   const finale=[...long].sort(byLength);
   const ordered=finale.every((course,i)=>{
    const access=tripCourseAccess(course,datesOfPlay[i]);

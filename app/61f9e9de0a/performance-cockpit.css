@@ -167,3 +167,50 @@ body.dcc-performance-shell #dcc-paper-dialog #dccAllHeartRecord>summary {
 body.dcc-performance-shell #dcc-paper-dialog #dccAllHeartRecord>summary::-webkit-details-marker {display:none}
 .dcc-performance-tools>summary::after,#dccAllHeartRecord>summary::after {content:'+';color:var(--performance-accent)}
 .dcc-performance-tools[open]>summary::after,#dccAllHeartRecord[open]>summary::after {content:'−'}
+.dcc-performance-hole-facts {grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+body.dcc-performance-shell :is(#dcc-starter-dialog,#dcc-trip-championship) {
+ box-sizing:border-box;width:min(100%,560px)!important;max-width:100%;max-height:100dvh;
+ background:var(--performance-bg)!important;color:var(--performance-ink)!important;
+ border:1px solid var(--performance-rule)!important;box-shadow:none;overflow:auto;color-scheme:dark;
+}
+body.dcc-performance-shell #dcc-starter-dialog .dcc-starter-head {
+ padding:calc(18px + env(safe-area-inset-top,0px)) 20px 0;text-align:left;background:none;
+}
+body.dcc-performance-shell #dcc-starter-dialog .dcc-starter-head h2,
+body.dcc-performance-shell #dcc-trip-championship h2 {
+ color:var(--performance-ink)!important;font:730 clamp(30px,9vw,43px)/1.1 system-ui;
+ letter-spacing:-.055em;margin:8px 0 14px;
+}
+body.dcc-performance-shell #dcc-starter-dialog .dcc-starter-body {padding:12px 20px 22px;gap:10px}
+body.dcc-performance-shell #dcc-starter-dialog :is(.dcc-starter-body,label,#dcc-starter-current,#dcc-starter-results),
+body.dcc-performance-shell #dcc-trip-championship :is(label,summary,h3) {color:var(--performance-ink);font-family:system-ui}
+body.dcc-performance-shell :is(#dcc-starter-dialog,#dcc-trip-championship) :is(input,select,textarea,button) {
+ min-height:44px;background:var(--performance-surface);color:var(--performance-ink);
+ border:1px solid var(--performance-rule);border-radius:8px;font-family:system-ui;box-shadow:none;
+}
+body.dcc-performance-shell :is(#dcc-starter-dialog,#dcc-trip-championship) :is(input,textarea)::placeholder {color:var(--performance-muted)}
+body.dcc-performance-shell #dcc-starter-dialog #dcc-starter-checkin,
+body.dcc-performance-shell #dcc-trip-championship .trip-primary {
+ background:var(--performance-accent);color:#162016;border-color:transparent;
+}
+body.dcc-performance-shell #dcc-starter-dialog #dcc-starter-later {background:none}
+body.dcc-performance-shell #dcc-trip-championship details {border-color:var(--performance-rule)}
+body.dcc-performance-shell #dcc-trip-championship fieldset.trip-card {
+ background:var(--performance-surface);border-color:var(--performance-rule);
+}
+body.dcc-performance-shell #dcc-trip-championship .trip-architect {
+ border-top:1px solid var(--performance-rule);margin-top:12px;
+}
+body.dcc-performance-shell :is(#dcc-starter-dialog,#dcc-trip-championship) :focus-visible {
+ outline:2px solid var(--performance-accent);outline-offset:2px;
+}
+body.dcc-performance-shell #dcc-trip-championship #dcc-trip-close {
+ background:var(--performance-surface);color:var(--performance-ink);font-weight:600;width:auto;
+}
+body.dcc-performance-shell #dcc-trip-championship .trip-course-lineup {list-style:none;margin:0 0 14px;padding:0}
+body.dcc-performance-shell .trip-course-lineup li {
+ display:grid;gap:3px;margin:0;padding:11px 0;border-top:1px solid var(--performance-rule);
+}
+body.dcc-performance-shell .trip-course-lineup li span,
+body.dcc-performance-shell .trip-course-lineup li small {color:var(--performance-muted);font-size:12px}
+body.dcc-performance-shell .trip-course-lineup a {color:var(--performance-accent);min-height:44px;display:flex;align-items:center;font-size:13px;width:fit-content}
