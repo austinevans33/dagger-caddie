@@ -227,6 +227,18 @@ def expected_files():
     renaissance_source = "1dfc50e71a41f5a23de8c0d5fc117010f3693ad8"
     for path in (PREFIX + "clubhouse-home.js", "royal-standard.css"):
         bundle[path] = object_bytes(renaissance_source, path)
+    performance_source = "d710ca9700df522ef31a36adfb8e5d71f1f8d970"
+    for path in (
+        "index.html",
+        PREFIX + "ai-chat.js",
+        PREFIX + "clubhouse-home.js",
+        PREFIX + "performance-cockpit.css",
+        PREFIX + "solo-scorecard-ui.js",
+        PREFIX + "starters-desk-ui.js",
+        PREFIX + "trip-architect.js",
+        PREFIX + "trip-championship-ui.js",
+    ):
+        bundle[path] = object_bytes(performance_source, path)
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 

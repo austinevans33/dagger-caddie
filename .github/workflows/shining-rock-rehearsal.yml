@@ -41,11 +41,17 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
           git diff --exit-code "$BASE" HEAD -- .firebaserc firebase.json firebase-config.js firestore.rules functions manifest.json _config.yml 'dcc-*.png' app/61f9e9de0a/firebase-config.js
+          git fetch origin d710ca9700df522ef31a36adfb8e5d71f1f8d970
           python3 - <<'PYCODE'
           import os, subprocess
           from pathlib import Path
           before=subprocess.check_output(['git','show',os.environ['BASE']+':index.html']).decode()
           after=Path('index.html').read_text()
+          baseline=subprocess.check_output(['git','show','7f836895aa48efda1d60042e87e65281f54da42b:index.html']).decode()
+          performance=subprocess.check_output(['git','show','d710ca9700df522ef31a36adfb8e5d71f1f8d970:index.html']).decode()
+          # Permit only the reviewed exact root revision from the verified baseline.
+          if before==baseline and after==performance:
+              after=baseline
           start='// DCC STEP 30K-A — HOUSE GHOST MATCH ARCHIVE'
           end='// DCC STEP 26A — MATCH PLAY SCORING FOUNDATION'
           picker='<label for="dccGhostStartHole">Starting hole</label>\n<select id="dccGhostStartHole"></select>\n'

@@ -125,10 +125,12 @@ test('Shining Rock check-in, Red alternate par, save, correction and reload at p
   await page.locator('#dcc-starter-checkin').click();
   await page.locator('#dccHomeScorecard').click();
   await page.getByRole('button',{name:'Pencil 4 strokes for hole 1'}).click();
+  await page.getByText('Full scorecard',{exact:true}).click();
   await page.getByRole('button',{name:'Select hole 1, 4 strokes'}).click();
   await page.getByRole('button',{name:'Pencil 5 strokes for hole 1'}).click();
   await page.reload();
   await page.locator('#dccHomeScorecard').click();
+  await page.getByText('Full scorecard',{exact:true}).click();
   await expect(page.getByRole('button',{name:'Select hole 1, 5 strokes'})).toBeVisible();
   await expect(page.locator('#dcc-paper-progress')).toContainText('HOLE 2');
   await page.goto(launch+'yardage-preview.html?hole=4');
@@ -437,6 +439,7 @@ test('Verdae uses the existing scorecard, Yardage Book, original Ghost and Ledge
   await page.getByRole('button',{name:'Pencil 4 strokes for hole 1'}).click();
   await page.reload();
   await page.locator('#dccHomeScorecard').click();
+  await page.getByText('Full scorecard',{exact:true}).click();
   await expect(page.getByRole('button',{name:'Select hole 1, 4 strokes'})).toBeVisible();
   await page.locator('#dcc-paper-dialog .dcc-paper-close').click();
 
