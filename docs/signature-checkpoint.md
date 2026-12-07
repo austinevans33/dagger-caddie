@@ -28,3 +28,5 @@ Pinned Signature source `9c8ed47a38b1d8cbca6bea7f06a0604b63224c73` fixes the exa
 ## Ascension qualification
 
 PR #144 now targets main and includes the exact functional changes from PR #143. The separately tracked functional PR remains available. The Signature Clubhouse, Lab, Caddy/course and Shining Rock rehearsal passed on the prior stacked head. This review captures empty and active rounds, seeded profile statistics and the Lab entry. Pin the late-handicap fix to runtime source `52ff19d369556a70dbd557dc2036c19ba0a9c410`. The main-target promotion and staging replay are required before release. Rollback remains Renaissance `7f836895aa48efda1d60042e87e65281f54da42b`.
+
+The previous main-target attempt passed the new Signature visual replay, Lab and Caddy/course safety. The Royal Standard comparison stopped because its after-image waited for the old Clubhouse header selector. The replay now accepts the existing baseline header and the actual Signature hero. The main-target promotion and two-client archive checks remain required.

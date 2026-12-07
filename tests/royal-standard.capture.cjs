@@ -24,7 +24,7 @@ for(const engine of [chromium,webkit]){
   await capture('starters-desk',desk);
   await desk.locator('#dcc-starter-checkin').click();
   await page.locator('#tab-play:visible, .signature-dock button[aria-current=page]:visible').click();
-  await capture('clubhouse',page.locator('.dcc-home-header'));
+  await capture('clubhouse',page.locator('#dccClubhouseHome .dcc-home-header, #dccClubhouseHome .signature-hero'));
   await page.locator('#dccHomeScorecard').click();
   await capture('scorecard',page.locator('.dcc-paper-close'));
   await page.close();
