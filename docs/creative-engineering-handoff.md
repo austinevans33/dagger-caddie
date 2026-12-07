@@ -7,7 +7,7 @@ Creative owns visual direction, references, artwork and UX approval. Engineering
 | Surface | Verified reference | State |
 | --- | --- | --- |
 | Public Pages | Renaissance main `7f836895aa48efda1d60042e87e65281f54da42b` | Public HTML, Clubhouse module and stylesheet matched this tree in the previous live check. This is the rollback reference for a successor release. |
-| Ascendancy | PR #140 at `7a5eea7c76883eaae7b62c96a50a888100fba67d` | Browser test repair for Club Services, branding and progress. Caddy/course and visual checks passed. Promotion and course rehearsal remain pending at this observation. |
+| Ascendancy | PR #140 at `7a5eea7c76883eaae7b62c96a50a888100fba67d` | Browser test repair for Club Services, branding and progress. Caddy/course and visual checks passed. Course rehearsal passed. Production promotion reached the two-client staging check and failed because one browser did not retain the archived room after reload. Hold release pending investigation. |
 | Vanguard | PR #141 at `eecb40458618b881c216bfd31773a4037e593178` | Lab and Caddy/course CI passed. Course rehearsal remains pending at this observation. |
 | Dual Command | `feature/dual-command` | Extracted analytics contract, date filters, equipment comparison and this handoff. No additions to the course catalog. |
 
@@ -45,3 +45,5 @@ These are running reference captures for data density and supported states. They
 The analytics module is DOM-independent. It accepts the existing shared local measured shot log and returns validated shot rows, inclusive date/session/equipment subsets, quantiles, lateral and spin summaries, adjacent club gaps and comparable equipment profiles. Equipment labels stored on a shot snapshot survive active bag changes. Old records retain their timestamps and source fields. Until explicit equipment selection is introduced to Caddy, its existing all-shots club selection remains in effect.
 
 170 Node tests pass, including recorded-vs-simulated separation, sparse spin samples, sample selection, date boundaries and equipment separation. Browser replay covers manual entry, import deduplication, comparisons, dates, editing, deletion, reload and the shared Caddy measured profile. No course production, real payment, shared-room write or production release was performed in this slice. Next engineering task is explicit optional measurement mapping and tested, configurable Caddy equipment selection without discarding the golfer’s historical records.
+
+Runtime source for Dual Command is `39a7f2b6f5f7421b5e61c6669bbb4d7a36cc99d2`. Chromium and WebKit each reproduced the fixture at 375, 390 and 430 CSS px with local-only traffic. Local immutable bundle verification includes the new analytics module. Shared staging failure is tracked in Actions run `47824828676`. The archive failure needs investigation of the confirmed archive snapshot and storage persistence on each client before another release run.
