@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {bagGapping,compareEquipment,filterPerformanceRows,measuredPerformanceRows,measurementDate,summarizePerformance} from '../app/61f9e9de0a/performance-analytics.js';
+import {bagGapping,compareEquipment,filterPerformanceRows,measuredPerformanceRows,measurementDate,performanceSession,summarizePerformance} from '../app/61f9e9de0a/performance-analytics.js';
 
 const shot=(carry,equipment,lab={})=>({club:'7 iron',date:'2026-12-07T12:00:00Z',
  measurement:{source:'launch-monitor',carryYards:carry,lateralYards:-2},
@@ -34,4 +34,20 @@ test('carry gaps and overlapping ranges require samples from both clubs',()=>{
  assert.equal(second.gap,3);
  assert.equal(second.overlap,true);
  assert.equal(third.gap,null);
+});
+
+test('editing a shot in an unnamed import preserves its session and keeps separate batches distinct',()=>{
+ const imported=(batch,lab)=>({
+  ...shot(165,'Set A'),launchMonitorBatch:batch,lab
+ });
+ const older=imported('1234567890abcdef',undefined);
+ const selected=imported('1234567890abcdef',{marked:true,spin:6700,session:'  '});
+ const other=imported('0987654321abcdef',{spin:6600});
+ const rows=measuredPerformanceRows([older,selected,other]);
+ const session=performanceSession(older);
+ assert.equal(session,'2026-12-07 · Import 12345678');
+ assert.equal(performanceSession(selected),session);
+ assert.deepEqual(filterPerformanceRows(rows,{session}).map(({shot})=>shot),[older,selected]);
+ assert.deepEqual(filterPerformanceRows(rows,{session,marked:true}).map(({shot})=>shot),[selected]);
+ assert.equal(performanceSession({...selected,lab:{session:'Range check'}}),'2026-12-07 · Range check');
 });

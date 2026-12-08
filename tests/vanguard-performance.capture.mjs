@@ -93,6 +93,35 @@ try {
   await page.locator('#sample').selectOption('all');
   assert.match(await page.locator('#spin').textContent(),/6350 rpm median backspin/);
   assert.equal(await page.locator('#count').textContent(),'13');
+  if(width===390){
+   await page.evaluate(()=>{
+    const legacyShot=(carry,batch,row)=>({
+     club:'7 iron',date:'2026-11-03T12:00:00Z',source:'launch-monitor-import',
+     launchMonitorBatch:batch,launchMonitorRow:row,
+     measurement:{source:'launch-monitor',carryYards:carry,lateralYards:-2}
+    });
+    const shots=[legacyShot(165,'1234567890abcdef',0),legacyShot(167,'1234567890abcdef',1),
+     legacyShot(150,'abcdef1234567890',0)];
+    localStorage.setItem('dagger_shot_log',JSON.stringify(shots));
+   });
+   await page.reload();
+   await page.getByText('Session and equipment filters',{exact:true}).tap();
+   const importSession='2026-11-03 · Import 12345678';
+   await page.locator('#session').selectOption({label:importSession});
+   assert.equal(await page.locator('#count').textContent(),'2');
+   await page.getByText('Shot history',{exact:true}).tap();
+   await page.getByRole('button',{name:/165 yd carry/}).tap();
+   await editing.locator('[name=carry]').fill('166');
+   await editing.locator('[name=marked]').check();
+   await editing.getByRole('button',{name:'Save changes'}).tap();
+   assert.equal(await page.locator('#count').textContent(),'2');
+   await page.reload();
+   await page.getByText('Session and equipment filters',{exact:true}).tap();
+   await page.locator('#session').selectOption({label:importSession});
+   await page.locator('#sample').selectOption('marked');
+   assert.equal(await page.locator('#count').textContent(),'1');
+   assert.equal(await page.locator('#median').textContent(),'166 yd');
+  }
   console.log(engine,width,'passed Clubhouse, manual entry, CSV deduplication, marked filtering, edit persistence, Caddy data and delete');
   await page.close();
  }

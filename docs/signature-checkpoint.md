@@ -1,6 +1,26 @@
 # Signature implementation checkpoint
 
-Governing package: Dagger Signature Design Bible 1.0 and Operation Signature Work Prompt. Read both in full and reviewed all 19 numbered originals. Design references remain outside the runtime. Public Pages HTML matches Renaissance `7f836895aa48efda1d60042e87e65281f54da42b` byte for byte. Rollback target for a successor release is that verified tree. The independently tracked functional candidate is PR #143 at `44e45cdc61d4f967a73b2b86f62652ce96296f5a`. Two GitHub checks returned startup failure without jobs. The promotion and Lab runs were queued at this observation. No production authorization has been applied.
+## Production and creative review
+
+PR #144 deployed exact commit `72c6d867ac0f033818b06d5dfd5ff6288e12eb19`. The production promotion and Shining Rock rehearsal passed. GitHub Pages deployment succeeded, and all 183 checked live URLs matched the authorized bundle. Production screenshots of the [Clubhouse](https://chatgpt.com/library?file_id=libfile_f729567bb25081919e9997d6dda728b8&account_id=personal) and [Lab](https://chatgpt.com/library?file_id=libfile_404550ce5e188191a050cdd01608f9ed&account_id=personal) were captured in a clean browser at 390 CSS pixels. The owner subsequently rejected the visual implementation and directed Engineering to keep the current production release in place. Deployment verification passed and visual acceptance failed. Personal saved data was outside the browser verification.
+
+PR #143 is included in the live tree through `44e45cdc61d4f967a73b2b86f62652ce96296f5a`. PR #145 at `bd21e62c62dd5487f7df6c58708dce51ea18dd53` stays unpublished pending creative review. The bundled course count is 56 scorecard-ready and Ghost-ready, including 16 fully drawn entries and 483 mapped holes. This engineering change adds no course coverage.
+
+## Targeted reconstruction handoff
+
+The approved Dagger Signature Design Bible and numbered original images govern this work. The next visual task starts when Creative supplies its comparison and corrective instructions. Capture the same active and inactive round states at the same iPhone dimensions and compare the full-screen renders to the specified original image.
+
+| Surface | Approved reference | Current implementation and data contract |
+| --- | --- | --- |
+| Clubhouse and navigation | Assignments 001 and 002, including the primary 001-2 composition | `clubhouse-home.js` supplies actual profile, active round, recent form, Invitational and Ghost data. `signature-system.js` supplies the dock and icons. `signature-system.css` owns the Clubhouse layout, hero artwork placement and shared tokens. |
+| Player Performance Lab | Assignment 003 | `performance-lab.html` and `performance-lab.js` own controls and rendering. `performance-analytics.js` owns measured-shot filtering and summaries. `launch-monitor-import.js` maps and validates measurements. |
+| Branding and artwork | Original approved wordmark and circular seal, plus artwork directed by Creative | Existing wordmark and seal assets stay at their original aspect ratios. The current decorative fairway artwork is replaceable independently of course identities and round state. |
+
+## Independent functional work
+
+Branch `fix/performance-session-recovery` is based on production. Runtime source `5f45623519ca321bd98350afb4673992266e735a` keeps unnamed launch-monitor imports in their original session when an existing shot is corrected or marked. The fix works with existing data and derives the fallback from the saved batch ID. Named sessions keep precedence. Only the analytics file changes at runtime. Local verification passed 174 Node tests, four Python promotion tests, the immutable bundle check, and Chromium Lab journeys at 375, 390 and 430 CSS pixels. A 390-pixel browser replay confirmed a legacy import stays in the same session through correction, marking and reload. CI and release authorization are pending.
+
+## Implementation history
 
 ## Implemented slice
 
