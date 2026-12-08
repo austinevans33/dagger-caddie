@@ -1,0 +1,158 @@
+/* Approved executable Clubhouse, scoped so the on-course and Lab layouts keep their styles. */
+body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play],
+html:has(body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play]){
+ background:#061710!important;
+}
+body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play] :is(main,.app-shell,.app-shell>.content){
+ padding:0!important;margin:0 auto!important;
+}
+body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play] header.mast.dcc-r62-header{
+ box-sizing:border-box;display:grid!important;grid-template-columns:66px minmax(0,1fr) auto;
+ align-items:center;gap:12px;width:min(100%,480px);height:98px;
+ padding:12px 22px!important;margin:0 auto -8px!important;
+ background:linear-gradient(180deg,#061710 65%,#06171000)!important;z-index:1;
+}
+body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play] .mast .signature-seal{
+ width:66px;height:auto;max-height:70px;object-fit:contain;margin:0;
+ /* The source has a rectangular field around the full circular artwork. */
+ clip-path:circle(44% at 51% 54%);
+}
+body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play] .mast .dcc-r62-approved-logo{
+ width:min(100%,185px)!important;max-width:100%!important;height:auto!important;max-height:none!important;object-fit:contain;
+}
+body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play] .mast #dccR62Account{
+ min-width:44px;min-height:44px;max-width:74px;padding:4px!important;margin:0!important;
+ border:0!important;background:none!important;box-shadow:none!important;white-space:normal;
+ color:#f5edda!important;font:600 11px/1.2 system-ui,sans-serif!important;
+}
+body.dcc-signature-shell:not(.dcc-clubhouse-focus) #dccClubhouseHome.signature-home{display:none}
+#dccClubhouseHome.signature-home.dcc-home{
+ --signature-clubhouse-bg:#061710;
+ color:#f5edda;background:var(--signature-clubhouse-bg)!important;max-width:480px;
+ margin:0 auto!important;border:0;border-radius:0;box-shadow:none;
+ padding:0 12px calc(94px + env(safe-area-inset-bottom,0px))!important;
+ font:14px/1.35 system-ui,sans-serif;
+}
+#dccClubhouseHome.signature-home :is(.signature-hero h1,.signature-card-title){overflow-wrap:anywhere}
+#dccClubhouseHome.signature-home .signature-hero{
+ display:block;margin:0 -12px;padding:19px 22px 14px;min-height:183px;
+ background:linear-gradient(0deg,#061710 0%,transparent 34%,transparent 76%,#061710 100%),
+  linear-gradient(90deg,#061710b0,transparent 80%),url('./clubhouse-art/greeting.webp') 62% center/cover;
+}
+#dccClubhouseHome.signature-home .signature-hero h1{
+ margin:8px 0 20px;max-width:320px;color:inherit;letter-spacing:normal;
+ font:600 32px/1.02 Georgia,serif;
+}
+.signature-home .signature-eyebrow{
+ font:600 10px/1.35 system-ui,sans-serif;letter-spacing:.19em;color:#b8c6bc;text-transform:uppercase;
+}
+.signature-home .signature-stats{display:flex;max-width:310px}
+#dccClubhouseHome.signature-home .signature-stat{
+ display:block;flex:1;min-width:0;min-height:0;padding:0 12px;margin:0;
+ border:0;border-right:1px solid #82958766;border-radius:0!important;
+ background:none;box-shadow:none;text-align:left;color:inherit;
+}
+#dccClubhouseHome.signature-home .signature-stat:first-child{padding-left:4px;min-height:44px}
+#dccClubhouseHome.signature-home .signature-stat:last-child{border:0}
+#dccClubhouseHome.signature-home .signature-stat strong{
+ display:block;font:700 24px/1.2 system-ui,sans-serif;margin-top:4px;font-variant-numeric:tabular-nums;
+}
+#dccClubhouseHome.signature-home :is(.signature-resume,.signature-feature){
+ width:100%;display:flex;align-items:center;text-align:left;min-width:0;
+ color:inherit;box-shadow:none;margin:0;text-transform:none;letter-spacing:normal;
+}
+#dccClubhouseHome.signature-home .signature-resume{
+ min-height:92px;border:1px solid #49664c;border-radius:18px;gap:14px;padding:12px 15px;
+ background:linear-gradient(90deg,#092b20f5 5%,#092b20b0 52%,#092b2010 100%),
+  url('./clubhouse-art/round.webp') center 20%/cover;
+}
+.signature-home .signature-play{
+ width:43px;height:43px;border-radius:50%;background:#a5c5ad40;display:grid;place-items:center;flex:none;
+}
+.signature-home .signature-card-copy{display:block;min-width:0}
+.signature-home .signature-resume .signature-eyebrow{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#dccClubhouseHome.signature-home .signature-card-title{
+ display:block;margin:4px 0;font:600 19px/1.15 Georgia,serif;color:inherit;
+}
+#dccClubhouseHome.signature-home .signature-resume .signature-card-title{font-size:24px;text-transform:capitalize}
+.signature-home .signature-sub{display:block;color:#b8c6bc;font:400 12px/1.35 system-ui,sans-serif;overflow-wrap:anywhere}
+.signature-home .signature-arrow{margin-left:auto;font:400 23px/1 system-ui,sans-serif;flex:none}
+.signature-home .signature-quick{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 3px 8px;
+}
+#dccClubhouseHome.signature-home .signature-quick :is(button,a){
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+ min-width:0;min-height:72px;padding:4px;margin:0;border:0;border-radius:14px;
+ box-shadow:none;text-align:center;color:inherit!important;text-decoration:none;background:#14271f;
+ font:600 12px/1.35 system-ui,sans-serif;letter-spacing:normal;text-transform:none;white-space:normal;
+}
+.signature-icon{
+ width:24px;height:24px;flex:none;stroke:currentColor;fill:none;
+ stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;
+}
+.signature-home .signature-sectionhead{
+ display:flex;align-items:center;justify-content:space-between;min-height:24px;margin:0 4px 6px;
+}
+#dccClubhouseHome.signature-home .signature-sectionhead button{
+ width:auto;flex:none;border:0;background:none;box-shadow:none;padding:0 6px;min-height:44px;margin:0;
+ color:#c8a66a;font:400 12px/1.35 system-ui,sans-serif;letter-spacing:normal;text-transform:none;
+}
+#dccClubhouseHome.signature-home .signature-feature{
+ gap:10px;padding:0 14px 0 0;margin-bottom:13px;min-height:80px;
+ border:1px solid #385045;border-radius:17px;background:#10251d;overflow:hidden;
+ font:400 14px/1.35 system-ui,sans-serif;
+}
+.signature-home .signature-art{
+ align-self:stretch;flex:none;width:100px;min-height:78px;
+ background:linear-gradient(90deg,transparent 50%,#10251d),url('./clubhouse-art/invitational.webp') center/cover;
+}
+.signature-home .signature-rival .signature-art{
+ width:80px;background:linear-gradient(90deg,transparent 45%,#10251d),
+  url('./clubhouse-art/veteran.webp') center 22%/cover;
+ background-blend-mode:normal,luminosity;
+}
+#dccClubhouseHome.signature-home .signature-rival .signature-card-title{font:650 15px/1.15 system-ui,sans-serif}
+.signature-home .signature-rival .signature-sub{font-size:11px}
+.signature-home .signature-rematch{
+ flex:0 1 78px;border-left:1px solid #385045;padding-left:10px;
+ margin-left:auto;color:#b8c6bc;font:400 10px/1.4 system-ui,sans-serif;overflow-wrap:anywhere;
+}
+.signature-home .signature-rematch small{
+ display:inline-block;border:1px solid #a88b52;border-radius:12px;color:#c8a66a;
+ font-size:8px;letter-spacing:.12em;padding:2px 7px;margin-bottom:5px;
+}
+.signature-home .signature-rematch span{display:block}
+.signature-home .signature-rematch:not([hidden])+.signature-arrow{margin-left:0}
+#dccClubhouseHome.signature-home [hidden]{display:none!important}
+#dccClubhouseHome.signature-home .signature-services a{color:inherit;min-height:44px;display:inline-grid;align-items:center}
+body>.signature-dock.signature-clubhouse-dock{
+ width:min(100%,480px);padding:10px 4px calc(9px + env(safe-area-inset-bottom,0px));
+ border:1px solid #385045;border-radius:25px 25px 0 0;background:#071e16;
+}
+body>.signature-dock.signature-clubhouse-dock :is(a,button){
+ justify-content:flex-start;gap:5px;min-height:54px;
+ font:400 11px/1.35 system-ui,sans-serif!important;
+}
+body>.signature-dock.signature-clubhouse-dock [aria-current=page]{
+ font-weight:600!important;
+}
+body>.signature-dock.signature-clubhouse-dock [aria-current=page]::after{
+ content:'';width:36px;height:2px;background:#c8a66a;
+}
+@media(max-width:350px){
+ body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play] header.mast.dcc-r62-header{grid-template-columns:53px minmax(0,1fr) auto}
+ body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play] .mast .signature-seal{width:53px}
+ #dccClubhouseHome.signature-home .signature-hero{padding-left:16px}
+ #dccClubhouseHome.signature-home .signature-hero h1{font-size:30px;font-weight:400}
+ #dccClubhouseHome.signature-home .signature-stat strong{font-size:23px}
+ #dccClubhouseHome.signature-home .signature-resume .signature-card-title{font-size:20px}
+ #dccClubhouseHome.signature-home #dccHomeUpcoming{font-size:17px}
+ #dccClubhouseHome.signature-home .signature-quick{gap:5px}
+ #dccClubhouseHome.signature-home .signature-quick :is(button,a){font-size:11px}
+ .signature-home .signature-art{width:75px}
+ .signature-home .signature-rematch{display:none}
+}
+
+#dccClubhouseHome.signature-home #dcc-trip-open.signature-trip{background:#10251d;color:inherit!important}
+#dccClubhouseHome.signature-home #dccHomeUpcoming{padding:0;margin:4px 0;color:inherit;font:600 19px/1.15 Georgia,serif}
+#dccClubhouseHome.signature-home .signature-rematch small{color:#c8a66a}

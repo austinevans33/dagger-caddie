@@ -12,14 +12,14 @@ const paths={
 export function signatureIcon(name){
  return `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
 }
-export function signatureDock(doc,{current,base='./',actions={}}={}){
+export function signatureDock(doc,{current,base='./',actions={},icon=signatureIcon,labLabel='Lab'}={}){
  const nav=doc.createElement('nav');
  nav.className='signature-dock';
  nav.setAttribute('aria-label','Dagger Signature navigation');
  const entries=[
   ['clubhouse','Clubhouse',base],
   ['play','Play',base+'?signature=play'],
-  ['lab','Lab',base+'app/61f9e9de0a/performance-lab.html'],
+  ['lab',labLabel,base+'app/61f9e9de0a/performance-lab.html'],
   ['trip','Invitational',base+'?signature=trip'],
   ['more','More',base+'?signature=more']
  ];
@@ -28,7 +28,8 @@ export function signatureDock(doc,{current,base='./',actions={}}={}){
   if(actions[id]){control.type='button';control.addEventListener('click',actions[id]);}
   else control.href=href;
   if(id===current)control.setAttribute('aria-current','page');
-  control.innerHTML=signatureIcon(id)+'<span>'+label+'</span>';
+  if(id==='lab')control.setAttribute('aria-label','Lab');
+  control.innerHTML=icon(id)+'<span>'+label+'</span>';
   nav.append(control);
  }
  return nav;

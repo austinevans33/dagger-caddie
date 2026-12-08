@@ -1,4 +1,4 @@
-import {applySignature,signatureDock,signatureIcon} from './signature-system.js';
+import {applySignature,signatureDock} from './signature-system.js';
 import {SOLO_ARCHIVE_KEY} from './solo-round-reset.js';
 import {ghostRivalries} from './ghost-partial-archive.js';
 import {readSoloCard,summarizeSoloCard} from './solo-scorecard.js';
@@ -26,6 +26,19 @@ function openScorecard(){
  if(starter){starter.click();return}
  const tab=document.getElementById('tab-play');if(tab)tab.click();
 }
+// Vector paths from the approved executable Clubhouse.
+const clubhouseIcons={
+ caddy:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/>',
+ lab:'<path d="M3 20v-7h4v7zM10 20V8h4v12zM17 20V3h4v17z"/>',
+ trip:'<path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v3a4 4 0 0 0 4 4m10-7h4v3a4 4 0 0 1-4 4M12 15v5m-5 1h10"/>',
+ money:'<circle cx="12" cy="7" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3zM4 5a3 3 0 0 0 0 6m16-6a3 3 0 0 1 0 6M1 20v-4l3-3m19 7v-4l-3-3"/>',
+ clubhouse:'<path d="m2 10 10-8 10 8M5 9v12h5v-7h4v7h5V9"/>',
+ play:'<path d="M5 22V2l15 6-15 6"/>',
+ more:'<path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>'
+};
+function clubhouseIcon(name){
+ return '<svg class="signature-icon" viewBox="0 0 24 24" aria-hidden="true">'+clubhouseIcons[name]+'</svg>';
+}
 function mount(){
  if(document.getElementById('dccClubhouseHome'))return;
  const caddy=document.querySelector('section.caddie-roster[data-tab="play"]');
@@ -35,45 +48,58 @@ function mount(){
  section.className='dcc-home';
  section.dataset.tab='play';
  section.setAttribute('aria-label','Dagger Country Club Clubhouse shortcuts');
- section.classList.add('dcc-performance','signature-home');
+ section.classList.add('signature-home');
  applySignature(document);
- const arrow=signatureIcon('arrow');
+ const style=document.createElement('link');
+ style.rel='stylesheet';
+ style.href=new URL('./signature-clubhouse.css',import.meta.url).href;
+ document.head.append(style);
+ const arrow='<span class="signature-arrow" aria-hidden="true">›</span>';
  section.innerHTML=`
- <header class="signature-hero"><span class="signature-kicker">The Clubhouse</span><h2 id="signatureWelcome">Welcome to Dagger</h2></header>
- <div class="signature-content">
- <div class="dcc-performance-metrics">
-  <button id="dccPerformanceIndex" type="button" data-dcc-go="handicap"><strong>—</strong><span>Handicap index</span></button>
-  <div><strong id="signatureRecent">—</strong><span>Recent 18-hole avg.</span></div>
-  <div><strong id="signatureBest">—</strong><span>Best 18-hole score</span></div>
+ <header class="signature-hero">
+  <span class="signature-eyebrow">The Clubhouse</span>
+  <h1 id="signatureWelcome">Welcome to Dagger</h1>
+  <div class="signature-stats">
+   <button id="dccPerformanceIndex" class="signature-stat" type="button" data-dcc-go="handicap" aria-label="Edit Handicap Index"><span class="signature-eyebrow">HCP</span><strong>—</strong></button>
+   <div class="signature-stat"><span class="signature-eyebrow" title="Average of up to five recent 18-hole scores">Recent (5)</span><strong id="signatureRecent">—</strong></div>
+   <div class="signature-stat"><span class="signature-eyebrow" title="Best saved 18-hole score">Best</span><strong id="signatureBest">—</strong></div>
+  </div>
+ </header>
+ <button class="signature-resume" id="dccHomeScorecard" type="button" data-dcc-go="score">
+  <span class="signature-play" aria-hidden="true">▷</span>
+  <span class="signature-card-copy"><span class="signature-eyebrow" id="dccPerformanceCourse"></span>
+   <strong class="signature-card-title">Play Golf</strong><span class="signature-sub" id="dccHomeScoreStatus"></span></span>${arrow}
+ </button>
+ <span id="dccHomeHole" hidden></span><span id="dccPerformanceProgress" hidden></span>
+ <div class="signature-quick" aria-label="Quick actions">
+  <button type="button" data-dcc-go="caddy">${clubhouseIcon('caddy')}<span>Caddy</span></button>
+  <a href="./app/61f9e9de0a/performance-lab.html" aria-label="Performance Lab">${clubhouseIcon('lab')}<span>The Lab</span></a>
+  <button type="button" data-dcc-go="quick-games">${clubhouseIcon('trip')}<span>Games</span></button>
+  <button type="button" data-dcc-go="quick-money">${clubhouseIcon('money')}<span>Money Room</span></button>
  </div>
- <section class="dcc-current-round" aria-label="Your round">
-  <div class="dcc-performance-round-context"><div><span id="dccPerformanceRoundLabel">On the course</span><h3 id="dccPerformanceCourse">Start a round</h3></div><span id="dccHomeHole" hidden></span></div>
-  <button class="dcc-home-score" id="dccHomeScorecard" type="button" data-dcc-go="score"><strong>Play Golf</strong>${arrow}</button>
-  <p id="dccHomeScoreStatus"></p><span id="dccPerformanceProgress" hidden>—</span>
-  <a class="dcc-home-feature" id="dccHomeYardage" href="yardage-preview.html?hole=1">Yardage Book ${arrow}</a>
- </section>
- <div class="signature-actions" aria-label="Quick actions">
-  <button type="button" data-dcc-go="caddy">${signatureIcon('caddy')}<span>Caddy</span></button>
-  <a href="./app/61f9e9de0a/performance-lab.html" aria-label="Performance Lab">${signatureIcon('lab')}<span>The Lab</span></a>
-  <button type="button" data-dcc-go="quick-games">${signatureIcon('trip')}<span>Games</span></button>
-  <button type="button" data-dcc-go="quick-money">${signatureIcon('money')}<span>Money Room</span></button>
- </div>
- <div class="signature-upcoming"><span class="signature-kicker">Up next</span>
- <p id="dccHomeUpcoming" hidden></p>
- <div id="dccPerformanceTripAnchor" hidden></div></div>
- <button id="signatureRivalry" class="signature-rivalry" type="button" data-dcc-go="ghost" hidden></button>
- <details class="dcc-performance-tools">
+ <div class="signature-sectionhead"><span class="signature-eyebrow">Up next</span>
+  <button type="button" data-dcc-go="trip">View All →</button></div>
+ <div id="dccPerformanceTripAnchor" hidden></div>
+ <div class="signature-sectionhead"><span class="signature-eyebrow">Rivalry</span></div>
+ <button id="signatureRivalry" class="signature-feature signature-rival" type="button" data-dcc-go="ghost">
+  <span class="signature-art" aria-hidden="true"></span>
+  <span class="signature-card-copy"><strong id="signatureOpponent" class="signature-card-title">House Ghost</strong>
+   <span class="signature-sub" id="signatureRivalLabel">Start a rivalry</span><span id="signatureRecord" hidden></span></span>
+  <span class="signature-rematch" id="signatureRivalCourse" hidden><small>REMATCH</small><span></span></span>${arrow}
+ </button>
+ <details class="dcc-performance-tools signature-services" hidden>
   <summary>Club services</summary>
   <div>
+   <a id="dccHomeYardage" href="yardage-preview.html?hole=1">Yardage Book</a>
    <button type="button" data-dcc-go="games">Games</button>
    <button type="button" data-dcc-go="ghost">House Ghost</button>
    <button type="button" data-dcc-go="ticket">Ticket Window</button>
    <button type="button" data-dcc-go="ledger">Ledger</button>
    <button type="button" data-dcc-go="money">Live Money Room</button>
    <button type="button" data-dcc-go="course">Change course</button>
+   <button type="button" data-dcc-go="bag">Equipment Room</button>
   </div>
  </details>
- </div>
  <dialog id="dccHomeHandicapDialog" aria-label="Edit Handicap Index" style="width:min(90vw,400px);max-height:80dvh;overflow:auto;position:relative;padding:24px 20px;border:2px solid #b79c62;border-radius:18px;background:#f3ead7;color:#163b2c">
   <button type="button" id="dccHomeHandicapClose" aria-label="Close handicap editor" style="position:absolute;top:10px;right:10px;width:44px;height:44px;min-height:44px;min-width:44px;max-width:44px;margin:0;padding:0;border:1px solid #b79c62;border-radius:50%;background:#e8dcc2;color:#163b2c;font:normal 26px/1 Georgia,serif;box-shadow:none;-webkit-appearance:none">×</button>
   <h3 style="font:700 27px Georgia,serif;margin:8px 46px 12px 0">Handicap Index</h3>
@@ -97,6 +123,12 @@ function mount(){
 `;
  caddy.parentNode.insertBefore(section,caddy);
  mountTripChampionship({doc:document,storage:localStorage,target:section.querySelector('#dccPerformanceTripAnchor')});
+ const tripOpen=section.querySelector('#dcc-trip-open');
+ tripOpen.setAttribute('aria-label','The Invitational');
+ tripOpen.className='signature-feature signature-trip';
+ tripOpen.innerHTML=`<span class="signature-art" aria-hidden="true"></span><span class="signature-card-copy">
+  <span class="signature-eyebrow">The Invitational</span><strong id="dccHomeUpcoming" class="signature-card-title"></strong>
+  <span class="signature-sub" id="signatureTripDetails"></span></span>${arrow}`;
  // A real source-backed course/tee picker. Never fabricate course identities.
  const search=section.querySelector('#dccHomeCourseSearch');
  const courses=section.querySelector('#dccHomeCourseSelect');
@@ -140,16 +172,18 @@ function mount(){
   const seal=document.createElement('img');
   seal.className='signature-seal';
   seal.src='dcc-approved-seal.png';seal.alt='Dagger Country Club circular seal';
-  mast.querySelector('#dccR62Account')?.before(seal);
+  mast.prepend(seal);
  }
  const services=section.querySelector('.dcc-performance-tools');
  const actions={
   clubhouse:()=>{openTab('play');window.scrollTo(0,0);},
   play:openScorecard,
-  trip:()=>section.querySelector('#dcc-trip-open')?.click(),
-  more:()=>{services.open=true;services.scrollIntoView({block:'nearest'});services.querySelector('summary').focus();}
+  trip:()=>tripOpen.click(),
+  more:()=>{services.hidden=false;services.open=true;services.scrollIntoView({block:'nearest'});services.querySelector('summary').focus();}
  };
- document.body.append(signatureDock(document,{current:'clubhouse',actions}));
+ const dock=signatureDock(document,{current:'clubhouse',actions,icon:clubhouseIcon,labLabel:'The Lab'});
+ dock.classList.add('signature-clubhouse-dock');
+ document.body.append(dock);
  const requested=new URLSearchParams(location.search).get('signature');
  if(['play','trip','more'].includes(requested)){
   window.addEventListener('load',()=>actions[requested](),{once:true});
@@ -188,6 +222,7 @@ function mount(){
    const ghost=document.getElementById('dccR91SoloPanel');
    if(ghost){ghost.open=true;ghost.scrollIntoView({block:'start'});}
   }
+  else if(target==='trip'){actions.trip()}
   else if(target==='handicap'){openHandicapPopup()}
   else if(target==='course'){
    const dialog=document.getElementById('dccHomeCourseDialog');
@@ -303,7 +338,11 @@ function mount(){
  function refreshGreeting(){
   const name=member?.textContent?.match(/^MEMBER PROFILE · (.+)$/i)?.[1]?.trim();
   const isPersonal=name&&!/^(local|founding member)$/i.test(name);
-  section.querySelector('#signatureWelcome').textContent=isPersonal?'Welcome, '+name+'.':'Welcome to Dagger';
+  const heading=section.querySelector('#signatureWelcome');
+  const hour=new Date().getHours();
+  const greeting=hour<12?'Good Morning,':hour<18?'Good Afternoon,':'Good Evening,';
+  if(isPersonal)heading.replaceChildren(greeting,document.createElement('br'),name+'.');
+  else heading.textContent='Welcome to Dagger';
  }
  if(member)new MutationObserver(refreshGreeting).observe(member,{childList:true,characterData:true,subtree:true});
  refreshGreeting();
@@ -327,26 +366,39 @@ function mount(){
   const recent=totals.slice(-5);
   section.querySelector('#signatureRecent').textContent=recent.length?(recent.reduce((a,b)=>a+b,0)/recent.length).toFixed(1):'—';
   section.querySelector('#signatureBest').textContent=totals.length?Math.min(...totals):'—';
-  const rivalry=section.querySelector('#signatureRivalry');
   const rivals=ghostRivalries(readHistory('dcc_house_ghost_archive_v1'));
-  const opponent=rivals.sort((a,b)=>(b.wins+b.losses+b.halves)-(a.wins+a.losses+a.halves))[0];
-  rivalry.hidden=!opponent;
-  rivalry.textContent=opponent?'Ghost rivalry · '+opponent.tier+' · '+opponent.wins+' W / '+opponent.losses+' L / '+opponent.halves+' T':'';
+  const total=entry=>entry.wins+entry.losses+entry.halves;
+  const opponent=rivals.sort((a,b)=>total(b)-total(a))[0];
+  const name=Array.from(ghostTier?.options??[]).find(option=>option.value===opponent?.tier)?.textContent.trim().split(' · ')[0];
+  const record=section.querySelector('#signatureRecord');
+  const courseHint=section.querySelector('#signatureRivalCourse');
+  const course=opponent?.courses.sort((a,b)=>total(b)-total(a))[0];
+  section.querySelector('#signatureOpponent').textContent=name||'House Ghost';
+  section.querySelector('#signatureRivalLabel').textContent=opponent?'Head-to-Head':'Start a rivalry';
+  record.hidden=!opponent;
+  record.textContent=opponent?`${opponent.wins}W – ${opponent.losses}L – ${opponent.halves}H`:'';
+  courseHint.hidden=!course;
+  courseHint.querySelector('span').textContent=course?`Rematch at ${course.name}`:'';
   roundTitle.textContent=selection?(progress?.complete?'View scorecard':earned?'Resume round':'Open scorecard'):'Play Golf';
-  section.querySelector('#dccPerformanceCourse').textContent=selection?.course.name??'Start a round';
-  section.querySelector('#dccPerformanceRoundLabel').textContent=selection?(progress?.complete?'Round complete':'Current round'):'On the course';
+  roundTitle.closest('button').setAttribute('aria-label',roundTitle.textContent);
+  section.querySelector('#dccPerformanceCourse').textContent=selection?.course.name??'Starter’s Desk';
   section.querySelector('#dccPerformanceProgress').textContent=progress?progress.count+'/'+progress.length:'—';
-  roundStatus.textContent=selection?selection.tee.name+' tees · Hole '+(progress?card.hole:selectedHole())+(progress?' · '+progress.count+'/'+progress.length+' scored':''):'Choose your course and tees';
+  const hole=progress?card.hole:selectedHole();
+  roundStatus.textContent=selection?selection.tee.name+' tees · Hole '+hole+
+   (progress?' · '+progress.count+'/'+progress.length+' scored':''):'Choose your course and tees';
   section.querySelector('#dccHomeYardage').hidden=!selection;
+  let next;
   try{
    const today=new Date().toLocaleDateString('sv-SE');
-   const next=readChampionships(localStorage).filter(trip=>!trip.archived).flatMap(trip=>
-    trip.rounds.filter(round=>round.date>=today).map(round=>({name:trip.name,date:round.date})))
+   next=readChampionships(localStorage).filter(trip=>!trip.archived).flatMap(trip=>
+    trip.rounds.filter(round=>round.date>=today).map(round=>({name:trip.name,date:round.date,course:round.course})))
     .sort((a,b)=>a.date.localeCompare(b.date))[0];
-   upcoming.hidden=!next;
-   upcoming.textContent=next?'Upcoming · '+next.name+' · '+next.date:'';
-  }catch{upcoming.hidden=true;}
+  }catch{}
+  upcoming.textContent=next?.name||'The Invitational';
+  const date=next?new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(next.date)):'';
+  section.querySelector('#signatureTripDetails').textContent=next?[next.course,date].filter(Boolean).join(' · '):'Plan a championship';
  }
+ document.getElementById('dcc-trip-championship')?.addEventListener('close',refreshClubhouse);
  refreshClubhouse();
  for(const event of ['dcc:solo-hole-change','dcc:course-selected','dcc:course-cleared'])
   document.addEventListener(event,refreshClubhouse);
