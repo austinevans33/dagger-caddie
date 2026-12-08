@@ -292,7 +292,7 @@ test('existing local ticket resolves manually and requires explicit payment conf
   await checkInRock(page,'Gold · 6728 yards');
   let confirmPayment=false;
   page.on('dialog',dialog=>dialog.message().includes('actually been paid')&&!confirmPayment?dialog.dismiss():dialog.accept());
-  await page.locator('.dcc-performance-tools summary').click();
+  await page.getByRole('navigation',{name:'Dagger Signature navigation'}).getByRole('button',{name:'More',exact:true}).click();
   await page.locator('[data-dcc-go="ticket"]').click();
   await page.locator('#dccPropNew').click();
   await page.locator('#dccPropText').fill('QA Shining Rock Ghost match');
@@ -341,7 +341,7 @@ test('a completed Ghost loss can be recorded through the existing manual ticket 
   test.setTimeout(120000);
   await checkInRock(page,'Gold · 6728 yards');
   page.on('dialog',dialog=>dialog.accept());
-  await page.locator('.dcc-performance-tools summary').click();
+  await page.getByRole('navigation',{name:'Dagger Signature navigation'}).getByRole('button',{name:'More',exact:true}).click();
   await page.locator('[data-dcc-go="ticket"]').click();
   await page.locator('#dccPropNew').click();
   await page.locator('#dccPropText').fill('QA Ghost wins this Shining Rock match');
@@ -485,7 +485,7 @@ test('Verdae uses the existing scorecard, Yardage Book, original Ghost and Ledge
   expect(archives[0].holes.map(hole=>hole.par)).toEqual(pars);
 
   await page.locator('#tab-play:visible, .signature-dock button[aria-current=page]:visible').click();
-  await page.locator('.dcc-performance-tools summary').click();
+  await page.getByRole('navigation',{name:'Dagger Signature navigation'}).getByRole('button',{name:'More',exact:true}).click();
   await page.locator('[data-dcc-go="ticket"]').click();
   await page.locator('#dccPropNew').click();
   await page.locator('#dccPropText').fill('QA Verdae round');
@@ -523,7 +523,7 @@ test('shotgun solo check-in drives mid-round Ghost and local wager scoring by ph
   await expect(page.frameLocator('#dccGhostPlayback iframe').locator('#headline')).toContainText('Hole 18 · Par 4');
 
   await page.locator('#tab-play:visible, .signature-dock button[aria-current=page]:visible').click();
-  await page.locator('.dcc-performance-tools summary').click();
+  await page.getByRole('navigation',{name:'Dagger Signature navigation'}).getByRole('button',{name:'More',exact:true}).click();
   await page.locator('[data-dcc-go="ticket"]').click();
   const wager=page.locator('#newWagers');
   if(!await wager.evaluate(node=>node.open))await wager.locator('summary').click();
@@ -545,7 +545,7 @@ test('shotgun solo check-in drives mid-round Ghost and local wager scoring by ph
   await expect(page.locator('#wHole')).toHaveText('18');
   await page.reload();
   await page.locator('#tab-play:visible, .signature-dock button[aria-current=page]:visible').click();
-  await page.locator('.dcc-performance-tools summary').click();
+  await page.getByRole('navigation',{name:'Dagger Signature navigation'}).getByRole('button',{name:'More',exact:true}).click();
   await page.locator('[data-dcc-go="ticket"]').click();
   if(!await wager.evaluate(node=>node.open))await wager.locator('summary').click();
   await expect(page.locator('#wHole')).toHaveText('18');
