@@ -2,6 +2,17 @@
 
 Governing package: Dagger Signature Design Bible 1.0 and Operation Signature Work Prompt. Read both in full and reviewed all 19 numbered originals. Design references remain outside the runtime. Public Pages HTML matches Renaissance `7f836895aa48efda1d60042e87e65281f54da42b` byte for byte. Rollback target for a successor release is that verified tree. The independently tracked functional candidate is PR #143 at `44e45cdc61d4f967a73b2b86f62652ce96296f5a`. Two GitHub checks returned startup failure without jobs. The promotion and Lab runs were queued at this observation. No production authorization has been applied.
 
+
+## Approved Clubhouse reconstruction
+
+The owner approved the supplied executable reconstruction after rejecting the production presentation. The new Clubhouse branch starts directly at the current live baseline, PR #144 at `72c6d867ac0f033818b06d5dfd5ff6288e12eb19`, which is also the rollback target. Runtime source `96f6bc50ede88bc84e05c74f2dd78f72060b1605` integrates the approved HTML composition, four original supplied WebP assets, typography and five-destination dock. The artwork is decorative. The original repository wordmark and seal are reused at their source proportions. The existing Account action occupies the prototype's optional notification slot.
+
+The round card resumes the existing physical hole and scorecard. The statistics come from Golfer Memory and saved 18-hole scorecards. Upcoming events and rivalries come from the existing Invitational and Ghost records. Sample data is confined to browser fixtures. Yardage Book and the existing secondary routes are reachable through More. The scope excludes Lab interior redesign, measurement storage, Firebase rules, backend changes and course data changes. The independent Lab session repair remains in PR #146.
+
+Chromium ran the Clubhouse workflow at 320, 390, 430 and 768 CSS pixels, including branding proportions, artwork, a saved round, real score entry and recovery, Championship and Lab navigation. The 390 and 430 pixel images record active, inactive and populated states. Existing Node and promotion checks are run on the exact candidate. A passing promotion workflow and explicit production authorization are required before replacing the current release.
+
+## Previous implementation and qualification evidence
+
 ## Implemented slice
 
 Assignments 001 and 002 in progress. The Signature primitives supply the specified forest, ivory and brass tokens, typography, branded header treatment and five-destination dock. The Clubhouse connects existing account and records, 18-hole gross scores, current round and handicap. The four quick actions lead to existing Caddy, Lab, Games and Money Room. The Invitational and completed Ghost rivalry are shown from saved state. The dock is reused on the current Lab route. Other on-course surfaces still use their existing interfaces.
