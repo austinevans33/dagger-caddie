@@ -18,8 +18,10 @@ export function measurementDate(shot){
 }
 
 export function performanceSession(shot){
- const batch=!shot.lab&&typeof shot.launchMonitorBatch==='string'?'Import '+shot.launchMonitorBatch.slice(0,8):'';
- return [measurementDate(shot)||'Undated',shot.lab?.kind,shot.lab?.session||batch].filter(Boolean).join(' · ');
+ const batch=typeof shot.launchMonitorBatch==='string'&&shot.launchMonitorBatch
+  ?'Import '+shot.launchMonitorBatch.slice(0,8):'';
+ const name=typeof shot.lab?.session==='string'?shot.lab.session.trim():'';
+ return [measurementDate(shot)||'Undated',shot.lab?.kind,name||batch].filter(Boolean).join(' · ');
 }
 
 export function measuredPerformanceRows(shots){
