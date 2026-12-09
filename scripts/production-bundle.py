@@ -287,6 +287,16 @@ def expected_files():
     ):
         path = PREFIX + filename
         bundle[path] = object_bytes(approved_lab, path)
+    approved_round = "0d9430b8005cbe8d9f7e9a10a85e21aecca3d25b"
+    live_round_additions = {
+        PREFIX + filename for filename in (
+            "signature-live-round.js", "signature-live-round.css",
+            "live-round-art/landscape.webp", "live-round-art/engraving.webp",
+        )
+    }
+    assert live_round_additions.isdisjoint(bundle)
+    for path in live_round_additions | {PREFIX + "solo-scorecard-ui.js"}:
+        bundle[path] = object_bytes(approved_round, path)
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 

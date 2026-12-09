@@ -22,6 +22,14 @@ The old Clubhouse handicap editor delegated by clicking a hidden button and watc
 
 Local evidence includes 175 Node tests, four Python promotion tests, verification of 179 runtime files and nine launch/config assets, and mobile Chromium at 320, 390, 430 and 768 CSS pixels. The Lab replay covers import, deduplication, editing, exclusion and Caddy, launch and session-date filters. The deferred Signature 10/10 Punch List remains open for the later cross-screen polish pass. The Lab and BUG-001 ship together after CI and exact owner authorization.
 
+## Approved Live Round V2
+
+PR #148 at `1444752ca7ca0d3184f52bda4bc841d73312adf0` is the live and rollback baseline. All 189 checked URLs matched and the owner confirmed on iPhone that 8.6 saved, survived reopening and The Lab opened. No further BUG-001 change was required. The 21-item Masterpiece punch list remains deferred.
+
+Pinned source `0d9430b8005cbe8d9f7e9a10a85e21aecca3d25b` integrates the approved V2 layout, original Dagger branding, decorative landscape and approved Veteran engraving. It delegates scoring to the existing scorecard, preserves shotgun and round recovery, and offers a persistent outdoor contrast toggle. The main yardage distinguishes published tee yardage from an entered target. Unsupported front/back distances stay blank. Wind and temperature come from the existing round-bound Open-Meteo model, with freshness checks. Existing equipment carries and included measured shots supply the neutral Caddy comparison and dispersion. The existing competition engines remain authoritative for House Ghost, Games, Wagers and Money Room. No Firebase, backend, account or course-data changes.
+
+Browser captures verify the local integrated view in standard and outdoor modes, with a controlled fixture for weather and measured carry. Production requires the exact release CI and separate authorization.
+
 ## Previous implementation and qualification evidence
 
 ## Implemented slice
