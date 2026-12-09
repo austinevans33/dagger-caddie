@@ -69,8 +69,8 @@ export function readMonitorExport(text) {
   return {headers,shots};
 }
 
-export function mapMonitorExport(table,{club,carry,lateral,units,spin=null},bag) {
-  const columns=spin===null?[club,carry,lateral]:[club,carry,lateral,spin];
+export function mapMonitorExport(table,{club,carry,lateral,units,spin=null,launch=null},bag) {
+  const columns=[club,carry,lateral,...[spin,launch].filter(column=>column!==null)];
   if(new Set(columns).size!==columns.length||columns.some(i=>!Number.isInteger(i)||i<0||i>=table.headers.length))
     throw Error('Choose separate measurement columns.');
   if(!/\bcarry\b/i.test(table.headers[carry])||/\b(total|side|lateral)\b/i.test(table.headers[carry]))
@@ -79,6 +79,8 @@ export function mapMonitorExport(table,{club,carry,lateral,units,spin=null},bag)
     throw Error('Choose a signed side or lateral column.');
   if(spin!==null&&(!/\b(?:backspin|spin(?:[ _-]+rate)?)\b/i.test(table.headers[spin])||/\b(?:axis|side|lateral)\b/i.test(table.headers[spin])))
     throw Error('Choose a measured backspin or spin-rate column in rpm.');
+  if(launch!==null&&(!/\b(?:launch|angle)\b/i.test(table.headers[launch])||/\b(?:direction|side|horizontal)\b/i.test(table.headers[launch])))
+    throw Error('Choose the measured vertical launch angle in degrees.');
   if(!['yards','meters'].includes(units))throw Error('Confirm the export distance units.');
   const normalize=name=>name.trim().toLowerCase().replace(/^([1-9])\s*(?:i|iron)$/,'$1 iron');
   const bagByLabel=new Map();
@@ -91,10 +93,14 @@ export function mapMonitorExport(table,{club,carry,lateral,units,spin=null},bag)
     const name=bagByLabel.get(normalize(row[club]));
     const measurement=normalizeShotMeasurement({source:'launch-monitor',carryYards:distance(row[carry]),lateralYards:distance(row[lateral])});
     if(!name||!measurement)throw Error('Check bag names, signed lateral and carry on shot '+(index+1)+'.');
-    if(spin===null||row[spin]==='')return {club:name,measurement};
-    const rpm=NUMBER.test(row[spin])?Number(row[spin]):NaN;
-    if(!Number.isFinite(rpm)||rpm<0||rpm>25000)throw Error('Check spin in rpm on shot '+(index+1)+'.');
-    return {club:name,measurement,lab:{spin:rpm}};
+    const lab={};
+    for(const [key,column,min,max,label] of [['spin',spin,0,25000,'spin in rpm'],['launch',launch,-90,90,'launch angle in degrees']]){
+      if(column===null||row[column]==='')continue;
+      const value=NUMBER.test(row[column])?Number(row[column]):NaN;
+      if(!Number.isFinite(value)||value<min||value>max)throw Error('Check '+label+' on shot '+(index+1)+'.');
+      lab[key]=value;
+    }
+    return Object.keys(lab).length?{club:name,measurement,lab}:{club:name,measurement};
   });
 }
 

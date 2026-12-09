@@ -1,4 +1,4 @@
-import {applySignature,signatureDock} from './signature-system.js';
+import {applySignature,signatureDock,clubhouseIcon} from './signature-system.js?v=approved-lab-1';
 import {SOLO_ARCHIVE_KEY} from './solo-round-reset.js';
 import {ghostRivalries} from './ghost-partial-archive.js';
 import {readSoloCard,summarizeSoloCard} from './solo-scorecard.js';
@@ -25,19 +25,6 @@ function openScorecard(){
  const starter=document.getElementById('dcc-starter-open');
  if(starter){starter.click();return}
  const tab=document.getElementById('tab-play');if(tab)tab.click();
-}
-// Vector paths from the approved executable Clubhouse.
-const clubhouseIcons={
- caddy:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/>',
- lab:'<path d="M3 20v-7h4v7zM10 20V8h4v12zM17 20V3h4v17z"/>',
- trip:'<path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v3a4 4 0 0 0 4 4m10-7h4v3a4 4 0 0 1-4 4M12 15v5m-5 1h10"/>',
- money:'<circle cx="12" cy="7" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3zM4 5a3 3 0 0 0 0 6m16-6a3 3 0 0 1 0 6M1 20v-4l3-3m19 7v-4l-3-3"/>',
- clubhouse:'<path d="m2 10 10-8 10 8M5 9v12h5v-7h4v7h5V9"/>',
- play:'<path d="M5 22V2l15 6-15 6"/>',
- more:'<path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>'
-};
-function clubhouseIcon(name){
- return '<svg class="signature-icon" viewBox="0 0 24 24" aria-hidden="true">'+clubhouseIcons[name]+'</svg>';
 }
 function mount(){
  if(document.getElementById('dccClubhouseHome'))return;
@@ -246,37 +233,40 @@ function mount(){
  const handicapInput=section.querySelector('#dccHomeHandicapInput');
  const handicapStatus=section.querySelector('#dccHomeHandicapStatus');
  const handicapSave=section.querySelector('#dccHomeHandicapSave');
+ let savingHandicap=false;
  function openHandicapPopup(){
   const source=document.getElementById('golferHandicap');
-  handicapInput.value=source?.value||'';
-  handicapSave.disabled=!source||source.disabled;
-  handicapStatus.textContent=!source?'Golfer Memory is not available. Try reopening Dagger.':source.disabled?'Sign in to your permanent Golfer Account to edit your index.':'Your index is saved to your existing Golfer Memory.';
+  if(!savingHandicap){
+   handicapInput.value=source?.dataset.savedHandicap??source?.value??'';
+   handicapStatus.textContent=source?.disabled?
+    document.getElementById('golferProfileStatus')?.textContent||'Golfer Memory is unavailable.':
+    'Your index is saved to your existing Golfer Memory.';
+  }
+  handicapSave.disabled=savingHandicap;
   if(!handicapDialog.open)handicapDialog.showModal();
  }
  section.querySelector('#dccHomeHandicapClose').addEventListener('click',()=>handicapDialog.close());
- handicapSave.addEventListener('click',()=>{
-  const source=document.getElementById('golferHandicap');
-  const originalSave=document.getElementById('saveGolferProfile');
-  const raw=handicapInput.value.trim();const value=Number(raw);
-  if(!source||!originalSave||source.disabled||originalSave.disabled){handicapStatus.textContent='Golfer Memory is not ready. Sign in to your Golfer Account.';return}
-  if(!raw||!Number.isFinite(value)||value< -10||value>54||Math.round(value*10)!==value*10){handicapStatus.textContent='Enter an index from -10.0 to 54.0, in tenths.';return}
-  source.value=raw;
-  source.dispatchEvent(new Event('input',{bubbles:true}));
-  originalSave.click();
-  handicapStatus.textContent='Saving to Golfer Memory…';
+ handicapSave.addEventListener('click',async()=>{
+  if(!document.getElementById('golferHandicap')){
+   handicapStatus.textContent='Golfer Memory is unavailable. Check your connection and retry.';
+   return;
+  }
+  savingHandicap=true;
   handicapSave.disabled=true;
-  const realStatus=document.getElementById('golferProfileStatus');
-  if(!realStatus){handicapSave.disabled=false;handicapStatus.textContent='Save status unavailable.';return}
-  const observer=new MutationObserver(()=>{
-   const message=realStatus.textContent||'';
-   if(/Handicap Index saved to Golfer Memory!/i.test(message)){
-    observer.disconnect();handicapSave.disabled=false;handicapDialog.close();
-    const header=document.getElementById('dccR106Handicap');if(header)header.textContent='HCP '+value.toFixed(1);
-   }else if(/Could not save:|Please sign in|Enter a valid Handicap/i.test(message)){
-    observer.disconnect();handicapSave.disabled=false;handicapStatus.textContent=message;
-   }
-  });
-  observer.observe(realStatus,{childList:true,characterData:true,subtree:true});
+  handicapInput.disabled=true;
+  handicapStatus.textContent='Saving to Golfer Memory…';
+  try{
+   // Load on demand so offline scoring and Clubhouse navigation stay independent of Firebase.
+   const {saveHandicapIndex}=await import('./golfer-profile.js');
+   await saveHandicapIndex(handicapInput.value);
+   handicapDialog.close();
+  }catch(error){
+   handicapStatus.textContent=error.message||'Golfer Memory is unavailable. Check your connection and retry.';
+  }finally{
+   savingHandicap=false;
+   handicapSave.disabled=false;
+   handicapInput.disabled=false;
+  }
  });
  // Intercept the legacy banner click before its incorrect Settings navigation.
  document.addEventListener('click',event=>{
@@ -326,9 +316,11 @@ function mount(){
  const indexObserver=new MutationObserver(refreshIndex);
  function refreshIndex(){
   const source=document.getElementById('dccR106Handicap');
-  index.textContent=source?.textContent.trim().replace(/^HCP\s*/i,'')||'—';
+  const saved=document.getElementById('golferHandicap')?.dataset.savedHandicap;
+  index.textContent=(saved??source?.textContent.trim().replace(/^HCP\s*/i,''))||'—';
  }
  if(mast)indexObserver.observe(mast,{childList:true,characterData:true,subtree:true});
+ document.addEventListener('dcc:handicap-updated',refreshIndex);
  refreshIndex();
  function readHistory(key){
   try{const data=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(data)?data:[];}

@@ -41,3 +41,17 @@ export function applySignature(doc){
  sheet.href=new URL('./signature-system.css',import.meta.url).href;
  doc.head.append(sheet);
 }
+
+// Vector paths from the approved executable Clubhouse.
+const clubhouseIcons={
+ caddy:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/>',
+ lab:'<path d="M3 20v-7h4v7zM10 20V8h4v12zM17 20V3h4v17z"/>',
+ trip:'<path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v3a4 4 0 0 0 4 4m10-7h4v3a4 4 0 0 1-4 4M12 15v5m-5 1h10"/>',
+ money:'<circle cx="12" cy="7" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3zM4 5a3 3 0 0 0 0 6m16-6a3 3 0 0 1 0 6M1 20v-4l3-3m19 7v-4l-3-3"/>',
+ clubhouse:'<path d="m2 10 10-8 10 8M5 9v12h5v-7h4v7h5V9"/>',
+ play:'<path d="M5 22V2l15 6-15 6"/>',
+ more:'<path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>'
+};
+export function clubhouseIcon(name){
+ return '<svg class="signature-icon" viewBox="0 0 24 24" aria-hidden="true">'+clubhouseIcons[name]+'</svg>';
+}

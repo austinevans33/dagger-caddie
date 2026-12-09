@@ -7,7 +7,7 @@ export function distribution(values){
   const point=(sorted.length-1)*fraction,lower=Math.floor(point);
   return sorted[lower]+(sorted[Math.ceil(point)]-sorted[lower])*(point-lower);
  }
- return {count:sorted.length,min:sorted[0],max:sorted.at(-1),median:percentile(.5),low:percentile(.25),high:percentile(.75)};
+ return {count:sorted.length,min:sorted[0],max:sorted.at(-1),mean:sorted.reduce((sum,value)=>sum+value,0)/sorted.length,median:percentile(.5),low:percentile(.25),high:percentile(.75)};
 }
 
 export function measurementDate(shot){
@@ -18,8 +18,10 @@ export function measurementDate(shot){
 }
 
 export function performanceSession(shot){
- const batch=!shot.lab&&typeof shot.launchMonitorBatch==='string'?'Import '+shot.launchMonitorBatch.slice(0,8):'';
- return [measurementDate(shot)||'Undated',shot.lab?.kind,shot.lab?.session||batch].filter(Boolean).join(' · ');
+ const batch=typeof shot.launchMonitorBatch==='string'&&shot.launchMonitorBatch
+  ?'Import '+shot.launchMonitorBatch.slice(0,8):'';
+ const name=typeof shot.lab?.session==='string'?shot.lab.session.trim():'';
+ return [measurementDate(shot)||'Undated',shot.lab?.kind,name||batch].filter(Boolean).join(' · ');
 }
 
 export function measuredPerformanceRows(shots){
@@ -29,11 +31,11 @@ export function measuredPerformanceRows(shots){
  });
 }
 
-export function filterPerformanceRows(rows,{club='',equipment='',session='',from='',to='',marked=false}={}){
+export function filterPerformanceRows(rows,{club='',equipment='',session='',from='',to='',marked=false,includeExcluded=false}={}){
  if(from&&to&&from>to)throw Error('Start date must come before the end date.');
  return rows.filter(({shot})=>{
   const date=measurementDate(shot);
-  return (!club||shot.club===club)&&(!equipment||shot.lab?.equipment===equipment)&&
+  return (includeExcluded||shot.lab?.excluded!==true)&&(!club||shot.club===club)&&(!equipment||shot.lab?.equipment===equipment)&&
    (!session||performanceSession(shot)===session)&&(!marked||shot.lab?.marked===true)&&
    (!(from||to)||(date&&(!from||date>=from)&&(!to||date<=to)));
  });
@@ -43,7 +45,8 @@ export function summarizePerformance(rows){
  return {
   carry:distribution(rows.map(({measurement})=>measurement.carryYards)),
   lateral:distribution(rows.map(({measurement})=>measurement.lateralYards)),
-  spin:distribution(rows.map(({shot})=>shot.lab?.spin))
+  spin:distribution(rows.map(({shot})=>shot.lab?.spin)),
+  launch:distribution(rows.map(({shot})=>shot.lab?.launch))
  };
 }
 
@@ -67,4 +70,16 @@ export function compareEquipment(rows,club,first,second){
  return [first,second].map(equipment=>({
   equipment,...summarizePerformance(filterPerformanceRows(rows,{equipment,club}))
  }));
+}
+
+
+export function performanceTrends(rows){
+ const days=new Map();
+ for(const row of rows){
+  const day=measurementDate(row.shot);
+  if(!day)continue;
+  if(!days.has(day))days.set(day,[]);
+  days.get(day).push(row);
+ }
+ return [...days].sort(([a],[b])=>a.localeCompare(b)).map(([date,entries])=>({date,...summarizePerformance(entries)}));
 }

@@ -1,5 +1,6 @@
 import {chromium,webkit} from 'playwright';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 const browser=await (process.argv[2]==='webkit'?webkit:chromium).launch();
 const engine=browser.browserType().name();
 const base=process.env.SIGNATURE_BASE_URL??'http://127.0.0.1:8794/';
@@ -89,4 +90,101 @@ try {
   console.log(engine,width,'passed branding, dock, tee check-in, scoring, resume, Invitational and Lab');
   await page.close();
  }
+ const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+ let saved={handicapIndex:9.1,clubs:[{name:'7 Iron'}],memories:['Preserve me']};
+ let mode='offline';
+ let confirmWrite;
+ await page.exposeFunction('qaGolferCloud',async (operation,fields)=>{
+  if(operation==='read')return saved;
+  if(operation==='mode')return mode;
+  if(operation==='write'){
+   if(mode==='hold')await new Promise(resolve=>{confirmWrite=resolve;});
+   saved={...saved,...fields};
+  }
+ });
+ const sdk=`
+  const auth={currentUser:{uid:'qa-golfer',isAnonymous:false}};
+  const snapshot=async()=>{
+   const data=await window.qaGolferCloud('read');
+   return {metadata:{hasPendingWrites:false},exists:()=>!!data,data:()=>data};
+  };
+  export const getApps=()=>[];
+  export const initializeApp=()=>({});
+  export const getAuth=()=>auth;
+  export const onAuthStateChanged=(_,observe)=>{
+   window.qaSignOut=()=>{auth.currentUser=null;observe(null);};
+   observe(auth.currentUser);
+  };
+  export const getFirestore=()=>({});
+  export const doc=(_,collection,uid)=>{
+   if(collection!=='golfers'||uid!=='qa-golfer')throw Error('Incorrect profile route');
+   return uid;
+  };
+  export const getDoc=snapshot;
+  export const serverTimestamp=()=>null;
+  export async function runTransaction(_,run){
+   const mode=await window.qaGolferCloud('mode');
+   if(mode==='offline')throw Error('No connection to Firestore');
+   const transaction={
+    get:()=>mode==='timeout'?new Promise(()=>{}):snapshot(),
+    update:(_,fields)=>{transaction.fields=fields;},
+    set:(_,fields)=>{transaction.fields=fields;}
+   };
+   await run(transaction);
+   await window.qaGolferCloud('write',transaction.fields);
+  }
+ `;
+ const profile=readFileSync('app/61f9e9de0a/golfer-profile.js','utf8')
+  .replace(/https:\/\/www\.gstatic\.com\/firebasejs\/11\.10\.0\/firebase-[a-z]+\.js/g,'./qa-golfer-sdk.js');
+ await page.route('**/*',route=>{
+  const url=route.request().url();
+  if(!url.startsWith(base))return route.abort();
+  if(url.endsWith('/qa-golfer-sdk.js'))return route.fulfill({contentType:'text/javascript',body:sdk});
+  if(url.endsWith('/golfer-profile.js'))return route.fulfill({contentType:'text/javascript',body:profile});
+  return route.continue();
+ });
+ await page.addInitScript(()=>{
+  localStorage.setItem('dagger_setup_complete','true');
+  sessionStorage.setItem('dcc_starter_skipped_session_v1','1');
+ });
+ await page.goto(base);
+ const open=page.getByRole('button',{name:'Edit Handicap Index'});
+ const index=open.locator('strong');
+ const dialog=page.getByRole('dialog',{name:'Edit Handicap Index'});
+ const save=dialog.getByRole('button',{name:'Save Handicap',exact:true});
+ await index.filter({hasText:'9.1'}).waitFor();
+ await open.tap();
+ await dialog.getByLabel('Your index').fill('8.6');
+ await save.tap();
+ await dialog.getByRole('status').filter({hasText:'No connection to Firestore'}).waitFor();
+ assert.equal(saved.handicapIndex,9.1);
+ assert.ok(await save.isEnabled());
+ mode='timeout';
+ await save.tap();
+ await dialog.getByRole('status').filter({hasText:'Saving to Golfer Memory'}).waitFor();
+ await dialog.getByRole('status').filter({hasText:'Could not confirm the save'}).waitFor({timeout:20000});
+ assert.equal(saved.handicapIndex,9.1);
+ mode='hold';
+ await save.tap();
+ for(let i=0;!confirmWrite&&i<100;i++)await page.waitForTimeout(25);
+ assert.equal(typeof confirmWrite,'function');
+ assert.equal(await index.textContent(),'9.1');
+ assert.equal(saved.handicapIndex,9.1);
+ assert.ok(await save.isDisabled());
+ confirmWrite();
+ await dialog.waitFor({state:'hidden'});
+ assert.equal(await index.textContent(),'8.6');
+ assert.equal(saved.handicapIndex,8.6);
+ assert.deepEqual(saved.clubs,[{name:'7 Iron'}]);
+ assert.deepEqual(saved.memories,['Preserve me']);
+ await page.reload();
+ await index.filter({hasText:'8.6'}).waitFor();
+ await page.evaluate(()=>window.qaSignOut());
+ assert.equal(await index.textContent(),'—');
+ await open.tap();
+ await save.tap();
+ await dialog.getByRole('status').filter({hasText:'Sign in to your permanent Golfer Account'}).waitFor();
+ assert.equal(saved.handicapIndex,8.6);
+ console.log(engine,'passed handicap confirmation, reload, offline and timeout retry, account change and field preservation');
+ await page.close();
 }finally{await browser.close();}

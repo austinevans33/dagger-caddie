@@ -4,46 +4,73 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Performance Lab · Dagger</title>
-<link rel="stylesheet" href="./performance-lab.css">
-<script type="module" src="./performance-lab.js"></script>
+<link rel="stylesheet" href="./performance-lab.css?v=approved-lab-1">
+<link rel="stylesheet" href="./signature-clubhouse.css">
+<script type="module" src="./performance-lab.js?v=approved-lab-1"></script>
 </head>
 <body>
 <main>
-<header>
-  <nav aria-label="Performance Lab"><a href="../../">← <span>Clubhouse</span></a><button type="button" id="record">Record shots</button></nav>
-  <h1>Performance Lab</h1>
-  <div class="filters">
-    <label>Club <select id="club"></select></label>
-    <label>Sample <select id="sample"><option value="all">All shots</option><option value="marked">Marked shots</option></select></label>
-  </div>
-  <details class="session-filter"><summary>Session and equipment filters</summary><div class="filters">
-    <label>Session <select id="session"></select></label><label>Equipment <select id="equipment"></select></label>
-    <label>From <input id="from" type="date"></label><label>Through <input id="to" type="date"></label>
-  </div></details>
+<header class="lab-mast">
+ <div class="lab-brand"><img src="../../dcc-brand-transparent.png" width="412" height="160" alt="Dagger Country Club"><img src="../../dcc-approved-seal.png" width="490" height="424" alt="Dagger Country Club circular seal"></div>
+ <h1 aria-label="Performance Lab">The Lab</h1><span class="eyebrow">Player performance</span>
 </header>
+<nav class="lab-tabs" aria-label="Lab views">
+ <button type="button" aria-pressed="true" data-lab-view="overview">Overview</button><button type="button" aria-pressed="false" data-lab-view="sessions">Sessions</button><button type="button" aria-pressed="false" data-lab-view="equipment">Equipment</button><button type="button" aria-pressed="false" data-lab-view="trends">Trends</button>
+</nav>
 <div id="lab-error" role="alert" hidden></div>
-<section class="metrics" aria-label="Club statistics">
-  <div><strong id="median">—</strong><span>Median carry</span></div>
-  <div><strong id="count">0</strong><span>Measured shots</span></div>
-</section>
-<section class="dispersion" aria-labelledby="dispersion-title">
-  <div class="chart-heading"><h2 id="dispersion-title">Carry dispersion</h2><span id="sample-size"></span></div>
-  <canvas id="chart" aria-label="Measured carry and left or right deviation. Exact measurements are listed in Shot history." role="img" hidden></canvas>
-  <p id="chart-empty">Record measured carry and lateral distance to see your dispersion.</p>
-  <p id="chart-reading" aria-live="polite"></p>
-  <p id="chart-summary" class="chart-summary"></p>
-</section>
-<section class="lower" aria-labelledby="gapping-title">
-  <h2 id="gapping-title">Bag gapping</h2>
-  <p class="subline">Median carry and middle 50% of the filtered sample</p>
-  <p class="subline" id="spin"></p>
+<div id="lab-overview" data-lab-panel>
+ <div class="lab-bag">
+  <div><span class="eyebrow">Current bag</span><strong id="lab-bag"></strong></div>
+  <svg class="bag-art" viewBox="0 0 90 70" aria-hidden="true"><defs><linearGradient id="steel"><stop stop-color="#53635e"/><stop offset=".45" stop-color="#e5e8e2"/><stop offset="1" stop-color="#788981"/></linearGradient></defs><path d="M9 9Q28 0 58 15L66 28Q49 42 10 30Z" fill="url(#steel)" stroke="#e5e8e2"/><path d="M16 13Q35 9 53 19L57 25Q38 32 17 25Z" fill="#354740" stroke="#e5e8e2"/><path d="M61 28L72 65" stroke="#b9c7bf" stroke-width="6"/></svg>
+  <div><span class="eyebrow">Sample</span><strong id="lab-total"></strong><span id="lab-sessions-count"></span></div>
+ </div>
+ <section class="panel dispersion" aria-label="Shot dispersion">
+  <div>
+   <select id="club" aria-label="Select club"></select>
+   <div class="metric"><span class="eyebrow">Carry (avg)</span><strong id="mean-carry">—</strong></div>
+   <div class="metric"><span class="eyebrow">Spin (avg)</span><strong id="mean-spin">—</strong></div>
+   <div class="metric"><span class="eyebrow">Dispersion SD</span><strong id="spread">—</strong></div>
+   <div class="metric"><span class="eyebrow">Sample</span><strong><span id="count">0</span> <small>shots</small></strong></div>
+  </div>
+  <div class="chart-frame">
+   <canvas id="chart" aria-label="Measured carry and signed lateral yards. Exact values are in Shot history." role="img" hidden></canvas>
+   <p id="chart-empty">Record measured shots to see dispersion.</p>
+   <p id="chart-reading" aria-live="polite"></p>
+  </div>
+ </section>
+ <section class="panel gapping">
+  <div class="panel-head"><h2 class="eyebrow">Bag gapping</h2><span>Carry (yds)</span></div>
   <div id="gapping"></div>
+ </section>
+ <div class="metric-pair">
+  <section class="panel trend-card"><h2 class="eyebrow">◎ Spin rate</h2><strong id="spin-mean">—</strong><p id="spin"></p><svg id="spin-trend" viewBox="0 0 150 32" role="img" aria-label="Average spin from dated sessions" hidden></svg></section>
+  <section class="panel trend-card"><h2 class="eyebrow">Launch</h2><strong id="launch-mean">—</strong><p id="launch-label"></p><svg id="launch-trend" viewBox="0 0 150 32" role="img" aria-label="Average launch from dated sessions" hidden></svg></section>
+ </div>
+ <button class="panel equipment-link" id="compare-open" type="button">
+  <svg width="58" height="48" viewBox="0 0 58 48" aria-hidden="true"><path d="M7 8 Q25 0 43 14 L45 27 Q24 35 7 23Z" fill="#81928a" stroke="#d8ded7"/><path d="M12 13 L37 17 M12 17 L37 21 M12 21 L37 25 M44 25 L54 48" stroke="#e4e8e1" stroke-width="2"/></svg>
+  <span><span class="eyebrow">Equipment comparison</span><strong>Compare configurations ›</strong></span>
+ </button>
+ <p class="subline" id="sample-size"></p>
+ <p class="subline"><span id="chart-summary"></span> <span id="median"></span></p>
+</div>
+<section id="lab-equipment" class="lower" data-lab-panel hidden><h2>Equipment</h2>
   <details id="comparison"><summary>Compare equipment</summary>
    <div class="filters"><label>Configuration A <select id="compare-a"></select></label><label>Configuration B <select id="compare-b"></select></label></div>
    <div id="compare-results" aria-live="polite"></div>
   </details>
+</section>
+<section id="lab-sessions" class="lower" data-lab-panel hidden><h2>Sessions</h2><div id="session-history"></div>
   <details id="history"><summary>Shot history</summary><div id="shots"></div></details>
 </section>
+<section id="lab-trends" class="lower" data-lab-panel hidden><h2>Performance trends</h2><p class="subline">Recorded session days · Selected club and filters</p><div id="trend-list"></div></section>
+<div class="lab-tools">
+ <button type="button" class="primary" id="record">Record shots</button>
+ <details class="session-filter"><summary>Session and equipment filters</summary><div class="filters">
+  <label>Sample <select id="sample"><option value="all">All shots</option><option value="marked">Marked shots</option></select></label>
+  <label>Session <select id="session"></select></label><label>Equipment <select id="equipment"></select></label>
+  <label>From <input id="from" type="date"></label><label>Through <input id="to" type="date"></label>
+ </div></details>
+</div>
 </main>
 <dialog id="recording" aria-labelledby="record-title">
 <form id="manual">
@@ -54,6 +81,7 @@
   <small>Left is negative. Use measured distances.</small>
   <div class="filters"><label>Session type <select name="kind"><option value="practice">Practice</option><option value="simulator">Simulator</option><option value="course">On-course</option></select></label>
   <label>Backspin (rpm)<input name="spin" type="number" min="0" max="25000" step="any" inputmode="decimal"></label></div>
+  <label>Launch angle (°)<input name="launch" type="number" min="-90" max="90" step="any" inputmode="decimal"></label>
   <label>Session date <input type="date" name="date"></label>
   <label>Session name <input name="session" maxlength="60" placeholder="Optional"></label>
   <label>Equipment configuration <input name="equipment" maxlength="80" placeholder="Optional"></label>
@@ -74,6 +102,7 @@
    <label>Signed lateral <select name="mapLateral"></select></label>
    <label>Distance units <select name="mapUnits"><option value="">Confirm units</option><option value="yards">Yards</option><option value="meters">Meters</option></select></label>
    <label>Backspin (rpm) <select name="mapSpin"></select></label>
+   <label>Launch angle (°) <select name="mapLaunch"></select></label>
   </fieldset>
   <button type="submit" class="primary">Import measurements</button>
 </form></details>
@@ -83,7 +112,10 @@
 <form id="edit"><header><h2 id="edit-title">Edit shot</h2><button type="button" class="close" data-close>Close</button></header>
   <div class="filters"><label>Carry (yd)<input name="carry" type="number" min="1" max="700" step="any" required inputmode="decimal"></label>
   <label>Lateral (yd)<input name="lateral" type="number" min="-300" max="300" step="any" required inputmode="decimal"></label></div>
+  <div class="filters"><label>Backspin (rpm)<input name="spin" type="number" min="0" max="25000" step="any" inputmode="decimal"></label>
+   <label>Launch angle (°)<input name="launch" type="number" min="-90" max="90" step="any" inputmode="decimal"></label></div>
   <label class="check"><input name="marked" type="checkbox"> Mark as representative</label>
+  <label class="check"><input name="excluded" type="checkbox"> Exclude from Lab analytics and Caddy</label>
   <button type="submit" class="primary">Save changes</button><button type="button" id="delete-shot">Delete shot</button>
   <p id="edit-status" role="status"></p>
 </form>

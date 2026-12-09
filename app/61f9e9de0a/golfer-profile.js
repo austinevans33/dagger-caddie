@@ -14,8 +14,7 @@ import {
   getFirestore,
   doc,
   getDoc,
-  setDoc,
-  updateDoc,
+  runTransaction,
   serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 
@@ -151,183 +150,114 @@ const showStatus = message => {
   statusField.textContent = message;
 };
 
-let activeUid = null;
-let loading = false;
-
-function formatHandicap(value) {
-  if (typeof value !== 'number' ||
-      !Number.isFinite(value)) {
-    return '';
-  }
-
-  return value.toFixed(1);
-}
-
-function showUpdated(timestamp) {
-  if (!timestamp || typeof timestamp.toDate !== 'function') {
-    updatedField.textContent = '';
-    return;
-  }
-
-  updatedField.textContent =
-    'Last updated: ' +
-    timestamp.toDate().toLocaleString();
-}
+let profileState;
 
 function setEnabled(enabled) {
   field.disabled = !enabled;
   saveButton.disabled = !enabled;
 }
 
-async function loadProfile(user) {
-  const uid = user.uid;
-  activeUid = uid;
-  loading = true;
+function showSavedHandicap(value) {
+  const formatted = typeof value === 'number' && Number.isFinite(value) ? value.toFixed(1) : '';
+  field.value = formatted;
+  field.dataset.savedHandicap = formatted;
+  handicapDisplay.textContent = formatted || '—';
+  document.dispatchEvent(new Event('dcc:handicap-updated'));
+}
+
+function showUpdated(timestamp) {
+  updatedField.textContent = timestamp?.toDate ? 'Last updated: ' + timestamp.toDate().toLocaleString() : '';
+}
+
+function isCurrent(state) {
+  return profileState === state && auth.currentUser?.uid === state.user.uid && !auth.currentUser.isAnonymous;
+}
+
+onAuthStateChanged(auth, async user => {
+  const state = {user, ready: false, saving: false};
+  profileState = state;
   setEnabled(false);
+  showSavedHandicap(null);
+  showUpdated(null);
+
+  if (!user || user.isAnonymous) {
+    showStatus('Sign in with your permanent Golfer Account to access shared Golfer Memory.');
+    return;
+  }
+
   showStatus('Loading your private golfer profile...');
-
   try {
-    const reference = doc(db, 'golfers', uid);
-    const snapshot = await getDoc(reference);
-
-    // Ignore a response belonging to a previous login.
-    if (activeUid !== uid) return;
-
-    if (snapshot.exists()) {
-      const profile = snapshot.data();
-
-      field.value = formatHandicap(profile.handicapIndex);
-      showUpdated(profile.handicapUpdatedAt);
-
-      showStatus(
-        'Golfer Memory connected. Your saved Handicap ' +
-        'Index is ready.'
-      );
-    } else {
-      field.value = '';
-      updatedField.textContent = '';
-
-      showStatus(
-        'No cloud golfer profile yet. Enter your ' +
-        'Handicap Index to create one.'
-      );
-    }
-handicapDisplay.textContent = field.value || '—';
+    const snapshot = await getDoc(doc(db, 'golfers', user.uid));
+    if (!isCurrent(state)) return;
+    if (snapshot.metadata.hasPendingWrites) throw Error('Waiting for cloud confirmation. Reopen Dagger when connected.');
+    const profile = snapshot.data();
+    showSavedHandicap(profile?.handicapIndex);
+    showUpdated(profile?.handicapUpdatedAt);
+    showStatus(profile ? 'Golfer Memory connected.' : 'Enter your Handicap Index to create your cloud golfer profile.');
+    state.ready = true;
     setEnabled(true);
-
   } catch (error) {
-    if (activeUid !== uid) return;
+    if (isCurrent(state)) showStatus('Could not load Golfer Memory: ' + error.message);
+  }
+});
 
-    showStatus(
-      'Could not load Golfer Memory: ' +
-      (error.message || 'Unknown error')
-    );
+export async function saveHandicapIndex(rawValue) {
+  const state = profileState;
+  if (!state?.user || !isCurrent(state)) throw Error('Sign in to your permanent Golfer Account.');
+  if (!state.ready) throw Error('Golfer Memory is still unavailable. Reopen Dagger when connected.');
+  if (state.saving) throw Error('Another Handicap Index save is in progress.');
 
-    // Never allow saving if existing data cannot be read.
-    setEnabled(false);
+  const raw = String(rawValue ?? '').trim();
+  const handicap = Number(raw);
+  if (!raw || !Number.isFinite(handicap) || handicap < -10 || handicap > 54 ||
+      Math.round(handicap * 10) !== handicap * 10) {
+    throw Error('Enter a Handicap Index from -10.0 to 54.0 in tenths.');
+  }
 
+  state.saving = true;
+  setEnabled(false);
+  showStatus('Saving Handicap Index to Golfer Memory...');
+  let expired = false;
+  let timer;
+  try {
+    const reference = doc(db, 'golfers', state.user.uid);
+    const deadline = new Promise((_, reject) => {
+      timer = setTimeout(() => {
+        expired = true;
+        reject(Error('Could not confirm the save. Check your connection and try again.'));
+      }, 12000);
+    });
+    const save = runTransaction(db, async transaction => {
+      const snapshot = await transaction.get(reference);
+      if (expired || !isCurrent(state)) throw Error('The account or connection changed. Try again.');
+      const changes = {
+        handicapIndex: handicap,
+        handicapUpdatedAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      };
+      if (snapshot.exists()) transaction.update(reference, changes);
+      else transaction.set(reference, {...changes, clubs: [], tendencies: [], preferences: {}, memories: []});
+    }, {maxAttempts: 1});
+    await Promise.race([save, deadline]);
+    if (!isCurrent(state)) throw Error('The signed-in account changed. Reopen the handicap editor.');
+    showSavedHandicap(handicap);
+    showUpdated(null);
+    showStatus('Handicap Index saved to Golfer Memory!');
+    return handicap;
+  } catch (error) {
+    if (isCurrent(state)) showStatus('Could not save Handicap Index: ' + error.message);
+    throw error;
   } finally {
-    if (activeUid === uid) loading = false;
+    clearTimeout(timer);
+    state.saving = false;
+    if (isCurrent(state)) setEnabled(true);
   }
 }
 
-onAuthStateChanged(auth, user => {
-  activeUid = user?.uid || null;
-
-  if (!user || user.isAnonymous) {
-    setEnabled(false);
-    field.value = '';
-    updatedField.textContent = '';
-    handicapDisplay.textContent = '—';
-
-    showStatus(
-      'Sign in with your permanent Golfer Account ' +
-      'to access shared Golfer Memory.'
-    );
-    return;
-  }
-
-  loadProfile(user);
-});
-
 saveButton.addEventListener('click', async () => {
-  if (loading || !activeUid) return;
-
-  const user = auth.currentUser;
-
-  if (!user ||
-      user.isAnonymous ||
-      user.uid !== activeUid) {
-    showStatus('Please sign in to your Golfer Account.');
-    return;
-  }
-
-  const raw = field.value.trim();
-  const handicap = Number(raw);
-
-  if (
-    raw === '' ||
-    !Number.isFinite(handicap) ||
-    handicap < -10 ||
-    handicap > 54 ||
-    Math.round(handicap * 10) !== handicap * 10
-  ) {
-    showStatus(
-      'Enter a valid Handicap Index from -10.0 ' +
-      'through 54.0, using one decimal place.'
-    );
-    return;
-  }
-
-  const uid = user.uid;
-  loading = true;
-  setEnabled(false);
-  showStatus('Saving Handicap Index to Golfer Memory...');
-
   try {
-    const reference = doc(db, 'golfers', uid);
-    const snapshot = await getDoc(reference);
-
-    if (auth.currentUser?.uid !== uid) {
-      throw new Error('Account changed. Save canceled.');
-    }
-
-    const changes = {
-      handicapIndex: handicap,
-      handicapUpdatedAt: serverTimestamp(),
-      updatedAt: serverTimestamp()
-    };
-
-    if (snapshot.exists()) {
-      // Change only handicap fields.
-      // Never overwrite saved clubs or memories.
-      await updateDoc(reference, changes);
-    } else {
-      // Create the initial profile with the fields
-      // required by our Firestore security rules.
-      await setDoc(reference, {
-        ...changes,
-        clubs: [],
-        tendencies: [],
-        preferences: {},
-        memories: []
-      });
-    }
-
-    if (auth.currentUser?.uid === uid) {
-      showStatus('Handicap Index saved to Golfer Memory!');
-      await loadProfile(user);
-    }
-
+    await saveHandicapIndex(field.value);
   } catch (error) {
-    if (auth.currentUser?.uid === uid) {
-      showStatus(
-        'Could not save: ' +
-        (error.message || 'Unknown error')
-      );
-      setEnabled(true);
-    }
-  } finally {
-    loading = false;
+    showStatus(error.message);
   }
 });

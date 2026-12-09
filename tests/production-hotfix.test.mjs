@@ -19,7 +19,7 @@ test('course picker uses published records and existing active-round persistence
 test('handicap routes to real Player Locker profile editor',()=>{
  assert.match(js,/openHandicapPopup\(\)/);
  assert.match(js,/getElementById\('golferHandicap'\)/);
- assert.match(js,/getElementById\('saveGolferProfile'\)/);
+ assert.match(js,/await saveHandicapIndex\(handicapInput.value\)/);
  assert.doesNotMatch(js,/localStorage\.setItem\(['"]handicap/);
 });
 test('mobile content has safe clearance below navigation',()=>{
