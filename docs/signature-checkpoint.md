@@ -11,6 +11,17 @@ The round card resumes the existing physical hole and scorecard. The statistics 
 
 Chromium ran the Clubhouse workflow at 320, 390, 430 and 768 CSS pixels, including branding proportions, artwork, a saved round, real score entry and recovery, Championship and Lab navigation. The 390 and 430 pixel images record active, inactive and populated states. Existing Node and promotion checks are run on the exact candidate. A passing promotion workflow and explicit production authorization are required before replacing the current release.
 
+
+## Approved Lab and BUG-001
+
+PR #147 at `fde66f9b8d9308cc98f5ca3661d5392310375465` was deployed on December 8, 2026. The live bundle matched all 188 checked URLs, and the owner confirmed the existing iPhone shortcut works. That exact release is the rollback target for the Lab follow-up.
+
+Runtime source `ad9216432544aec5611c7b120eb9bba3e9f4289e` integrates the approved executable Lab layout, the supplied decorative course art and original branding. The Lab uses the deployed Clubhouse dock icons and links. The overview uses real included measurements for carry, spin, launch, lateral dispersion and gapping. Sessions, equipment and dated trends remain interactive. Optional launch is explicitly mapped in degrees or entered manually. Excluded shots remain in history and stay out of both Lab and Caddy calculations. The unnamed import-session fix from PR #146 is included.
+
+The old Clubhouse handicap editor delegated by clicking a hidden button and watched status text afterward. An immediate sign-in error could occur before observation, and a network-queued write could also leave the spinner active. Both editors now await the same authenticated Firestore transaction. Existing profiles update only handicap fields. The confirmed result updates the Clubhouse immediately. An unconfirmed write leaves the previous displayed index and permits retry. Tests use an isolated persistence fixture to exercise failure, timeout, retry, reopen, sign-out and preservation of existing clubs and memories. The owner's actual profile remains a post-release device check. This branch changes no Firebase configuration, deployed rules or backend code.
+
+Local evidence includes 175 Node tests, four Python promotion tests, verification of 179 runtime files and nine launch/config assets, and mobile Chromium at 320, 390, 430 and 768 CSS pixels. The Lab replay covers import, deduplication, editing, exclusion and Caddy, launch and session-date filters. The deferred Signature 10/10 Punch List remains open for the later cross-screen polish pass. The Lab and BUG-001 ship together after CI and exact owner authorization.
+
 ## Previous implementation and qualification evidence
 
 ## Implemented slice

@@ -276,6 +276,17 @@ def expected_files():
     assert clubhouse_additions.isdisjoint(bundle)
     for path in clubhouse_additions | {PREFIX + "clubhouse-home.js", PREFIX + "signature-system.js"}:
         bundle[path] = object_bytes(approved_clubhouse, path)
+    approved_lab = "ad9216432544aec5611c7b120eb9bba3e9f4289e"
+    lab_art = PREFIX + "lab-art/greeting.webp"
+    assert lab_art not in bundle
+    for filename in (
+        "clubhouse-home.js", "golfer-profile.js", "launch-monitor-import.js",
+        "measured-shot-dispersion.js", "performance-analytics.js", "performance-lab.css",
+        "performance-lab.html", "performance-lab.js", "signature-system.js",
+        "lab-art/greeting.webp",
+    ):
+        path = PREFIX + filename
+        bundle[path] = object_bytes(approved_lab, path)
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 
