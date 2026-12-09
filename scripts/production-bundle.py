@@ -310,6 +310,15 @@ def expected_files():
     assert yardage_replacements <= bundle.keys()
     for path in yardage_additions | yardage_replacements:
         bundle[path] = object_bytes(approved_yardage, path)
+    approved_invitational = "819e2434f2db62f0ee64b5aa228853780d377385"
+    invitational_additions = {PREFIX + name for name in (
+        "signature-invitational.css", "invitational-art/heritage.webp", "invitational-art/course.webp", "invitational-art/green.webp",
+    )}
+    assert invitational_additions.isdisjoint(bundle)
+    invitational_replacements = {PREFIX + "trip-championship-ui.js", PREFIX + "trip-championship.js"}
+    assert invitational_replacements <= bundle.keys()
+    for path in invitational_additions | invitational_replacements:
+        bundle[path] = object_bytes(approved_invitational, path)
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 
