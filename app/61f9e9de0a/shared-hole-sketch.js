@@ -10,6 +10,7 @@ export const PENCIL_PALETTE=Object.freeze({
 export function renderSharedHoleSketch(svg,shapes=[],annotations={},options={}){
  const height=Number.isFinite(options.height)&&options.height>=180&&options.height<=700?options.height:220;
  const width=300;
+ const palette=options.palette||PENCIL_PALETTE;
  if(!svg||typeof svg.ownerDocument?.createElementNS!=='function')throw Error('SVG element required');
  svg.replaceChildren();
  svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
@@ -20,7 +21,7 @@ export function renderSharedHoleSketch(svg,shapes=[],annotations={},options={}){
   return node;
  };
  const defs=item('defs',{});
- for(const [kind,[paper,pencil]] of Object.entries(PENCIL_PALETTE)){
+ for(const [kind,[paper,pencil]] of Object.entries(palette)){
   const pattern=item('pattern',{id:'pencil-'+kind,width:7,height:7,patternUnits:'userSpaceOnUse'});
   pattern.append(item('rect',{width:7,height:7,fill:paper}));
   pattern.append(item('path',{
@@ -33,7 +34,7 @@ export function renderSharedHoleSketch(svg,shapes=[],annotations={},options={}){
  const polygons=[];
  // Provider fairway, rough, bunker and water first; route/labels stay readable.
  shapes.forEach((shape,i)=>{
-  if(!PENCIL_PALETTE[shape.type]||!Array.isArray(shape.points))return;
+  if(!palette[shape.type]||!Array.isArray(shape.points))return;
   const points=ring=>ring.map(p=>p.join(',')).join(' ');
   const cutouts=shape.interiors;
   const geometry=cutouts?.length
@@ -41,7 +42,7 @@ export function renderSharedHoleSketch(svg,shapes=[],annotations={},options={}){
    : {points:points(shape.points)};
   const polygon=item(cutouts?.length?'path':'polygon',{
    ...geometry,
-   fill:'url(#pencil-'+shape.type+')',stroke:PENCIL_PALETTE[shape.type][1],
+   fill:'url(#pencil-'+shape.type+')',stroke:palette[shape.type][1],
    'stroke-width':shape.type==='fairway'?1.6:1.1,'stroke-linejoin':'round',
    'data-map-feature':i
   });
@@ -50,10 +51,10 @@ export function renderSharedHoleSketch(svg,shapes=[],annotations={},options={}){
  });
  if(annotations.route){
   const {tee,green,path=[tee,green]}=annotations.route;
-  svg.append(item('path',{d:'M '+path.map(point=>point.join(' ')).join(' L '),class:'route-mark',fill:'none',stroke:'#42584a','stroke-width':1,'stroke-dasharray':'3 5','stroke-opacity':.65}));
+  svg.append(item('path',{d:'M '+path.map(point=>point.join(' ')).join(' L '),class:'route-mark',fill:'none',stroke:options.routeInk||'#42584a','stroke-width':1,'stroke-dasharray':'3 5','stroke-opacity':.65}));
   svg.append(item('circle',{cx:tee[0],cy:tee[1],r:3,class:'route-target',fill:'#f7f0dd',stroke:'#42584a'}));
-  svg.append(item('text',{x:Math.min(tee[0]+8,annotations.approximateTee?218:254),y:Math.min(tee[1]+4,height-4),class:'pencil-map-label',fill:'#304a3a','font-size':11},annotations.approximateTee?'TEE (APPROX.)':'TEE'));
-  svg.append(item('text',{x:Math.min(green[0]+8,width-56),y:Math.max(green[1]-7,12),class:'pencil-map-label',fill:'#304a3a','font-size':11},'GREEN'));
+  svg.append(item('text',{x:Math.min(tee[0]+8,annotations.approximateTee?218:254),y:Math.min(tee[1]+4,height-4),class:'pencil-map-label',fill:options.routeInk||'#304a3a','font-size':11},annotations.approximateTee?'TEE (APPROX.)':'TEE'));
+  svg.append(item('text',{x:Math.min(green[0]+8,width-56),y:Math.max(green[1]-7,12),class:'pencil-map-label',fill:options.routeInk||'#304a3a','font-size':11},'GREEN'));
  }
  const labels=[];
  for(const hazard of annotations.labels||[]){

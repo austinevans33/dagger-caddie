@@ -39,6 +39,20 @@ function readCourseArt(entry, fetcher) {
   return catalogCache.get(entry.ref);
 }
 
+// Existing pinned, reviewed course coordinates may locate the course weather model.
+export async function reviewedCourseWeatherPoint(course,{fetcher=fetch,signal}={}){
+ const map=founderMapRecord(course);
+ if(map?.status!=='bundled-reviewed-osm')return null;
+ const file=new URL('./course-art/'+map.file,import.meta.url);
+ const records=await readCourseArt({file,ref:map.ref},fetcher);
+ signal?.throwIfAborted();
+ const route=records.find(feature=>feature.properties?.layer==='hole'&&
+  feature.properties?.verified===true&&feature.geometry?.type==='LineString');
+ const [longitude,latitude]=route?.geometry?.coordinates?.[0]||[];
+ if(!Number.isFinite(latitude)||!Number.isFinite(longitude))return null;
+ return {latitude,longitude};
+}
+
 export function courseArtFeatures(records, holeNumber) {
   return normalizeCourseFeatures({
     features: records.filter(record => record.properties?.holes?.includes(holeNumber)).map(record => ({

@@ -5,6 +5,8 @@ import {describeCaddyConditions} from './caddy-conditions-ui.js?v=weather-cache-
 import {buildCaddyClubBaseline} from './caddy-club-baseline.js';
 import {normalizeShotMeasurement} from './measured-shot-dispersion.js';
 
+import {yardageTargets,saveYardageTarget} from './signature-yardage-context.js';
+
 const paths={
  book:'m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15',
  target:'M12 1v5m0 12v5M1 12h5m12 0h5 M12 4a8 8 0 1 0 0 16 8 8 0 1 0 0-16 M12 10a2 2 0 1 0 0 4 2 2 0 1 0 0-4',
@@ -138,6 +140,7 @@ export function mountSignatureLiveRound({doc,storage,dialog,body,onSave,onAdvanc
  $('slr-target').onsubmit=event=>{
   event.preventDefault();
   target={yards:$('slr-target-value').valueAsNumber,kind:$('slr-target-kind').value};
+  saveYardageTarget(doc.defaultView.sessionStorage,context.active,context.state.hole,'conservative',target.yards);
   renderCaddy();
   showDetail('');
  };
@@ -202,7 +205,13 @@ export function mountSignatureLiveRound({doc,storage,dialog,body,onSave,onAdvanc
    context=next;
    const {active,state,facts,summary}=next;
    const key=state.identity+'|'+state.hole;
-   if(holeKey!==key){holeKey=key;draft=null;target=null;if(detail)showDetail('');showError('');}
+   if(holeKey!==key){
+    holeKey=key;draft=null;
+    const saved=yardageTargets(doc.defaultView.sessionStorage,active,state.hole).conservative;
+    target=saved?{yards:saved,kind:'target'}:null;
+    if(detail)showDetail('');
+    showError('');
+   }
    const [courseName,...layout]=active.selection.course.name.split(' — ');
    set('slr-course',courseName);
    set('slr-tee',[...layout,active.selection.tee.name+' tees','Hole '+state.hole+' of '+(active.selection.course.holeCount??18)].join(' · '));

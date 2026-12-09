@@ -1,6 +1,5 @@
 import {mountAllHeartMoment} from './all-heart-moment-card.js';
-import {allHeartRoundOffer, respondToAllHeart, completeAllHeartHole, reconcileAllHeartScores, allHeartClubRecord, ALL_HEART_DISABLED} from './all-heart-journal.js';
-import {soloMatchbook, saveMatchbookRound} from './matchbook.js';
+import {allHeartRoundOffer, respondToAllHeart, recordAllHeartScore, reconcileAllHeartScores, allHeartClubRecord, ALL_HEART_DISABLED} from './all-heart-journal.js';
 import {confirmedDareRoomPlayers} from './money-room.js?v=ledger-layout-1';
 
 export function mountAllHeartInRound({doc, storage, root, record}) {
@@ -66,9 +65,6 @@ export function mountAllHeartInRound({doc, storage, root, record}) {
     try {storage.setItem(ALL_HEART_DISABLED,String(!toggle.checked));refresh(current?.active,current?.card);} catch {}
   });
   return {refresh, scored(active,card,hole,scorecard){
-    try {
-      completeAllHeartHole(storage,card,hole);
-      saveMatchbookRound(storage,soloMatchbook(active,card,scorecard));
-    } catch {/* The score was committed before updating the Club Record. */}
+    recordAllHeartScore(storage,active,card,hole,scorecard);
   }};
 }

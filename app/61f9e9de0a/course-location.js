@@ -2,6 +2,7 @@
 // Never use phone GPS or a similarly named course as a substitute.
 import {normalizeCourse} from './course-identity.js';
 import {normalizeCourseCoordinates} from './open-meteo-weather.js';
+import {reviewedCourseWeatherPoint} from './hole-sketch.js?v=founders-reference-2';
 const BASE='https://api.opengolfapi.org/v1/courses/';
 export function normalizeOpenGolfLocation(course,record){
  const selected=normalizeCourse(course);
@@ -25,7 +26,11 @@ export function normalizeOpenGolfLocation(course,record){
 }
 export async function loadCourseLocation(course,{fetcher=fetch,signal}={}){
  const selected=normalizeCourse(course);
- if(!selected||selected.provider!=='opengolfapi')return null;
+ if(!selected)return null;
+ if(selected.provider!=='opengolfapi'){
+  const coordinates=normalizeCourseCoordinates(await reviewedCourseWeatherPoint(selected,{fetcher,signal}));
+  return coordinates?Object.freeze({course:selected,coordinates,source:'reviewed-course-layout'}):null;
+ }
  const response=await fetcher(BASE+encodeURIComponent(selected.providerCourseId),{headers:{Accept:'application/json'},signal});
  if(!response.ok)throw Error('Course location unavailable ('+response.status+').');
  return normalizeOpenGolfLocation(selected,await response.json());

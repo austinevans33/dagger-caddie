@@ -3,7 +3,7 @@ import {chooseAllHeartMoment} from './all-heart-moments.js';
 import {buildAllHeartReceipt} from './all-heart-receipts.js';
 import {founderVerifiedScorecard} from './founders-verified-scorecards.js';
 import {bayonetVerifiedScorecard} from './bayonet-verified-scorecard.js';
-import {matchbookPersonalBest} from './matchbook.js';
+import {matchbookPersonalBest,soloMatchbook,saveMatchbookRound} from './matchbook.js';
 import {legendaryAdaptation} from './legendary-adaptations.js';
 import {soloPlayOrder} from './solo-scorecard.js';
 
@@ -144,4 +144,12 @@ export function reconcileAllHeartScores(storage, card) {
 
 export function allHeartClubRecord(storage) {
   return readJournal(storage).filter(row=>row.state==='completed'&&row.receipt);
+}
+
+// Both score entry surfaces publish the same records after the score is committed.
+export function recordAllHeartScore(storage,active,card,hole,scorecard){
+ try {
+  completeAllHeartHole(storage,card,hole);
+  saveMatchbookRound(storage,soloMatchbook(active,card,scorecard));
+ } catch {/* The saved score remains authoritative. */}
 }

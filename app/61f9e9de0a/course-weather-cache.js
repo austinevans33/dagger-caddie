@@ -1,11 +1,12 @@
 // Resilient, provenance-preserving modeled weather cache for one selected course.
 // Only a real Open-Meteo response can populate it. No location guessing.
+import {founderMapRecord} from './founders-verified-scorecards.js';
 import {normalizeCourse} from './course-identity.js';
 export const COURSE_WEATHER_CACHE_KEY='dcc_course_weather_v1';
 export const COURSE_WEATHER_MAX_AGE_MS=90*60*1000;
 function identity(course){
  const c=normalizeCourse(course);
- return c&&c.provider==='opengolfapi'?c.provider+'|'+c.providerCourseId:null;
+ return c&&(c.provider==='opengolfapi'||founderMapRecord(c)?.status==='bundled-reviewed-osm')?c.provider+'|'+c.providerCourseId:null;
 }
 function validWeather(weather,now){
  return weather?.source==='open-meteo-model'&&weather.isObservation===false&&
