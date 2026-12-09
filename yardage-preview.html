@@ -275,9 +275,7 @@ function updateSketch(selection,hole){
   const message=document.createElement('p');message.className='geometry-foot';
   message.textContent=bayonetOsmTrouble(selection,hole)?
    'Open the caddy conversation for a plan based on this hole.':
-   (latest.holes.some(fact=>fact.number===hole)?
-    'Mapped geometry unavailable. Use the verified tee distance above.':
-    'Mapped geometry and verified tee distance are unavailable.');
+   'Mapped geometry is unavailable. Verified scorecard details appear above when available.';
   box.append(heading,message);
  }
  if(!selection?.course){unavailable();return}
