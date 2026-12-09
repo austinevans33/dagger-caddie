@@ -289,6 +289,38 @@ test('a nine-hole Ghost match can start on 18 and resume across the turn', async
   await expect(page.locator('#dccGhostAutoPar')).toContainText('HOLE 18 · PAR 4');
 });
 
+
+test('Ghost momentum follows recorded holes through the turn and survives playback',async({page})=>{
+  await checkInRock(page,'Gold · 6728 yards',18);
+  await page.evaluate(()=>{
+    localStorage.setItem('dcc_house_ghost_draft_v1',JSON.stringify({
+      version:1,tier:'fiveTen',course:localStorage.getItem('dcc_active_round_course_v1'),
+      holesPlanned:9,courseHoles:18,startHole:18,
+      holes:[{holeNumber:18,par:4,player:4,ghost:5},{holeNumber:1,par:4,player:4,ghost:4},{holeNumber:2,par:4,player:5,ghost:4}],
+      pending:{hole:3,par:5,ghost:5}
+    }));
+  });
+  await page.goto(launch+'ghost-preview.html?match=1');
+  await expect(page.locator('#headline')).toContainText('Hole 3 · Par 5');
+  await expect(page.locator('#momentumPosition')).toHaveText('All square');
+  await expect(page.locator('#momentumChart [data-hole]')).toHaveCount(3);
+  expect(await page.locator('#momentumChart [data-hole]').evaluateAll(nodes=>
+    nodes.map(node=>[node.dataset.hole,node.dataset.outcome])
+  )).toEqual([['18','you'],['1','half'],['2','ghost']]);
+  await expect(page.locator('#momentumChart')).toHaveAccessibleName('Hole 18: you won; Hole 1: halved; Hole 2: Ghost won');
+  const draft=await page.evaluate(()=>localStorage.getItem('dcc_house_ghost_draft_v1'));
+  const chart=await page.locator('#momentumChart').innerHTML();
+  await page.locator('#watch').click();
+  await expect(page.locator('#momentumChart')).toBeVisible();
+  expect(await page.locator('#momentumChart').innerHTML()).toBe(chart);
+  expect(await page.evaluate(()=>localStorage.getItem('dcc_house_ghost_draft_v1'))).toBe(draft);
+  await page.reload();
+  await expect(page.locator('#momentumChart [data-hole]')).toHaveCount(3);
+  await expect(page.locator('#prevHoleLabel')).toHaveText('Hole 2');
+  await expect(page.locator('#nextHoleLabel')).toHaveText('Hole 4');
+  await expect(page.locator('.ghost-seal')).toHaveJSProperty('naturalWidth',490);
+});
+
 test('existing local ticket resolves manually and requires explicit payment confirmation',async ({page,browser})=>{
   await checkInRock(page,'Gold · 6728 yards');
   let confirmPayment=false;
