@@ -249,19 +249,44 @@ export function postChampionshipHole(trip,roundId,playerId,hole,strokes){
  return {...trip,results:{...trip.results,[key]:{strokes:scores,holes:all.length,gross:all.reduce((sum,value)=>sum+value,0),source:'manual'}}};
 }
 
+function matchTimeline(trip,round,[first,second]){
+ const left=trip.results[slot(round.id,first.id)]?.strokes??{};
+ const right=trip.results[slot(round.id,second.id)]?.strokes??{};
+ const holes=[];
+ let lead=0;
+ for(const hole of matchPlayOrder(round)){
+  const a=left[hole],b=right[hole];
+  if(!Number.isInteger(a)||!Number.isInteger(b))break;
+  const change=Math.sign(b-a);
+  lead+=change;
+  holes.push({hole,lead,change});
+  if(Math.abs(lead)>round.holes-holes.length)break;
+ }
+ const remaining=round.holes-holes.length;
+ return {first,second,holes,lead,remaining,complete:remaining===0||Math.abs(lead)>remaining};
+}
+
+export function featuredChampionshipMatch(trip,round){
+ if(!round||(round.format??trip.format)!=='match')return null;
+ let pairs;
+ if(trip.format==='mixed'){
+  const team=trip.players[0].team.toLowerCase();
+  const first=trip.players.filter(player=>player.team.toLowerCase()===team);
+  const second=trip.players.filter(player=>player.team.toLowerCase()!==team);
+  pairs=first.map((player,index)=>[player,second[index]]);
+ }else pairs=[trip.players];
+ return pairs.map(pair=>matchTimeline(trip,round,pair))
+  .filter(match=>match.holes.length)
+  .sort((a,b)=>Number(a.complete)-Number(b.complete)||Math.abs(a.lead)-Math.abs(b.lead)||b.holes.length-a.holes.length)[0]??null;
+}
+
 function matchPlayStandings(trip){
  const rows=trip.players.map(player=>({name:player.name,complete:0,holes:0,total:0}));
  for(const round of trip.rounds){
-  const scores=trip.players.map(player=>trip.results[slot(round.id,player.id)]?.strokes??{});
-  let played=0,lead=0;
-  for(const hole of matchPlayOrder(round)){
-   const a=scores[0][hole],b=scores[1][hole];
-   if(!Number.isInteger(a)||!Number.isInteger(b))break;
-   played++;lead+=Math.sign(b-a);
-   if(Math.abs(lead)>round.holes-played)break;
-  }
-  for(const row of rows)row.holes+=played;
-  if(played!==round.holes&&Math.abs(lead)<=round.holes-played)continue;
+  const match=matchTimeline(trip,round,trip.players);
+  const {lead,holes}=match;
+  for(const row of rows)row.holes+=holes.length;
+  if(!match.complete)continue;
   for(const row of rows)row.complete++;
   rows[0].total+=lead>0?1:lead===0?.5:0;
   rows[1].total+=lead<0?1:lead===0?.5:0;
