@@ -41,7 +41,48 @@ try {
   await desk.locator('#dcc-starter-tees').selectOption({label:'Gold · 6728 yards'});
   await desk.locator('#dcc-starter-checkin').click();
   await dock.getByRole('button',{name:'Play',exact:true}).tap();
-  await page.getByRole('button',{name:'Pencil 4 strokes for hole 1'}).tap();
+  const live=page.getByRole('dialog',{name:'Dagger Country Club scorecard'});
+  await live.locator('.slr-hero').evaluate(async header=>{
+   const image=new Image();
+   image.src=getComputedStyle(header).backgroundImage.match(/url\("([^"]+)"\)/)[1];
+   await image.decode();
+   await Promise.all([...header.querySelectorAll('img')].map(el=>el.decode()));
+  });
+  assert.equal(await live.locator('#slr-distance-label').textContent(),'Verified tee yards');
+  assert.equal(await live.locator('#slr-middle').textContent(),'—');
+  assert.ok(await live.locator('#dcc-solo-scorecard').evaluate(el=>el.scrollWidth<=el.clientWidth));
+  if(width===390||width===430){
+   await page.evaluate(()=>{
+    localStorage.setItem('dagger_profile',JSON.stringify([{name:'7 Iron',carry:172}]));
+    localStorage.setItem('dagger_shot_log',JSON.stringify([167,170,172,174,178].map((carryYards,i)=>({
+     club:'7 Iron',measurement:{source:'launch-monitor',carryYards,lateralYards:i*4-8}
+    }))));
+    const round=JSON.parse(localStorage.getItem('dcc_active_round_course_v1'));
+    document.dispatchEvent(new CustomEvent('dcc:round-environment',{detail:{...round,holes:[],weatherState:'model-current',
+     weather:{source:'open-meteo-model',observedAt:Date.now(),temperatureF:68,windMph:8,windDegrees:270}}}));
+   });
+   await live.getByRole('button',{name:'Targets',exact:true}).tap();
+   await live.getByLabel('Actual remaining yards to your target').fill('172');
+   await live.getByLabel('Target',{exact:true}).selectOption('middle');
+   await live.getByRole('button',{name:'Set target',exact:true}).tap();
+   assert.equal(await live.locator('#dccPerformanceYards').textContent(),'172');
+   assert.equal(await live.locator('#slr-club').textContent(),'7 Iron');
+   assert.equal(await live.locator('#slr-scatter circle').count(),5);
+   assert.equal(await live.locator('#slr-wind').textContent(),'8 mph from W');
+   await live.getByRole('button',{name:'Increase score'}).tap();
+   assert.equal(await live.locator('#slr-draft').textContent(),'4');
+   await live.locator('#dcc-solo-scorecard').evaluate(el=>el.scrollTo(0,0));
+   await page.screenshot({path:engine+'-clubhouse-live-round-'+width+'.png'});
+   const outdoor=live.getByRole('button',{name:'Outdoor high contrast'});
+   await outdoor.tap();
+   assert.equal(await outdoor.getAttribute('aria-pressed'),'true');
+   await live.locator('#dcc-solo-scorecard').evaluate(el=>el.scrollTo(0,0));
+   await page.screenshot({path:engine+'-clubhouse-live-round-'+width+'-outdoor.png'});
+   await live.getByRole('button',{name:'Save & next ›'}).tap();
+   assert.equal(await live.locator('#slr-distance-label').textContent(),'Verified tee yards');
+  }else{
+   await page.getByRole('button',{name:'Pencil 4 strokes for hole 1'}).tap();
+  }
   await page.locator('#dcc-paper-dialog .dcc-paper-close').tap();
   await page.reload();
   await page.getByRole('button',{name:'Resume round'}).waitFor();
@@ -91,7 +132,7 @@ try {
   await page.close();
  }
  const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
- let saved={handicapIndex:9.1,clubs:[{name:'7 Iron'}],memories:['Preserve me']};
+ let saved={handicapIndex:9.1,clubs:[{name:'7 Iron',carry:172}],memories:['Preserve me']};
  let mode='offline';
  let confirmWrite;
  await page.exposeFunction('qaGolferCloud',async (operation,fields)=>{
@@ -175,7 +216,7 @@ try {
  await dialog.waitFor({state:'hidden'});
  assert.equal(await index.textContent(),'8.6');
  assert.equal(saved.handicapIndex,8.6);
- assert.deepEqual(saved.clubs,[{name:'7 Iron'}]);
+ assert.deepEqual(saved.clubs,[{name:'7 Iron',carry:172}]);
  assert.deepEqual(saved.memories,['Preserve me']);
  await page.reload();
  await index.filter({hasText:'8.6'}).waitFor();
