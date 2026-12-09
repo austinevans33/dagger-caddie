@@ -451,6 +451,31 @@ test('Signature Yardage Book scores in play order and renders verified geometry,
   await expect(page.locator('#slr-thru')).toHaveText('1 scored');
 });
 
+
+test('a mapless provider hole updates when its verified scorecard arrives',async({page})=>{
+  await page.addInitScript(()=>{
+    localStorage.setItem('dcc_active_round_course_v1',JSON.stringify({version:1,selectedAt:Date.now(),selection:{
+      course:{provider:'opengolfapi',providerCourseId:'book-test',name:'Mapless course fixture',region:'NC'},
+      tee:{providerTeeId:'white',name:'White',totalYards:6200},holeNumber:1
+    }}));
+  });
+  let releaseScorecard;
+  const scorecardReady=new Promise(resolve=>{releaseScorecard=resolve;});
+  await page.route('**/v1/courses/book-test/holes',async route=>{
+    await scorecardReady;
+    await route.fulfill({headers:{'Access-Control-Allow-Origin':'*'},json:{holes:[{number:1,par:4,yardages:{white:391}}]}});
+  });
+  try{
+    await page.goto(launch+'yardage-preview.html?hole=1');
+    await expect(page.locator('.geometry-label')).toHaveText('Hole 1 · Scorecard notes');
+  } finally {releaseScorecard();}
+  await expect(page.locator('#mapYards')).toHaveText('391 yds');
+  await expect(page.locator('#mapPar')).toHaveText('Par 4');
+  await expect(page.locator('.field-sketch')).toContainText('Mapped geometry is unavailable');
+  await expect(page.locator('.field-sketch svg')).toHaveCount(0);
+  await expect(page.locator('#expandMap')).toBeDisabled();
+});
+
 test('all Shining Rock book pages share reviewed geometry with original Ghost playback',async ({page},testInfo)=>{
   test.setTimeout(120000);
   await checkInRock(page,'Gold · 6728 yards');

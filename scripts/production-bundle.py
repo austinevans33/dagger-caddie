@@ -297,7 +297,7 @@ def expected_files():
     assert live_round_additions.isdisjoint(bundle)
     for path in live_round_additions | {PREFIX + "solo-scorecard-ui.js"}:
         bundle[path] = object_bytes(approved_round, path)
-    approved_yardage = "8e83e90673078ace9162d1d974f4e1bba13f26f7"
+    approved_yardage = "d8b48b8ecea5e3f5fb455a27604015e725b0843f"
     yardage_additions = {PREFIX + name for name in ("signature-yardage.css", "signature-yardage-context.js")}
     assert yardage_additions.isdisjoint(bundle)
     yardage_replacements = {
