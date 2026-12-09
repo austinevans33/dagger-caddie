@@ -40,6 +40,14 @@ A fixed scoring strip delegates to the existing solo scorecard and All Heart/Mat
 
 Local Chromium at 320, 390, 430, and 768 CSS pixels covered Gold Hole 18 at 389 yd, cached model weather, both target modes, measured dispersion, Ghost trace, expansion, score correction, 18→1 play order, and recovery. The fallback remains accurate when a provider scorecard completes after map failure. Three targeted Chromium tests passed, including that delayed response. Test data for measurements and weather appear only in the browser fixture. The Node suite passed 175 tests. The production promotion and two-browser rehearsal workflows qualify the review branch. Do not update main until owner authorizes the exact qualified head and rollback target. After approval, verify exact Pages bytes and the iPhone shortcut.
 
+## Approved Signature Invitational
+
+Source `819e2434f2db62f0ee64b5aa228853780d377385` implements the visually approved Trip Architect and Championship HQ on a branch based on Yardage Book PR #150 at `749a4a1253f7da585c95462720fec743a8c45651`. House Ghost PR #151 remains an independent release. Preserve its momentum refinement and the existing 21-item Masterpiece punch list.
+
+The four views use the existing Trip Architect, editable itineraries, scorecards, archive, Bounty Board, and Club Treasury storage and actions. Featured Match selects the closest underway pairing for the selected match-play round using compared physical holes, shares the scoring engine's clinch boundary, and never estimates win probability. The approved illustration is decorative, and course names and availability labels come from the real itinerary engine. The same Dagger wordmark, circular seal, and shared navigation icons are used.
+
+176 Node tests and the four mobile Invitational browser scenarios passed locally, including treasury settlement and next-edition recovery. Exact production authorization and the pinned release gates are required. Rollback is the verified Yardage Book tree if main is still at that baseline.
+
 ## Previous implementation and qualification evidence
 
 ## Implemented slice

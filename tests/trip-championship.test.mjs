@@ -234,3 +234,23 @@ test('mixed gross, net and shotgun matches crown individual and team points lead
  assert.deepEqual(seriesHonors(readChampionships(storage),next).editions[0].champions,['Austin']);
  assert.equal(mixedCompetition(next).individuals[0].total,null);
 });
+
+test('Featured Match uses the closest underway pairing and only contiguous compared holes',async()=>{
+ const {featuredChampionshipMatch,postChampionshipHole}=await import('../app/61f9e9de0a/trip-championship.js');
+ const roster=[...players,{name:'Chris',team:'Blue',allowance:0},{name:'Dan',team:'Green',allowance:0}];
+ const round={...rounds[0],format:'match',startHole:18};
+ let trip=createChampionship({name:'Cup',format:'mixed',players:roster,rounds:[round]},'trip');
+ const selected=trip.rounds[0];
+ assert.equal(featuredChampionshipMatch(trip,selected),null);
+ for(const [player,hole,score] of [
+  ['p0',18,4],['p1',18,5],['p2',18,4],['p3',18,4],['p2',2,4],['p3',2,5]
+ ])trip=postChampionshipHole(trip,'r0',player,hole,score);
+ let match=featuredChampionshipMatch(trip,selected);
+ assert.equal(match.first.name,'Chris');
+ assert.equal(match.second.name,'Dan');
+ assert.deepEqual(match.holes,[{hole:18,lead:0,change:0}]);
+ trip=postChampionshipHole(trip,'r0','p2',1,5);
+ trip=postChampionshipHole(trip,'r0','p3',1,4);
+ match=featuredChampionshipMatch(trip,selected);
+ assert.deepEqual(match.holes,[{hole:18,lead:0,change:0},{hole:1,lead:-1,change:-1},{hole:2,lead:0,change:1}]);
+});
