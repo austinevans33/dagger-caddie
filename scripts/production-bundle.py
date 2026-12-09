@@ -310,6 +310,13 @@ def expected_files():
     assert yardage_replacements <= bundle.keys()
     for path in yardage_additions | yardage_replacements:
         bundle[path] = object_bytes(approved_yardage, path)
+    approved_ghost = "1e2888d1111b2a64f0e6e6221d08b1e8a7180306"
+    ghost_additions = {
+        PREFIX + name for name in ("signature-ghost.css", "signature-ghost-results.js", "ghost-art/veteran.webp")
+    }
+    assert ghost_additions.isdisjoint(bundle)
+    for path in ghost_additions | {"ghost-preview.html"}:
+        bundle[path] = object_bytes(approved_ghost, path)
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 

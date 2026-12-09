@@ -40,6 +40,14 @@ A fixed scoring strip delegates to the existing solo scorecard and All Heart/Mat
 
 Local Chromium at 320, 390, 430, and 768 CSS pixels covered Gold Hole 18 at 389 yd, cached model weather, both target modes, measured dispersion, Ghost trace, expansion, score correction, 18→1 play order, and recovery. The fallback remains accurate when a provider scorecard completes after map failure. Three targeted Chromium tests passed, including that delayed response. Test data for measurements and weather appear only in the browser fixture. The Node suite passed 175 tests. The production promotion and two-browser rehearsal workflows qualify the review branch. Do not update main until owner authorizes the exact qualified head and rollback target. After approval, verify exact Pages bytes and the iPhone shortcut.
 
+## Approved Signature House Ghost
+
+The approved House Ghost design is implemented in runtime source `1e2888d1111b2a64f0e6e6221d08b1e8a7180306`. The rollout is based on deployed Yardage Book PR #150 at `749a4a1253f7da585c95462720fec743a8c45651`, the rollback target. Production verification matched all 195 public URLs and the mobile Yardage Book workflow. The owner's iPhone shortcut result is pending.
+
+The redesigned standalone and embedded Ghost playback retain existing round and shot state, verified Yardage Book shapes, scorecard fallback, simulated flights, replay, and parent match scoring. The standalone route uses the original wordmark and round-masked seal, the deployed dock, and the approved Veteran portrait when the Veteran practice style is selected. Other opponents retain their real names and a shared Ghost glyph. The rivalry strip reads completed matches already in the archive. No sample course, shot, rivalry or probability enters production. The momentum chart plots the running match lead after each recorded hole and labels wins, losses and halves by physical hole in play order.
+
+Local checks include 175 Node tests and four focused Chromium cases covering shotgun starts, replay without changing the draft, persistence, shared course art and map failure. Release gates and exact production authorization are required. The 21-item Masterpiece punch list remains deferred.
+
 ## Previous implementation and qualification evidence
 
 ## Implemented slice
