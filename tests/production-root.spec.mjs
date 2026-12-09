@@ -142,13 +142,14 @@ test('Shining Rock check-in, Red alternate par, save, correction and reload at p
   await expect(page.locator('#headline')).toContainText('Par 3');
 });
 
-async function checkInRock(page, teeLabel) {
+async function checkInRock(page, teeLabel, startHole) {
   await page.addInitScript(()=>localStorage.setItem('dagger_setup_complete','true'));
   await page.goto(launch);
   await page.locator('#dcc-starter-query').fill('Shining Rock');
   await page.locator('#dcc-starter-search').click();
   await page.locator('#dcc-starter-results button').filter({hasText:'The Rock'}).click();
   await page.locator('#dcc-starter-tees').selectOption({label:teeLabel});
+  if(startHole)await page.locator('#dcc-starter-start').selectOption(String(startHole));
   await page.locator('#dcc-starter-checkin').click();
 }
 
@@ -384,6 +385,70 @@ test('a completed Ghost loss can be recorded through the existing manual ticket 
   await page.reload();
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('dcc_side_bets_local_r66_v1')))).toEqual(ledger);
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('dcc_house_ghost_draft_v1')))).toEqual(match);
+});
+
+
+test('Signature Yardage Book scores in play order and renders verified geometry, measured dispersion and the active Ghost',async({page},testInfo)=>{
+  await checkInRock(page,'Gold · 6728 yards',18);
+  await page.route('https://api.open-meteo.com/v1/forecast?**',route=>route.fulfill({json:{
+    current_units:{temperature_2m:'°F',wind_speed_10m:'mph'},current:{
+      time:new Date().toISOString().slice(0,16),temperature_2m:64,wind_speed_10m:9,wind_direction_10m:270
+    }
+  }}));
+  await page.evaluate(()=>{
+    localStorage.setItem('dagger_profile',JSON.stringify([{name:'7 Iron',carry:173},{name:'6 Iron',carry:186}]));
+    localStorage.setItem('dagger_shot_log',JSON.stringify([169,171,172,174,179,199].map((carryYards,i)=>({
+      club:'7 Iron',measurement:{source:'launch-monitor',carryYards,lateralYards:i*4-7},lab:{excluded:i===5}
+    }))));
+    localStorage.setItem('dcc_house_ghost_draft_v1',JSON.stringify({version:1,tier:'tenFifteen',
+      course:localStorage.getItem('dcc_active_round_course_v1'),holesPlanned:18,holes:[],pending:{hole:18,par:4,ghost:4}}));
+  });
+  await page.goto(launch+'yardage-preview.html?hole=18');
+  await expect(page.locator('#mapYards')).toHaveText('389 yds');
+  await expect(page.locator('#wind')).toHaveText('9 mph from W');
+  await expect(page.locator('.field-sketch .route-mark')).toHaveCount(1);
+  await expect(page.locator('img.seal')).toHaveJSProperty('naturalWidth',490);
+  expect(await page.locator('.seal').evaluate(node=>getComputedStyle(node).clipPath)).toContain('circle(');
+  await page.getByLabel('Safe target · remaining yards').fill('172');
+  await page.getByRole('button',{name:'Set',exact:true}).click();
+  await expect(page.locator('#caddy-club')).toHaveText('7 Iron');
+  await expect(page.locator('#dispersion')).toBeVisible();
+  await expect(page.locator('#dispersion circle')).toHaveCount(5);
+  await page.getByRole('button',{name:'Aggressive',exact:true}).click();
+  await page.getByLabel('Attack target · remaining yards').fill('186');
+  await page.getByRole('button',{name:'Set',exact:true}).click();
+  await expect(page.locator('#caddy-club')).toHaveText('6 Iron');
+  await page.getByRole('button',{name:'Conservative',exact:true}).click();
+  await expect(page.locator('#target-yards')).toHaveValue('172');
+  const ghostDraft=await page.evaluate(()=>localStorage.getItem('dcc_house_ghost_draft_v1'));
+  await page.getByRole('button',{name:'Next simulated shot'}).click();
+  await expect(page.locator('.ghost-trace-dot')).toHaveCount(1);
+  expect(await page.evaluate(()=>localStorage.getItem('dcc_house_ghost_draft_v1'))).toBe(ghostDraft);
+  await page.evaluate(()=>window.scrollTo(0,0));
+  const scoring=page.getByRole('region',{name:'Round scoring'});
+  const dock=await scoring.boundingBox();
+  expect(Math.abs(dock.y+dock.height-844)).toBeLessThan(1);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await page.screenshot({path:testInfo.outputPath('signature-yardage-scoring.png')});
+  await page.getByRole('button',{name:'Full map'}).click();
+  await expect(page.locator('#expandMap')).toHaveAttribute('aria-pressed','true');
+  await expect(scoring).toBeVisible();
+  await page.getByRole('button',{name:'Return to strategy'}).click();
+  await page.getByRole('button',{name:'Increase score'}).click();
+  await page.getByRole('button',{name:'Save & next'}).click();
+  await expect(page.locator('#mapHole')).toHaveText('Hole 1');
+  await page.reload();
+  await expect(page.locator('#mapHole')).toHaveText('Hole 1');
+  await page.getByRole('button',{name:'Previous hole'}).click();
+  await expect(page.locator('#strokes')).toHaveText('4');
+  await page.getByRole('button',{name:'Increase score'}).click();
+  await page.getByRole('button',{name:'Save & next'}).click();
+  const score=await page.evaluate(()=>JSON.parse(localStorage.getItem('dcc_solo_scorecard_v1')).scores[17]);
+  expect(score).toBe(5);
+  await page.locator('#return').click();
+  await page.getByRole('button',{name:'Resume round',exact:true}).click();
+  await expect(page.locator('#slr-tee')).toContainText('Hole 1');
+  await expect(page.locator('#slr-thru')).toHaveText('1 scored');
 });
 
 test('all Shining Rock book pages share reviewed geometry with original Ghost playback',async ({page},testInfo)=>{

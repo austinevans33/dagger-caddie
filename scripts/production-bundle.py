@@ -297,6 +297,19 @@ def expected_files():
     assert live_round_additions.isdisjoint(bundle)
     for path in live_round_additions | {PREFIX + "solo-scorecard-ui.js"}:
         bundle[path] = object_bytes(approved_round, path)
+    approved_yardage = "8e83e90673078ace9162d1d974f4e1bba13f26f7"
+    yardage_additions = {PREFIX + name for name in ("signature-yardage.css", "signature-yardage-context.js")}
+    assert yardage_additions.isdisjoint(bundle)
+    yardage_replacements = {
+        "yardage-preview.html",
+        *(PREFIX + name for name in (
+            "all-heart-inround.js", "all-heart-journal.js", "course-location.js",
+            "course-weather-cache.js", "hole-sketch.js", "shared-hole-sketch.js", "signature-live-round.js",
+        )),
+    }
+    assert yardage_replacements <= bundle.keys()
+    for path in yardage_additions | yardage_replacements:
+        bundle[path] = object_bytes(approved_yardage, path)
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 
