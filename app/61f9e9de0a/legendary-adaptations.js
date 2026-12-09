@@ -4,6 +4,8 @@ import {readCourseScorecard} from './active-course-context.js';
 const AUGUSTA_NANDINA='https://www.pgatour.com/article/news/latest/2026/04/02/the-masters-2026-augusta-national-hole-by-hole-look-golf-course';
 const BIRKDALE='https://thejourney.theopen.com/2017';
 
+export function isNicklausAdaptation(url){return url===AUGUSTA_NANDINA;}
+
 export function isLegendaryAdaptationSource(url){return url===BIRKDALE||url===AUGUSTA_NANDINA;}
 
 // Targets are Dagger challenges for the golfer's selected tee. The historical
