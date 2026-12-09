@@ -319,6 +319,14 @@ def expected_files():
     assert invitational_replacements <= bundle.keys()
     for path in invitational_additions | invitational_replacements:
         bundle[path] = object_bytes(approved_invitational, path)
+    approved_all_heart = "33b3a46dc0270f4ffb9e5f3100c4293539006c20"
+    heart_presentation = {PREFIX + name for name in (
+        "all-heart-inround.js", "all-heart-moment-card.js", "legendary-adaptations.js",
+        "signature-all-heart.css", "all-heart-art/green.webp", "all-heart-art/heritage.webp",
+        "all-heart-art/nicklaus.webp", "all-heart-art/nicklaus-collectible.webp",
+    )}
+    for path in heart_presentation:
+        bundle[path] = object_bytes(approved_all_heart, path)
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 
