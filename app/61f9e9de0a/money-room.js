@@ -546,7 +546,7 @@ async function init(){if(!isConfigured){status('Local mode · Live sync is not c
  const initialAction=actionVersion;
  const restored=incomingInvitation?false:await restoreOnce();
  if(restored===false&&actionVersion===initialAction&&!roomId&&!incomingInvitation)status('Live sync ready. Create a Money Room, or paste an invite and join.');
- }catch(e){status('Live sync unavailable: '+e.message+'. Check Firebase setup and network.');}}
+ }catch{status('Live sync is unavailable. Check your connection and reopen Money Room.');}}
 const incomingInvitation=invitationFrom(window.location.href);
 function focusMoneyRoom(){
  if(navigationVersion)return;
