@@ -150,7 +150,8 @@ export function mountStartersDesk({doc=document,storage=localStorage}={}){
  // First visit: offer the course register once per browser tab, without
  // blocking the clubhouse on repeat opens when a user chose to skip.
  try{
-  if(!readActiveRound(storage)&&sessionStorage.getItem('dcc_starter_skipped_session_v1')!=='1'){
+  const ticketArrival=new URLSearchParams(doc.defaultView?.location.search).get('signature')==='ticket';
+  if(!ticketArrival&&!readActiveRound(storage)&&sessionStorage.getItem('dcc_starter_skipped_session_v1')!=='1'){
    setTimeout(()=>{if(!dialog.open)button.click();},0);
   }
  }catch{/* Session storage can be disabled; manual entry remains available. */}

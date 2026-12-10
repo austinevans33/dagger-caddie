@@ -43,7 +43,7 @@ jobs:
           git diff --exit-code "$BASE" HEAD -- .firebaserc firebase.json firebase-config.js firestore.rules functions manifest.json _config.yml 'dcc-*.png' app/61f9e9de0a/firebase-config.js
           git fetch origin d710ca9700df522ef31a36adfb8e5d71f1f8d970
           python3 - <<'PYCODE'
-          import os, subprocess
+          import hashlib, os, subprocess
           from pathlib import Path
           before=subprocess.check_output(['git','show',os.environ['BASE']+':index.html']).decode()
           after=Path('index.html').read_text()
@@ -52,6 +52,11 @@ jobs:
           # Permit only the reviewed exact root revision from the verified baseline.
           if before==baseline and after==performance:
               after=baseline
+          # Ticket Window changes the same root used by this course rehearsal.
+          ticket_base = '749a4a1253f7da585c95462720fec743a8c45651'
+          ticket_root_sha256 = '32c4e6399a83ccaabc08ac18fc129e51d83d3a3cfaae1f1ed0b6531b6235826d'
+          if os.environ['BASE'] == ticket_base and hashlib.sha256(after.encode()).hexdigest() == ticket_root_sha256:
+              after=before
           start='// DCC STEP 30K-A — HOUSE GHOST MATCH ARCHIVE'
           end='// DCC STEP 26A — MATCH PLAY SCORING FOUNDATION'
           picker='<label for="dccGhostStartHole">Starting hole</label>\n<select id="dccGhostStartHole"></select>\n'
