@@ -110,3 +110,12 @@ body[data-active-tab=bets]:has(#dccSimpleLedger[data-stw-view]:not([data-stw-vie
 
 #gamesMenu .signature-games-tabs {display:flex;gap:6px;margin:8px 0}
 #gamesMenu .signature-games-tabs button {flex:1;min-height:44px;margin:0!important;background:#1b3a2b!important;color:#f1dbab!important;border:1px solid #88754c!important}
+
+/* The app-wide button rules give old controls full width. Keep each roster
+   name on its own readable line alongside its medallion on a narrow phone. */
+.sr-roster li {display:grid;grid-template-columns:23px minmax(0,1fr);align-items:center}
+.sr-roster li:has(.sr-confirm-note) {display:block}
+#moneyRoomSection .sr-roster li button {grid-column:2;justify-self:start;width:auto!important;max-width:100%;margin:0!important;padding:4px 7px!important}
+#moneyRoomSection #roomScoreSection:has(.sr-headquarters) {background:#10291e!important;color:#f6e9cd!important;border-color:#78694a!important}
+#moneyRoomSection .sr-context {color:#e2c997!important}
+#moneyRoomSection .sr-roster li strong {overflow-wrap:normal;word-break:normal}
