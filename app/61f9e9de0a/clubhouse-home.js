@@ -167,7 +167,7 @@ function mount(){
   clubhouse:()=>{openTab('play');window.scrollTo(0,0);},
   play:openScorecard,
   trip:()=>tripOpen.click(),
-  more:()=>{services.hidden=false;services.open=true;services.scrollIntoView({block:'nearest'});services.querySelector('summary').focus();}
+  more:()=>{if(document.body.dataset.activeTab!=='play')openTab('play');services.hidden=false;services.open=true;services.scrollIntoView({block:'nearest'});services.querySelector('summary').focus();}
  };
  const dock=signatureDock(document,{current:'clubhouse',actions,icon:clubhouseIcon,labLabel:'The Lab'});
  dock.classList.add('signature-clubhouse-dock');

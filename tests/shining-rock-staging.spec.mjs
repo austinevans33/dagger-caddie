@@ -59,6 +59,8 @@ test('two staging sessions share Shining Rock room scores, corrections and final
     await expect(page.locator('#roomStatus')).toContainText('LIVE');
     const code=await page.locator('#roomCode').inputValue();
     expect(code).toMatch(/^[a-f0-9]{32}:[a-f0-9]{16}$/);
+    await expect(page.locator('#roomHostQrCanvas')).toBeVisible();
+    await expect(page.locator('#roomHostQr input')).toHaveValue(code);
     await prepare(guest);
     await guest.locator('#roomMe').fill('QA Rock Guest');
     await guest.locator('#roomCode').fill(code);
@@ -67,6 +69,11 @@ test('two staging sessions share Shining Rock room scores, corrections and final
     await expect(guest.locator('#roomStatus')).toContainText('LIVE');
     await expect(guest.locator('#roomWho')).toContainText('Shining Rock');
     await expect(guest.locator('#roomEditor')).toBeHidden();
+    await expect(guest.locator('.sr-roster')).toContainText('You · joined');
+    await expect(guest.locator('#roomHostQr')).toHaveCount(0);
+    await page.getByRole('button',{name:'Confirm QA Rock Guest has joined on their phone'}).click();
+    await expect(page.locator('#roomHostQrCanvas')).toBeHidden();
+    await expect(page.locator('.sr-roster')).toContainText('Host confirmed');
     await page.evaluate(async () => {
       const {startSoloCard,setSoloHole}=await import('./app/61f9e9de0a/solo-scorecard.js?v=premium-paper-9');
       startSoloCard(localStorage);

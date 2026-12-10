@@ -44,3 +44,69 @@
 }
 #dccSimpleLedger #moneyRoomSection #roomSetup input::placeholder {color:#c0cabb}
 #gamesMenu:has(.signature-money-hero) {background:#102b20!important;border-color:#8a784e!important}
+
+/* The established Signature dock replaces the competition tabs visually.
+   The original controls still own route state and deep-link restoration. */
+body.dcc-signature-shell:is([data-active-tab=games],[data-active-tab=bets]) > .signature-clubhouse-dock {
+ display:grid!important;
+}
+body.dcc-signature-shell:is([data-active-tab=games],[data-active-tab=bets]):has(.signature-clubhouse-dock) nav.tabbar {
+ display:none!important;
+}
+body[data-active-tab=bets]:has(#dccSimpleLedger[data-stw-view]:not([data-stw-view=all])) > .signature-clubhouse-dock {
+ display:none!important;
+}
+#dccSimpleLedger .signature-room-tabs {grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:8px}
+#dccSimpleLedger .signature-room-tabs [aria-current] {
+ background:#e8ca8a!important;color:#14281d!important;
+}
+#moneyRoomSection:has(#roomScoreSection:not([hidden]) .sr-headquarters) .dcc-r95-live-head > button,
+#moneyRoomSection:has(#roomScoreSection:not([hidden]) .sr-headquarters) > [data-signature-ticket=room] {display:none!important}
+#moneyRoomSection:has(#roomScoreSection:not([hidden]) .sr-headquarters) #roomTotalsCards {display:none!important}
+#moneyRoomSection:has(#roomScoreSection:not([hidden]) .sr-headquarters) #roomWho {display:none}
+#moneyRoomSection #roomHostQr {
+ background:linear-gradient(90deg,#102c20ee,#102c2088),url('./signature-money-clubhouse.webp') center/cover!important;
+ border:1px solid #8d794e;color:#faecd0;text-align:left;
+ border-radius:11px;padding:8px 11px;margin:8px 0!important;max-width:none;
+}
+#moneyRoomSection #roomHostQr > summary {cursor:pointer;padding:5px 0;color:#f6e0ad;font:700 15px Georgia,serif}
+.sr-invite-body {display:grid;grid-template-columns:minmax(70px,98px) minmax(0,1fr);gap:12px;align-items:center;padding:6px 0 3px}
+.sr-invite-body canvas {display:block;width:100%;height:auto;background:white;border:3px solid #e3c182}
+.sr-invite-body label {display:block;color:#f2dfad;font-size:11px}
+#moneyRoomSection .sr-invite-body input {width:100%;min-width:0;font:12px monospace}
+#moneyRoomSection .sr-invite-body button {margin-top:5px}
+.sr-headquarters {display:grid;gap:7px}
+.sr-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.sr-tile {min-width:0;border:1px solid #74694a;border-radius:11px;padding:8px;background:linear-gradient(135deg,#1a382a,#091f16);color:#f7ebcf}
+#moneyRoomSection .sr-tile h3 {margin:0 0 6px;color:#ead39f!important;font:700 clamp(13px,3.4vw,17px) Georgia,serif}
+.sr-roster,.sr-standings {margin:0;padding:0;list-style:none}
+.sr-roster li,.sr-standings li {display:flex;min-width:0;align-items:center;gap:5px;margin:0 0 5px;padding:3px 0;border-bottom:1px solid #64705466;font-size:11px}
+.sr-roster li > span:nth-child(2),.sr-standings li > span:nth-child(2) {flex:1;overflow-wrap:anywhere;min-width:0}
+.sr-roster small {display:block;color:#c7cfb6;font-size:9px}
+.sr-monogram {display:grid;place-items:center;flex:none;width:23px;height:23px;border-radius:50%;border:1px solid #9c8857;color:#efd095;background:#294734;font:700 12px Georgia}
+#moneyRoomSection .sr-roster button {
+ min-width:0;margin:0!important;padding:2px 3px!important;border-radius:6px!important;font-size:9px!important;
+ background:#294734!important;color:#f7e3b4!important;border:1px solid #8c8657!important;
+}
+#moneyRoomSection .sr-roster button[aria-pressed=true] {background:#d8bc7c!important;color:#173426!important}
+.sr-standings li strong {white-space:nowrap;font-variant-numeric:tabular-nums;color:#f3d18b}
+.sr-key {flex:none;width:6px;height:6px;border-radius:50%}
+.sr-key-0 {background:#e6c681}.sr-key-1 {background:#a9d48b}.sr-key-2 {background:#c1cfe5}.sr-key-3 {background:#df9e85}
+.sr-momentum svg {display:block;width:100%;height:auto}
+.sr-zero {stroke:#7b7552;stroke-dasharray:3 3;fill:none}
+.sr-track {fill:none;stroke-width:2;stroke-linejoin:round}
+.sr-track-0 {stroke:#e6c681}.sr-track-1 {stroke:#a9d48b}.sr-track-2 {stroke:#c1cfe5}.sr-track-3 {stroke:#df9e85}
+.sr-momentum p,.sr-wagers p,.sr-confirm-note {font-size:10px;color:#c7cfb6;margin:3px 0}
+#moneyRoomSection .sr-wagers button {min-height:38px;margin:5px 0 0!important;padding:4px!important}
+.sr-formats {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.sr-formats span {border:1px solid #726847;border-radius:5px;padding:4px;font-size:10px;text-align:center}
+.sr-formats [aria-current] {background:#d7bd82;color:#122d22}
+#moneyRoomSection .sr-headquarters ~ .bet-summary .betbox {background:#172f24!important;color:#ecd39a!important;border-color:#74694a!important}
+
+.sr-context {margin:0;font-size:10px;color:#ead39f;letter-spacing:.035em}
+#moneyRoomSection .sr-settle {width:100%;min-height:44px;background:linear-gradient(110deg,#f7e3b2,#dbab60)!important;color:#183020!important;font-weight:750}
+#moneyRoomSection .sr-settle[hidden] {display:none!important}
+@media(max-width:360px) {.sr-roster li {flex-wrap:wrap}.sr-roster li button {margin-left:27px!important}}
+
+#gamesMenu .signature-games-tabs {display:flex;gap:6px;margin:8px 0}
+#gamesMenu .signature-games-tabs button {flex:1;min-height:44px;margin:0!important;background:#1b3a2b!important;color:#f1dbab!important;border:1px solid #88754c!important}

@@ -16,17 +16,26 @@
     <a href="#overview">Overview</a><a href="#championships">Championships</a><a href="#heart">All Heart</a><a href="#ghost">Ghost</a><a href="#stats">Stats</a>
   </nav>
   <section id="overview" aria-label="Overview">
-    <article class="record-member"><div><h2 id="record-member">Club Member</h2><p id="record-account" role="status">Checking Golfer Account…</p></div><div><small>Handicap Index</small><strong id="record-handicap">—</strong></div></article>
-    <div class="record-metrics" id="record-metrics"></div>
-    <section class="record-feature record-champions"><h2>Championship history</h2><p id="record-latest"></p><a href="#championships">View championships ›</a></section>
-    <section class="record-feature record-heart"><h2>All Heart</h2><p id="record-earned"></p><a href="#heart">View earned receipts ›</a></section>
-    <section class="record-feature record-ghost"><h2>House Ghost</h2><p id="record-rivals"></p><a href="#ghost">View rivalries ›</a></section>
+    <article class="record-member">
+      <div class="record-identity"><p class="record-kicker">Member register</p><h2 id="record-member">Club Member</h2><p id="record-account" role="status">Checking Golfer Account…</p></div>
+      <div class="record-metrics" id="record-metrics"></div>
+    </article>
+    <div class="record-gallery">
+      <a class="record-feature record-champions" href="#championships"><h2>Championships</h2><p id="record-latest"></p></a>
+      <a class="record-feature record-heart" href="#heart"><h2>All Heart</h2><p id="record-earned"></p></a>
+      <a class="record-feature record-ghost" href="#ghost"><h2>House Ghost</h2><p id="record-rivals"></p></a>
+    </div>
+    <div class="record-overview-grid">
+      <section class="record-panel"><h2>Handicap progression</h2><p id="record-index-summary" class="record-note">No confirmed history available.</p><div id="record-index-chart"></div></section>
+      <section class="record-panel"><h2>Career statistics</h2><dl id="record-career"></dl></section>
+    </div>
+    <section class="record-panel record-collection"><header><h2>Championship collection</h2><a href="#championships">View all ›</a></header><div id="record-showcase"></div></section>
     <p class="record-note">Round, championship, and rivalry records are from this browser.</p>
   </section>
   <section id="championships" hidden><h2>Championship history</h2><div class="record-list" id="record-editions"></div><a href="./?signature=trip">Open The Invitational ›</a></section>
   <section id="heart" hidden><h2>All Heart</h2><ul class="record-list record-receipts" id="record-receipts"></ul></section>
   <section id="ghost" hidden><h2>House Ghost rivalries</h2><p class="record-note">Completed matches against simulated opponents.</p><div class="record-list" id="record-matches"></div><a href="ghost-preview.html">Open House Ghost ›</a></section>
-  <section id="stats" hidden><h2>Performance history</h2><p id="record-observed-index" class="record-note">Confirmed Handicap Index appears when Golfer Memory is available.</p><div class="record-list" id="record-rounds"></div></section>
+  <section id="stats" hidden><h2>Performance history</h2><div class="record-panel"><h2>Confirmed Handicap Index</h2><p id="record-observed-index" class="record-note">Confirmed Handicap Index appears when Golfer Memory is available.</p><ol id="record-index-dates"></ol></div><div class="record-list" id="record-rounds"></div></section>
 </main>
 <script type="module" src="./app/61f9e9de0a/signature-record.js"></script>
 </body></html>

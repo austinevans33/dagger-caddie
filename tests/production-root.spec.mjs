@@ -188,7 +188,12 @@ async function checkInRock(page, teeLabel, startHole) {
 }
 
 async function openOriginalGhost(page) {
-  await page.locator('#tab-games:visible, [data-dcc-go=quick-games]:visible').click();
+  const games=page.locator('#tab-games:visible, [data-dcc-go=quick-games]:visible, [data-money-games]:visible');
+  if(await games.count()) await games.first().click();
+  else {
+    await page.getByRole('navigation',{name:'Dagger Signature navigation'}).getByRole('button',{name:'More',exact:true}).click();
+    await page.locator('[data-dcc-go="games"]:visible').click();
+  }
   const solo=page.locator('#dccR91SoloPanel');
   if(!await solo.evaluate(node=>node.open)) await solo.locator('summary').first().click();
   await expect(page.locator('#dccGhostTier')).toBeVisible();
@@ -338,6 +343,8 @@ test('Ghost momentum follows recorded holes through the turn and survives playba
   await expect(page.locator('#headline')).toContainText('Hole 3 · Par 5');
   await expect(page.locator('#momentumPosition')).toHaveText('All square');
   await expect(page.locator('#momentumChart [data-hole]')).toHaveCount(3);
+  await expect(page.locator('#ghostPortrait')).toHaveAttribute('src',/gunslinger\.webp$/);
+  await expect(page.locator('#ghostPortrait')).toHaveJSProperty('complete',true);
   expect(await page.locator('#momentumChart [data-hole]').evaluateAll(nodes=>
     nodes.map(node=>[node.dataset.hole,node.dataset.outcome])
   )).toEqual([['18','you'],['1','half'],['2','ghost']]);
@@ -453,7 +460,8 @@ test('a completed Ghost loss can be recorded through the existing manual ticket 
     await expect(page.locator('#dccGhostPosition')).toContainText(hole===10?'10&8':hole+' UP');
   }
   await expect(page.locator('#dccGhostRecord')).toBeDisabled();
-  await page.locator('#tab-bets:visible, [data-dcc-go=quick-money]:visible').click();
+  await page.getByRole('navigation',{name:'Dagger Signature navigation'}).getByRole('button',{name:'More',exact:true}).click();
+  await page.locator('[data-dcc-go="ledger"]:visible').click();
   const ticket=page.locator('#dccPropList article').first();
   // Ghost play records no financial result until the existing result action is used.
   await expect(ticket).toContainText('OPEN');

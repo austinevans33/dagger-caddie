@@ -8,7 +8,7 @@
 <div class="ghost-heading"><a id="ghostBack" href="./" aria-label="Back to The Clubhouse">‹</a><h1>House Ghost</h1><button type="button" id="openGhostInfo" aria-label="About House Ghost">ⓘ</button></div>
 <dialog id="ghostInfo"><form method="dialog"><h2>House Ghost</h2><p>Ghost flights are simulated. Replay leaves your score and match result intact.</p><button>Close</button></form></dialog>
 <section class="ghost-hero" aria-label="Opponent">
- <div class="ghost-art"><img id="ghostPortrait" src="./app/61f9e9de0a/ghost-art/veteran.webp" alt="The Veteran" hidden><svg class="ghost-crest" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M11 39V22a13 13 0 0 1 26 0v17l-7-5-6 5-6-5zM20 23h.1m8 0h.1"/></svg></div>
+ <div class="ghost-art"><img id="ghostPortrait" src="./app/61f9e9de0a/ghost-art/veteran.webp" alt=""><svg class="ghost-crest" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M11 39V22a13 13 0 0 1 26 0v17l-7-5-6 5-6-5zM20 23h.1m8 0h.1"/></svg></div>
  <div><div class="label">Your opponent</div><h2 id="ghostOpponent"></h2><p id="ghostMode"></p></div>
 </section>
 <section class="ghost-record" aria-label="Rivalry record" hidden>
@@ -219,7 +219,13 @@ function renderSignature(holeNumber,count,personality){
  const opponent=GHOST_PERSONALITIES[personality]||TIER_NAMES[ghostTier];
  $('ghostOpponent').textContent=opponent;
  $('ghostMode').textContent=matchDraft?'Active match · simulated opponent':'Practice · simulated opponent';
- $('ghostPortrait').hidden=personality!=='veteran';
+ const tierArt={scratch:'professional',fiveTen:'gunslinger',tenFifteen:'grinder',fifteenTwenty:'veteran'};
+ const artwork=Object.hasOwn(GHOST_PERSONALITIES,personality)?personality:tierArt[ghostTier];
+ const portrait=$('ghostPortrait');
+ if(portrait.dataset.artwork!==artwork){
+  portrait.src='./app/61f9e9de0a/ghost-art/'+artwork+'.webp';
+  portrait.dataset.artwork=artwork;
+ }
  const rivalry=!personality&&rivalries.find(row=>row.tier===ghostTier);
  document.querySelector('.ghost-record').hidden=!rivalry;
  if(rivalry){
