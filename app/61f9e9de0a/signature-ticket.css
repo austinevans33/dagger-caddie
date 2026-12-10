@@ -1,0 +1,84 @@
+#dccPropBets.dcc-simple-ledger{background:#081e16!important;color:#f8ebce!important}
+.stw-hero{color:#fff0cc;background:linear-gradient(0deg,#081e16 0%,#081e1655 55%,#071b13d9 100%),url('./signature-money-clubhouse.webp') center 50%/cover;padding:12px 8px 16px;border-radius:10px 10px 0 0}
+.stw-brand{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:19px}
+.stw-brand img:first-child{width:128px;height:auto}.stw-brand img:last-child{width:48px;height:48px;object-fit:contain;border-radius:50%}
+.stw-title{display:flex;align-items:center;gap:10px}.stw-title svg{width:48px;flex:none;transform:rotate(-12deg)}
+#dccSimpleLedger .stw-title h2{font:italic 700 clamp(27px,7.7vw,53px)/1 Georgia,serif!important;color:inherit!important;margin:0!important}
+.stw-hero p{font:650 10px/1.4 system-ui;letter-spacing:.19em;text-transform:uppercase;margin:10px 0 0 58px}
+.stw-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:3px;border:1px solid #70694e;border-radius:11px;background:#0e2a1e}
+.stw-tabs button{background:transparent;border:0;color:#f6ecd6;font:600 12px system-ui;min-height:44px;padding:4px;border-radius:8px}
+.stw-tabs button[aria-pressed=true]{background:#ead09b;color:#17291c}
+#dccSimpleLedger #dccPropFormWrap{background:linear-gradient(145deg,#153728,#0a241a 66%);border:1px solid #6d745a;border-radius:13px;padding:10px}
+#dccPropForm{color:#f8eac9}.stw-wager{padding:10px;border:1px solid #697456;border-radius:9px;background:#0a2319}
+.stw-over{display:flex;justify-content:space-between;gap:6px;margin-bottom:10px;color:#e7c889}
+.stw-over,.stw-price label,.stw-price span,.stw-return span{font:650 10px/1.3 system-ui;letter-spacing:.07em;text-transform:uppercase}
+#dccPropForm :is(input,select){width:100%;min-width:0;background:#102c21!important;color:#fff0cf!important;border:1px solid #64735d!important;border-radius:7px}
+#dccPropForm #dccPropText{font:italic 700 20px Georgia,serif!important}
+.stw-price{display:grid;gap:8px;grid-template-columns:1fr 1fr 1fr;margin:10px 0}
+.stw-price strong,.stw-return strong{display:block;font:700 clamp(18px,5vw,32px)/1.1 Georgia,serif;overflow-wrap:anywhere}
+.stw-price strong{margin-top:6px}.stw-return{display:flex;align-items:center;justify-content:space-between;gap:8px;border:4px double #e1ba73;background:#23372a;padding:9px 7px;color:#ffe1a7}
+#dccPropForm .dcc-r66-fields{margin-top:6px}
+#dccPropForm .stw-send{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;min-height:50px;background:linear-gradient(120deg,#f5dfad,#bd9251)!important;color:#14241a!important;font:italic 700 24px Georgia,serif}
+.stw-send svg{width:32px}
+#dccSimpleLedger .dcc-simple-tickets,#dccSimpleLedger .dcc-simple-numbers>div{background:#112c20;color:#f8ebce;border:1px solid #657258}
+#dccSimpleLedger .dcc-simple-numbers small{color:#e0c689}
+#dccSimpleListHost #dccPropList .dcc-r66-slip{background:#102b20!important;color:#f5e8cb!important;border-color:#697456!important}
+#dccSimpleListHost .dcc-r66-slip :is(strong,p,small){color:inherit!important}
+#dccSimpleListHost [data-ticket-view=new] :is([data-ticket-state=resolved],.dcc-r66-empty),#dccSimpleListHost [data-ticket-view=open] :is([data-ticket-state=resolved],.dcc-r66-empty),#dccSimpleListHost [data-ticket-view=resolved] :is([data-ticket-state=open],.dcc-r66-empty){display:none!important}
+.stw-empty{color:#e4d6b7;margin:0 0 10px}
+[data-signature-ticket] svg{width:20px;height:20px;vertical-align:middle}
+#moneyRoomSection [data-signature-ticket]{margin:8px 0;min-height:44px}
+
+#dccPropBets #dccSimpleLedger .stw-tabs button {
+ min-width:0;width:100%;margin:0!important;padding:4px 2px!important;
+ white-space:normal;overflow-wrap:normal;text-transform:none!important;letter-spacing:0!important;
+ font:600 clamp(10px,3vw,13px)/1.2 system-ui!important;
+}
+#dccPropBets #dccSimpleLedger #dccPropFormWrap[open] {
+ margin:8px 0!important;background:#102c20!important;color:#f8eac9!important;padding:10px!important;
+}
+#dccSimpleLedger #dccPropForm label,
+#dccSimpleLedger #dccPropForm .dcc-r66-note {color:#e9d5a6!important}
+#dccSimpleLedger #dccPropForm .stw-send {font:italic 700 24px/1.2 Georgia,serif!important}
+#dccSimpleLedger .stw-dock {display:none}
+#dccSimpleLedger[data-stw-view]:not([data-stw-view=all]) .stw-dock {display:grid!important}
+#dccSimpleLedger .stw-dock .signature-icon {fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#dccSimpleLedger .dcc-r66-slip .dcc-r66-pill {background:#102b20!important;color:#f2d18b!important;border:1px solid #b69050}
+#dccSimpleListHost .dcc-r66-slip header strong {font:700 18px/1.25 Georgia,serif}
+#dccSimpleListHost .dcc-r66-slip header strong::before {
+ content:"";display:inline-block;width:25px;height:17px;margin-right:7px;vertical-align:middle;
+ background:#d7b473;clip-path:polygon(0 0,100% 0,100% 28%,89% 38%,89% 62%,100% 72%,100% 100%,0 100%,0 72%,11% 62%,11% 38%,0 28%);
+}
+#dccSimpleLedger[data-stw-view]:not([data-stw-view=all]) {
+ padding-bottom:calc(var(--signature-dock) + env(safe-area-inset-bottom,0px));
+}
+#dccSimpleLedger[data-stw-view]:not([data-stw-view=all])>:is(.dcc-simple-head,.dcc-simple-numbers) {display:none!important}
+#dccPropBets #dccSimpleLedger #dccPropFormWrap #dccPropForm {
+ background:transparent!important;color:#f8eac9!important;padding:0!important;
+}
+#dccPropBets #dccSimpleLedger #dccPropFormWrap #dccPropForm :is(input,select) {
+ background:#102c21!important;color:#fff0cf!important;min-height:44px!important;
+}
+#dccPropBets #dccSimpleLedger #dccPropForm .dcc-r66-fields {gap:8px;margin:8px 0 0!important}
+#dccPropBets #dccSimpleLedger #dccPropForm .dcc-r66-note {margin:8px 0!important;padding:0!important}
+#dccSimpleLedger .stw-title h2 {font-size:clamp(21px,6.1vw,48px)!important}
+#dccSimpleLedger .stw-title svg {width:clamp(30px,10vw,48px)}
+#dccSimpleLedger .stw-hero p {margin-left:clamp(40px,13vw,58px)}
+#dccSimpleLedger .stw-brand {margin-bottom:12px}
+#dccSimpleListHost .dcc-r66-slip .dcc-r66-actions {
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;
+}
+#dccSimpleListHost .dcc-r66-slip .dcc-r66-actions button {
+ width:100%;min-height:44px;background:#183a2b!important;color:#f4ddb0!important;
+ border:1px solid #9d895c!important;
+}
+#dccSimpleListHost .dcc-r66-slip .dcc-r66-actions button:only-child {grid-column:1/-1}
+@media(max-width:480px) {
+ #dccPropBets.dcc-simple-ledger:has(#dccSimpleLedger[data-stw-view]:not([data-stw-view=all])) {padding-inline:6px!important}
+}
+
+#dccSimpleLedger .stw-hero {scroll-margin-block-start:38px}
+#dccSimpleLedger .stw-return {
+ border-radius:9px;
+ background:linear-gradient(120deg,#34402a,#192f22 58%,#34402a);
+}

@@ -15,6 +15,40 @@ test.beforeEach(async ({page})=>{
   });
 });
 
+test('Invitational deep link opens its Signature dialog before course check-in',async ({page})=>{
+  await page.addInitScript(()=>localStorage.setItem('dagger_setup_complete','true'));
+  await page.goto(launch+'?signature=trip');
+  await expect(page.locator('#dcc-trip-championship')).toBeVisible();
+  await expect(page.locator('#dcc-starter-dialog')).not.toHaveAttribute('open','');
+  await expect(page.locator('link[href*="signature-invitational.css"]')).toBeAttached();
+});
+
+test('Club Record reads existing championship and completed scorecard history',async ({page})=>{
+  await page.addInitScript(()=>{
+    localStorage.setItem('dcc_trip_championship_v1',JSON.stringify({version:1,trips:[
+      {name:'Recorded championship',archived:true,format:'gross',champions:['Fixture golfer'],rounds:[{date:'2026-12-01'}]}
+    ]}));
+    localStorage.setItem('dcc_solo_round_archive_v1',JSON.stringify([
+      {identity:'completed',selection:{course:{name:'Fixture course'}},card:{identity:'completed',length:18,scores:Array(18).fill(4)}},
+      {identity:'incomplete',selection:{course:{name:'Omit incomplete'}},card:{identity:'incomplete',length:18,scores:[4,...Array(17).fill(null)]}}
+    ]));
+  });
+  await page.goto(launch+'club-record.html');
+  await expect(page.locator('#record-metrics')).toContainText('72');
+  for(const width of [320,390,430]){
+    await page.setViewportSize({width,height:844});
+    const fits=await page.locator('.record-tabs a').evaluateAll(tabs=>tabs.every(tab=>tab.scrollWidth<=tab.clientWidth));
+    expect(fits).toBe(true);
+  }
+  await page.getByRole('link',{name:'Championships',exact:true}).click();
+  await expect(page.locator('#record-editions')).toContainText('Fixture golfer');
+  await page.getByRole('link',{name:'Stats',exact:true}).click();
+  await expect(page.locator('#record-rounds')).toContainText('Fixture course');
+  await expect(page.locator('#record-rounds')).not.toContainText('Omit incomplete');
+  await page.reload();
+  await expect(page.locator('#record-rounds')).toContainText('72 gross');
+});
+
 test('installed root and manifest entry use the same release and production Firebase',async ({page})=>{
   await page.addInitScript(()=>localStorage.setItem('dagger_setup_complete','true'));
   for(const url of [launch,launch+'index.html']){
@@ -154,7 +188,12 @@ async function checkInRock(page, teeLabel, startHole) {
 }
 
 async function openOriginalGhost(page) {
-  await page.locator('#tab-games:visible, [data-dcc-go=quick-games]:visible').click();
+  const games=page.locator('#tab-games:visible, [data-dcc-go=quick-games]:visible, [data-money-games]:visible');
+  if(await games.count()) await games.first().click();
+  else {
+    await page.getByRole('navigation',{name:'Dagger Signature navigation'}).getByRole('button',{name:'More',exact:true}).click();
+    await page.locator('[data-dcc-go="games"]:visible').click();
+  }
   const solo=page.locator('#dccR91SoloPanel');
   if(!await solo.evaluate(node=>node.open)) await solo.locator('summary').first().click();
   await expect(page.locator('#dccGhostTier')).toBeVisible();
@@ -289,6 +328,40 @@ test('a nine-hole Ghost match can start on 18 and resume across the turn', async
   await expect(page.locator('#dccGhostAutoPar')).toContainText('HOLE 18 · PAR 4');
 });
 
+
+test('Ghost momentum follows recorded holes through the turn and survives playback',async({page})=>{
+  await checkInRock(page,'Gold · 6728 yards',18);
+  await page.evaluate(()=>{
+    localStorage.setItem('dcc_house_ghost_draft_v1',JSON.stringify({
+      version:1,tier:'fiveTen',course:localStorage.getItem('dcc_active_round_course_v1'),
+      holesPlanned:9,courseHoles:18,startHole:18,
+      holes:[{holeNumber:18,par:4,player:4,ghost:5},{holeNumber:1,par:4,player:4,ghost:4},{holeNumber:2,par:4,player:5,ghost:4}],
+      pending:{hole:3,par:5,ghost:5}
+    }));
+  });
+  await page.goto(launch+'ghost-preview.html?match=1');
+  await expect(page.locator('#headline')).toContainText('Hole 3 · Par 5');
+  await expect(page.locator('#momentumPosition')).toHaveText('All square');
+  await expect(page.locator('#momentumChart [data-hole]')).toHaveCount(3);
+  await expect(page.locator('#ghostPortrait')).toHaveAttribute('src',/gunslinger\.webp$/);
+  await expect(page.locator('#ghostPortrait')).toHaveJSProperty('complete',true);
+  expect(await page.locator('#momentumChart [data-hole]').evaluateAll(nodes=>
+    nodes.map(node=>[node.dataset.hole,node.dataset.outcome])
+  )).toEqual([['18','you'],['1','half'],['2','ghost']]);
+  await expect(page.locator('#momentumChart')).toHaveAccessibleName('Hole 18: you won; Hole 1: halved; Hole 2: Ghost won');
+  const draft=await page.evaluate(()=>localStorage.getItem('dcc_house_ghost_draft_v1'));
+  const chart=await page.locator('#momentumChart').innerHTML();
+  await page.locator('#watch').click();
+  await expect(page.locator('#momentumChart')).toBeVisible();
+  expect(await page.locator('#momentumChart').innerHTML()).toBe(chart);
+  expect(await page.evaluate(()=>localStorage.getItem('dcc_house_ghost_draft_v1'))).toBe(draft);
+  await page.reload();
+  await expect(page.locator('#momentumChart [data-hole]')).toHaveCount(3);
+  await expect(page.locator('#prevHoleLabel')).toHaveText('Hole 2');
+  await expect(page.locator('#nextHoleLabel')).toHaveText('Hole 4');
+  await expect(page.locator('.ghost-seal')).toHaveJSProperty('naturalWidth',490);
+});
+
 test('existing local ticket resolves manually and requires explicit payment confirmation',async ({page,browser})=>{
   await checkInRock(page,'Gold · 6728 yards');
   let confirmPayment=false;
@@ -302,11 +375,17 @@ test('existing local ticket resolves manually and requires explicit payment conf
   await page.locator('#dccPropStake').fill('5');
   await page.locator('#dccPropHole').fill('18');
   await page.locator('#dccPropOdds').fill('2');
+  await expect(page.locator('#stw-profit')).toHaveText('$10.00');
+  await expect(page.locator('#stw-return')).toHaveText('$15.00');
   await page.locator('#dccPropForm button[type=submit]').click();
   const ticket=page.locator('#dccPropList article').first();
   await expect(ticket).toContainText('Hole 18');
   await expect(ticket).toContainText('OPEN');
   await expect(page.locator('#dccSimpleNet')).toHaveText('$0.00');
+  await page.getByRole('button',{name:'Resolved',exact:true}).click();
+  await expect(ticket).toBeHidden();
+  await expect(page.getByText('No resolved tickets yet.')).toBeVisible();
+  await page.getByRole('button',{name:'My Tickets',exact:true}).click();
   // Independent phone storage proves the supported local ticket has no remote acceptance.
   const other=await browser.newContext({viewport:{width:390,height:844}});
   const otherPage=await other.newPage();
@@ -336,6 +415,23 @@ test('existing local ticket resolves manually and requires explicit payment conf
   expect(paid[0].settledAt).toBeTruthy();
   await page.reload();
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('dcc_side_bets_local_r66_v1')))).toEqual(paid);
+});
+
+test('standalone Ghost opens a local Ticket Window without requiring a course check-in',async ({page})=>{
+  await page.addInitScript(()=>localStorage.setItem('dagger_setup_complete','true'));
+  await page.goto(launch+'ghost-preview.html?hole=7');
+  for(const [persona, name] of [['professional','The Professional'],['gunslinger','The Gunslinger'],['grinder','The Grinder'],['veteran','The Veteran']]){
+    await page.locator('#ghostPersonality').selectOption(persona);
+    await expect(page.locator('#ghostOpponent')).toHaveText(name);
+    await expect(page.locator('#ghostPortrait')).toHaveAttribute('src',new RegExp('/'+persona+'\\.webp$'));
+  }
+  await page.locator('#ghostTicket').click();
+  await expect(page.locator('.stw-hero')).toBeVisible({timeout:15000});
+  await expect(page.locator('#dccPropHole')).toHaveValue('7');
+  await page.locator('#dccPropStake').click();
+  await page.locator('#dccPropStake').fill('10');
+  await page.locator('#dccPropOdds').fill('1.5');
+  await expect(page.locator('#stw-return')).toHaveText('$25.00');
 });
 
 test('a completed Ghost loss can be recorded through the existing manual ticket workflow',async ({page})=>{
@@ -369,7 +465,8 @@ test('a completed Ghost loss can be recorded through the existing manual ticket 
     await expect(page.locator('#dccGhostPosition')).toContainText(hole===10?'10&8':hole+' UP');
   }
   await expect(page.locator('#dccGhostRecord')).toBeDisabled();
-  await page.locator('#tab-bets:visible, [data-dcc-go=quick-money]:visible').click();
+  await page.getByRole('navigation',{name:'Dagger Signature navigation'}).getByRole('button',{name:'More',exact:true}).click();
+  await page.locator('[data-dcc-go="ledger"]:visible').click();
   const ticket=page.locator('#dccPropList article').first();
   // Ghost play records no financial result until the existing result action is used.
   await expect(ticket).toContainText('OPEN');
@@ -674,7 +771,9 @@ test('All Heart appears on the scorecard-only Verdae book and keeps the accepted
   await expect(page.getByRole('region',{name:'Accepted All Heart challenge'})).toContainText('Hole 12');
   await page.getByRole('button',{name:'Pencil 4 strokes for hole 12'}).click();
   await page.getByText('All Heart Club Record',{exact:true}).click();
-  await expect(page.locator('#dccAllHeartRecord li')).toContainText('Hole 12 · MATCHED THE CHALLENGE. 4 strokes');
+  const earned=page.locator('#dccAllHeartRecord li');
+  await expect(earned.locator('strong')).toHaveText('MATCHED THE CHALLENGE.');
+  await expect(earned.locator('p')).toContainText('Hole 12 · 4 strokes');
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('dcc_side_bets_local_r66_v1')||'[]'))).toEqual([]);
 });
 test('previously reviewed NC courses expose real art or an honest scorecard fallback',async ({page})=>{
@@ -771,7 +870,9 @@ test('Sawgrass 17 shows the sourced exact-hole Legend and writes the Club Record
   await expect(page.getByRole('region',{name:'Accepted All Heart challenge'})).toContainText('Target 2 strokes');
   await page.getByRole('button',{name:'Pencil 2 strokes for hole 17'}).click();
   await page.getByText('All Heart Club Record',{exact:true}).click();
-  await expect(page.locator('#dccAllHeartRecord li')).toContainText('Hole 17 · MATCHED THE CHALLENGE. 2 strokes');
+  const earned=page.locator('#dccAllHeartRecord li');
+  await expect(earned.locator('strong')).toHaveText('MATCHED THE CHALLENGE.');
+  await expect(earned.locator('p')).toContainText('Hole 17 · 2 strokes');
 });
 test('Caddy shot logging keeps measured dispersion separate from target yardage',async({page})=>{
   await page.addInitScript(()=>localStorage.setItem('dagger_profile',JSON.stringify([{name:'7 Iron',n:3,carry:155}])));
@@ -912,6 +1013,7 @@ test('Cup De Diesel Nips trip follows ordinary score entry and survives reload',
   await page.locator('#tab-play:visible, .signature-dock button[aria-current=page]:visible').click();
   const trip=page.locator('#dcc-trip-championship');
   await page.locator('#dcc-trip-open').click();
+  await trip.getByRole('button',{name:'My Trips',exact:true}).click();
   await trip.getByText('Plan a championship',{exact:true}).click();
   await trip.getByRole('textbox',{name:'Championship name'}).fill('Cup De Diesel Nips');
   await trip.locator('.trip-name').nth(0).fill('Austin');
@@ -947,6 +1049,7 @@ test('The Invitational compares live scorecard holes with a local match-play opp
   await page.locator('#tab-play:visible, .signature-dock button[aria-current=page]:visible').click();
   const trip=page.locator('#dcc-trip-championship');
   await page.getByRole('button',{name:'The Invitational',exact:true}).click();
+  await trip.getByRole('button',{name:'My Trips',exact:true}).click();
   await trip.getByText('Plan a championship',{exact:true}).click();
   await trip.getByRole('textbox',{name:'Championship name'}).fill('The Weekend Cup');
   await trip.locator('.trip-name').nth(0).fill('Austin');
@@ -959,6 +1062,7 @@ test('The Invitational compares live scorecard holes with a local match-play opp
   await trip.getByLabel('Strokes',{exact:true}).fill('5');
   await trip.getByRole('button',{name:'Post score'}).click();
   await expect(trip.locator('#dcc-trip-ranks')).toContainText('0 holes posted');
+  await expect(trip.locator('#dcc-trip-feature')).toBeHidden();
   await trip.getByText('Bounty Board',{exact:true}).click();
   const bounty=trip.locator('#dcc-trip-bounty-create');
   await bounty.getByRole('textbox',{name:'Challenge',exact:true}).fill('Opening birdie');
@@ -973,6 +1077,11 @@ test('The Invitational compares live scorecard holes with a local match-play opp
   await page.getByRole('button',{name:'The Invitational',exact:true}).click();
   await expect(trip.locator('#dcc-trip-ranks')).toContainText('1 holes posted');
   await expect(trip.locator('#dcc-trip-bounty-list')).toContainText('3 strokes on par 4');
+  await expect(trip.locator('#dcc-trip-feature-title')).toHaveText('Austin vs. Ben');
+  await expect(trip.locator('#dcc-trip-feature-state')).toHaveText('Austin 1 up · 17 to play');
+  await expect(trip.locator('#dcc-trip-momentum circle')).toHaveCount(1);
+  await trip.getByRole('button',{name:'View match',exact:true}).click();
+  await expect(trip.locator('#dcc-trip-feature-holes')).toContainText('Hole 1 · Austin won');
   await trip.getByText('Club Treasury',{exact:true}).click();
   const treasury=trip.locator('#dcc-trip-treasury-form');
   await treasury.locator('select[name="kind"]').selectOption('bounty');
@@ -996,6 +1105,7 @@ test('The Invitational saves champions and reuses the roster for the next editio
   await page.locator('#tab-play:visible, .signature-dock button[aria-current=page]:visible').click();
   await page.getByRole('button',{name:'The Invitational',exact:true}).click();
   const trip=page.locator('#dcc-trip-championship');
+  await trip.getByRole('button',{name:'My Trips',exact:true}).click();
   await trip.getByText('Plan a championship',{exact:true}).click();
   await trip.getByRole('textbox',{name:'Championship name'}).fill('Pine Valley Cup');
   await trip.locator('.trip-name').nth(0).fill('Austin');
@@ -1013,6 +1123,9 @@ test('The Invitational saves champions and reuses the roster for the next editio
   await trip.getByText('Honors Board',{exact:true}).click();
   await expect(trip.getByRole('list',{name:'Past champions'})).toContainText('Pine Valley Cup · Austin');
   await expect(trip.getByRole('list',{name:'Lifetime standings'})).toContainText('Austin · Individual · 1 titles');
+  await trip.getByRole('button',{name:'History',exact:true}).click();
+  await trip.getByRole('button',{name:/Pine Valley Cup/}).click();
+  await expect(trip.locator('#dcc-trip-title')).toHaveText('Pine Valley Cup');
   await trip.getByRole('button',{name:'Start next edition'}).click();
   await expect(trip.getByRole('textbox',{name:'Championship name'})).toHaveValue('Pine Valley Cup');
   await expect(trip.locator('.trip-name').nth(0)).toHaveValue('Austin');
@@ -1051,7 +1164,7 @@ test('Trip Architect turns a natural-language Pinehurst request into editable sa
  await page.getByRole('button',{name:'The Invitational',exact:true}).click();
  const trip=page.getByRole('dialog',{name:'The Invitational'});
  await capture('02-invitational');
- await trip.getByText('Trip Architect',{exact:true}).click();
+ await expect(trip.getByRole('button',{name:/Trip Architect/})).toHaveAttribute('aria-pressed','true');
  await trip.getByLabel('Describe your golf trip').fill('A four-day Pinehurst trip starting 2027-04-12 for eight players, three rounds, $500 per person for golf.');
  await capture('03-trip-architect');
  await trip.getByRole('button',{name:'Find itinerary options'}).click();

@@ -1,3 +1,4 @@
+import {ghostEngraving,GHOST_TIER_NAMES} from './dagger-engravings.js';
 import {clubhouseIcon,signatureDock} from './signature-system.js?v=approved-lab-1';
 import {readActiveRound,sameActiveRound} from './starters-desk-session.js';
 import {getRoundEnvironment} from './round-environment.js';
@@ -47,10 +48,11 @@ export function mountSignatureLiveRound({doc,storage,dialog,body,onSave,onAdvanc
   <nav class="slr-shortcuts" aria-label="Round tools">
    <a id="dccPerformanceYardage" href="yardage-preview.html">${icon('book')}Yardage Book</a>
    <button type="button" data-slr="target">${icon('target')}Targets</button>
+   <button type="button" data-signature-ticket="round">Ticket Window</button>
    <button type="button" data-slr="weather">${icon('wind')}Wind / Weather</button>
   </nav>
   <button type="button" class="slr-panel slr-match" data-slr="competition">
-   <span class="slr-opponent">${icon('ghost')}<img src="${new URL('./live-round-art/engraving.webp',import.meta.url).href}" width="82" height="82" alt="" hidden></span>
+   <span class="slr-opponent">${icon('ghost')}<img width="82" height="82" alt="" hidden></span>
    <span><span class="slr-label">House Ghost</span><strong id="slr-ghost">House Ghost</strong><span class="slr-sub" id="slr-ghost-state">Open competition</span></span>
    <span class="slr-game"><span class="slr-label">Round game</span><strong id="slr-game">No game</strong><span class="slr-sub" id="slr-game-state">Games &amp; wagers</span></span>
   </button>
@@ -225,11 +227,14 @@ export function mountSignatureLiveRound({doc,storage,dialog,body,onSave,onAdvanc
    let ghostRound;
    try{ghostRound=JSON.parse(ghost?.course);}catch{}
    const ghostActive=sameActiveRound(active,ghostRound)&&(ghost?.holes?.length||ghost?.pending);
-   const ghostName=ghostActive?doc.getElementById('dccGhostIdentityName')?.textContent?.trim():'';
+   const ghostName=ghostActive&&Object.hasOwn(GHOST_TIER_NAMES,ghost?.tier)?GHOST_TIER_NAMES[ghost.tier]:'';
    set('slr-ghost',ghostName||'House Ghost');
    set('slr-ghost-state',ghostName?doc.getElementById('dccGhostPosition')?.textContent||'Match in progress':'Open competition');
-   view.querySelector('.slr-opponent img').hidden=!/^the veteran$/i.test(ghostName||'');
-   view.querySelector('.slr-opponent svg').hidden=!view.querySelector('.slr-opponent img').hidden;
+   const portrait=view.querySelector('.slr-opponent img');
+   const artwork=ghostActive?ghostEngraving({personality:ghost?.personality,tier:ghost?.tier}):null;
+   if(artwork&&portrait.src!==artwork)portrait.src=artwork;
+   portrait.hidden=!artwork;
+   view.querySelector('.slr-opponent svg').hidden=!!artwork;
    const game=read('dagger_foursome_active');
    const format=game?.roundIdentity===state.identity?{nassau:'Nassau',skins:'Skins',hole:'Head-to-head'}[game.format]:null;
    set('slr-game',format||'No game');

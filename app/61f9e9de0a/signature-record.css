@@ -1,0 +1,68 @@
+* {box-sizing:border-box}
+.record-page {margin:0;background:#081e15;color:#f5edda;font:14px/1.5 system-ui,sans-serif}
+.record-main {max-width:760px;margin:auto;padding:0 12px calc(100px + env(safe-area-inset-bottom))}
+.record-main h1,.record-main h2,.record-main h3 {font-family:Georgia,serif;font-weight:normal;margin:0}
+.record-main h1 {font-size:clamp(32px,8vw,48px)}
+.record-main h2 {font-size:23px}
+.record-main h3 {font-size:18px}
+.record-main a {color:#ecd29b}
+.record-main [hidden] {display:none!important}
+.record-hero {margin-inline:-12px;padding:12px 16px 14px;background:linear-gradient(0deg,#081e15,#081e1555),url('./all-heart-art/heritage.webp') center/cover}
+.record-hero p,.record-main small {color:#d7bd85;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.record-hero p {margin:0}
+.record-brand {display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.record-brand a img {width:130px;display:block}
+.record-brand > img {width:48px;height:48px;object-fit:contain;border-radius:50%}
+.record-tabs {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,1fr) repeat(2,minmax(0,.65fr));gap:2px;padding:3px;border:1px solid #667052;border-radius:10px;margin-bottom:13px}
+.record-tabs a {display:grid;place-items:center;text-align:center;min-height:44px;padding-inline:2px;font-size:clamp(9px,2.6vw,13px);border-radius:7px;text-decoration:none;color:#f5edda}
+.record-tabs a[aria-current] {color:#13281e;background:#e3c38a}
+.record-member,.record-feature,.record-list > article,.record-metrics > div {border:1px solid #657353;border-radius:12px;background:#122d22;padding:12px}
+.record-member {display:flex;justify-content:space-between;align-items:center;gap:10px}
+.record-member strong,.record-metrics strong {display:block;font:25px Georgia,serif}
+.record-member p,.record-feature p,.record-list article p {margin:4px 0;color:#c7d0c5;overflow-wrap:anywhere}
+.record-metrics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+.record-metrics small {display:block;letter-spacing:.04em}
+.record-feature,.record-list > article {margin:8px 0}
+.record-feature {background-size:cover;background-position:center}
+.record-feature a,.record-main section > a {display:inline-flex;align-items:center;min-height:44px}
+.record-note {color:#c7d0c5}
+.record-page .signature-icon {fill:none;stroke:currentColor;stroke-width:1.6}
+.record-receipts {padding:0;list-style:none}
+.record-receipts li {display:flex;align-items:center;gap:10px;margin:8px 0;padding:12px;border:1px solid #657353;border-radius:12px;background:#122d22}
+.record-receipts li img {width:min(90px,28%);height:auto;border-radius:8px}
+.record-receipts li p {margin:3px 0;color:#c7d0c5}
+
+.record-hero h1 {text-shadow:0 2px 10px #07170d}
+.record-member {display:grid;grid-template-columns:minmax(0,1fr);align-content:end;gap:0;min-height:206px;padding:12px;
+ background:linear-gradient(90deg,#142a1c22,#0c2519 65%),url('./record-art/member.webp') left center/cover}
+.record-identity {margin:0 0 6px 35%;text-shadow:0 1px 5px #08170d}
+.record-identity h2 {font-size:clamp(21px,6vw,34px)}
+.record-identity .record-kicker {font-size:9px;color:#e6cb91;letter-spacing:.12em;text-transform:uppercase}
+.record-identity p {font-size:11px}
+.record-metrics {width:100%;margin:3px 0 0;gap:5px}
+.record-metrics > div {min-width:0;text-align:center;background:#102b20e8;border-color:#a18a57;padding:6px 3px}
+.record-metrics strong {color:#fff2d2;font-size:clamp(21px,7vw,38px)}
+.record-metrics small {font-size:9px}
+.record-gallery {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-block:8px}
+.record-gallery .record-feature {display:flex;flex-direction:column;justify-content:end;min-height:111px;margin:0;padding:7px;text-decoration:none;border-color:#9f8a5a}
+.record-gallery h2 {font-size:clamp(12px,3.8vw,23px);color:#f6e8c9}
+.record-gallery p {font-size:10px;line-height:1.2;margin:2px 0 0}
+.record-champions {background-image:linear-gradient(0deg,#0a2217 7%,#10281800 82%),url('./record-art/trophy.webp')}
+.record-heart {background-image:linear-gradient(0deg,#0a2217 7%,#10281800 82%),url('./record-art/heart.webp')}
+.record-ghost {background-image:linear-gradient(0deg,#0a2217 7%,#10281800 82%),url('./record-art/rival.webp')}
+.record-overview-grid {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:6px}
+.record-panel {border:1px solid #8d7d53;border-radius:10px;background:linear-gradient(135deg,#193728,#0c2519);padding:8px;margin-block:4px;min-width:0}
+.record-panel h2 {font-size:clamp(13px,3.9vw,23px);padding-bottom:5px;border-bottom:1px solid #ab925e55}
+.record-panel .record-note {font-size:10px}
+#record-index-chart svg {display:block;width:100%;height:auto}
+#record-index-chart polyline {fill:none;stroke:#e8c781;stroke-width:1.7}
+#record-index-chart circle {fill:#fbdf9a}
+#record-career {display:grid;grid-template-columns:1fr auto;align-items:center;font-size:10px;margin:3px 0}
+#record-career dt,#record-career dd {margin:0;padding:4px 0;border-bottom:1px solid #ab925e33}
+#record-career dd {font:700 12px Georgia,serif;color:#f5deb1;text-align:right}
+.record-collection header {display:flex;justify-content:space-between;gap:5px;align-items:center}
+.record-collection header a {font-size:11px;white-space:nowrap}
+#record-showcase {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#record-showcase .record-edition,.record-list .record-edition {border:1px solid #af9357;border-radius:11px;background:linear-gradient(0deg,#0a2217 20%,#0a221766),url('./record-art/trophy.webp') center/cover;color:#fbe6b4;min-width:0;padding:10px}
+#record-showcase .record-edition h3 {font-size:15px;overflow-wrap:anywhere}
+#record-showcase > p {grid-column:1/-1;font-size:11px;color:#c7d0c5}

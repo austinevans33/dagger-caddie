@@ -40,6 +40,21 @@ A fixed scoring strip delegates to the existing solo scorecard and All Heart/Mat
 
 Local Chromium at 320, 390, 430, and 768 CSS pixels covered Gold Hole 18 at 389 yd, cached model weather, both target modes, measured dispersion, Ghost trace, expansion, score correction, 18→1 play order, and recovery. The fallback remains accurate when a provider scorecard completes after map failure. Three targeted Chromium tests passed, including that delayed response. Test data for measurements and weather appear only in the browser fixture. The Node suite passed 175 tests. The production promotion and two-browser rehearsal workflows qualify the review branch. Do not update main until owner authorizes the exact qualified head and rollback target. After approval, verify exact Pages bytes and the iPhone shortcut.
 
+## Approved Signature House Ghost
+
+The approved House Ghost design is implemented in runtime source `1e2888d1111b2a64f0e6e6221d08b1e8a7180306`. The rollout is based on deployed Yardage Book PR #150 at `749a4a1253f7da585c95462720fec743a8c45651`, the rollback target. Production verification matched all 195 public URLs and the mobile Yardage Book workflow. The owner's iPhone shortcut result is pending.
+
+The redesigned standalone and embedded Ghost playback retain existing round and shot state, verified Yardage Book shapes, scorecard fallback, simulated flights, replay, and parent match scoring. The standalone route uses the original wordmark and round-masked seal, the deployed dock, and the approved Veteran portrait when the Veteran practice style is selected. Other opponents retain their real names and a shared Ghost glyph. The rivalry strip reads completed matches already in the archive. No sample course, shot, rivalry or probability enters production. The momentum chart plots the running match lead after each recorded hole and labels wins, losses and halves by physical hole in play order.
+
+Local checks include 175 Node tests and four focused Chromium cases covering shotgun starts, replay without changing the draft, persistence, shared course art and map failure. Release gates and exact production authorization are required. The 21-item Masterpiece punch list remains deferred.
+## Approved Signature Invitational
+
+Source `819e2434f2db62f0ee64b5aa228853780d377385` implements the visually approved Trip Architect and Championship HQ on a branch based on Yardage Book PR #150 at `749a4a1253f7da585c95462720fec743a8c45651`. House Ghost PR #151 remains an independent release. Preserve its momentum refinement and the existing 21-item Masterpiece punch list.
+
+The four views use the existing Trip Architect, editable itineraries, scorecards, archive, Bounty Board, and Club Treasury storage and actions. Featured Match selects the closest underway pairing for the selected match-play round using compared physical holes, shares the scoring engine's clinch boundary, and never estimates win probability. The approved illustration is decorative, and course names and availability labels come from the real itinerary engine. The same Dagger wordmark, circular seal, and shared navigation icons are used.
+
+176 Node tests and the four mobile Invitational browser scenarios passed locally, including treasury settlement and next-edition recovery. Exact production authorization and the pinned release gates are required. Rollback is the verified Yardage Book tree if main is still at that baseline.
+
 ## Previous implementation and qualification evidence
 
 ## Implemented slice
@@ -70,3 +85,9 @@ Pinned Signature source `9c8ed47a38b1d8cbca6bea7f06a0604b63224c73` fixes the exa
 PR #144 now targets main and includes the exact functional changes from PR #143. The separately tracked functional PR remains available. The Signature Clubhouse, Lab, Caddy/course and Shining Rock rehearsal passed on the prior stacked head. This review captures empty and active rounds, seeded profile statistics and the Lab entry. Pin the late-handicap fix to runtime source `52ff19d369556a70dbd557dc2036c19ba0a9c410`. The main-target promotion and staging replay are required before release. Rollback remains Renaissance `7f836895aa48efda1d60042e87e65281f54da42b`.
 
 The previous main-target attempt passed the new Signature visual replay, Lab and Caddy/course safety. The Royal Standard comparison stopped because its after-image waited for the old Clubhouse header selector. The replay now accepts the existing baseline header and the actual Signature hero. The main-target promotion and two-client archive checks remain required.
+
+## All Heart Signature integration
+
+All Heart is staged on `feature/approved-signature-all-heart`, stacked on Invitational PR #152 at `07ccee8a1421d9a3b48309177b7220c920d7f8f3`. The pinned runtime source is `33b3a46dc0270f4ffb9e5f3100c4293539006c20`. The live scorecard presents the active offer and accepted objective with Signature artwork. The Club Record uses the approved Nicklaus collectible art only for earned Nicklaus outcomes. The standalone preview's sample tabs and receipts are fixtures and are absent from the in-round flow. Existing offer eligibility, cadence, scoring, receipt generation, wagers, and record storage are unchanged. Original branding and navigation remain on the host interface. No course changes or Masterpiece checklist changes.
+
+Local immutable checkout, 176 Node tests and four Python promotion checks passed. Next gate is mobile browser review of the integrated in-round experience and full promotion CI. Last observed production main is Yardage Book `749a4a1253f7da585c95462720fec743a8c45651`. PR #152 remains separately qualified and awaits exact production authorization.

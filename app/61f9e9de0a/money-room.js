@@ -1,3 +1,4 @@
+import {invitationConfirmed, renderRoomHeadquarters} from './signature-room.js';
 import {installBingoMoney} from './bbb-money.js?v=ledger-layout-1';
 import {installLedgerSettlement} from './ledger-settlement.js';
 installLedgerSettlement(window);
@@ -48,23 +49,35 @@ function syncHostQr() {
   return;
  }
  if (!panel) {
-  panel = document.createElement('div');
+  panel = document.createElement('details');
   panel.id = 'roomHostQr';
-  panel.setAttribute('aria-label', 'Scan to join this Money Room');
-  panel.style.cssText = 'text-align:center;margin-top:14px;padding:14px;border:1px solid #b79c62;border-radius:12px;background:#fffaf0';
-  const heading = document.createElement('strong');
-  heading.textContent = 'SCAN TO JOIN THIS ROOM';
-  heading.style.cssText = 'display:block;letter-spacing:.06em;color:#193d2d;margin-bottom:10px';
+  panel.open = !invitationConfirmed(roomId, room.players.slice(1));
+  const heading = document.createElement('summary');
+  heading.textContent = 'Invite players';
+  const body = document.createElement('div');
+  body.className = 'sr-invite-body';
   const canvas = document.createElement('canvas');
   canvas.id = 'roomHostQrCanvas';
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', 'Money Room invitation QR code');
-  canvas.style.cssText = 'display:block;width:min(100%,260px);height:auto;margin:auto;background:white';
-  const help = document.createElement('p');
-  help.textContent = 'Have your playing partner scan this code with their phone camera.';
-  help.style.cssText = 'color:#193d2d;font-size:13px;margin:10px 0 0';
-  panel.append(heading,canvas,help);
-  anchor.append(panel);
+  const options = document.createElement('div');
+  const label = document.createElement('label');
+  label.textContent = 'Room code';
+  const code = document.createElement('input');
+  code.type = 'text';
+  code.readOnly = true;
+  code.value = roomId + ':' + invite;
+  label.append(code);
+  const share = document.createElement('button');
+  share.type = 'button';
+  share.textContent = 'Share invitation';
+  share.onclick = () => $('roomShareCurrent').click();
+  options.append(label, share);
+  body.append(canvas, options);
+  panel.append(heading, body);
+  const statusLine = $('roomStatus');
+  if (statusLine) statusLine.before(panel);
+  else anchor.prepend(panel);
  }
  const link = roomLink();
  if (displayedQrLink !== link) {
@@ -163,6 +176,7 @@ function render(){
  // dismiss the phone keyboard and interrupt the scorekeeper mid-entry.
  if(!(draftScores&&host&&!room.archived&&h===selectedHole&&draftScores.length===room.players.length))buildInputs(h);
  const x=compute(room);
+ renderRoomHeadquarters({id:roomId,model:room,results:x,host,self:$('roomMe').value.trim(),serverFresh:roomServerFresh});
  renderFinishSummary(room,x);
  $('roomStandings').textContent=room.players.map((name,i)=>`${name}: ${money(x.totals[i])}`).join(' · ')+(room.format==='skins'?(x.skinsPending?' · Later skins awaiting missing earlier scores':` · ${x.carry} skin(s) in next pot`):'')+` · ${x.settled} holes scored`;
  $('roomFormatDisplay').textContent=room.format.toUpperCase();$('roomStakeDisplay').textContent='$'+room.stake;$('roomNextDisplay').textContent=String(pending);

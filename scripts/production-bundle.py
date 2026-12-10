@@ -14,7 +14,7 @@ HOTFIX_FILES = frozenset({"app/61f9e9de0a/clubhouse-home.js", "app/61f9e9de0a/cl
 LEGACY = "390b501ffd0b923c6b009ca70509e32319b2e032"
 # Reviewable successor pin. Every changed runtime byte comes from this immutable source.
 SUCCESSOR = "d9bc012add5d3ffddf292eb19351d3a49130c77c"
-PRE_RELEASE = "8a07777e19c26529d1adccbc0296961977e7b3a4"
+PRE_RELEASE = "749a4a1253f7da585c95462720fec743a8c45651"
 KINGDOM_SOURCE = "227f400e0c358c6abda06f70fa5efa17b6e712dd"
 GAMEPLAY_SOURCE = "daa3da1216430076328afc918686e6ee3b64c0e0"
 HEART_SOURCE = "00b6fa3f70f12d2164df630cf1b87ccb417e6ee7"
@@ -310,6 +310,54 @@ def expected_files():
     assert yardage_replacements <= bundle.keys()
     for path in yardage_additions | yardage_replacements:
         bundle[path] = object_bytes(approved_yardage, path)
+    approved_ghost = "1e2888d1111b2a64f0e6e6221d08b1e8a7180306"
+    ghost_additions = {
+        PREFIX + name for name in ("signature-ghost.css", "signature-ghost-results.js", "ghost-art/veteran.webp")
+    }
+    assert ghost_additions.isdisjoint(bundle)
+    for path in ghost_additions | {"ghost-preview.html"}:
+        bundle[path] = object_bytes(approved_ghost, path)
+    approved_ticket = "84a726c47b1a5845e442de2417b91d5fada4bfe5"
+    for path in (
+        "index.html", "ghost-preview.html", PREFIX + "signature-live-round.js",
+        PREFIX + "signature-ticket.js", PREFIX + "signature-ticket.css",
+        PREFIX + "signature-money-clubhouse.webp",
+    ):
+        bundle[path] = object_bytes(approved_ticket, path)
+    ticket_review = "34efd70839490fafb36472e9d4a926a321cfa0bf"
+    for name in ("signature-ticket.css", "starters-desk-ui.js"):
+        path = PREFIX + name
+        bundle[path] = object_bytes(ticket_review, path)
+    approved_invitational = "819e2434f2db62f0ee64b5aa228853780d377385"
+    invitational_additions = {PREFIX + name for name in (
+        "signature-invitational.css", "invitational-art/heritage.webp", "invitational-art/course.webp", "invitational-art/green.webp",
+    )}
+    assert invitational_additions.isdisjoint(bundle)
+    invitational_replacements = {PREFIX + "trip-championship-ui.js", PREFIX + "trip-championship.js"}
+    assert invitational_replacements <= bundle.keys()
+    for path in invitational_additions | invitational_replacements:
+        bundle[path] = object_bytes(approved_invitational, path)
+    approved_all_heart = "33b3a46dc0270f4ffb9e5f3100c4293539006c20"
+    heart_presentation = {PREFIX + name for name in (
+        "all-heart-inround.js", "all-heart-moment-card.js", "legendary-adaptations.js",
+        "signature-all-heart.css", "all-heart-art/green.webp", "all-heart-art/heritage.webp",
+        "all-heart-art/nicklaus.webp", "all-heart-art/nicklaus-collectible.webp",
+    )}
+    for path in heart_presentation:
+        bundle[path] = object_bytes(approved_all_heart, path)
+    signature_release = "0d8d7e20ec2ebffc63b10cf2a2d7d0d5ec72dba1"
+    for path in (
+        "club-record.html", "ghost-preview.html",
+        *(PREFIX + name for name in (
+            "clubhouse-home.js", "ledger-simple.js", "money-room.js", "record-art/rival.webp",
+            "signature-ghost.css", "signature-money.css", "signature-record.css", "signature-record.js",
+            "signature-ticket.css", "signature-ticket.js", "starters-desk-ui.js", "signature-room.js",
+            "ghost-art/professional.webp", "ghost-art/gunslinger.webp", "ghost-art/grinder.webp",
+            "record-art/member.webp", "record-art/trophy.webp", "record-art/heart.webp",
+            "dagger-engravings.js", "signature-live-round.js", "signature-invitational.css", "all-heart-moment-card.js",
+        )),
+    ):
+        bundle[path] = object_bytes(signature_release, path)
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 

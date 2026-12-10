@@ -82,6 +82,7 @@ function mount(){
    <button type="button" data-dcc-go="ghost">House Ghost</button>
    <button type="button" data-dcc-go="ticket">Ticket Window</button>
    <button type="button" data-dcc-go="ledger">Ledger</button>
+   <a href="club-record.html">Club Record</a>
    <button type="button" data-dcc-go="money">Live Money Room</button>
    <button type="button" data-dcc-go="course">Change course</button>
    <button type="button" data-dcc-go="bag">Equipment Room</button>
@@ -166,7 +167,7 @@ function mount(){
   clubhouse:()=>{openTab('play');window.scrollTo(0,0);},
   play:openScorecard,
   trip:()=>tripOpen.click(),
-  more:()=>{services.hidden=false;services.open=true;services.scrollIntoView({block:'nearest'});services.querySelector('summary').focus();}
+  more:()=>{if(document.body.dataset.activeTab!=='play')openTab('play');services.hidden=false;services.open=true;services.scrollIntoView({block:'nearest'});services.querySelector('summary').focus();}
  };
  const dock=signatureDock(document,{current:'clubhouse',actions,icon:clubhouseIcon,labLabel:'The Lab'});
  dock.classList.add('signature-clubhouse-dock');

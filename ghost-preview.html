@@ -1,48 +1,56 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>House Ghost · Shot Trail | Dagger Country Club</title>
-<style>
-:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f5f0e5;color:#143126;font:16px/1.5 Georgia,serif}
-main{max-width:530px;margin:auto;padding:20px 15px 50px}header{border-bottom:3px solid #b79c62;padding-bottom:14px}h1{margin:6px 0;font-size:29px}
-small,.note{color:#5c645e}.notice{padding:12px;border:1px solid #bdad8a;background:#fff9e9;border-radius:12px;margin:17px 0}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}label{display:block;font-size:13px;font-weight:bold}
-select,button{width:100%;min-height:44px;border-radius:9px;padding:9px;border:1px solid #b6a680;background:#fff;color:#143126;font-size:16px}
-button{background:#143126;color:white;font-weight:700}button:disabled{opacity:.4}
-svg{display:block;width:100%;height:auto;background:#d8dfcf;border:1px solid #97a58a;border-radius:14px}
-article{border:1px solid #cfc2a6;border-radius:13px;background:#fffdf7;padding:13px;margin:12px 0}
-ol{padding-left:24px}li{padding:5px 0}a{color:#143126}
-.dcc-ghost-tracer{filter:drop-shadow(0 0 4px rgba(255,230,124,.7))}@keyframes dcc-trace-draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}.ghost-watch{background:#b79c62;color:#142c22}.ghost-note{font:12px/1.45 system-ui,sans-serif;color:#5c645e}
-.ghost-hole-paper{background:#f4ecd5;border:1px solid #b6aa88;border-radius:12px;padding:12px;margin:12px 0}
-.ghost-hole-paper #trail{background:#f4ecd5;border:1px dashed #a8a084;border-radius:6px;max-height:none}
-.ghost-hole-paper #ghostHoleSketch{border:0;background:transparent;border-radius:0;max-height:none}
-.ghost-hole-paper small{display:block;margin:6px 0;color:#455548;font:12px/1.4 system-ui,sans-serif}
-
-body.match {background:#f5f0e5}
-.match main {padding:0;max-width:none}
-.match header,.match .notice,.match #practiceControls {display:none}
-.match article {border:0;border-radius:0;margin:0;padding:10px;background:transparent}
-.match .ghost-hole-paper {margin:8px 0;padding:6px}
-.match #ghostStageTitle {display:none}
-.match article + article {border-top:1px solid #cfc2a6}
-.match #summary,.match #progress {margin:4px 0;font:13px/1.45 system-ui,sans-serif}
-@media(prefers-reduced-motion:reduce){.dcc-ghost-tracer{animation:none!important;stroke-dashoffset:0!important}}
-.ghost-info{margin:5px 0 13px;font:12px/1.4 system-ui,sans-serif;color:#647268}
-.ghost-info>summary{cursor:pointer;display:inline-block;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
-.ghost-info p{font-size:12px;margin:7px 0 0;padding:9px 10px;background:#f9f4e8;border-left:2px solid #b79c62;border-radius:4px}
-</style></head><body><main><header><small>DAGGER COUNTRY CLUB · HOUSE GHOST</small><h1>House Ghost · Shot Trail</h1><a id="ghostBack" href="./">← Back to The Clubhouse</a></header>
-<details class="ghost-info"><summary>About Ghost play</summary><p>Ghost shots are simulated, not measured ball flights. This playback does not change scores, games, or wagers.</p></details>
-<div class="controls" id="practiceControls"><label>Playing style<select id="ghostPersonality"><option value="">Original</option></select></label><label>Hole<select id="hole"></select></label><label>Round length<select id="length"><option value="18">18 holes</option><option value="9">9 holes</option></select></label></div>
-<article><strong id="headline">Loading…</strong><p id="summary"></p>
-<div class="ghost-hole-paper" aria-label="Shared caddy-book sketch with illustrative Ghost flight"><strong id="ghostStageTitle">✎ Caddy book · Ghost on the hole</strong>
-<svg id="trail" viewBox="0 0 300 220" role="img" aria-label="One pencil hole sketch with simulated Ghost shot trails, not GPS">
- <svg id="ghostHoleSketch" x="0" y="0" width="300" height="220" viewBox="0 0 300 220" aria-label="Mapped hole features, when available"></svg>
- <g id="traces" transform="scale(0.9375 0.51162790698)"></g>
- <g id="markers" transform="scale(0.9375 0.51162790698)"></g>
-</svg><small id="ghostMapStatus">Ghost shots are illustrative overlays, not measured GPS positions.</small></div>
-<div class="controls"><button id="back">← Previous shot</button><button id="next">Play next shot →</button></div><button class="ghost-watch" id="watch" type="button">▶ Watch Ghost play the hole</button>
-<p id="progress" role="status"></p></article>
-<article><strong>Shots played</strong><ol id="shots"></ol></article>
+<link rel="stylesheet" href="./app/61f9e9de0a/signature-system.css">
+<link rel="stylesheet" href="./app/61f9e9de0a/signature-ghost.css">
+</head><body><main>
+<header class="ghost-brand"><img src="dcc-brand-transparent.png" class="ghost-wordmark" width="412" height="160" alt="Dagger Country Club — As It Lies"><img src="dcc-approved-seal.png" class="ghost-seal" width="490" height="424" alt="Dagger Country Club circular seal"></header>
+<div class="ghost-heading"><a id="ghostBack" href="./" aria-label="Back to The Clubhouse">‹</a><h1>House Ghost</h1><button type="button" id="openGhostInfo" aria-label="About House Ghost">ⓘ</button></div>
+<dialog id="ghostInfo"><form method="dialog"><h2>House Ghost</h2><p>Ghost flights are simulated. Replay leaves your score and match result intact.</p><button>Close</button></form></dialog>
+<section class="ghost-hero" aria-label="Opponent">
+ <div class="ghost-art"><img id="ghostPortrait" alt="" hidden><svg class="ghost-crest" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M11 39V22a13 13 0 0 1 26 0v17l-7-5-6 5-6-5zM20 23h.1m8 0h.1"/></svg></div>
+ <div><div class="label">Your opponent</div><h2 id="ghostOpponent"></h2><p id="ghostMode"></p></div>
+</section>
+<section class="ghost-record" aria-label="Rivalry record" hidden>
+ <div class="label">Rivalry record</div><div>You<strong id="rivalWins"></strong></div><div>Ghost<strong id="rivalLosses"></strong></div><div>Halved<strong id="rivalHalves"></strong></div>
+</section>
+<section class="ghost-score" aria-label="Match score" hidden>
+ <div><div class="label">You · holes won</div><strong id="playerWins"></strong></div>
+ <div><span class="pill" id="holesPlayed"></span><div id="matchPosition"></div></div>
+ <div><div class="label">Ghost · holes won</div><strong id="ghostWins"></strong></div>
+</section>
+<section class="ghost-map" aria-label="House Ghost hole">
+ <div class="ghost-map-heading"><h2 id="holeTitle"></h2><p id="holeFacts"></p><span class="pill">Simulated</span></div>
+ <strong id="headline" class="sr-only">Loading…</strong><p id="summary" class="ghost-course"></p>
+ <svg id="trail" viewBox="0 0 300 220" role="img" aria-label="Pencil hole sketch with simulated Ghost shot trails">
+  <svg id="ghostHoleSketch" x="0" y="0" width="300" height="220" viewBox="0 0 300 220" aria-label="Mapped hole features, when available"></svg>
+  <g id="traces" transform="scale(0.9375 0.51162790698)"></g>
+  <g id="markers" transform="scale(0.9375 0.51162790698)"></g>
+ </svg>
+ <p id="ghostMapStatus" class="ghost-note">Ghost shots are simulated.</p>
+ <details id="shotHistory" open><summary>Simulated shots</summary><ol id="shots"></ol></details>
+</section>
+<figure id="momentum" class="ghost-momentum" hidden>
+ <div class="momentum-title"><h2>Match momentum</h2><span id="momentumPosition" class="pill"></span></div>
+ <svg id="momentumChart" viewBox="0 0 320 84" role="img"></svg>
+ <figcaption id="momentumLegend"></figcaption>
+</figure>
+<section class="ghost-hole-nav" aria-label="Hole order">
+ <button type="button" id="prevHole" aria-label="Previous hole">‹</button>
+ <span id="prevHoleLabel"></span><strong id="currentHoleLabel"></strong><span id="nextHoleLabel"></span>
+ <button type="button" id="nextHole" aria-label="Next hole">›</button>
+</section>
+<section class="ghost-playback" aria-label="Shot playback">
+ <p id="progress" role="status"></p>
+ <a id="ghostTicket" class="ghost-ticket" aria-disabled="true" target="_top">Ticket Window</a>
+  <div class="ghost-actions"><button id="back" type="button">← Previous shot</button><button id="next" type="button">Play next shot →</button></div>
+ <button class="ghost-watch" id="watch" type="button">▶ Watch Ghost play the hole</button>
+</section>
+<details class="practice-settings" id="practiceControls" open><summary>Practice settings</summary>
+ <div class="controls"><label>Playing style<select id="ghostPersonality"><option value="">Original</option></select></label><label>Hole<select id="hole"></select></label><label>Round length<select id="length"><option value="18">18 holes</option><option value="9">9 holes</option></select></label></div>
+</details>
 </main><script type="module">
+import {ghostEngraving,GHOST_TIER_NAMES as TIER_NAMES} from './app/61f9e9de0a/dagger-engravings.js';
 import {ghostShotPlayback} from './app/61f9e9de0a/house-ghost-playback.js?v=ghost-match-1';
 import {ACTIVE_ROUND_KEY,readActiveRound} from './app/61f9e9de0a/starters-desk-session.js';
 import {loadYardageState} from './app/61f9e9de0a/yardage-live.js';
@@ -51,10 +59,17 @@ import {loadHoleSketch,placeGhostShots,SKETCH_WIDTH,SKETCH_HEIGHT} from './app/6
 import {renderSharedHoleSketch} from './app/61f9e9de0a/shared-hole-sketch.js?v=founders-reference-2';
 import {readYardageHole} from './app/61f9e9de0a/yardage-navigation.js';
 import {GHOST_PERSONALITIES,planMappedGhostRecovery,styleGhostShot} from './app/61f9e9de0a/ghost-mapped-landings.js';
+import {signatureDock,clubhouseIcon} from './app/61f9e9de0a/signature-system.js';
+import {ghostRivalries} from './app/61f9e9de0a/ghost-partial-archive.js';
+import {roundHoleOrder} from './app/61f9e9de0a/round-hole-order.js';
+import {ghostMomentum,renderGhostMomentum} from './app/61f9e9de0a/signature-ghost-results.js';
 import {pencilOrientation} from './app/61f9e9de0a/yardage-pencil-orientation.js';
 const $=id=>document.getElementById(id);let revealed=0;let lastRendered=0;let watchTimer=null;
-const TIER_NAMES=Object.freeze({scratch:'The Undertaker',fiveTen:'The Sandbagger',tenFifteen:'The Weekend Menace',fifteenTwenty:'The Liability'});
 const params=new URLSearchParams(location.search);
+const embedded=window.parent!==window;
+if(embedded)document.body.classList.add('ghost-embedded');
+else document.body.append(signatureDock(document,{current:'play',icon:clubhouseIcon,labLabel:'The Lab'}));
+$('openGhostInfo').onclick=()=>$('ghostInfo').showModal();
 let matchDraft=null;
 let matchCourseHoles;
 if(params.get('match')==='1'){
@@ -62,8 +77,10 @@ if(params.get('match')==='1'){
  try {
   const draft=JSON.parse(localStorage.getItem('dcc_house_ghost_draft_v1'));
   const pending=draft?.pending;
-  const courseHoles = [9,18].includes(draft?.courseHoles) ? draft.courseHoles : draft?.holesPlanned;
-  if(pending&&Object.hasOwn(TIER_NAMES,draft.tier)&&[9,18].includes(draft.holesPlanned)&&
+  const snapshot=JSON.parse(draft?.course??'null');
+  const courseHoles=[9,18].includes(draft?.courseHoles)?draft.courseHoles:
+   snapshot?.selection?.course?.holeCount===9?9:snapshot?.selection?.course?18:draft?.holesPlanned;
+  if(pending&&[9,18].includes(courseHoles)&&Object.hasOwn(TIER_NAMES,draft.tier)&&[9,18].includes(draft.holesPlanned)&&
      Number.isInteger(pending.hole)&&pending.hole>=1&&pending.hole<=courseHoles&&
      [3,4,5].includes(pending.par)&&Number.isInteger(pending.ghost)&&pending.ghost>=1&&pending.ghost<=20){
     matchDraft=draft;
@@ -74,7 +91,7 @@ if(params.get('match')==='1'){
 // iOS Safari does not reliably hand a vertical swipe from a tall same-origin
 // iframe back to its parent page. Relay touch scrolling only when the Ghost
 // player is embedded; keep the shot controls clickable and the tracer intact.
-if(window.parent!==window&&document.body.classList.contains('match')){
+if(embedded&&document.body.classList.contains('match')){
  let lastTouchY=null,lastTouchX=null;
  document.addEventListener('touchstart',event=>{
   if(event.touches.length!==1)return;
@@ -102,6 +119,12 @@ const requestedHole=Number(params.get('hole'));
 const firstHole=Number.isInteger(requestedHole)&&requestedHole>=1&&requestedHole<=18
  ?requestedHole:readYardageHole({session:sessionStorage,local:localStorage});
 let savedTier=null;try{savedTier=sessionStorage.getItem('dccGhostPreviewTier')}catch{}
+const ticketLink=$('ghostTicket');
+function syncTicketHole(){
+ const hole=matchHole?.hole||Number($('hole').value)||firstHole;
+ ticketLink.href='./?signature=ticket&hole='+hole;
+ ticketLink.removeAttribute('aria-disabled');
+}
 const ghostTier=Object.hasOwn(TIER_NAMES,requestedTier)?requestedTier:
  Object.hasOwn(TIER_NAMES,savedTier)?savedTier:'tenFifteen';
 let selectedCourse=null;let verifiedHoles=[];let courseIdentity='friday-qa';
@@ -115,6 +138,7 @@ function sizeStage(height){
 }
 function showUnmappedPencil(holeNumber){
  const svg=$('ghostHoleSketch');
+ $('trail').classList.add('unmapped');
  const facts=verifiedHoles.find(h=>h.number===holeNumber);
  sizeStage(220);
  svg.setAttribute('viewBox','0 0 300 220');
@@ -144,6 +168,7 @@ async function updateGhostHoleSketch(){
    status.textContent='No mapped hole outlines available. Simulated strokes.';
    return;
   }
+  $('trail').classList.remove('unmapped');
   sizeStage(SKETCH_HEIGHT);
   renderSharedHoleSketch(svg,sketch.shapes,sketch.annotations,{height:SKETCH_HEIGHT});
   currentRoute=sketch.annotations.route;
@@ -172,16 +197,64 @@ if(matchHole){$('back').textContent='Previous shot';$('next').textContent='Next 
 function stopWatch(){if(watchTimer!==null){clearInterval(watchTimer);watchTimer=null;}$('watch').textContent=matchHole?'▶ Replay hole':'▶ Watch Ghost play the hole'}
 for(let n=1;n<=(nativeNine?9:18);n++)$('hole').add(new Option('Hole '+n,n));
 $('hole').value=String(matchHole?.hole??(nativeNine?Math.min(firstHole,9):firstHole));
-if(matchDraft)$('length').value=String(matchCourseHoles);
+if(matchDraft&&matchCourseHoles===9){
+ for(const option of $('hole').options)option.disabled=Number(option.value)>9;
+ $('length').value='9';
+}
 if(nativeNine){$('length').value='9';$('length').disabled=true}
-if(params.get('from')==='yardage')$('ghostBack').textContent='← Back to Yardage Book';
+if(params.get('from')==='yardage')$('ghostBack').setAttribute('aria-label','Back to Yardage Book');
+let playOrder=null;
+if(matchDraft){
+ const start=matchDraft.startHole;
+ const rolledStart=Number.isInteger(start)&&start>=1&&start<=matchCourseHoles?start:
+  matchDraft.holes?.[0]?.holeNumber??matchHole.hole;
+ const safeStart=Number.isInteger(rolledStart)&&rolledStart>=1&&rolledStart<=matchCourseHoles?rolledStart:matchHole.hole;
+ playOrder=roundHoleOrder({count:matchCourseHoles,startHole:safeStart}).slice(0,matchDraft.holesPlanned);
+ const history=ghostMomentum(matchDraft.holes,playOrder);
+ renderGhostMomentum(document,history);
+}
+let rivalries=[];
+try{rivalries=ghostRivalries(JSON.parse(localStorage.getItem('dcc_house_ghost_archive_v1')||'[]'));}catch{}
+function renderSignature(holeNumber,count,personality){
+ const opponent=GHOST_PERSONALITIES[personality]||TIER_NAMES[ghostTier];
+ $('ghostOpponent').textContent=opponent;
+ $('ghostMode').textContent=matchDraft?'Active match · simulated opponent':'Practice · simulated opponent';
+ const artwork=ghostEngraving({personality,tier:ghostTier});
+ const portrait=$('ghostPortrait');
+ if(artwork&&portrait.src!==artwork)portrait.src=artwork;
+ portrait.hidden=!artwork;
+ const rivalry=!personality&&rivalries.find(row=>row.tier===ghostTier);
+ document.querySelector('.ghost-record').hidden=!rivalry;
+ if(rivalry){
+  $('rivalWins').textContent=rivalry.wins+' W';$('rivalLosses').textContent=rivalry.losses+' W';
+  $('rivalHalves').textContent=rivalry.halves;
+ }
+ const facts=verifiedHoles.find(h=>h.number===holeNumber);
+ $('holeTitle').textContent='Hole '+holeNumber;
+ $('holeFacts').textContent=facts?'Par '+facts.par+' · '+facts.yards+' tee yds':'Tee yardage unavailable';
+ const index=playOrder?.indexOf(holeNumber);
+ const previous=playOrder?playOrder[index-1]:holeNumber>1?holeNumber-1:null;
+ const next=playOrder?playOrder[index+1]:holeNumber<count?holeNumber+1:null;
+ $('prevHoleLabel').textContent=previous?'Hole '+previous:'Start';
+ $('currentHoleLabel').textContent='Hole '+holeNumber;
+ $('nextHoleLabel').textContent=next?'Hole '+next:'Finish';
+ $('prevHole').disabled=!!matchDraft||!previous;
+ $('nextHole').disabled=!!matchDraft||!next;
+}
+function stepHole(step){
+ $('hole').value=String(Number($('hole').value)+step);
+ $('hole').dispatchEvent(new Event('change'));
+}
+$('prevHole').onclick=()=>stepHole(-1);$('nextHole').onclick=()=>stepHole(1);
 function render(){
+ syncTicketHole();
  const count=Number($('length').value),holeNumber=Number($('hole').value);
  const state=ghostShotPlayback({count,holeNumber,shotsRevealed:revealed,courseName:selectedCourse||'Unverified practice course',holes:verifiedHoles,seed:courseIdentity,tier:ghostTier,matchHole});
  revealed=state.shotsRevealed;
  $('headline').textContent=TIER_NAMES[ghostTier]+' · Hole '+holeNumber+' · Par '+state.par+(state.complete?' · Ghost '+state.score:' · Ghost playing');
  $('summary').textContent=(selectedCourse?selectedCourse+' · ':'Practice defaults · ')+(matchHole?'':state.coverage==='scorecard'?'selected-tee par & yards verified · ':'unverified hole facts · ')+state.label;
  const personality=matchDraft?'':styleSelect.value;
+ renderSignature(holeNumber,count,personality);
  const styled=state.visibleShots.map(shot=>styleGhostShot(shot,personality));
  const placement=placeGhostShots(styled,currentRoute);
  const landings=planMappedGhostRecovery(placement.shots,mappedShapes,SKETCH_WIDTH,SKETCH_HEIGHT,shot=>{
