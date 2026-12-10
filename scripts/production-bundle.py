@@ -345,6 +345,16 @@ def expected_files():
     )}
     for path in heart_presentation:
         bundle[path] = object_bytes(approved_all_heart, path)
+    signature_release = "a46e3fc6f5bd87b339cefd6d471865cedf6eddc9"
+    for path in (
+        "club-record.html", "ghost-preview.html",
+        *(PREFIX + name for name in (
+            "clubhouse-home.js", "ledger-simple.js", "money-room.js", "record-art/rival.webp",
+            "signature-ghost.css", "signature-money.css", "signature-record.css", "signature-record.js",
+            "signature-ticket.css", "signature-ticket.js", "starters-desk-ui.js",
+        )),
+    ):
+        bundle[path] = object_bytes(signature_release, path)
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 
