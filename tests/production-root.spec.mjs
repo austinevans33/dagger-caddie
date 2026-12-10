@@ -752,7 +752,9 @@ test('All Heart appears on the scorecard-only Verdae book and keeps the accepted
   await expect(page.getByRole('region',{name:'Accepted All Heart challenge'})).toContainText('Hole 12');
   await page.getByRole('button',{name:'Pencil 4 strokes for hole 12'}).click();
   await page.getByText('All Heart Club Record',{exact:true}).click();
-  await expect(page.locator('#dccAllHeartRecord li')).toContainText('Hole 12 · MATCHED THE CHALLENGE. 4 strokes');
+  const earned=page.locator('#dccAllHeartRecord li');
+  await expect(earned.locator('strong')).toHaveText('MATCHED THE CHALLENGE.');
+  await expect(earned.locator('p')).toContainText('Hole 12 · 4 strokes');
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('dcc_side_bets_local_r66_v1')||'[]'))).toEqual([]);
 });
 test('previously reviewed NC courses expose real art or an honest scorecard fallback',async ({page})=>{
@@ -849,7 +851,9 @@ test('Sawgrass 17 shows the sourced exact-hole Legend and writes the Club Record
   await expect(page.getByRole('region',{name:'Accepted All Heart challenge'})).toContainText('Target 2 strokes');
   await page.getByRole('button',{name:'Pencil 2 strokes for hole 17'}).click();
   await page.getByText('All Heart Club Record',{exact:true}).click();
-  await expect(page.locator('#dccAllHeartRecord li')).toContainText('Hole 17 · MATCHED THE CHALLENGE. 2 strokes');
+  const earned=page.locator('#dccAllHeartRecord li');
+  await expect(earned.locator('strong')).toHaveText('MATCHED THE CHALLENGE.');
+  await expect(earned.locator('p')).toContainText('Hole 17 · 2 strokes');
 });
 test('Caddy shot logging keeps measured dispersion separate from target yardage',async({page})=>{
   await page.addInitScript(()=>localStorage.setItem('dagger_profile',JSON.stringify([{name:'7 Iron',n:3,carry:155}])));

@@ -48,7 +48,8 @@ function card(title, detail) {
 }
 
 function showList(id, rows, message) {
-  get(id).replaceChildren(...(rows.length ? rows : [element('p', message)]));
+  const container = get(id);
+  container.replaceChildren(...(rows.length ? rows : [element(container.tagName === 'UL' ? 'li' : 'p', message)]));
 }
 
 function formatDate(value) {

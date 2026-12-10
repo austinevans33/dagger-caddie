@@ -29,3 +29,18 @@
 }
 #moneyRoomSection #roomScoreSection > #roomFinalSummary :is(strong,p,span,div) {color:inherit!important}
 #moneyRoomSection [data-signature-ticket=room] {width:100%;min-height:44px}
+#dccPropBets #dccSimpleLedger :is(.dcc-ticket-balances,#dccRecordedSettlements) > summary {
+ color:#e8d3a9!important;
+}
+#dccSimpleLedger #moneyRoomSection .dcc-r95-live-head.signature-money-hero {
+ background:linear-gradient(0deg,#0b2519,#061c1488),url('./signature-money-clubhouse.webp') center/cover!important;
+}
+#dccSimpleLedger #moneyRoomSection #roomSetup[open] {
+ background:#102b20!important;color:#f6ebd2!important;border:1px solid #8a784e!important;
+}
+#dccSimpleLedger #moneyRoomSection #roomSetup .room-grid label {color:#e8d3a9!important}
+#dccSimpleLedger #moneyRoomSection #roomSetup .room-grid :is(input,select) {
+ background:#19382a!important;color:#fbefd8!important;
+}
+#dccSimpleLedger #moneyRoomSection #roomSetup input::placeholder {color:#c0cabb}
+#gamesMenu:has(.signature-money-hero) {background:#102b20!important;border-color:#8a784e!important}

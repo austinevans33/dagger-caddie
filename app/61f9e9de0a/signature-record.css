@@ -30,3 +30,7 @@
 .record-feature a,.record-main section > a {display:inline-flex;align-items:center;min-height:44px}
 .record-note {color:#c7d0c5}
 .record-page .signature-icon {fill:none;stroke:currentColor;stroke-width:1.6}
+.record-receipts {padding:0;list-style:none}
+.record-receipts li {display:flex;align-items:center;gap:10px;margin:8px 0;padding:12px;border:1px solid #657353;border-radius:12px;background:#122d22}
+.record-receipts li img {width:min(90px,28%);height:auto;border-radius:8px}
+.record-receipts li p {margin:3px 0;color:#c7d0c5}
