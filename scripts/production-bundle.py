@@ -358,7 +358,7 @@ def expected_files():
         )),
     ):
         bundle[path] = object_bytes(signature_release, path)
-    masterpiece = "a677818f25ce79ca2c79f86204ef79067218923c"
+    masterpiece = "c01b92d9abf5459f791774d9d50ea88a464b6d0b"
     for path in (
         "index.html", "ghost-preview.html",
         *(PREFIX + name for name in (

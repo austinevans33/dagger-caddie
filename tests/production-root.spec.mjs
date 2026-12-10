@@ -714,7 +714,7 @@ test('shotgun solo check-in drives mid-round Ghost and local wager scoring by ph
 
   await page.locator('body > .signature-dock').getByRole('button',{name:'Clubhouse',exact:true}).click();
   await page.getByRole('navigation',{name:'Dagger Signature navigation'}).getByRole('button',{name:'More',exact:true}).click();
-  await page.locator('[data-dcc-go="ticket"]').click();
+  await page.locator('[data-dcc-go="money"]').click();
   const wager=page.locator('#newWagers');
   if(!await wager.evaluate(node=>node.open))await wager.locator('summary').click();
   await expect(page.locator('#wStartHole')).toHaveValue('1');
@@ -736,7 +736,7 @@ test('shotgun solo check-in drives mid-round Ghost and local wager scoring by ph
   await page.reload();
   await page.locator('body > .signature-dock').getByRole('button',{name:'Clubhouse',exact:true}).click();
   await page.getByRole('navigation',{name:'Dagger Signature navigation'}).getByRole('button',{name:'More',exact:true}).click();
-  await page.locator('[data-dcc-go="ticket"]').click();
+  await page.locator('[data-dcc-go="money"]').click();
   if(!await wager.evaluate(node=>node.open))await wager.locator('summary').click();
   await expect(page.locator('#wHole')).toHaveText('18');
 });
