@@ -24,9 +24,6 @@
 .record-metrics small {display:block;letter-spacing:.04em}
 .record-feature,.record-list > article {margin:8px 0}
 .record-feature {background-size:cover;background-position:center}
-.record-champions {background-image:linear-gradient(90deg,#081e15f5,#081e1570),url('./invitational-art/heritage.webp')}
-.record-heart {background-image:linear-gradient(90deg,#081e15f5,#081e1570),url('./all-heart-art/green.webp')}
-.record-ghost {background-image:linear-gradient(90deg,#081e15f5,#081e1570),url('./record-art/rival.webp')}
 .record-feature a,.record-main section > a {display:inline-flex;align-items:center;min-height:44px}
 .record-note {color:#c7d0c5}
 .record-page .signature-icon {fill:none;stroke:currentColor;stroke-width:1.6}

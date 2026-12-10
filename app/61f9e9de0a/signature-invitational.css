@@ -86,3 +86,8 @@ body.dcc-performance-shell #dcc-trip-championship.signature-invitational .invite
 #dcc-trip-championship.signature-invitational .invite-footer{padding-bottom:5px}
 body.dcc-performance-shell #dcc-trip-championship.signature-invitational :focus-visible{outline:2px solid var(--invite-gold);outline-offset:1px}
 @media(max-width:350px){#dcc-trip-championship.signature-invitational .invite-grid{grid-template-columns:1fr}}
+
+#dcc-trip-championship.signature-invitational #dcc-trip-hq > header {
+ background:linear-gradient(90deg,#061c14 30%,#061c1480 74%,#061c1440),url('./record-art/trophy.webp') right 38%/auto 160% no-repeat,#061c14;
+}
+#dcc-trip-championship.signature-invitational #dcc-trip-hq > header > * {max-width:72%}

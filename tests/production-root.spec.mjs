@@ -420,6 +420,11 @@ test('existing local ticket resolves manually and requires explicit payment conf
 test('standalone Ghost opens a local Ticket Window without requiring a course check-in',async ({page})=>{
   await page.addInitScript(()=>localStorage.setItem('dagger_setup_complete','true'));
   await page.goto(launch+'ghost-preview.html?hole=7');
+  for(const [persona, name] of [['professional','The Professional'],['gunslinger','The Gunslinger'],['grinder','The Grinder'],['veteran','The Veteran']]){
+    await page.locator('#ghostPersonality').selectOption(persona);
+    await expect(page.locator('#ghostOpponent')).toHaveText(name);
+    await expect(page.locator('#ghostPortrait')).toHaveAttribute('src',new RegExp('/'+persona+'\\.webp$'));
+  }
   await page.locator('#ghostTicket').click();
   await expect(page.locator('.stw-hero')).toBeVisible({timeout:15000});
   await expect(page.locator('#dccPropHole')).toHaveValue('7');

@@ -8,7 +8,7 @@
 <div class="ghost-heading"><a id="ghostBack" href="./" aria-label="Back to The Clubhouse">‹</a><h1>House Ghost</h1><button type="button" id="openGhostInfo" aria-label="About House Ghost">ⓘ</button></div>
 <dialog id="ghostInfo"><form method="dialog"><h2>House Ghost</h2><p>Ghost flights are simulated. Replay leaves your score and match result intact.</p><button>Close</button></form></dialog>
 <section class="ghost-hero" aria-label="Opponent">
- <div class="ghost-art"><img id="ghostPortrait" src="./app/61f9e9de0a/ghost-art/veteran.webp" alt=""><svg class="ghost-crest" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M11 39V22a13 13 0 0 1 26 0v17l-7-5-6 5-6-5zM20 23h.1m8 0h.1"/></svg></div>
+ <div class="ghost-art"><img id="ghostPortrait" alt="" hidden><svg class="ghost-crest" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M11 39V22a13 13 0 0 1 26 0v17l-7-5-6 5-6-5zM20 23h.1m8 0h.1"/></svg></div>
  <div><div class="label">Your opponent</div><h2 id="ghostOpponent"></h2><p id="ghostMode"></p></div>
 </section>
 <section class="ghost-record" aria-label="Rivalry record" hidden>
@@ -50,6 +50,7 @@
  <div class="controls"><label>Playing style<select id="ghostPersonality"><option value="">Original</option></select></label><label>Hole<select id="hole"></select></label><label>Round length<select id="length"><option value="18">18 holes</option><option value="9">9 holes</option></select></label></div>
 </details>
 </main><script type="module">
+import {ghostEngraving,GHOST_TIER_NAMES as TIER_NAMES} from './app/61f9e9de0a/dagger-engravings.js';
 import {ghostShotPlayback} from './app/61f9e9de0a/house-ghost-playback.js?v=ghost-match-1';
 import {ACTIVE_ROUND_KEY,readActiveRound} from './app/61f9e9de0a/starters-desk-session.js';
 import {loadYardageState} from './app/61f9e9de0a/yardage-live.js';
@@ -64,7 +65,6 @@ import {roundHoleOrder} from './app/61f9e9de0a/round-hole-order.js';
 import {ghostMomentum,renderGhostMomentum} from './app/61f9e9de0a/signature-ghost-results.js';
 import {pencilOrientation} from './app/61f9e9de0a/yardage-pencil-orientation.js';
 const $=id=>document.getElementById(id);let revealed=0;let lastRendered=0;let watchTimer=null;
-const TIER_NAMES=Object.freeze({scratch:'The Undertaker',fiveTen:'The Sandbagger',tenFifteen:'The Weekend Menace',fifteenTwenty:'The Liability'});
 const params=new URLSearchParams(location.search);
 const embedded=window.parent!==window;
 if(embedded)document.body.classList.add('ghost-embedded');
@@ -219,13 +219,10 @@ function renderSignature(holeNumber,count,personality){
  const opponent=GHOST_PERSONALITIES[personality]||TIER_NAMES[ghostTier];
  $('ghostOpponent').textContent=opponent;
  $('ghostMode').textContent=matchDraft?'Active match · simulated opponent':'Practice · simulated opponent';
- const tierArt={scratch:'professional',fiveTen:'gunslinger',tenFifteen:'grinder',fifteenTwenty:'veteran'};
- const artwork=Object.hasOwn(GHOST_PERSONALITIES,personality)?personality:tierArt[ghostTier];
+ const artwork=ghostEngraving({personality,tier:ghostTier});
  const portrait=$('ghostPortrait');
- if(portrait.dataset.artwork!==artwork){
-  portrait.src='./app/61f9e9de0a/ghost-art/'+artwork+'.webp';
-  portrait.dataset.artwork=artwork;
- }
+ if(artwork&&portrait.src!==artwork)portrait.src=artwork;
+ portrait.hidden=!artwork;
  const rivalry=!personality&&rivalries.find(row=>row.tier===ghostTier);
  document.querySelector('.ghost-record').hidden=!rivalry;
  if(rivalry){

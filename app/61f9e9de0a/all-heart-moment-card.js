@@ -16,8 +16,8 @@ export function mountAllHeartMoment({root,context,history={},offeredMoment,hole,
  hero.className='dcc-heart-hero';
  const typeLabels={legend:'The Legend',dare:'The Dare',grudge:'The Grudge'};
  const nicklaus=isNicklausAdaptation(moment.sourceUrl);
- const art=nicklaus?'nicklaus':moment.type==='legend'?'heritage':'green';
- hero.style.setProperty('--heart-art',`url("${new URL('./all-heart-art/'+art+'.webp',import.meta.url).href}")`);
+ const art=nicklaus?'all-heart-art/nicklaus.webp':moment.type==='legend'?'record-art/heart.webp':'all-heart-art/green.webp';
+ hero.style.setProperty('--heart-art',`url("${new URL('./'+art,import.meta.url).href}")`);
  const eyebrow=doc.createElement('small');eyebrow.textContent=typeLabels[moment.type]??'All Heart';
  const masthead=doc.createElement('strong');masthead.textContent='All Heart';
  hero.append(eyebrow,masthead);
