@@ -13,8 +13,8 @@
 .record-brand {display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .record-brand a img {width:130px;display:block}
 .record-brand > img {width:48px;height:48px;object-fit:contain;border-radius:50%}
-.record-tabs {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:3px;border:1px solid #667052;border-radius:10px;margin-bottom:13px}
-.record-tabs a {display:grid;place-items:center;text-align:center;min-height:44px;font-size:clamp(9px,2.7vw,13px);border-radius:7px;text-decoration:none;color:#f5edda}
+.record-tabs {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,1fr) repeat(2,minmax(0,.65fr));gap:2px;padding:3px;border:1px solid #667052;border-radius:10px;margin-bottom:13px}
+.record-tabs a {display:grid;place-items:center;text-align:center;min-height:44px;padding-inline:2px;font-size:clamp(9px,2.6vw,13px);border-radius:7px;text-decoration:none;color:#f5edda}
 .record-tabs a[aria-current] {color:#13281e;background:#e3c38a}
 .record-member,.record-feature,.record-list > article,.record-metrics > div {border:1px solid #657353;border-radius:12px;background:#122d22;padding:12px}
 .record-member {display:flex;justify-content:space-between;align-items:center;gap:10px}

@@ -42,7 +42,7 @@
 </section>
 <section class="ghost-playback" aria-label="Shot playback">
  <p id="progress" role="status"></p>
- <a id="ghostTicket" class="ghost-ticket" href="./?signature=ticket" target="_top">Ticket Window</a>
+ <a id="ghostTicket" class="ghost-ticket" aria-disabled="true" target="_top">Ticket Window</a>
   <div class="ghost-actions"><button id="back" type="button">← Previous shot</button><button id="next" type="button">Play next shot →</button></div>
  <button class="ghost-watch" id="watch" type="button">▶ Watch Ghost play the hole</button>
 </section>
@@ -123,6 +123,7 @@ const ticketLink=$('ghostTicket');
 function syncTicketHole(){
  const hole=matchHole?.hole||Number($('hole').value)||firstHole;
  ticketLink.href='./?signature=ticket&hole='+hole;
+ ticketLink.removeAttribute('aria-disabled');
 }
 const ghostTier=Object.hasOwn(TIER_NAMES,requestedTier)?requestedTier:
  Object.hasOwn(TIER_NAMES,savedTier)?savedTier:'tenFifteen';

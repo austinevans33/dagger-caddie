@@ -35,6 +35,11 @@ test('Club Record reads existing championship and completed scorecard history',a
   });
   await page.goto(launch+'club-record.html');
   await expect(page.locator('#record-metrics')).toContainText('72');
+  for(const width of [320,390,430]){
+    await page.setViewportSize({width,height:844});
+    const fits=await page.locator('.record-tabs a').evaluateAll(tabs=>tabs.every(tab=>tab.scrollWidth<=tab.clientWidth));
+    expect(fits).toBe(true);
+  }
   await page.getByRole('link',{name:'Championships',exact:true}).click();
   await expect(page.locator('#record-editions')).toContainText('Fixture golfer');
   await page.getByRole('link',{name:'Stats',exact:true}).click();
