@@ -14,7 +14,7 @@ HOTFIX_FILES = frozenset({"app/61f9e9de0a/clubhouse-home.js", "app/61f9e9de0a/cl
 LEGACY = "390b501ffd0b923c6b009ca70509e32319b2e032"
 # Reviewable successor pin. Every changed runtime byte comes from this immutable source.
 SUCCESSOR = "d9bc012add5d3ffddf292eb19351d3a49130c77c"
-PRE_RELEASE = "8a07777e19c26529d1adccbc0296961977e7b3a4"
+PRE_RELEASE = "749a4a1253f7da585c95462720fec743a8c45651"
 KINGDOM_SOURCE = "227f400e0c358c6abda06f70fa5efa17b6e712dd"
 GAMEPLAY_SOURCE = "daa3da1216430076328afc918686e6ee3b64c0e0"
 HEART_SOURCE = "00b6fa3f70f12d2164df630cf1b87ccb417e6ee7"
@@ -310,6 +310,13 @@ def expected_files():
     assert yardage_replacements <= bundle.keys()
     for path in yardage_additions | yardage_replacements:
         bundle[path] = object_bytes(approved_yardage, path)
+    approved_ticket = "84a726c47b1a5845e442de2417b91d5fada4bfe5"
+    for path in (
+        "index.html", "ghost-preview.html", PREFIX + "signature-live-round.js",
+        PREFIX + "signature-ticket.js", PREFIX + "signature-ticket.css",
+        PREFIX + "signature-money-clubhouse.webp",
+    ):
+        bundle[path] = object_bytes(approved_ticket, path)
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 
