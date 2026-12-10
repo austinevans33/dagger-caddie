@@ -34,7 +34,10 @@ function mount(){
  panels.ticket.append(legacyNew);
  shell.append(get('dccPropMessage'));
  get('dccLedgerRecordsLinks').removeAttribute('data-tab');
- panels.ledger.append(get('dccTicketFinancialHistory'),get('dccRecordedSettlements'),get('dccPropHistoryWrap'),get('dccLedgerRecordsLinks'),desk.querySelector('.dcc-r66-archive'));
+ const localHistory=get('actionRecords');
+ localHistory.querySelector('summary span').textContent='Local game settlements';
+ panels.ledger.append(get('dccTicketFinancialHistory'),get('dccRecordedSettlements'),get('dccPropHistoryWrap'),
+  localHistory,get('dccLedgerRecordsLinks'),desk.querySelector('.dcc-r66-archive'));
 
  const room=get('moneyRoomSection');
  if(room){
@@ -45,7 +48,9 @@ function mount(){
   room.querySelector('.dcc-r95-live-head strong').textContent='Money Room';
   const archive=room.querySelector('.dcc-r95-archive');
   if(archive)panels.ledger.append(archive);
-  panels.room.append(room);
+  const groupWagers=get('newWagers');
+  groupWagers.querySelector('summary span').textContent='Local group scoring';
+  panels.room.append(room,get('dccLiveAction'),groupWagers);
  }
  if(get('dccVisibleTickets'))get('dccVisibleTickets').hidden=true;
  const games=get('gamesMenu');
