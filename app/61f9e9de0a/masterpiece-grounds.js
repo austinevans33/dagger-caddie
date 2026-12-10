@@ -21,6 +21,7 @@ function mount(){
  feature.innerHTML='<img alt=""><span><small>Solo competition</small><strong>House Ghost</strong><span>Choose your opponent</span></span>';
  feature.querySelector('img').src=ghostEngraving({tier:'scratch'});
  grounds.querySelector('.game-pick')?.parentElement?.before(feature);
+ grounds.style.setProperty('background','#102d21','important');
  const heading=grounds.querySelector('.games-desk-heading h2');
  if(heading)heading.textContent='The Grounds';
 

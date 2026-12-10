@@ -10,11 +10,13 @@ test('focused Clubhouse retains the original header artwork and places the seal 
  assert.equal((js.match(/dcc-approved-seal\.png/g)||[]).length,1);
 });
 test('course picker uses published records and existing active-round persistence',()=>{
- assert.match(js,/founderCatalogRecords\(search\.value\)/);
- assert.match(js,/founderTeesForCourse\(course\)/);
- assert.match(js,/saveActiveRound\(localStorage/);
- assert.match(js,/dccHomeCourseConfirm/);
- assert.match(js,/Switch Yardage Book course and tee/);
+ const starter=readFileSync('app/61f9e9de0a/starters-desk-ui.js','utf8');
+ assert.match(js,/getElementById\('dcc-starter-open'\)\?\.click\(\)/);
+ assert.doesNotMatch(js,/dccHomeCourseDialog/);
+ assert.match(starter,/searchOpenGolfCourses\(query.value\)/);
+ assert.match(starter,/loadOpenGolfTees\(course\)/);
+ assert.match(starter,/archiveAndClearSoloRound\(storage\)/);
+ assert.match(starter,/saveActiveRound\(storage/);
 });
 test('handicap routes to real Player Locker profile editor',()=>{
  assert.match(js,/openHandicapPopup\(\)/);
