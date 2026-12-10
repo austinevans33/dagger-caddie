@@ -119,3 +119,9 @@ body[data-active-tab=bets]:has(#dccSimpleLedger[data-stw-view]:not([data-stw-vie
 #moneyRoomSection #roomScoreSection:has(.sr-headquarters) {background:#10291e!important;color:#f6e9cd!important;border-color:#78694a!important}
 #moneyRoomSection .sr-context {color:#e2c997!important}
 #moneyRoomSection .sr-roster li strong {overflow-wrap:normal;word-break:normal}
+#dccSimpleLedger #moneyRoomSection #roomHostQr[open] > summary {
+ background:#173629!important;color:#f6e0ad!important;border-color:#897547!important;
+}
+#moneyRoomSection .sr-invite-body button,#moneyRoomSection .sr-wagers button {
+ background:#213c2d!important;color:#f6e0ad!important;border:1px solid #897547!important;
+}
