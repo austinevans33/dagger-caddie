@@ -81,3 +81,7 @@ Money Room now presents a compact host invitation, actual copyable room ID and c
 Club Record shows a non-identifying member engraving, best recorded 18- and 9-hole gross cards, completed-round statistics, earned receipts and an illustrated collection of dated archived editions. Handicap progression is formed from server-confirmed values and update times observed by Club Record and stored separately per signed-in account on this browser. Earlier unobserved scores, unsupported simulator splits and unsourced percentages remain absent. Signing out clears the displayed account index and trend.
 
 The exact visual candidate remains in draft PR #155, on the original release and rollback baseline. The Masterpiece punch list stays open through production acceptance. Production remains gated by exact-head hosted checks, visual acceptance, and exact owner authorization.
+
+## Official Dagger Engraving Collection
+
+The Creative Director approved the engraved collection. The release serves individual optimized WebP portraits and illustrations. House Ghost practice follows the chosen character, including the previously approved Veteran. Competition and Live Round use the saved opponent tier. The roster and gameplay identities remain authoritative. Club Record uses the member, trophy and achievement engravings. Tournament HQ uses the trophy, and the All Heart Legend uses the generic achievement illustration while historically identified Nicklaus moments retain their existing artwork.

@@ -345,7 +345,7 @@ def expected_files():
     )}
     for path in heart_presentation:
         bundle[path] = object_bytes(approved_all_heart, path)
-    signature_release = "92c2ce056383ed9c748aae921f6109cddb34bd4b"
+    signature_release = "0d8d7e20ec2ebffc63b10cf2a2d7d0d5ec72dba1"
     for path in (
         "club-record.html", "ghost-preview.html",
         *(PREFIX + name for name in (
@@ -354,6 +354,7 @@ def expected_files():
             "signature-ticket.css", "signature-ticket.js", "starters-desk-ui.js", "signature-room.js",
             "ghost-art/professional.webp", "ghost-art/gunslinger.webp", "ghost-art/grinder.webp",
             "record-art/member.webp", "record-art/trophy.webp", "record-art/heart.webp",
+            "dagger-engravings.js", "signature-live-round.js", "signature-invitational.css", "all-heart-moment-card.js",
         )),
     ):
         bundle[path] = object_bytes(signature_release, path)
