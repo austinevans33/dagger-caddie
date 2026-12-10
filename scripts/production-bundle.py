@@ -317,6 +317,10 @@ def expected_files():
         PREFIX + "signature-money-clubhouse.webp",
     ):
         bundle[path] = object_bytes(approved_ticket, path)
+    ticket_review = "34efd70839490fafb36472e9d4a926a321cfa0bf"
+    for name in ("signature-ticket.css", "starters-desk-ui.js"):
+        path = PREFIX + name
+        bundle[path] = object_bytes(ticket_review, path)
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 
