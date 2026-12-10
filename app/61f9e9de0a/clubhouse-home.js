@@ -82,6 +82,7 @@ function mount(){
    <button type="button" data-dcc-go="ghost">House Ghost</button>
    <button type="button" data-dcc-go="ticket">Ticket Window</button>
    <button type="button" data-dcc-go="ledger">Ledger</button>
+   <a href="club-record.html">Club Record</a>
    <button type="button" data-dcc-go="money">Live Money Room</button>
    <button type="button" data-dcc-go="course">Change course</button>
    <button type="button" data-dcc-go="bag">Equipment Room</button>

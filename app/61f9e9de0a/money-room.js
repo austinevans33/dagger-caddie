@@ -64,7 +64,9 @@ function syncHostQr() {
   help.textContent = 'Have your playing partner scan this code with their phone camera.';
   help.style.cssText = 'color:#193d2d;font-size:13px;margin:10px 0 0';
   panel.append(heading,canvas,help);
-  anchor.append(panel);
+  const statusLine = $('roomStatus');
+  if (statusLine) statusLine.before(panel);
+  else anchor.prepend(panel);
  }
  const link = roomLink();
  if (displayedQrLink !== link) {

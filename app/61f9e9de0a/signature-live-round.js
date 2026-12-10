@@ -47,6 +47,7 @@ export function mountSignatureLiveRound({doc,storage,dialog,body,onSave,onAdvanc
   <nav class="slr-shortcuts" aria-label="Round tools">
    <a id="dccPerformanceYardage" href="yardage-preview.html">${icon('book')}Yardage Book</a>
    <button type="button" data-slr="target">${icon('target')}Targets</button>
+   <button type="button" data-signature-ticket="round">Ticket Window</button>
    <button type="button" data-slr="weather">${icon('wind')}Wind / Weather</button>
   </nav>
   <button type="button" class="slr-panel slr-match" data-slr="competition">

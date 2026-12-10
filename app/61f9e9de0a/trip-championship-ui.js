@@ -1,44 +1,43 @@
+import {signatureDock,clubhouseIcon} from './signature-system.js';
 import {planTrip,refineTrip,tripCourses,tripCourseAccess} from './trip-architect.js';
 import {parseTreasuryAmount,splitTreasuryAmount,treasurySettlement,treasurySummary} from './trip-treasury.js';
 import {readActiveRound} from './starters-desk-session.js';
-import {postTreasuryEvents,BOUNTY_TYPES,archiveChampionship,bindChampionshipCard,championshipStandings,claimTripBounty,confirmTripBounty,createTripBounty,createChampionship,createNextEdition,matchPlayOrder,postChampionshipHole,postChampionshipScore,readChampionships,replaceIncompleteCard,saveChampionship,seriesHonors,mixedCompetition,syncChampionshipCard} from './trip-championship.js';
+import {postTreasuryEvents,BOUNTY_TYPES,archiveChampionship,bindChampionshipCard,championshipStandings,featuredChampionshipMatch,claimTripBounty,confirmTripBounty,createTripBounty,createChampionship,createNextEdition,matchPlayOrder,postChampionshipHole,postChampionshipScore,readChampionships,replaceIncompleteCard,saveChampionship,seriesHonors,mixedCompetition,syncChampionshipCard} from './trip-championship.js';
 
 export function mountTripChampionship({doc,storage,target}){
  if(!target||doc.getElementById('dcc-trip-championship'))return;
  const panel=doc.createElement('dialog');
  panel.id='dcc-trip-championship';
  panel.setAttribute('aria-label','The Invitational');
- const styles=doc.createElement('style');
- styles.textContent=`
- #dcc-trip-open{font:inherit;min-height:48px;text-align:left}
- #dcc-trip-open strong{font:700 16px/1.25 Georgia,serif}
- #dcc-trip-championship{font:15px/1.45 system-ui;padding:clamp(14px,4vw,24px);border:1px solid #c8b890!important;box-sizing:border-box}
- #dcc-trip-championship h2,#dcc-trip-championship h3,#dcc-trip-championship summary{font-family:Georgia,serif;color:#17372a}
- #dcc-trip-championship h2{font-size:32px;margin:12px 0}
- #dcc-trip-championship details{padding:12px 0;border-bottom:1px solid #d7cbb0}
- #dcc-trip-championship summary{font-size:21px;cursor:pointer;min-height:44px;align-content:center}
- #dcc-trip-championship label{display:grid;gap:4px;margin:6px 0;min-width:0}
- #dcc-trip-championship :is(input,select,textarea){width:100%;min-width:0;box-sizing:border-box;min-height:44px;font:16px system-ui;color:#17372a;background:#fffaf0;border:1px solid #b7a985;border-radius:9px;padding:9px}
- #dcc-trip-championship button{min-height:44px;font:600 14px system-ui;white-space:normal}
- #dcc-trip-championship .trip-primary{background:#17372a;color:#fffaf0;border-color:#17372a;width:100%}
- #dcc-trip-championship fieldset.trip-card{min-width:0;margin:12px 0;padding:12px;border:1px solid #c9bb9b;border-radius:12px;background:#fffbf2}
- .trip-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- #dcc-trip-championship :focus-visible{outline:2px solid #766033;outline-offset:2px}
- `;
+ panel.className='signature-invitational';
+ const styles=doc.createElement('link');
+ styles.rel='stylesheet';
+ styles.href=new URL('./signature-invitational.css',import.meta.url).href;
  doc.head.append(styles);
- panel.style.cssText='width:min(92vw,560px);max-height:84dvh;overflow:auto;background:#f3ead7;color:#163b2c;border:2px solid #b79c62;border-radius:18px';
  panel.innerHTML=`
- <button type="button" id="dcc-trip-close" class="btn-secondary">Back to Clubhouse</button>
- <h2>The Invitational</h2>
- <details class="trip-architect"><summary>Trip Architect</summary>
-  <label>Describe your golf trip<textarea id="dcc-trip-brief" rows="4" placeholder="Four days around Pinehurst for eight players, three rounds, $500 per person for golf"></textarea></label>
+ <header class="invite-hero">
+  <div class="invite-brand"><img src="./dcc-brand-transparent.png" width="412" height="160" alt="Dagger Country Club — As It Lies"><img class="invite-seal" src="./dcc-approved-seal.png" width="490" height="424" alt="Dagger Country Club circular seal"></div>
+  <h2>The Invitational</h2><small>Golf travel &amp; championships</small>
+ </header>
+ <div class="invite-tabs" role="group" aria-label="Invitational views">
+  <button type="button" data-trip-tab="architect">✧ Trip Architect</button><button type="button" data-trip-tab="trips">My Trips</button><button type="button" data-trip-tab="hq">Tournaments</button><button type="button" data-trip-tab="history">History</button>
+ </div>
+ <div data-trip-view="architect">
+ <section class="invite-panel trip-architect">
+  <div class="invite-kicker">✧ Trip Architect</div><h3>Where do you want to play?</h3>
+  <p>Describe your trip to compare course and itinerary options.</p>
+  <label>Describe your golf trip<textarea id="dcc-trip-brief" rows="3" placeholder="Four days around Pinehurst for eight players, three rounds, $500 per person for golf"></textarea></label>
   <button id="dcc-trip-plan" type="button" class="trip-primary">Find itinerary options</button>
-  <div id="dcc-trip-options"></div>
-  <div id="dcc-trip-refinement" hidden>
-   <label>Refine this itinerary<input id="dcc-trip-adjust" maxlength="300" placeholder="Avoid resort stays or set golf to $450"></label>
-   <button id="dcc-trip-refine" type="button">Update options</button>
-  </div>
- </details>
+ </section>
+ <div id="dcc-trip-options"></div>
+ <div id="dcc-trip-refinement" class="invite-panel" hidden>
+  <label>Refine this itinerary<input id="dcc-trip-adjust" maxlength="300" placeholder="Avoid resort stays or set golf to $450"></label>
+  <button id="dcc-trip-refine" type="button">Update options</button>
+ </div>
+ </div>
+ <div data-trip-view="trips" hidden>
+ <label>Current trip or past championship <select id="dcc-trip-select"></select></label>
+ <button type="button" id="dcc-trip-open-hq" class="trip-primary" hidden>Open Championship HQ</button>
  <details><summary>Plan a championship</summary>
  <form id="dcc-trip-create">
   <label>Championship name <input name="name" placeholder="Championship name" required maxlength="80"></label>
@@ -51,12 +50,20 @@ export function mountTripChampionship({doc,storage,target}){
   <button type="button" id="dcc-trip-current-course" class="btn-secondary">Add current course</button>
   <button type="submit" class="trip-primary">Create trip</button>
  </form></details>
- <label>Current trip or past championship <select id="dcc-trip-select"></select></label>
+ </div>
+ <div data-trip-view="hq" hidden>
+ <p class="invite-panel" id="dcc-trip-empty-hq">Create a championship in My Trips to open Championship HQ.</p>
  <section id="dcc-trip-hq" hidden aria-label="Tournament HQ">
-  <h3>Tournament HQ</h3><p id="dcc-trip-honors" hidden></p><button type="button" id="dcc-trip-next" class="btn-secondary" hidden>Start next edition</button><ul id="dcc-trip-itinerary"></ul>
-  <ol id="dcc-trip-ranks" aria-label="Championship standings"></ol>
-  <ol id="dcc-trip-team-ranks" aria-label="Team points"></ol>
-  <form id="dcc-trip-scoring">
+  <header class="invite-panel"><div class="invite-kicker">Championship HQ</div><h3>Tournament HQ</h3><div id="dcc-trip-title" class="invite-title"></div><p id="dcc-trip-meta"></p></header>
+  <div class="invite-grid">
+   <section id="dcc-trip-team-card" class="invite-panel" hidden><div class="invite-kicker">Team standings</div><ol id="dcc-trip-team-ranks" aria-label="Team points"></ol></section>
+   <section class="invite-panel"><div class="invite-kicker">Match momentum</div><p id="dcc-trip-momentum-note"></p><svg id="dcc-trip-momentum" viewBox="0 0 150 56" role="img" hidden></svg></section>
+  </div>
+  <section class="invite-panel"><div id="dcc-trip-leaderboard-label" class="invite-kicker">Individual leaderboard</div><ol id="dcc-trip-ranks" aria-label="Championship standings"></ol></section>
+  <section id="dcc-trip-feature" class="invite-panel invite-feature" hidden><div><div class="invite-kicker">Featured match</div><h3 id="dcc-trip-feature-title"></h3><p id="dcc-trip-feature-state"></p></div><button type="button" id="dcc-trip-view-match" aria-expanded="false" aria-controls="dcc-trip-feature-holes">View match</button><ol id="dcc-trip-feature-holes" hidden></ol></section>
+  <p id="dcc-trip-honors" hidden></p><button type="button" id="dcc-trip-next" class="btn-secondary" hidden>Start next edition</button>
+  <details><summary>Championship itinerary</summary><ul id="dcc-trip-itinerary"></ul></details>
+  <details id="dcc-trip-score-tools" open><summary>Round and scoring</summary><form id="dcc-trip-scoring">
    <label>Round <select name="round"></select></label>
    <label>Player <select name="player"></select></label>
    <button type="button" id="dcc-trip-link" class="btn-secondary">Link my scorecard</button>
@@ -69,7 +76,8 @@ export function mountTripChampionship({doc,storage,target}){
    </fieldset>
    <button type="submit" class="btn-secondary">Post score</button>
    <button type="button" id="dcc-trip-archive" class="btn-secondary">Archive championship</button>
-  </form>
+  </form></details>
+  <div class="invite-grid invite-resources">
   <details id="dcc-trip-bounty"><summary>Bounty Board</summary>
    <ul id="dcc-trip-bounty-list"></ul><ul id="dcc-trip-all-heart" aria-label="Completed All Heart challenges"></ul>
    <form id="dcc-trip-bounty-create">
@@ -93,15 +101,61 @@ export function mountTripChampionship({doc,storage,target}){
    </form>
    <ul id="dcc-trip-treasury-entries"></ul><details><summary>Payment history and corrections</summary><ol id="dcc-trip-treasury-audit"></ol></details>
   </details>
+  </div>
   <details id="dcc-trip-history" hidden><summary>Honors Board</summary>
    <ul id="dcc-trip-editions" aria-label="Past champions"></ul>
    <ol id="dcc-trip-lifetime" aria-label="Lifetime standings"></ol>
   </details>
  </section>
- <p role="status" id="dcc-trip-status"></p>`;
+ </div>
+ <div data-trip-view="history" hidden><section class="invite-panel"><h3>Championship history</h3><ul id="dcc-trip-history-list"></ul><p id="dcc-trip-history-empty">Completed editions appear here.</p></section></div>
+ <div class="invite-footer"><p role="status" id="dcc-trip-status"></p><button type="button" id="dcc-trip-close">Back to Clubhouse</button></div>`;
  const $=id=>panel.querySelector('#dcc-trip-'+id);
  const scoreForm=$('scoring'),roundSelect=scoreForm.elements.round,playerSelect=scoreForm.elements.player;
  const picker=$('select'),status=$('status'),bountyForm=$('bounty-create');
+ function showView(view){
+  for(const button of panel.querySelectorAll('[data-trip-tab]'))button.setAttribute('aria-pressed',String(button.dataset.tripTab===view));
+  for(const section of panel.querySelectorAll('[data-trip-view]'))section.hidden=section.dataset.tripView!==view;
+  panel.scrollTop=0;
+ }
+ for(const button of panel.querySelectorAll('[data-trip-tab]'))
+  button.onclick=()=>showView(button.dataset.tripTab);
+ $('open-hq').onclick=()=>showView('hq');
+ $('view-match').onclick=()=>{
+  const holes=$('feature-holes');
+  holes.hidden=!holes.hidden;
+  $('view-match').setAttribute('aria-expanded',String(!holes.hidden));
+ };
+ function showFeaturedMatch(trip,round){
+  const match=featuredChampionshipMatch(trip,round),chart=$('momentum');
+  $('feature').hidden=!match;
+  chart.toggleAttribute('hidden',!match);
+  chart.replaceChildren();
+  $('momentum-note').textContent=match?'Match lead by recorded hole':
+   (round?.format??trip.format)==='match'?'Momentum appears after both players post the first hole.':'Available for match-play rounds.';
+  if(!match)return;
+  const {first,second,holes,lead,remaining,complete}=match;
+  const name=lead>0?first.name:second.name;
+  $('feature-title').textContent=first.name+' vs. '+second.name;
+  $('feature-state').textContent=lead===0?(complete?'Match halved':'All square · '+remaining+' to play'):
+   complete?(remaining?name+' won '+Math.abs(lead)+' & '+remaining:name+' won '+Math.abs(lead)+' up'):
+    name+' '+Math.abs(lead)+' up · '+remaining+' to play';
+  const result=({hole,change})=>'Hole '+hole+' · '+(change>0?first.name+' won':change<0?second.name+' won':'Halved');
+  $('feature-holes').replaceChildren(...holes.map(row=>textItem(result(row))));
+  chart.setAttribute('aria-label',holes.map(result).join('; '));
+  const scale=Math.max(2,...holes.map(row=>Math.abs(row.lead)));
+  const step=130/Math.max(6,holes.length);
+  const svg=(tag,attrs)=>{
+   const node=doc.createElementNS('http://www.w3.org/2000/svg',tag);
+   for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);
+   return node;
+  };
+  const points=holes.map((row,index)=>[10+(index+1)*step,28-row.lead*20/scale]);
+  chart.append(svg('line',{x1:10,y1:28,x2:140,y2:28,class:'invite-axis'}),
+   svg('polyline',{points:['10,28',...points.map(point=>point.join(','))].join(' '),class:'invite-lead'}));
+  points.forEach(([cx,cy],i)=>chart.append(svg('circle',{cx,cy,r:2.5,'data-hole':holes[i].hole,
+   class:holes[i].change>0?'invite-win':holes[i].change<0?'invite-loss':'invite-half'})));
+ }
  let selected='',previousEdition=null;
  const option=(value,label)=>{const node=doc.createElement('option');node.value=value;node.textContent=label;return node;};
  const textItem=text=>{const li=doc.createElement('li');li.textContent=text;return li;};
@@ -207,7 +261,18 @@ export function mountTripChampionship({doc,storage,target}){
   selected=picker.value;
   const trip=all.find(item=>item.id===selected);
   $('hq').hidden=!trip;
+  $('empty-hq').hidden=!!trip;
+  $('open-hq').hidden=!trip;
+  const archive=all.filter(row=>row.archived);
+  $('history-empty').hidden=!!archive.length;
+  $('history-list').replaceChildren(...archive.map(edition=>{
+   const title=doc.createElement('button');title.type='button';
+   title.textContent=edition.rounds[0].date.slice(0,4)+' · '+edition.name;
+   title.onclick=()=>run(()=>{selected=edition.id;showView('hq');});
+   const item=doc.createElement('li');item.append(title);return item;
+  }));
   if(!trip)return;
+  $('title').textContent=trip.name;
   renderTreasury(trip);
   $('honors').hidden=!trip.archived;
   $('honors').textContent=trip.archived?'Champions · '+(trip.champions??championshipStandings(trip).filter(row=>row.rank===1).map(row=>row.name)).join(', '):'';
@@ -223,13 +288,17 @@ export function mountTripChampionship({doc,storage,target}){
    (row.rank?'#'+row.rank+' · ':'')+row.name+' · '+row.complete+'/'+trip.rounds.length+' rounds'+
    (row.total===null?'': ' · '+row.total+(trip.format==='mixed'?' points':trip.format==='match'?' match points':trip.format.endsWith('net')?' net':' gross'))+' · '+row.holes+' holes posted'
   )));
+  $('team-card').hidden=trip.format!=='mixed';
+  $('leaderboard-label').textContent=trip.format.startsWith('team-')?'Team leaderboard':'Individual leaderboard';
   $('team-ranks').replaceChildren(...(trip.format==='mixed'?mixedCompetition(trip).teams.map(team=>textItem('#'+team.rank+' · '+team.name+' · '+team.total+' team points')):[]));
   scoreForm.hidden=trip.archived;
   fill(roundSelect,trip.rounds.map(round=>option(round.id,round.date+' · '+round.course)),roundSelect.value);
   fill(playerSelect,trip.players.map(player=>option(player.id,player.name)),playerSelect.value);
   const key=roundSelect.value+':'+playerSelect.value;
   const round=trip.rounds.find(row=>row.id===roundSelect.value);
+  $('meta').textContent='Round '+(trip.rounds.indexOf(round)+1)+' of '+trip.rounds.length+' · '+trip.players.length+' players'+(trip.archived?' · Archived':'');
   const match=(round.format??trip.format)==='match';
+  showFeaturedMatch(trip,round);
   $('match').hidden=$('match').disabled=!match;
   $('gross').hidden=scoreForm.elements.gross.disabled=match;
   if(match)fill(scoreForm.elements.hole,matchPlayOrder(round).map(hole=>option(hole,'Hole '+hole)),scoreForm.elements.hole.value);
@@ -334,10 +403,13 @@ export function mountTripChampionship({doc,storage,target}){
   summary.textContent=intent.group+' players · '+intent.rounds+' rounds · '+intent.duration+' days'+(intent.golfBudget?' · Golf budget $'+intent.golfBudget+' per person':'');
   $('options').append(summary);
   for(const proposal of intent.options){
-   const item=doc.createElement('fieldset');
-   item.className='trip-card';
-   const title=doc.createElement('legend');
+   const item=doc.createElement('article');
+   item.className='invite-panel invite-option';
+   const hero=doc.createElement('div');hero.className='invite-option-hero';
+   const title=doc.createElement('h3');
    title.textContent=proposal.name;
+   const kicker=doc.createElement('div');kicker.className='invite-kicker';kicker.textContent='Itinerary option';
+   hero.append(kicker,title);
    const details=doc.createElement('p');
    details.textContent=proposal.reason+'. Green fees and availability are unverified.';
    const list=doc.createElement('ol');
@@ -380,9 +452,12 @@ export function mountTripChampionship({doc,storage,target}){
      const date=intent.start?new Date(Date.parse(intent.start)+86400000*index).toISOString().slice(0,10):'';
      addRound({course:course.name,courseId:course.id,date});
     });
+    showView('trips');
     form.elements.name.focus();
    });
-   item.append(title,details,list,choose);
+   const content=doc.createElement('div');content.className='invite-option-content';
+   content.append(details,list,choose);
+   item.append(hero,content);
    $('options').append(item);
   }
  }
@@ -407,6 +482,7 @@ export function mountTripChampionship({doc,storage,target}){
   brief=null;
   players.replaceChildren();rounds.replaceChildren();
   previousEdition.players.forEach(addPlayer);
+  showView('trips');
   $('add-round').focus();
   status.textContent='Roster and format copied. Add the new itinerary.';
  }));
@@ -424,6 +500,7 @@ export function mountTripChampionship({doc,storage,target}){
    save(previousEdition?createNextEdition(previousEdition,config,id):createChampionship(config,id));
    previousEdition=null;brief=null;
    status.textContent='Championship saved on this device.';
+   showView('hq');
   });
  });
  bountyForm.addEventListener('submit',event=>{
@@ -480,8 +557,19 @@ export function mountTripChampionship({doc,storage,target}){
  const open=doc.createElement('button');
  open.id='dcc-trip-open';open.type='button';open.className='dcc-home-course';
  open.innerHTML='<span><strong>The Invitational</strong></span><span aria-hidden="true">›</span>';
- open.addEventListener('click',()=>{synchronize();panel.showModal();});
+ open.addEventListener('click',()=>{
+  synchronize();
+  showView(picker.value?'hq':'architect');
+  panel.showModal();
+ });
  $('close').addEventListener('click',()=>panel.close());
+ const homeControl=position=>()=>{
+  panel.close();
+  doc.querySelectorAll('body > .signature-dock > *')[position]?.click();
+ };
+ panel.append(signatureDock(doc,{current:'trip',icon:clubhouseIcon,labLabel:'The Lab',actions:{
+  clubhouse:homeControl(0),play:homeControl(1),trip:()=>showView('architect'),more:homeControl(4)
+ }}));
  target.insertAdjacentElement('beforebegin',open);
  doc.body.append(panel);
  synchronize();
