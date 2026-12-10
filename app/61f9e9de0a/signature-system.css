@@ -3,7 +3,7 @@
  --signature-ivory:#f5edda;--signature-muted:#b8c6bc;--signature-brass:#c8a66a;
  --signature-performance:#9ac77b;--signature-danger:#f28b82;--signature-border:#385045;
  --signature-editorial:Georgia,serif;--signature-controls:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
- --signature-gutter:16px;--signature-dock:64px;
+ --signature-gutter:16px;--signature-dock:54px;
 }
 .signature-dock{
  position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:50;
@@ -14,17 +14,18 @@
 .signature-dock :is(a,button){
  box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
  background:none!important;border:0!important;box-shadow:none!important;color:inherit!important;
- font:600 11px/1.2 var(--signature-controls)!important;min-height:54px;min-width:0;
+ font:600 11px/1.2 var(--signature-controls)!important;min-height:44px;min-width:0;
  text-decoration:none!important;padding:2px!important;margin:0!important;text-transform:none!important;letter-spacing:0;
 }
 .signature-dock [aria-current=page]{color:var(--signature-brass)!important}
-.signature-dock svg{width:24px;height:24px}
+.signature-dock svg{width:21px;height:21px}
 .signature-dock :focus-visible,.signature-home :focus-visible{
  outline:2px solid var(--signature-brass);outline-offset:2px
 }
-body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play] nav.tabbar{display:none!important}
-body.dcc-signature-shell:not(.dcc-clubhouse-focus)>.signature-dock,
-body.dcc-signature-shell:not([data-active-tab=play])>.signature-dock{display:none}
+body.dcc-signature-shell nav.tabbar {display:none!important}
+body.dcc-signature-shell .app-shell > .content {
+ padding-bottom:calc(var(--signature-dock) + 18px + env(safe-area-inset-bottom,0px))!important;
+}
 html:has(body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play]),
 html body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play]{background:var(--signature-canvas)!important}
 body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play] .app-shell{padding-inline:0!important}

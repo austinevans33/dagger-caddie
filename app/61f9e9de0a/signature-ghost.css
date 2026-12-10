@@ -99,3 +99,13 @@ body:not(.ghost-embedded) main {padding-bottom:calc(92px + env(safe-area-inset-b
 .ghost-map {border-color:#9b8452}
 .ghost-embedded .ghost-hero {min-height:74px;grid-template-columns:83px minmax(0,1fr)}
 .ghost-embedded .ghost-hero #ghostPortrait {min-height:74px}
+
+.ghost-practice-opponents {display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:6px;margin:8px 0}
+.ghost-practice-opponents button {
+ display:grid;gap:5px;align-content:start;min-height:44px;padding:5px;
+ background:#18382b;color:#f5edda;border:1px solid #647560;border-radius:8px;
+ font:700 12px/1.2 Georgia,serif;
+}
+.ghost-practice-opponents button[aria-pressed=true] {border-color:#ebc980;background:#254533}
+.ghost-practice-opponents img {width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 28%;border-radius:5px}
+.practice-settings .controls label[hidden] {display:none}

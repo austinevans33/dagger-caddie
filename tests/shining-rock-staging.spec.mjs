@@ -30,7 +30,7 @@ test('two staging sessions share Shining Rock room scores, corrections and final
     await client.locator('#dcc-starter-query').fill('Shining Rock');
     await client.locator('#dcc-starter-search').click();
     await client.locator('#dcc-starter-results button').filter({hasText:'The Rock'}).click();
-    await client.locator('#dcc-starter-tees').selectOption({label:'Gold · 6728 yards'});
+    await client.getByRole('group',{name:'Your tees'}).getByRole('button',{name:'Gold · 6728 yards',exact:true}).click();
     await client.locator('#dcc-starter-checkin').click();
     await client.getByRole('navigation',{name:'Dagger Signature navigation'}).getByRole('button',{name:'More',exact:true}).click();
     await client.locator('[data-dcc-go="money"]').click();
@@ -79,7 +79,7 @@ test('two staging sessions share Shining Rock room scores, corrections and final
       startSoloCard(localStorage);
       setSoloHole(localStorage,17);
     });
-    await page.locator('#tab-play:visible, .signature-dock button[aria-current=page]:visible').click();
+    await page.locator('body > .signature-dock').getByRole('button',{name:'Clubhouse',exact:true}).click();
     await page.locator('#dccHomeScorecard').click();
     const dare=page.getByRole('region',{name:'All Heart Moment',exact:true});
     await dare.getByRole('button',{name:'Open Ticket Window'}).click();
@@ -87,7 +87,7 @@ test('two staging sessions share Shining Rock room scores, corrections and final
     await expect(page.locator('#dccPropHole')).toHaveValue('17');
     await expect(page.locator('#dccPropStake')).toHaveValue('');
     expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('dcc_side_bets_local_r66_v1')||'[]'))).toEqual([]);
-    await page.locator('#dccPropNew').click();
+    await page.getByRole('button',{name:'My Tickets',exact:true}).click();
     async function saveHole(hole,a,b){
       await page.locator('#roomHole').selectOption(String(hole));
       const inputs=page.locator('#roomScoreRows input');

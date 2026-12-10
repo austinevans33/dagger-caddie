@@ -550,7 +550,9 @@ async function init(){if(!isConfigured){status('Local mode · Live sync is not c
 const incomingInvitation=invitationFrom(window.location.href);
 function focusMoneyRoom(){
  if(navigationVersion)return;
- if(typeof window.switchTab==='function')window.switchTab('bets');else $('tab-bets')?.click();
+ if($('dccSimpleLedger')?.querySelector('[data-competition-panel]')){
+  document.dispatchEvent(new CustomEvent('dcc:competition',{detail:'room'}));
+ }else if(typeof window.switchTab==='function')window.switchTab('bets');else $('tab-bets')?.click();
  $('moneyRoomSection')?.scrollIntoView({block:'start'});
 }
 function showIncomingInvitation(){

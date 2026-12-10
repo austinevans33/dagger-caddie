@@ -1,3 +1,4 @@
+import {mountLabEquipment} from './lab-equipment.js';
 import {applySignature,signatureDock,clubhouseIcon} from './signature-system.js?v=approved-lab-1';
 import {bagGapping,compareEquipment,filterPerformanceRows,measuredPerformanceRows,performanceSession,performanceTrends,summarizePerformance} from './performance-analytics.js';
 import {normalizeShotMeasurement} from './measured-shot-dispersion.js';
@@ -360,4 +361,6 @@ chart.onclick=event=>{
 window.addEventListener('resize',()=>renderChart(displayed));
 window.addEventListener('storage',event=>{if(event.key===key||event.key==='dagger_profile')render();});
 window.addEventListener('pageshow',render);
+mountLabEquipment($('lab-equipment'),render);
+if(new URLSearchParams(location.search).get('view')==='equipment')viewButtons[2].click();
 render();

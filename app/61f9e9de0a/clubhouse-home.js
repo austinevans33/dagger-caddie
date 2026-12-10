@@ -6,8 +6,7 @@ import {readChampionships} from './trip-championship.js';
 import {mountTripChampionship} from './trip-championship-ui.js';
 /* Dagger Clubhouse: navigation facade only. Do not own scoring, bets or round state. */
 import {readYardageHole} from './yardage-navigation.js';
-import {founderCatalogRecords,founderTeesForCourse} from './founders-verified-scorecards.js';
-import {saveActiveRound,readActiveRound} from './starters-desk-session.js';
+import {readActiveRound} from './starters-desk-session.js';
 (function(){
 'use strict';
 function openTab(id){
@@ -61,7 +60,7 @@ function mount(){
  <div class="signature-quick" aria-label="Quick actions">
   <button type="button" data-dcc-go="caddy">${clubhouseIcon('caddy')}<span>Caddy</span></button>
   <a href="./app/61f9e9de0a/performance-lab.html" aria-label="Performance Lab">${clubhouseIcon('lab')}<span>The Lab</span></a>
-  <button type="button" data-dcc-go="quick-games">${clubhouseIcon('trip')}<span>Games</span></button>
+  <button type="button" data-dcc-go="quick-games">${clubhouseIcon('trip')}<span>The Grounds</span></button>
   <button type="button" data-dcc-go="quick-money">${clubhouseIcon('money')}<span>Money Room</span></button>
  </div>
  <div class="signature-sectionhead"><span class="signature-eyebrow">Up next</span>
@@ -78,14 +77,14 @@ function mount(){
   <summary>Club services</summary>
   <div>
    <a id="dccHomeYardage" href="yardage-preview.html?hole=1">Yardage Book</a>
-   <button type="button" data-dcc-go="games">Games</button>
+   <button type="button" data-dcc-go="games">The Grounds</button>
    <button type="button" data-dcc-go="ghost">House Ghost</button>
    <button type="button" data-dcc-go="ticket">Ticket Window</button>
    <button type="button" data-dcc-go="ledger">Ledger</button>
    <a href="club-record.html">Club Record</a>
-   <button type="button" data-dcc-go="money">Live Money Room</button>
+   <button type="button" data-dcc-go="money">Money Room</button>
    <button type="button" data-dcc-go="course">Change course</button>
-   <button type="button" data-dcc-go="bag">Equipment Room</button>
+   <a href="./app/61f9e9de0a/performance-lab.html?view=equipment">Lab Equipment</a>
   </div>
  </details>
  <dialog id="dccHomeHandicapDialog" aria-label="Edit Handicap Index" style="width:min(90vw,400px);max-height:80dvh;overflow:auto;position:relative;padding:24px 20px;border:2px solid #b79c62;border-radius:18px;background:#f3ead7;color:#163b2c">
@@ -97,16 +96,6 @@ function mount(){
   <p id="dccHomeHandicapStatus" role="status" aria-live="polite" style="font:13px/1.5 system-ui;min-height:24px"></p>
   <button type="button" id="dccHomeHandicapSave" style="width:100%;min-height:48px;border:1px solid #a78a4f;border-radius:10px;background:#d2ac6d;color:#163b2c;font-weight:700">Save Handicap</button>
  </dialog>
- <dialog id="dccHomeCourseDialog" aria-label="Choose course and tees" style="width:min(92vw,440px);max-height:82dvh;overflow:auto;border:2px solid #b79c62;border-radius:18px;background:#f3ead7;color:#163b2c;padding:20px;position:relative">
-  <form method="dialog" style="display:contents"><button type="submit" aria-label="Close Starter’s Desk" style="position:absolute;top:12px;right:12px;display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;max-width:44px;padding:0;margin:0;border:1px solid #b79c62;border-radius:50%;background:#e8dcc2;color:#163b2c;font:normal 26px/1 Georgia,serif;box-shadow:none;appearance:none;-webkit-appearance:none">×</button></form>
-  <h3 style="font:700 25px Georgia,serif;margin:4px 0 12px">Starter’s Desk</h3>
-  <p style="font:13px system-ui">Search published course scorecards. Choosing a new course updates the Yardage Book selection; it does not delete your saved scores.</p>
-  <label for="dccHomeCourseSearch">Find a course</label><input id="dccHomeCourseSearch" type="search" autocomplete="off" placeholder="e.g. Kings Grant" style="width:100%;min-height:44px">
-  <label for="dccHomeCourseSelect">Course</label><select id="dccHomeCourseSelect" style="width:100%;min-height:44px"></select>
-  <label for="dccHomeTeeSelect">Tees</label><select id="dccHomeTeeSelect" style="width:100%;min-height:44px"></select>
-  <p id="dccHomeCourseStatus" role="status" style="font:13px system-ui"></p>
-  <button id="dccHomeCourseConfirm" type="button" style="width:100%;min-height:48px;background:#d2ac6d;color:#153729;border:1px solid #aa8855;border-radius:10px;font-weight:700">Use This Course</button>
- </dialog>
 
 `;
  caddy.parentNode.insertBefore(section,caddy);
@@ -117,41 +106,6 @@ function mount(){
  tripOpen.innerHTML=`<span class="signature-art" aria-hidden="true"></span><span class="signature-card-copy">
   <span class="signature-eyebrow">The Invitational</span><strong id="dccHomeUpcoming" class="signature-card-title"></strong>
   <span class="signature-sub" id="signatureTripDetails"></span></span>${arrow}`;
- // A real source-backed course/tee picker. Never fabricate course identities.
- const search=section.querySelector('#dccHomeCourseSearch');
- const courses=section.querySelector('#dccHomeCourseSelect');
- const tees=section.querySelector('#dccHomeTeeSelect');
- const status=section.querySelector('#dccHomeCourseStatus');
- const confirm=section.querySelector('#dccHomeCourseConfirm');
- let records=[];
- function renderTees(){
-  const course=courses.value!==''?records[Number(courses.value)]:null;
-  const available=course?founderTeesForCourse(course):[];
-  tees.replaceChildren(...available.map((tee,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=tee.name+' · '+tee.totalYards+' yards';return option}));
-  confirm.disabled=!available.length;
-  status.textContent=course?course.name+' · '+course.region:'Type at least two letters to find a published course';
- }
- search.addEventListener('input',()=>{
-  records=founderCatalogRecords(search.value).slice(0,100);
-  courses.replaceChildren(...records.map((course,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=course.name+' · '+course.region;return option}));
-  renderTees();
- });
- courses.addEventListener('change',renderTees);
- confirm.addEventListener('click',()=>{
-  const course=courses.value!==''?records[Number(courses.value)]:null;
-  const tee=course&&tees.value!==''?founderTeesForCourse(course)[Number(tees.value)]:null;
-  if(!course||!tee)return;
-  const previous=readActiveRound(localStorage)?.selection;
-  if(previous&&(previous.course.providerCourseId!==course.providerCourseId||previous.tee.providerTeeId!==tee.providerTeeId)){
-   if(!window.confirm('Switch Yardage Book course and tee? Saved scores stay intact, but the active course context will change.'))return;
-  }
-  if(!saveActiveRound(localStorage,{course,tee,holeNumber:1})){status.textContent='Could not save course selection on this device';return}
-  document.dispatchEvent(new CustomEvent('dcc:course-selected',{detail:{course,tee}}));
-  section.querySelector('#dccHomeCourseDialog').close();
-  status.textContent='Course selected';
-  section.querySelector('#dccHomeHole').textContent='HOLE 1';
- });
-
  // Retain the entire original header, saved state, and caddy infrastructure.
  // Expose only the approved Clubhouse doors in the home tab.
  document.body.classList.add('dcc-performance-shell','dcc-clubhouse-focus','dcc-signature-shell');
@@ -172,7 +126,18 @@ function mount(){
  const dock=signatureDock(document,{current:'clubhouse',actions,icon:clubhouseIcon,labLabel:'The Lab'});
  dock.classList.add('signature-clubhouse-dock');
  document.body.append(dock);
+ const syncDock=()=>{
+  const active=document.body.dataset.activeTab;
+  const selected=active==='play'?(document.body.classList.contains('dcc-clubhouse-focus')?0:1):4;
+  for(const [index,control] of [...dock.children].entries()){
+   if(index===selected)control.setAttribute('aria-current','page');
+   else control.removeAttribute('aria-current');
+  }
+ };
+ new MutationObserver(syncDock).observe(document.body,{attributes:true,attributeFilter:['class','data-active-tab']});
+ syncDock();
  const requested=new URLSearchParams(location.search).get('signature');
+ if(requested==='bag-tools')window.addEventListener('load',()=>openTab('bag'),{once:true});
  if(['play','trip','more'].includes(requested)){
   window.addEventListener('load',()=>actions[requested](),{once:true});
  }
@@ -204,22 +169,14 @@ function mount(){
   if(!button)return;
   const target=button.dataset.dccGo.replace(/^quick-/,'');
   if(target==='score')openScorecard();
-  else if(target==='games'){openTab('games');document.getElementById('gamesMenu')?.scrollIntoView({block:'start'})}
-  else if(target==='ghost'){
-   openTab('games');
-   const ghost=document.getElementById('dccR91SoloPanel');
-   if(ghost){ghost.open=true;ghost.scrollIntoView({block:'start'});}
-  }
+  else if(target==='games'){document.dispatchEvent(new CustomEvent('dcc:competition',{detail:'grounds'}));}
+  else if(target==='ghost'){document.dispatchEvent(new CustomEvent('dcc:ghost-destination'));}
   else if(target==='trip'){actions.trip()}
   else if(target==='handicap'){openHandicapPopup()}
-  else if(target==='course'){
-   const dialog=document.getElementById('dccHomeCourseDialog');
-   if(dialog&&!dialog.open)dialog.showModal();
-   document.getElementById('dccHomeCourseSearch')?.focus();
+  else if(target==='course'){document.getElementById('dcc-starter-open')?.click();}
+  else if(['ledger','ticket','money'].includes(target)){
+   document.dispatchEvent(new CustomEvent('dcc:competition',{detail:target==='money'?'room':target}));
   }
-  else if(target==='ledger'){openTab('bets')}
-  else if(target==='ticket'){openTab('bets');document.getElementById('dccPropBets')?.scrollIntoView({block:'start'})}
-  else if(target==='money'){openTab('bets');document.querySelector('#moneyRoomSection [data-r62-open="roomSetup"]')?.click();document.getElementById('moneyRoomSection')?.scrollIntoView({block:'start'})}
   else if(target==='caddy'){
    openTab('play');
    document.body.classList.remove('dcc-clubhouse-focus');
@@ -316,11 +273,13 @@ function mount(){
  const index=section.querySelector('#dccPerformanceIndex strong');
  const indexObserver=new MutationObserver(refreshIndex);
  function refreshIndex(){
-  const source=document.getElementById('dccR106Handicap');
   const saved=document.getElementById('golferHandicap')?.dataset.savedHandicap;
-  index.textContent=(saved??source?.textContent.trim().replace(/^HCP\s*/i,''))||'—';
+  const status=document.getElementById('golferProfileStatus')?.textContent?.trim();
+  index.textContent=saved||'—';
+  index.parentElement.title=saved?'Saved Handicap Index '+saved:status||'Handicap Index is unavailable.';
  }
- if(mast)indexObserver.observe(mast,{childList:true,characterData:true,subtree:true});
+ const profileStatus=document.getElementById('golferProfileStatus');
+ if(profileStatus)indexObserver.observe(profileStatus,{childList:true,characterData:true,subtree:true});
  document.addEventListener('dcc:handicap-updated',refreshIndex);
  refreshIndex();
  function readHistory(key){

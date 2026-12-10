@@ -1,0 +1,95 @@
+import {GHOST_TIER_NAMES,ghostEngraving} from './dagger-engravings.js';
+
+function mount(){
+ const get=id=>document.getElementById(id);
+ const panel=get('dccR91SoloPanel'), grounds=get('gamesMenu'), tier=get('dccGhostTier');
+ if(!panel||!grounds||!tier)return;
+ const card=get('dccGhostCard');
+ const hero=card.querySelector('.dcc-ghost-hero');
+ const back=document.createElement('button');
+ back.type='button';
+ back.className='btn-secondary';
+ back.textContent='Back to The Grounds';
+ const practice=document.createElement('a');
+ practice.href='./ghost-preview.html';
+ practice.textContent='Practice opponents';
+ hero.prepend(back,practice);
+
+ const feature=document.createElement('button');
+ feature.type='button';
+ feature.className='masterpiece-ghost-feature';
+ feature.innerHTML='<img alt=""><span><small>Solo competition</small><strong>House Ghost</strong><span>Choose your opponent</span></span>';
+ feature.querySelector('img').src=ghostEngraving({tier:'scratch'});
+ grounds.querySelector('.game-pick')?.parentElement?.before(feature);
+ const heading=grounds.querySelector('.games-desk-heading h2');
+ if(heading)heading.textContent='The Grounds';
+
+ const roster=document.createElement('div');
+ roster.className='masterpiece-ghost-roster';
+ roster.setAttribute('role','group');
+ roster.setAttribute('aria-label','House Ghost opponents');
+ const choices=[...tier.options].map(option=>{
+  const button=document.createElement('button');
+  const portrait=document.createElement('img');
+  const name=document.createElement('strong');
+  const rank=document.createElement('small');
+  button.type='button';
+  button.dataset.ghostTier=option.value;
+  portrait.src=ghostEngraving({tier:option.value});
+  portrait.alt='';
+  name.textContent=GHOST_TIER_NAMES[option.value];
+  rank.textContent=option.textContent.trim().split('·').at(-1).trim();
+  button.append(portrait,name,rank);
+  button.addEventListener('click',()=>{
+   if(tier.disabled)return;
+   tier.value=option.value;
+   tier.dispatchEvent(new Event('change',{bubbles:true}));
+  });
+  roster.append(button);
+  return [option.value,button];
+ });
+ const history=document.createElement('p');
+ history.className='masterpiece-rivalry';
+ history.setAttribute('aria-live','polite');
+ get('dccGhostIdentity').after(history);
+ tier.before(roster);
+ tier.classList.add('masterpiece-engine-control');
+ card.querySelector('label[for="dccGhostTier"]').classList.add('masterpiece-engine-control');
+ const sync=()=>{
+  for(const [value,button] of choices){
+   button.setAttribute('aria-pressed',String(tier.value===value));
+   button.disabled=tier.disabled;
+  }
+  let archive;
+  try{archive=JSON.parse(localStorage.getItem('dcc_house_ghost_archive_v1')||'[]');}
+  catch{archive=null;}
+  const matches=Array.isArray(archive)?archive.filter(row=>row?.tier===tier.value&&Number.isInteger(row.result?.played)&&row.result.played>0):null;
+  history.textContent=matches?.length?matches.length+(matches.length===1?' recorded match':' recorded matches'):matches?'No recorded matches against this opponent.':'Rivalry history is unavailable.';
+ };
+ tier.addEventListener('change',sync);
+ new MutationObserver(sync).observe(tier,{attributes:true,attributeFilter:['disabled']});
+ new MutationObserver(sync).observe(get('dccGhostHistory'),{childList:true});
+ sync();
+
+ function open(){
+  get('tab-games')?.click();
+  document.body.classList.add('masterpiece-ghost-open');
+  panel.open=true;
+  sync();
+  window.scrollTo(0,0);
+  back.focus({preventScroll:true});
+ }
+ function close(){
+  document.body.classList.remove('masterpiece-ghost-open');
+  get('tab-games')?.click();
+  feature.focus();
+ }
+ feature.addEventListener('click',open);
+ back.addEventListener('click',close);
+ document.addEventListener('dcc:ghost-destination',open);
+ new MutationObserver(()=>{
+  if(document.body.dataset.activeTab!=='games')document.body.classList.remove('masterpiece-ghost-open');
+ }).observe(document.body,{attributes:true,attributeFilter:['data-active-tab']});
+ if(new URLSearchParams(location.search).get('signature')==='ghost')window.addEventListener('load',open,{once:true});
+}
+if(document.readyState!=='complete')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();

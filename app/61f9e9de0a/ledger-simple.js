@@ -1,107 +1,95 @@
-/* One Ledger surface backed by the original ticket, payment, and room engines. */
+/* Competition destinations reuse the existing room, ticket and settlement controls. */
 (function(){
 'use strict';
-const $=id=>document.getElementById(id);
+const get=id=>document.getElementById(id);
+
 function mount(){
- const desk=$('dccPropBets');
- if(!desk||$('dccSimpleLedger'))return;
+ const desk=get('dccPropBets');
+ if(!desk||get('dccSimpleLedger'))return;
  desk.classList.add('dcc-simple-ledger');
  const stylesheet=document.createElement('link');
  stylesheet.rel='stylesheet';
  stylesheet.href='./app/61f9e9de0a/signature-money.css';
  document.head.append(stylesheet);
- const branding='<div class="signature-money-brand"><img src="dcc-brand-transparent.png" alt="Dagger Country Club"><img src="dcc-approved-seal.png" alt="Dagger circular seal"></div>';
- const games=document.querySelector('#gamesMenu .games-desk-heading');
- if(games){
-  games.classList.add('signature-money-hero');
-  games.insertAdjacentHTML('afterbegin',branding);
-  games.insertAdjacentHTML('afterend','<nav class="signature-money-links signature-games-tabs" aria-label="Games services"><button type="button" data-games-ledger>Ledger</button><button type="button" data-games-room>Money Room</button></nav>');
- }
 
  const shell=document.createElement('div');
  shell.id='dccSimpleLedger';
- shell.innerHTML='<header class="dcc-simple-head signature-money-hero">'+branding+'<h2>The Ledger</h2><p>Recorded wagers and settlements</p></header>'+
-  '<nav class="signature-money-links" aria-label="Competition services"><button type="button" data-money-games>Games</button><button type="button" data-money-room>Money Room</button><a href="./?signature=trip">Trip Treasury</a></nav>'+
-  '<div class="dcc-simple-numbers"><div><small>OPEN BETS</small><strong id="dccSimpleBetCount">0</strong></div><div><small>ALL-TIME NET POSITION</small><strong id="dccSimpleNet">$0.00</strong></div></div>'+
-  '<section class="dcc-simple-tickets"><div class="dcc-simple-tickets-title"><strong>My Tickets</strong><div id="dccSimpleTicketAction"></div></div><div id="dccSimpleListHost"></div></section>'+
-  '<details class="dcc-simple-room"><summary>Live Money Room</summary><div id="dccSimpleRoomHost"></div></details>';
+ const links='<nav class="signature-money-links competition-links" aria-label="Competition destinations">'+
+  '<button type="button" data-competition="grounds">The Grounds</button>'+
+  '<button type="button" data-competition="room">Money Room</button>'+
+  '<button type="button" data-competition="ticket">Ticket Window</button>'+
+  '<button type="button" data-competition="ledger">Ledger</button></nav>';
+ shell.innerHTML=links+
+  '<section data-competition-panel="ledger"><header class="dcc-simple-head"><h2>Ledger</h2><p>Balances and settlement history</p></header>'+
+  '<div class="dcc-simple-numbers"><div><small>OPEN TICKETS</small><strong id="dccSimpleBetCount"></strong></div><div><small>ALL-TIME NET POSITION</small><strong id="dccSimpleNet"></strong></div></div></section>'+
+  '<section data-competition-panel="ticket" hidden><section class="dcc-simple-tickets"><div class="dcc-simple-tickets-title"><strong></strong></div><div id="dccSimpleListHost"></div></section></section>'+
+  '<section data-competition-panel="room" hidden></section>';
  desk.prepend(shell);
- const tickets=shell.querySelector('.dcc-simple-tickets');
- $('dccSimpleTicketAction').append($('dccPropNew'));
- $('dccSimpleListHost').append($('dccPropList'));
- tickets.append($('dccRecordedSettlements'),$('dccPropHistoryWrap'));
- const form=$('dccPropFormWrap');
- shell.insertBefore(form,tickets);
- const room=$('moneyRoomSection');
+ const panels=Object.fromEntries([...shell.querySelectorAll('[data-competition-panel]')].map(panel=>[panel.dataset.competitionPanel,panel]));
+ const form=get('dccPropFormWrap');
+ panels.ticket.prepend(form);
+ get('dccSimpleListHost').append(get('dccPropList'));
+ const legacyNew=get('dccPropNew');
+ legacyNew.hidden=true;
+ panels.ticket.append(legacyNew);
+ shell.append(get('dccPropMessage'));
+ get('dccLedgerRecordsLinks').removeAttribute('data-tab');
+ panels.ledger.append(get('dccTicketFinancialHistory'),get('dccRecordedSettlements'),get('dccPropHistoryWrap'),get('dccLedgerRecordsLinks'),desk.querySelector('.dcc-r66-archive'));
+
+ const room=get('moneyRoomSection');
  if(room){
-  const roomHeader=room.querySelector('.dcc-r95-live-head');
-  roomHeader?.classList.add('signature-money-hero');
-  roomHeader?.insertAdjacentHTML('afterbegin',branding);
-  roomHeader?.insertAdjacentHTML('afterend',
-   '<nav class="signature-money-links signature-room-tabs" aria-label="Money Room views">'+
-   '<button type="button" aria-current="page" data-room-view="room">Money Room</button>'+
-   '<button type="button" data-room-view="games">Games</button>'+
-   '<button type="button" data-room-view="ledger">Ledger</button>'+
-   '<button type="button" data-room-view="details">Details</button></nav>');
-  room.querySelector('.signature-room-tabs')?.addEventListener('click',event=>{
-   const view=event.target.closest('[data-room-view]')?.dataset.roomView;
-   if(view==='games')$('tab-games')?.click();
-   if(view==='room')roomHeader.scrollIntoView({block:'start'});
-   if(view==='ledger'){
-    shell.querySelector('.dcc-simple-room').open=false;
-    shell.querySelector('.dcc-simple-head').scrollIntoView({block:'start'});
-   }
-   if(view==='details'){
-    const details=$('roomScoreSection').hidden?$('roomSetup'):room.querySelector('.game-live');
-    if(details){details.open=true;details.scrollIntoView({block:'start'});}
-   }
-  });
   room.removeAttribute('data-tab');
   room.classList.remove('hidden-panel');
   room.removeAttribute('inert');
   room.removeAttribute('aria-hidden');
-  $('dccSimpleRoomHost').append(room);
+  room.querySelector('.dcc-r95-live-head strong').textContent='Money Room';
+  const archive=room.querySelector('.dcc-r95-archive');
+  if(archive)panels.ledger.append(archive);
+  panels.room.append(room);
  }
- const old=$('dccVisibleTickets');
- if(old)old.hidden=true;
- // Open the same connected room from every entrance, including invite recovery.
- function openRoom(){
-  const drawer=shell.querySelector('.dcc-simple-room');
-  if(drawer)drawer.open=true;
+ if(get('dccVisibleTickets'))get('dccVisibleTickets').hidden=true;
+ const games=get('gamesMenu');
+ games?.querySelector('.games-desk-heading')?.insertAdjacentHTML('afterend',links);
+
+ function show(view){
+  if(view==='grounds'){
+   document.body.classList.remove('masterpiece-ghost-open');
+   get('tab-games')?.click();
+   window.scrollTo(0,0);
+   return;
+  }
+  if(!panels[view])return;
+  for(const [name,panel] of Object.entries(panels))panel.hidden=name!==view;
+  for(const control of shell.querySelectorAll('[data-competition]')){
+   if(control.dataset.competition===view)control.setAttribute('aria-current','page');
+   else control.removeAttribute('aria-current');
+  }
+  if(view==='room'&&get('roomScoreSection')?.hidden)get('roomSetup').open=true;
+  get('tab-bets')?.click();
+  window.scrollTo(0,0);
  }
- shell.querySelector('[data-money-games]').addEventListener('click',()=>$('tab-games')?.click());
- shell.querySelector('[data-money-room]').addEventListener('click',()=>{
-  openRoom();
-  room?.scrollIntoView({block:'start'});
- });
  document.addEventListener('click',event=>{
-  if(event.target.closest('[data-dcc-go="money"],[data-dcc-door="money"],#dccGamesMoneyRoom,[data-r62-open="roomSetup"]'))openRoom();
- },true);
- document.querySelector('[data-games-ledger]')?.addEventListener('click',()=>{
-  const drawer=shell.querySelector('.dcc-simple-room');
-  drawer.open=false;
-  $('tab-bets')?.click();
-  shell.querySelector('.dcc-simple-head').scrollIntoView({block:'start'});
+  const control=event.target.closest('[data-competition]');
+  if(control)show(control.dataset.competition);
  });
- document.querySelector('[data-games-room]')?.addEventListener('click',()=>{
-  $('tab-bets')?.click();
-  openRoom();
-  room?.querySelector('[data-r62-open="roomSetup"]')?.click();
-  room?.scrollIntoView({block:'start'});
- });
- const live=$('roomScoreSection');
- const invited=$('roomInvitationBanner');
- const syncRoom=()=>{if(live&&!live.hidden||invited&&!invited.hidden)openRoom();};
- const roomObserver=new MutationObserver(syncRoom);
- for(const node of [live,invited])if(node)roomObserver.observe(node,{attributes:true,attributeFilter:['hidden']});
- syncRoom();
+ document.addEventListener('dcc:competition',event=>show(event.detail));
+ games?.querySelector('[data-competition="grounds"]')?.setAttribute('aria-current','page');
+
+ const invited=get('roomInvitationBanner');
+ const syncInvitation=()=>{if(invited&&!invited.hidden)show('room');};
+ if(invited)new MutationObserver(syncInvitation).observe(invited,{attributes:true,attributeFilter:['hidden']});
+
  const sync=()=>{
-  $('dccSimpleBetCount').textContent=$('dccPropOpenCount')?.textContent||'0';
-  $('dccSimpleNet').textContent=$('dccPropTotal')?.textContent||'$0.00';
+  get('dccSimpleBetCount').textContent=get('dccPropOpenCount').textContent;
+  get('dccSimpleNet').textContent=get('dccPropTotal').textContent;
  };
  const totals=desk.querySelector('.dcc-r66-stats');
  if(totals)new MutationObserver(sync).observe(totals,{childList:true,subtree:true});
  sync();
+ shell.querySelector('[data-competition="ledger"]').setAttribute('aria-current','page');
+ const requested=new URLSearchParams(location.search).get('signature');
+ if(['grounds','ledger','room'].includes(requested))show(requested);
+ syncInvitation();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();

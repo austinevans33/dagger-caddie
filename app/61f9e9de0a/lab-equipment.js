@@ -1,0 +1,128 @@
+const collection=[
+ ['driver','Driver'],['mini','Mini driver'],['fairway','Fairway wood'],['hybrid','Hybrid'],
+ ['iron','Iron'],['wedge','Wedge'],['putter','Putter']
+];
+
+const bagKey='dagger_profile';
+const historyKey='dagger_equipment_history_v1';
+
+function read(key){
+ const value=JSON.parse(localStorage.getItem(key)??'[]');
+ if(!Array.isArray(value))throw Error('Saved equipment could not be read.');
+ return value;
+}
+const carry=club=>Number.isFinite(club.manualCarry)?club.manualCarry:club.carry;
+const button=(label,action)=>{
+ const node=document.createElement('button');
+ node.type='button';node.textContent=label;node.addEventListener('click',action);
+ return node;
+};
+
+export function mountLabEquipment(container,onSave){
+ const list=container.querySelector('#lab-current-equipment');
+ const status=container.querySelector('#lab-equipment-status');
+ const history=container.querySelector('#lab-former-equipment');
+ const gallery=container.querySelector('#lab-equipment-collection');
+ for(const [slug,label] of collection){
+  const figure=document.createElement('figure');
+  const image=document.createElement('img');
+  const caption=document.createElement('figcaption');
+  image.src='./equipment-art/'+slug+'.webp';
+  image.loading='lazy';image.alt='';
+  image.width=240;image.height=240;
+  caption.textContent=label;
+  figure.append(image,caption);
+  gallery.append(figure);
+ }
+ const dialog=document.getElementById('lab-club-editor');
+ const form=dialog.querySelector('form');
+ let draft;
+ function render(){
+  list.replaceChildren();
+  history.replaceChildren();
+  try{
+   const bag=read(bagKey);
+   const archive=read(historyKey);
+   [...bag].map((club,index)=>({club,index})).filter(row=>typeof row.club?.name==='string')
+    .sort((a,b)=>(carry(b.club)||0)-(carry(a.club)||0)).forEach(({club,index})=>{
+     const item=document.createElement('article');
+     const title=document.createElement('h3');
+     const source=document.createElement('p');
+     title.textContent=club.name;
+     const yards=carry(club);
+     source.textContent=Number.isFinite(yards)?yards+' yd · '+(Number.isFinite(club.manualCarry)?'Saved carry estimate':'Saved range average'):'No saved carry';
+     item.append(title,source,button('Edit',()=>open('Edit',index)),button('Replace',()=>open('Replace',index)),button('Retire',()=>open('Retire',index)));
+     list.append(item);
+    });
+   if(!list.children.length)list.textContent='Add a club and its carry estimate to start your bag.';
+   for(const row of archive){
+    if(typeof row?.club?.name!=='string')continue;
+    const item=document.createElement('li');
+    item.textContent=row.club.name+(Number.isFinite(carry(row.club))?' · '+carry(row.club)+' yd':'');
+    history.append(item);
+   }
+   history.parentElement.hidden=!history.children.length;
+  }catch(error){status.textContent=error.message;}
+ }
+ function open(action,index){
+  try{
+   const raw=localStorage.getItem(bagKey);
+   const bag=read(bagKey);
+   const club=bag[index];
+   draft={action,index,raw,club};
+   dialog.querySelector('h2').textContent=action+' club';
+   dialog.querySelector('[role=status]').textContent='';
+   form.elements.clubName.value=action==='Edit'?club.name:'';
+   form.elements.yards.value=action==='Edit'&&Number.isFinite(carry(club))?carry(club):'';
+   const retire=action==='Retire';
+   form.querySelector('fieldset').hidden=retire;
+   form.querySelector('fieldset').disabled=retire;
+   form.querySelector('[data-equipment-note]').textContent=retire?club.name+' moves to equipment history. Recorded shots are retained.':'';
+   form.querySelector('[type=submit]').textContent=action+' club';
+   dialog.showModal();
+  }catch(error){status.textContent=error.message;}
+ }
+ form.addEventListener('submit',event=>{
+  event.preventDefault();
+  const message=dialog.querySelector('[role=status]');
+  try{
+   const {action,index,raw,club}=draft;
+   if(localStorage.getItem(bagKey)!==raw)throw Error('The bag changed while this form was open. Close it and reopen the editor.');
+   const next=read(bagKey);
+   if(action==='Retire')next.splice(index,1);
+   else{
+    const name=form.elements.clubName.value.trim();
+    const yards=form.elements.yards.valueAsNumber;
+    if(!name||!Number.isFinite(yards)||yards<10||yards>400)throw Error('Enter a club name and a carry between 10 and 400 yards.');
+    if(next.some((row,i)=>i!==index&&row?.name?.toLowerCase()===name.toLowerCase()))throw Error('A club with that name is already in the bag.');
+    const edited=action==='Edit'?
+     {...club,name,...(yards===carry(club)?{}:{manualCarry:yards})}:
+     {name,carry:yards,manualCarry:yards,n:0,off:15};
+    if(action==='Add')next.push(edited);
+    else next[index]=edited;
+   }
+   const archiveChange=action==='Retire'||action==='Replace';
+   const priorHistory=archiveChange?localStorage.getItem(historyKey):null;
+   if(archiveChange){
+    const archive=read(historyKey);
+    // Preserve the previous record before replacing the active bag.
+    localStorage.setItem(historyKey,JSON.stringify([{club,date:new Date().toISOString()},...archive]));
+   }
+   try{localStorage.setItem(bagKey,JSON.stringify(next));}
+   catch(error){
+    if(archiveChange){
+     if(priorHistory===null)localStorage.removeItem(historyKey);
+     else localStorage.setItem(historyKey,priorHistory);
+    }
+    throw error;
+   }
+   dialog.close();
+   status.textContent='Bag saved on this device.';
+   render();
+   onSave();
+  }catch(error){message.textContent=error.message;}
+ });
+ container.querySelector('#lab-add-club').addEventListener('click',()=>open('Add'));
+ render();
+ return render;
+}

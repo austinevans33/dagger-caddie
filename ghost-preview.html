@@ -188,7 +188,35 @@ const styleSelect=$('ghostPersonality');
 if(!matchDraft){
  for(const [id,label] of Object.entries(GHOST_PERSONALITIES))styleSelect.add(new Option(label,id));
  try{styleSelect.value=sessionStorage.getItem('dccGhostPreviewPersonality')||'';}catch{}
+ const choices=document.createElement('div');
+ choices.className='ghost-practice-opponents';
+ choices.setAttribute('role','group');
+ choices.setAttribute('aria-label','Practice opponents');
+ const options=[...styleSelect.options].map(option=>{
+  const button=document.createElement('button');
+  button.type='button';
+  const portrait=document.createElement('img');
+  portrait.alt='';
+  portrait.src=ghostEngraving({personality:option.value,tier:ghostTier});
+  const name=document.createElement('span');
+  name.textContent=option.value?option.textContent:TIER_NAMES[ghostTier];
+  button.append(portrait,name);
+  button.addEventListener('click',()=>{
+   styleSelect.value=option.value;
+   styleSelect.dispatchEvent(new Event('change'));
+  });
+  choices.append(button);
+  return [option.value,button];
+ });
+ const highlight=()=>{
+  for(const [id,button] of options)button.setAttribute('aria-pressed',String(id===styleSelect.value));
+ };
+ const label=styleSelect.closest('label');
+ label.parentElement.before(choices);
+ label.hidden=true;
+ highlight();
  styleSelect.addEventListener('change',()=>{
+  highlight();
   try{sessionStorage.setItem('dccGhostPreviewPersonality',styleSelect.value);}catch{}
   stopWatch();revealed=0;lastRendered=0;render();
  });

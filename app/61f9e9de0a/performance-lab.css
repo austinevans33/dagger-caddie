@@ -77,3 +77,15 @@ dialog details,#history{margin-top:12px;border-top:1px solid var(--line)}
  .lab-bag>div:last-child{min-width:75px}
  .bag-art{width:42px}
 }
+.lab-current-equipment {display:grid;gap:8px;margin-block:12px}
+.lab-current-equipment article {background:#18382b;border:1px solid #526457;border-radius:10px;padding:12px}
+.lab-current-equipment h3 {margin:0;overflow-wrap:anywhere}
+.lab-current-equipment p {margin:6px 0;color:#cbd4c9}
+.lab-current-equipment button {min-height:44px;margin-right:6px}
+#lab-equipment a {color:#e4c795}
+#lab-club-editor fieldset {border:0;margin:0;padding:0;min-width:0}
+#lab-club-editor input {font-size:16px}
+#lab-equipment-collection {display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin:10px 0}
+#lab-equipment-collection figure {margin:0;border:1px solid #526457;border-radius:8px;overflow:hidden}
+#lab-equipment-collection img {display:block;width:100%;height:auto}
+#lab-equipment-collection figcaption {padding:7px;color:#f5edda}

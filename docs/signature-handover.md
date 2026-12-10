@@ -85,3 +85,13 @@ The exact visual candidate remains in draft PR #155, on the original release and
 ## Official Dagger Engraving Collection
 
 The Creative Director approved the engraved collection. The release serves individual optimized WebP portraits and illustrations. House Ghost practice follows the chosen character, including the previously approved Veteran. Competition and Live Round use the saved opponent tier. The roster and gameplay identities remain authoritative. Club Record uses the member, trophy and achievement engravings. Tournament HQ uses the trophy, and the All Heart Legend uses the generic achievement illustration while historically identified Nicklaus moments retain their existing artwork.
+
+## Operation Masterpiece, Phase I reconstruction
+
+Production remains Signature PR #155 at `d4c71c60e24f5bdf34c1742fcc2e3c20353b68b1`, with 224 public URLs verified after Pages deployment 8450102995. The verified historical rollback for that promotion is `749a4a1253f7da585c95462720fec743a8c45651`. A future Masterpiece promotion has its own rollback target, the current production Signature commit.
+
+The owner’s installed-iPhone inspection identified inconsistent controls, old Ghost selection, stacked competition views, competing Ledger and Ticket labels, redundant Equipment Room, and an underspecified Starter’s Desk. Keep the existing punch-list sections above. The working branch reconstructs competition destinations while retaining all seven engines. Ticket Window writes and resolves local tickets, and Ledger displays ticket settlements and records explicit payment. Money Room continues to use Firebase and the existing QR, recovery and settlement flows. Shared ticket acceptance and evidence-backed suggested odds remain outstanding.
+
+The dedicated Ghost screen, Starter’s Desk, Lab equipment workflows, equipment artwork and compact navigation are on the reconstruction branch. The legacy backup, cloud bag and wedge utilities remain accessible during Lab consolidation. Current-form copy uses existing match state and rivalry counts use recorded matches. Complete cloud bag and backup integration and verification, warm-start iPhone checks for signed-in Handicap Index and existing scores, joined Money Room and two physical iPhones, and the comprehensive visual audit before promotion. Masterpiece production authorization is separate from the authorization for PR #155.
+
+Equipment collection art direction uses original studio renderings of the seven club categories with forest-green backdrops and antique-brass rim lighting. The optimized assets reside in `app/61f9e9de0a/equipment-art/`.
