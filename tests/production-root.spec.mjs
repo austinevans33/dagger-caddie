@@ -344,6 +344,17 @@ test('existing local ticket resolves manually and requires explicit payment conf
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('dcc_side_bets_local_r66_v1')))).toEqual(paid);
 });
 
+test('standalone Ghost opens a local Ticket Window without requiring a course check-in',async ({page})=>{
+  await page.addInitScript(()=>localStorage.setItem('dagger_setup_complete','true'));
+  await page.goto(launch+'ghost-preview.html?hole=7');
+  await page.locator('#ghostTicket').click();
+  await expect(page.locator('#dccPropHole')).toHaveValue('7');
+  await page.locator('#dccPropStake').click();
+  await page.locator('#dccPropStake').fill('10');
+  await page.locator('#dccPropOdds').fill('1.5');
+  await expect(page.locator('#stw-return')).toHaveText('$25.00');
+});
+
 test('a completed Ghost loss can be recorded through the existing manual ticket workflow',async ({page})=>{
   test.setTimeout(120000);
   await checkInRock(page,'Gold · 6728 yards');

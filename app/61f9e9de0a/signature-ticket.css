@@ -53,3 +53,11 @@
  padding-bottom:calc(var(--signature-dock) + env(safe-area-inset-bottom,0px));
 }
 #dccSimpleLedger[data-stw-view]:not([data-stw-view=all])>:is(.dcc-simple-head,.dcc-simple-numbers) {display:none!important}
+#dccPropBets #dccSimpleLedger #dccPropFormWrap #dccPropForm {
+ background:transparent!important;color:#f8eac9!important;padding:0!important;
+}
+#dccPropBets #dccSimpleLedger #dccPropFormWrap #dccPropForm :is(input,select) {
+ background:#102c21!important;color:#fff0cf!important;min-height:44px!important;
+}
+#dccPropBets #dccSimpleLedger #dccPropForm .dcc-r66-fields {gap:8px;margin:8px 0 0!important}
+#dccPropBets #dccSimpleLedger #dccPropForm .dcc-r66-note {margin:8px 0!important;padding:0!important}
