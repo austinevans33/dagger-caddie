@@ -29,7 +29,7 @@ body.match {background:#f5f0e5}
 .ghost-info{margin:5px 0 13px;font:12px/1.4 system-ui,sans-serif;color:#647268}
 .ghost-info>summary{cursor:pointer;display:inline-block;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
 .ghost-info p{font-size:12px;margin:7px 0 0;padding:9px 10px;background:#f9f4e8;border-left:2px solid #b79c62;border-radius:4px}
-</style></head><body><main><header><small>DAGGER COUNTRY CLUB · HOUSE GHOST</small><h1>House Ghost · Shot Trail</h1><a id="ghostBack" href="./">← Back to The Clubhouse</a></header>
+</style></head><body><main><header><small>DAGGER COUNTRY CLUB · HOUSE GHOST</small><h1>House Ghost · Shot Trail</h1><a id="ghostBack" href="./">← Back to The Clubhouse</a> · <a id="ghostTicket" href="./?signature=ticket" target="_top">Ticket Window</a></header>
 <details class="ghost-info"><summary>About Ghost play</summary><p>Ghost shots are simulated, not measured ball flights. This playback does not change scores, games, or wagers.</p></details>
 <div class="controls" id="practiceControls"><label>Playing style<select id="ghostPersonality"><option value="">Original</option></select></label><label>Hole<select id="hole"></select></label><label>Round length<select id="length"><option value="18">18 holes</option><option value="9">9 holes</option></select></label></div>
 <article><strong id="headline">Loading…</strong><p id="summary"></p>
@@ -102,6 +102,13 @@ const requestedHole=Number(params.get('hole'));
 const firstHole=Number.isInteger(requestedHole)&&requestedHole>=1&&requestedHole<=18
  ?requestedHole:readYardageHole({session:sessionStorage,local:localStorage});
 let savedTier=null;try{savedTier=sessionStorage.getItem('dccGhostPreviewTier')}catch{}
+const ticketLink=$('ghostTicket');
+function syncTicketHole(){
+ const hole=Number($('hole').value)||firstHole;
+ ticketLink.href='./?signature=ticket&hole='+hole;
+}
+$('hole').addEventListener('change',syncTicketHole);
+syncTicketHole();
 const ghostTier=Object.hasOwn(TIER_NAMES,requestedTier)?requestedTier:
  Object.hasOwn(TIER_NAMES,savedTier)?savedTier:'tenFifteen';
 let selectedCourse=null;let verifiedHoles=[];let courseIdentity='friday-qa';

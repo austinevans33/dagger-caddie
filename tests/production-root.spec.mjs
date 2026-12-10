@@ -302,11 +302,17 @@ test('existing local ticket resolves manually and requires explicit payment conf
   await page.locator('#dccPropStake').fill('5');
   await page.locator('#dccPropHole').fill('18');
   await page.locator('#dccPropOdds').fill('2');
+  await expect(page.locator('#stw-profit')).toHaveText('$10.00');
+  await expect(page.locator('#stw-return')).toHaveText('$15.00');
   await page.locator('#dccPropForm button[type=submit]').click();
   const ticket=page.locator('#dccPropList article').first();
   await expect(ticket).toContainText('Hole 18');
   await expect(ticket).toContainText('OPEN');
   await expect(page.locator('#dccSimpleNet')).toHaveText('$0.00');
+  await page.getByRole('button',{name:'Resolved',exact:true}).click();
+  await expect(ticket).toBeHidden();
+  await expect(page.getByText('No resolved tickets yet.')).toBeVisible();
+  await page.getByRole('button',{name:'My Tickets',exact:true}).click();
   // Independent phone storage proves the supported local ticket has no remote acceptance.
   const other=await browser.newContext({viewport:{width:390,height:844}});
   const otherPage=await other.newPage();
