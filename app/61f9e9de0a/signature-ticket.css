@@ -161,3 +161,23 @@ body.dcc-performance-shell.dcc-signature-shell #dcc-starter-dialog #dcc-starter-
 body.dcc-performance-shell.dcc-signature-shell #dcc-starter-dialog .dcc-starter-head h2 {
  font:400 30px/1.1 Georgia,serif!important;
 }
+
+body.dcc-signature-shell .content > [data-tab=bets]:not(#dccPropBets) {display:none!important}
+body.dcc-signature-shell[data-active-tab=games] .content section#gamesMenu.card {
+ background:#102d21!important;color:#f5edda!important;
+}
+body.dcc-signature-shell[data-active-tab=games] #gamesMenu .games-desk-heading h2 {
+ color:#f5edda!important;
+}
+body.masterpiece-ghost-open #dccGhostCard .dcc-ghost-hero h2 {
+ color:#f5edda!important;border-color:#647560!important;
+}
+body.masterpiece-ghost-open #dccGhostCard .dcc-ghost-hero button {
+ background:#18382b!important;color:#f5edda!important;border:1px solid #647560!important;
+}
+#dccSimpleLedger #moneyRoomSection #roomSetup :is(input,select) {
+ background:#19382a!important;color:#fbefd8!important;
+}
+#dccSimpleLedger #moneyRoomSection #roomSetup button {
+ background:#ead09b!important;color:#17291c!important;
+}
