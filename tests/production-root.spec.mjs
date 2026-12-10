@@ -414,6 +414,7 @@ test('standalone Ghost opens a local Ticket Window without requiring a course ch
   await page.addInitScript(()=>localStorage.setItem('dagger_setup_complete','true'));
   await page.goto(launch+'ghost-preview.html?hole=7');
   await page.locator('#ghostTicket').click();
+  await expect(page.locator('.stw-hero')).toBeVisible({timeout:15000});
   await expect(page.locator('#dccPropHole')).toHaveValue('7');
   await page.locator('#dccPropStake').click();
   await page.locator('#dccPropStake').fill('10');
