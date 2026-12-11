@@ -440,6 +440,7 @@ def expected_files():
     ):
         bundle[path] = object_bytes(secondary_review, path)
     bundle["app/61f9e9de0a/signature-ticket.css"] = object_bytes("a3e7d16ccc7140a5ad9b15107f07d1d37f71d0eb", "app/61f9e9de0a/signature-ticket.css")
+    bundle["app/61f9e9de0a/money-room.js"] = object_bytes("7c6c1c3ca65770c300bb3c9c30a6d32e9dc06a3f", "app/61f9e9de0a/money-room.js")
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 
