@@ -413,6 +413,17 @@ def expected_files():
         "yardage-preview.html",
     ):
         bundle[path] = object_bytes(masterpiece_masthead, path)
+    masterpiece_secondary = "2d5dfd11f39e707a3de13ad0d449b7910969d4e6"
+    for path in (
+        "app/61f9e9de0a/clubhouse-home.js",
+        "app/61f9e9de0a/ledger-simple.js",
+        "app/61f9e9de0a/money-room.js",
+        "app/61f9e9de0a/signature-clubhouse.css",
+        "app/61f9e9de0a/signature-money.css",
+        "app/61f9e9de0a/signature-ticket.css",
+        "app/61f9e9de0a/starters-desk-ui.js",
+    ):
+        bundle[path] = object_bytes(masterpiece_secondary, path)
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 
