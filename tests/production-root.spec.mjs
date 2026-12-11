@@ -1213,7 +1213,7 @@ test('Lab equipment edits the existing bag and retains previous clubs and shot r
   await expect(list.locator('img')).toHaveAttribute('data-equipment-category','iron');
   const editor=page.getByRole('dialog');
   await page.getByRole('button',{name:'Add club',exact:true}).click();
-  await editor.getByLabel('Club name').fill('Mini driver');
+  await editor.getByRole('textbox',{name:'Club name',exact:true}).fill('Mini driver');
   await editor.getByLabel('Saved carry estimate (yd)').fill('240');
   await editor.getByRole('button',{name:'Add club',exact:true}).click();
   await expect(list.locator('h3').first()).toHaveText('Mini driver');
@@ -1230,7 +1230,7 @@ test('Lab equipment edits the existing bag and retains previous clubs and shot r
   const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('dagger_profile')));
   expect(saved.find(club=>club.name==='7 Iron')).toEqual({name:'7 Iron',n:4,carry:150,off:9,manualCarry:157});
   await iron.getByRole('button',{name:'Replace',exact:true}).click();
-  await editor.getByLabel('Club name').fill('8 Iron');
+  await editor.getByRole('textbox',{name:'Club name',exact:true}).fill('8 Iron');
   await editor.getByLabel('Saved carry estimate (yd)').fill('145');
   await editor.getByRole('button',{name:'Replace club',exact:true}).click();
   await list.locator('article').filter({hasText:'Mini driver'}).getByRole('button',{name:'Retire',exact:true}).click();

@@ -372,6 +372,17 @@ def expected_files():
         )),
     ):
         bundle[path] = object_bytes(masterpiece, path)
+    equipment_collection = "72a0e392533e2b37725acf62992d051fe2eb4b66"
+    for path in (
+        "index.html",
+        *(PREFIX + name for name in (
+            "ai-chat.js", "all-heart-inround.js", "clubhouse-home.js",
+            "equipment-collection.js", "golfer-bag-sync.js", "lab-equipment.js",
+            "performance-lab.css", "performance-lab.html", "performance-lab.js",
+            "signature-system.css", "signature-ticket.js",
+        )),
+    ):
+        bundle[path] = object_bytes(equipment_collection, path)
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 

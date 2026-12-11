@@ -58,7 +58,7 @@ jobs:
           if os.environ['BASE'] == ticket_base and hashlib.sha256(after.encode()).hexdigest() == ticket_root_sha256:
               after=before
           masterpiece_base = 'd4c71c60e24f5bdf34c1742fcc2e3c20353b68b1'
-          if os.environ['BASE'] == masterpiece_base and hashlib.sha256(after.encode()).hexdigest() == 'dcc15b1a9b44b7e34e9be39c1f0b8adc7c4bb328552525654d39e7fefc744282':
+          if os.environ['BASE'] == masterpiece_base and hashlib.sha256(after.encode()).hexdigest() == '9d1981b9fcb6b2afa93a25ead4673194726a3bf3412c18e485915af4daa1f5f5':
               after=before
           start='// DCC STEP 30K-A — HOUSE GHOST MATCH ARCHIVE'
           end='// DCC STEP 26A — MATCH PLAY SCORING FOUNDATION'
