@@ -119,6 +119,16 @@ test('two staging sessions share Shining Rock scores, with a local ticket resolv
     await saveHole(1,6,5);
     await expect(guest.locator('#roomStandings')).toContainText('QA Rock Host: −$1.00');
     await capture(guest.locator('#roomStandings'),'02-live-room-standings');
+    await page.context().setOffline(true);
+    try{
+      await expect(page.locator('#roomStatus')).toContainText(/offline|scoring is locked/i);
+      await expect(page.locator('#roomSaveHole')).toBeDisabled();
+      await capture(page.locator('#roomStatus'),'07-offline-room-lock');
+      await expect(guest.locator('#roomStandings')).toContainText('QA Rock Host: −$1.00');
+    }finally{await page.context().setOffline(false);}
+    await expect(page.locator('#roomStatus')).toContainText('LIVE',{timeout:45000});
+    await expect(page.locator('#roomSaveHole')).toBeEnabled();
+
     await page.reload();await guest.reload();
     // Successful recovery navigates to the room. Clicking either navigation
     // control here races that transition and can lose the element mid-click.

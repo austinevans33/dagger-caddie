@@ -228,3 +228,15 @@ body.dcc-signature-shell #dccR86Clubhouse .dcc-account-body :is(.notice-card,.ac
 body.dcc-signature-shell #dccR86Clubhouse .dcc-r86-account :is(h3,#accountStatus) {color:#f5edda!important}
 body.dcc-signature-shell #dccR86Clubhouse .dcc-r86-account :is(.dcc-r86-desc,.tiny-print) {color:#c7cec0!important}
 body.dcc-signature-shell #dccR86Clubhouse .dcc-account-drawer[open] > summary {display:none!important}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-r86-drawer :is(.dcc-r65-drawer,.dcc-r79-club-tools,.card,.staff-office) {
+ background:#10271e!important;color:#f5edda!important;border:0!important;box-shadow:none!important;
+}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-r86-drawer :is(summary,h2,h3,label,.note,.muted) {
+ color:#f5edda!important;overflow-wrap:anywhere;
+}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-r86-drawer :is(input,select) {
+ color:#fbefda!important;background:#1b392b!important;font-size:16px!important;min-height:44px;
+}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-r86-drawer > details:is(#dccR79ClubTools,.dcc-r65-drawer) > summary {
+ display:none!important;
+}

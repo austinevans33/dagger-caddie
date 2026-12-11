@@ -124,6 +124,12 @@ function mount(){
   mast.prepend(seal);
   mountSignatureHeader(mast,{account:document.getElementById('dccR62Account')});
  }
+ document.addEventListener('toggle',event=>{
+  const outer=event.target;
+  if(!outer.matches?.('#dccR86Clubhouse > .dcc-r86-drawer[open]'))return;
+  const tools=outer.querySelector(':scope > details:is(#dccR79ClubTools,.dcc-r65-drawer)');
+  if(tools)tools.open=true;
+ },true);
  const services=section.querySelector('.signature-services');
  document.body.append(services);
  services.querySelector('.signature-services-close').onclick=()=>services.close();

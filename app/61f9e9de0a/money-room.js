@@ -317,18 +317,19 @@ function renderMatchHistory(){
 function roomLink(){const url=new URL(window.location.href);url.search='';url.hash='';url.searchParams.set('room',roomId);url.searchParams.set('invite',invite);return url.toString();}
 function parseInvite(input){return invitationFrom(input)||{id:'',code:''};}
 const rand=(size)=>{const a=new Uint8Array(size);crypto.getRandomValues(a);return [...a].map(b=>b.toString(16).padStart(2,'0')).join('');};
+function lockRoom(message){
+ roomServerFresh=false;
+ $('roomEditor').hidden=true;
+ for(const id of ['roomSaveHole','roomUndoHole','roomFinish','roomHole'])$(id).disabled=true;
+ $('roomHostQr')?.remove();displayedQrLink='';
+ if(message)status(message);
+}
 async function connect(id,{recovering=false}={}){
  if(roomUnsub)roomUnsub();
  roomUnsub=null;
  // A previous room's controls must never survive the gap while connecting
  // to a different room, even before Firestore sends its first snapshot.
- roomServerFresh=false;
- $('roomEditor').hidden=true;
- $('roomSaveHole').disabled=true;
- $('roomUndoHole').disabled=true;
- $('roomFinish').disabled=true;
- $('roomHole').disabled=true;
- $('roomHostQr')?.remove();displayedQrLink='';
+ lockRoom();
  roomId=id;
  const version=++connectionVersion,uid=auth.currentUser?.uid;
  // Do not report a room as connected until a non-cached Firebase snapshot
@@ -360,14 +361,8 @@ async function connect(id,{recovering=false}={}){
     // Firebase can initially report an empty local cache before the server
     // confirms a perfectly valid room. Never reject an invite from cache alone.
     // Cache-only snapshots mean the server is unverified: lock scoring and QR.
-    if(snap.metadata?.fromCache){
-     roomServerFresh=false;
-     $('roomEditor').hidden=true;
-     $('roomSaveHole').disabled=true;
-     $('roomUndoHole').disabled=true;
-     $('roomFinish').disabled=true;
-     $('roomHostQr')?.remove();displayedQrLink='';
-     status('Waiting for the live Money Room server… Scoring is locked until reconnected.');
+    if(!navigator.onLine||snap.metadata?.fromCache){
+     lockRoom('Waiting for the live Money Room server… Scoring is locked until reconnected.');
      return;
     }
     if(!snap.exists()){
@@ -594,7 +589,22 @@ async function restoreSavedRoom(){
  }
 }
 const restoreOnce=singleFlight(restoreSavedRoom);
-window.addEventListener('online',()=>{if(authInitialized&&!roomId){if(incomingInvitation)joinOnce();else restoreOnce();}});
+window.addEventListener('offline',()=>{
+ if(roomId&&!room?.archived)lockRoom('You’re offline. Scoring will unlock after the server confirms your room.');
+});
+window.addEventListener('online',()=>{
+ if(!authInitialized)return;
+ if(roomId&&room&&!room.archived&&!roomServerFresh){
+  const id=roomId;
+  status('Reconnecting to your active Money Room…');
+  connect(id,{recovering:true}).catch(error=>{
+   if(roomId&&roomId!==id)return;
+   status('Could not reconnect: '+error.message+'. Reopen Money Room or use your invitation to rejoin.');
+  });
+ }else if(!roomId){
+  if(incomingInvitation)joinOnce();else restoreOnce();
+ }
+});
 // Restore the correct destination after the original profile initializer runs.
 const selector=$('manualclub');
 if(selector&&!selector.children.length){

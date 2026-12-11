@@ -69,6 +69,13 @@ function mount(){
   room.querySelector('.dcc-r95-live-head strong').textContent='Money Room';
   const archive=room.querySelector('.dcc-r95-archive');
   if(archive)panels.ledger.append(archive);
+  const utility=room.querySelector('.action-room-utilities');
+  const actions=document.createElement('details');
+  actions.className='action-room-utilities signature-room-records';
+  const label=document.createElement('summary');
+  label.textContent='Invitations and records';
+  actions.append(label,utility.querySelector('.action-room-utility-buttons'));
+  utility.replaceWith(actions);
   const groupWagers=get('newWagers');
   groupWagers.querySelector('summary span').textContent='Local group scoring';
   panels.room.append(room,get('dccLiveAction'),groupWagers);

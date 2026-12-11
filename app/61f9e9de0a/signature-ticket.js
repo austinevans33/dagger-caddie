@@ -29,6 +29,12 @@ function mount(){
   leave?.();
  });
  header.after(back);
+ const clearReturn=()=>{
+  if(panel.hidden||document.body.dataset.activeTab!=='bets')context('',null);
+ };
+ const routeObserver=new MutationObserver(clearReturn);
+ routeObserver.observe(panel,{attributes:true,attributeFilter:['hidden']});
+ routeObserver.observe(document.body,{attributes:true,attributeFilter:['data-active-tab']});
  applySignature(document);
  const tabs=document.createElement('nav');
  tabs.className='stw-tabs';

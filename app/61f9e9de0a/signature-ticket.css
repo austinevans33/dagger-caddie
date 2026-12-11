@@ -171,3 +171,9 @@ body.masterpiece-ghost-open #dccGhostCard .dcc-ghost-hero button {
 #dccSimpleLedger #moneyRoomSection #roomSetup button {
  background:#ead09b!important;color:#17291c!important;
 }
+
+/* The ticket form has one surface. Give the odds and return their own hierarchy. */
+#dccPropForm .stw-wager {padding:0;border:0;background:none}
+#dccPropForm .stw-return {border-width:1px}
+#dccSimpleLedger .dcc-simple-tickets {padding:0!important;border:0!important;background:none!important}
+#dccSimpleListHost #dccPropList .dcc-r66-slip {margin-inline:0!important}

@@ -17,3 +17,11 @@ The production checkpoint is `8f2ff71e7c7de047508a12c48d3763e66819aff0`. Keep th
 Money Room, solo scorecard, local formats and tournaments have different participant and scoring requirements. The existing Invitational link consumes active solo scores. A general score feed still needs course, round and participant matching, guarded corrections/undo, and a two-session rehearsal. No changes to Firebase authorization or money calculations are needed for the current UI work.
 
 Before requesting deployment, rerun the immutable release checks, production promotion gate and Shining Rock rehearsal on the exact candidate. Compare 320, 390 and 430 px mobile captures against Clubhouse and confirm populated, empty, loading, failure and offline/recovery for each surface above.
+
+## Consolidated reconstruction checkpoint
+
+- Club Services and all ten destinations were exercised at 390 CSS px using the shipped UI and an isolated Shining Rock round.
+- Money Room separates host and join. Invitation sharing and match-copy controls use one disclosure with the existing QR anchor and room handlers. The rehearsal checks that loss of connectivity disables scoring and that a fresh server result unlocks it. Room recovery remains tied to the same account and round.
+- Ticket Window keeps context-specific return actions only while its destination is open. The composer has one surface and retains the existing odds, stake, validation, save, resolution, and settlement behavior.
+- Match Play and the selected game share input and scorecard styling. Competition Archive has its own forest-green surface. Expanded caddie and member tools use their existing outer disclosure as their entry point.
+- The production account and installed iPhone still need acceptance with the owner’s existing signed-in identity. Shared ticket acceptance and a general cross-competition score feed remain project gaps.

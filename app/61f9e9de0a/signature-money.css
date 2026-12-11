@@ -172,3 +172,52 @@ body.masterpiece-ghost-open #dccGhostCard #dccGhostRules {
  background:#10271e!important;border:0!important;color:#f5edda!important;
 }
 body.masterpiece-ghost-open #dccGhostCard #dccGhostRules :is(summary,p) {color:inherit!important}
+
+/* Scorecards and records share readable surfaces with the competition desks. */
+body.dcc-signature-shell :is(#dccSelectedGamePanel,#dccMatchPlayPanel) {
+ background:#10271e!important;color:#f5edda!important;border:0!important;
+ box-shadow:none!important;padding:8px 12px!important;
+}
+body.dcc-signature-shell :is(#dccSelectedGamePanel,#dccMatchPlayPanel) :is(.card,.dcc-match-desk,.dcc-match-inner) {
+ background:transparent!important;color:inherit!important;border:0!important;
+ box-shadow:none!important;padding-inline:0!important;
+}
+body.dcc-signature-shell :is(#dccSelectedGamePanel,#dccMatchPlayPanel) :is(h2,h3) {
+ color:inherit!important;font-family:Georgia,serif!important;
+}
+body.dcc-signature-shell :is(#dccSelectedGamePanel,#dccMatchPlayPanel) :is(label,.muted,.note,.game-note) {
+ color:#d8d2bf!important;
+}
+body.dcc-signature-shell :is(#dccSelectedGamePanel,#dccMatchPlayPanel) :is(input:not([type=radio]):not([type=checkbox]),select) {
+ min-width:0;width:100%;min-height:44px;background:#1b392b!important;
+ color:#fbefda!important;border:1px solid #8f7b59!important;font-size:16px!important;
+}
+body.dcc-signature-shell :is(#dccSelectedGamePanel,#dccMatchPlayPanel,.dcc-game-archive,#hmArchivePanel) > summary,
+#moneyRoomSection .signature-room-records > summary {
+ padding:10px 12px!important;min-height:44px;background:#16372a!important;color:#f5edda!important;
+ border:0!important;box-shadow:none!important;font:650 14px/1.5 system-ui!important;
+}
+#moneyRoomSection .signature-room-records {
+ margin-block:10px;border-top:1px solid #a28a5466;
+}
+#moneyRoomSection .signature-room-records .action-room-utility-buttons {margin:8px 0 0}
+body.dcc-signature-shell #dccMatchPlayPanel #dccMpModeSetup {
+ background:#18382b!important;color:#f5edda!important;border:0!important;padding:10px!important;
+}
+body.dcc-signature-shell #dccMatchPlayPanel #dccMpModeSetup > label {
+ display:flex!important;align-items:center;gap:8px;min-height:44px;
+}
+body.dcc-signature-shell #dccMatchPlayPanel #dccMpModeSetup input[type=radio] {
+ width:18px!important;height:18px!important;min-height:0!important;accent-color:#d8b46c;
+}
+body.dcc-signature-shell #dccSavedGamesPanel,
+body.dcc-signature-shell #dccSavedGamesPanel :is(.dcc-game-archive,.dcc-vw-ledger-panel) {
+ background:#10271e!important;color:#f5edda!important;border:0!important;box-shadow:none!important;
+}
+body.dcc-signature-shell #dccSavedGamesPanel > summary {
+ background:#18382b!important;color:#f5edda!important;border:0!important;
+}
+body.dcc-signature-shell #dccSavedGamesPanel > summary :is(span,small) {color:inherit!important}
+body.dcc-signature-shell #dccSimpleLedger #moneyRoomSection #roomSetup .signature-room-entry [aria-pressed=false] {
+ background:#173829!important;color:#f5edda!important;
+}
