@@ -441,6 +441,19 @@ def expected_files():
         bundle[path] = object_bytes(secondary_review, path)
     bundle["app/61f9e9de0a/signature-ticket.css"] = object_bytes("a3e7d16ccc7140a5ad9b15107f07d1d37f71d0eb", "app/61f9e9de0a/signature-ticket.css")
     bundle["app/61f9e9de0a/money-room.js"] = object_bytes("7c6c1c3ca65770c300bb3c9c30a6d32e9dc06a3f", "app/61f9e9de0a/money-room.js")
+    final_reconstruction = "c88dae67cc125bb83061572baa0a41aa225e0480"
+    for path in (
+        "app/61f9e9de0a/ledger-simple.js",
+        "app/61f9e9de0a/masterpiece-grounds.js",
+        "app/61f9e9de0a/signature-money.css",
+        "app/61f9e9de0a/signature-room.js",
+        "app/61f9e9de0a/signature-system.css",
+        "app/61f9e9de0a/signature-system.js",
+        "app/61f9e9de0a/signature-ticket.css",
+        "app/61f9e9de0a/signature-ticket.js",
+        "app/61f9e9de0a/starters-desk-ui.js",
+    ):
+        bundle[path] = object_bytes(final_reconstruction, path)
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 
