@@ -83,10 +83,6 @@ dialog details,#history{margin-top:12px;border-top:1px solid var(--line)}
 #lab-equipment a {color:#e4c795}
 #lab-club-editor fieldset {border:0;margin:0;padding:0;min-width:0}
 #lab-club-editor input {font-size:16px}
-#lab-equipment-collection {display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin:10px 0}
-#lab-equipment-collection figure {margin:0;border:1px solid #526457;border-radius:8px;overflow:hidden}
-#lab-equipment-collection img {display:block;width:100%;height:auto}
-#lab-equipment-collection figcaption {padding:7px;color:#f5edda}
 .lab-equipment-identity,#lab-former-equipment > li {display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .lab-equipment-identity > div {min-width:0}
 .gap-row .equipment-category-art {width:31px;height:31px;border-radius:4px}

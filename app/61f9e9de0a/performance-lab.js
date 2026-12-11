@@ -1,3 +1,4 @@
+import {mountBagTools} from './lab-bag-tools.js';
 import {equipmentImage,findEquipmentClub,illustrateClubSelect,readEquipmentBag} from './equipment-collection.js';
 import {mountLabEquipment} from './lab-equipment.js';
 import {applySignature,signatureDock,clubhouseIcon} from './signature-system.js?v=approved-lab-1';
@@ -373,10 +374,12 @@ chart.onclick=event=>{
 window.addEventListener('resize',()=>renderChart(displayed));
 window.addEventListener('storage',event=>{if(event.key===key||event.key==='dagger_profile')render();});
 window.addEventListener('pageshow',render);
-mountLabEquipment($('lab-equipment'),()=>{
+function refreshBag(){
  render();
  document.dispatchEvent(new Event('dcc:equipment-saved'));
-});
+}
+const refreshEquipment=mountLabEquipment($('lab-equipment'),refreshBag);
+mountBagTools($('lab-bag-tools'),()=>{refreshEquipment();refreshBag();});
 const cloud=$('lab-cloud-bag');
 cloud.addEventListener('toggle',async()=>{
  if(!cloud.open||cloud.querySelector('.dcc-cloud-utility'))return;

@@ -5745,12 +5745,15 @@ Wagering and settlement integration are coming next.
 </div>
 </main>
 <script>
+const labEquipmentURL='./app/61f9e9de0a/performance-lab.html?view=equipment';
+if(new URLSearchParams(location.search).get('signature')==='bag-tools')location.replace(labEquipmentURL);
 const $=id=>document.getElementById(id);
 const escapeHTML=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let currentClub='', lastDecision=null, loggedShots=[];
 let betState={opponent:'',stake:10,currentHole:1,results:Array(18).fill(null),presses:0};
 
 function switchTab(tab) {
+  if(tab==='bag'){location.assign(labEquipmentURL);return;}
   // Never blank the whole application for an obsolete or invalid tab key.
   const validTabs = ['play', 'games', 'bets', 'bag', 'settings'];
   if (!validTabs.includes(tab)) {
@@ -6297,12 +6300,14 @@ async function init(){
   const destination = route.get('signature');
   const startTab = ['ticket','ledger','room'].includes(destination)||route.get('view')==='ledger'||
     (route.has('room')&&route.has('invite'))?'bets':
-    ['ghost','grounds'].includes(destination)?'games':destination==='bag-tools'?'bag':'play';
+    ['ghost','grounds'].includes(destination)?'games':'play';
   switchTab(document.body.dataset.activeTab||startTab);
   render();
 }
 
 window.addEventListener('storage',event=>{
+ if(event.storageArea===localStorage&&event.key==='dagger_wedges')wedgeFeels=read('dagger_wedges',{});
+ if(event.storageArea===localStorage&&event.key==='dagger_shot_log'){loggedShots=read('dagger_shot_log',[]);showLog();}
  if(event.key==='dagger_profile'&&event.storageArea===localStorage&&event.newValue!==null){
   const incoming=read('dagger_profile',null);
   if(!Array.isArray(incoming))return;
@@ -6319,7 +6324,7 @@ $('fresh').onclick=()=>{ if(!confirm('Replace your current bag with an empty one
 $('useAustinMini').onclick=()=>chooseProfile('austin');
 $('useAustin').onclick=()=>chooseProfile('austin');
 $('buildMine').onclick=()=>chooseProfile('empty');
-$('jumpUpload').onclick=()=>{ store('dagger_setup_complete',true); render(); switchTab('bag'); $('uploadSection').scrollIntoView({behavior:'smooth',block:'start'}); };
+$('jumpUpload').onclick=()=>{ store('dagger_setup_complete',true); render(); location.assign(labEquipmentURL); };
 $('saveWedges').onclick=()=>{ let vals={}; [50,75,100].forEach(k=>{const v=validCarry($(k===50?'w50':k===75?'w75':'w100').value); if(v!==null) vals[k]=v;}); wedgeFeels=vals; store('dagger_wedges',wedgeFeels); $('wedgestatus').textContent=Object.keys(vals).length? 'Saved wedge feels locally.' : 'No wedge feels saved.'; };
 $('clearWedges').onclick=()=>{ wedgeFeels={}; store('dagger_wedges',wedgeFeels); $('wedgestatus').textContent='Cleared wedge feels.'; render(); };
 $('personality').onchange=()=>{store('dagger_personality',$('personality').value); renderMastQuip();};

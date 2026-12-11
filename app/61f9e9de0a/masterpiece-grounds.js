@@ -1,3 +1,4 @@
+import {ghostRivalries} from './ghost-partial-archive.js';
 import {GHOST_TIER_NAMES,ghostEngraving} from './dagger-engravings.js';
 
 function mount(){
@@ -64,8 +65,9 @@ function mount(){
   let archive;
   try{archive=JSON.parse(localStorage.getItem('dcc_house_ghost_archive_v1')||'[]');}
   catch{archive=null;}
-  const matches=Array.isArray(archive)?archive.filter(row=>row?.tier===tier.value&&Number.isInteger(row.result?.played)&&row.result.played>0):null;
-  history.textContent=matches?.length?matches.length+(matches.length===1?' recorded match':' recorded matches'):matches?'No recorded matches against this opponent.':'Rivalry history is unavailable.';
+  const record=ghostRivalries(archive).find(row=>row.tier===tier.value);
+  history.textContent=record?`Your completed rivalry · ${record.wins} won · ${record.losses} lost · ${record.halves} halved`:
+   Array.isArray(archive)?'No completed matches against this opponent.':'Rivalry history is unavailable.';
  };
  tier.addEventListener('change',sync);
  new MutationObserver(sync).observe(tier,{attributes:true,attributeFilter:['disabled']});

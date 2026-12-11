@@ -20,17 +20,6 @@ export function mountLabEquipment(container,onSave){
  const list=container.querySelector('#lab-current-equipment');
  const status=container.querySelector('#lab-equipment-status');
  const history=container.querySelector('#lab-former-equipment');
- const gallery=container.querySelector('#lab-equipment-collection');
- for(const [slug,label] of Object.entries(EQUIPMENT_COLLECTION)){
-  const figure=document.createElement('figure');
-  const image=equipmentImage(document,{category:slug});
-  const caption=document.createElement('figcaption');
-  image.loading='lazy';image.alt='';
-  image.width=240;image.height=240;
-  caption.textContent=label;
-  figure.append(image,caption);
-  gallery.append(figure);
- }
  const dialog=document.getElementById('lab-club-editor');
  const form=dialog.querySelector('form');
  const picker=form.elements.category;
@@ -61,6 +50,16 @@ export function mountLabEquipment(container,onSave){
      copy.append(title,source);
      identity.append(equipmentImage(document,club),copy);
      item.append(identity,button('Edit',()=>open('Edit',index)),button('Replace',()=>open('Replace',index)),button('Retire',()=>open('Retire',index)));
+     if(club.n>0&&Number.isFinite(club.manualCarry))item.append(button('Use range average',()=>{
+      try{
+       const next=read(bagKey);
+       if(JSON.stringify(next[index])!==JSON.stringify(club))throw Error('The bag changed. Reopen this club.');
+       delete next[index].manualCarry;
+       localStorage.setItem(bagKey,JSON.stringify(next));
+       status.textContent='Saved range average restored.';
+       render();onSave();
+      }catch(error){status.textContent=error.message;}
+     }));
      list.append(item);
     });
    if(!list.children.length)list.textContent='Add a club and its carry estimate to start your bag.';

@@ -168,3 +168,5 @@ body>.signature-dock.signature-clubhouse-dock [aria-current=page]::after{
  border-radius:8px;text-transform:none!important;letter-spacing:0!important;
  font:650 13px/1.2 system-ui!important;
 }
+
+#dccClubhouseHome .signature-services > div > h3 {grid-column:1/-1;margin:6px 0 0;font:650 12px/1.2 system-ui;color:#e2c38d}

@@ -13,6 +13,22 @@ function mount(){
  header.className='stw-hero';
  header.innerHTML='<div class="stw-title">'+ticketArt+'<h2>Ticket Window</h2></div>';
  panel.prepend(header);
+ const back=document.createElement('button');
+ back.type='button';
+ back.className='btn-secondary stw-context-back';
+ back.hidden=true;
+ let returnTo;
+ const context=(label,action)=>{
+  back.textContent=label;
+  returnTo=action;
+  back.hidden=!action;
+ };
+ back.addEventListener('click',()=>{
+  const leave=returnTo;
+  context('',null);
+  leave?.();
+ });
+ header.after(back);
  applySignature(document);
  const tabs=document.createElement('nav');
  tabs.className='stw-tabs';
@@ -38,7 +54,7 @@ function mount(){
   button.onclick=()=>show(view);
   tabs.append(button);
  }
- header.after(tabs);
+ back.after(tabs);
  new MutationObserver(()=>show(form.open?'new':list.dataset.ticketView==='new'?'all':list.dataset.ticketView)).observe(list,{childList:true});
  form.addEventListener('toggle',()=>{if(form.open)show('new');else if(list.dataset.ticketView==='new')show('all');});
  get('dccPropForm').querySelector('.stw-send').insertAdjacentHTML('afterbegin',ticketArt);
@@ -54,6 +70,9 @@ function mount(){
   const entry=event.target.closest('[data-signature-ticket]');
   if(!entry)return;
   const mode=entry.dataset.signatureTicket;
+  if(mode==='round')context('Return to round',()=>get('dccHomeScorecard')?.click());
+  if(mode==='room')context('Return to Money Room',()=>document.dispatchEvent(new CustomEvent('dcc:competition',{detail:'room'})));
+  if(mode==='ghost')context('Return to House Ghost',()=>document.dispatchEvent(new CustomEvent('dcc:ghost-destination')));
   if(mode==='round'){
    get('dccPropHole').value='';
    const active=readActiveRound(localStorage),card=readSoloCard(localStorage);
@@ -67,6 +86,7 @@ function mount(){
   openNew();
  });
  document.addEventListener('dcc:ticket-new',event=>{
+  context('Return to round',()=>get('dccHomeScorecard')?.click());
   const hole=event.detail?.hole;
   if(Number.isInteger(hole)&&hole>=1&&hole<=18)get('dccPropHole').value=String(hole);
   openNew();

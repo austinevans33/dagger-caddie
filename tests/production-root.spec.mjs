@@ -1242,3 +1242,56 @@ test('Lab equipment edits the existing bag and retains previous clubs and shot r
   await expect(page.locator('#lab-former-equipment')).toContainText('Mini driver');
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('dagger_shot_log')))).toEqual([{club:'7 Iron',result:'Recorded shot'}]);
 });
+
+
+test('legacy bag tools open in the Lab and preserve tracked data through recovery',async ({page})=>{
+  await page.addInitScript(()=>{
+    if(localStorage.getItem('equipment-tools-fixture'))return;
+    localStorage.setItem('equipment-tools-fixture','1');
+    localStorage.setItem('dagger_profile',JSON.stringify([{name:'7 Iron',carry:150,manualCarry:154,off:5,n:2}]));
+    localStorage.setItem('dagger_wedges',JSON.stringify({50:48}));
+    localStorage.setItem('dagger_shot_log',JSON.stringify([{club:'7 Iron',result:'Keep measured history'}]));
+  });
+  await page.goto(launch+'?signature=bag-tools');
+  await expect(page).toHaveURL(/performance-lab\.html\?view=equipment/);
+  await expect(page.getByText('Dagger Equipment Collection',{exact:true})).toHaveCount(0);
+  await page.getByText('Wedge feels, range imports and backups',{exact:true}).click();
+  await expect(page.getByLabel('50-yard feel')).toHaveValue('48');
+  await page.getByLabel('75-yard feel').fill('72.5');
+  await page.getByRole('button',{name:'Save wedge feels'}).click();
+  await expect(page.locator('#lab-bag-tools-status')).toHaveText('Wedge feels saved.');
+  const csv={name:'range.csv',mimeType:'text/csv',buffer:Buffer.from('Club Type,Carry Distance,Carry Deviation Distance\n7 Iron,160,-9')};
+  await page.locator('#lab-import-range').setInputFiles(csv);
+  await expect(page.locator('#lab-bag-tools-status')).toContainText('Imported 1 range shots');
+  await page.locator('#lab-import-range').setInputFiles(csv);
+  await expect(page.locator('#lab-bag-tools-status')).toContainText('already imported');
+  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('dagger_profile'))[0].manualCarry)).toBe(154);
+  const backup={name:'old-dagger-backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({profile:[{name:'5 Wood',carry:211,n:3}]}))};
+  page.once('dialog',dialog=>dialog.dismiss());
+  await page.locator('#lab-restore-bag').setInputFiles(backup);
+  await expect(page.locator('#lab-bag-tools-status')).toHaveText('Restore canceled.');
+  await expect(page.locator('#lab-current-equipment h3')).toHaveText('7 Iron');
+  page.once('dialog',dialog=>dialog.accept());
+  await page.locator('#lab-restore-bag').setInputFiles(backup);
+  await expect(page.locator('#lab-current-equipment h3')).toHaveText('5 Wood');
+  const after=await page.evaluate(()=>({
+   shots:JSON.parse(localStorage.getItem('dagger_shot_log')),
+   wedges:JSON.parse(localStorage.getItem('dagger_wedges')),
+   recovery:JSON.parse(localStorage.getItem('dagger_lab_before_restore_v1'))
+  }));
+  expect(after.shots[0].result).toBe('Keep measured history');
+  expect(after.wedges).toEqual({50:48,75:72.5});
+  expect(after.recovery.profile[0]).toMatchObject({name:'7 Iron',manualCarry:154,n:3});
+});
+
+test('Ticket Window returns to the same active scorecard hole',async ({page})=>{
+  await checkInRock(page,'Gold · 6728 yards');
+  await page.locator('#dccHomeScorecard').click();
+  await page.locator('#dcc-paper-next').click();
+  await expect(page.locator('#dcc-paper-progress')).toContainText('HOLE 2');
+  await page.locator('[data-signature-ticket="round"]').click();
+  await expect(page.locator('#dccPropHole')).toHaveValue('2');
+  await page.getByRole('button',{name:'Return to round',exact:true}).click();
+  await expect(page.locator('#dcc-paper-dialog')).toBeVisible();
+  await expect(page.locator('#dcc-paper-progress')).toContainText('HOLE 2');
+});

@@ -77,14 +77,17 @@ function mount(){
  <details class="dcc-performance-tools signature-services" hidden>
   <summary>Club services</summary>
   <div>
+   <h3>On the course</h3>
    <a id="dccHomeYardage" href="yardage-preview.html?hole=1">Yardage Book</a>
+   <button type="button" data-dcc-go="course">Starter’s Desk</button>
+   <h3>Competition</h3>
    <button type="button" data-dcc-go="games">The Grounds</button>
    <button type="button" data-dcc-go="ghost">House Ghost</button>
    <button type="button" data-dcc-go="ticket">Ticket Window</button>
    <button type="button" data-dcc-go="ledger">Ledger</button>
-   <a href="club-record.html">Club Record</a>
    <button type="button" data-dcc-go="money">Money Room</button>
-   <button type="button" data-dcc-go="course">Change course</button>
+   <h3>Member records and equipment</h3>
+   <a href="club-record.html">Club Record</a>
    <a href="./app/61f9e9de0a/performance-lab.html?view=equipment">Lab Equipment</a>
   </div>
  </details>
@@ -138,12 +141,6 @@ function mount(){
  new MutationObserver(syncDock).observe(document.body,{attributes:true,attributeFilter:['class','data-active-tab']});
  syncDock();
  const requested=new URLSearchParams(location.search).get('signature');
- if(requested==='bag-tools'){
-  window.addEventListener('load',()=>openTab('bag'),{once:true});
-  const select=document.getElementById('manualclub');
-  const update=illustrateClubSelect(select,()=>readEquipmentBag()[Number(select.value)]);
-  if(select)new MutationObserver(update).observe(select,{childList:true});
- }
  const tendency=document.querySelector('#shotTendenciesContent select');
  illustrateClubSelect(tendency,name=>findEquipmentClub(readEquipmentBag(),name));
  if(['play','trip','more'].includes(requested)){

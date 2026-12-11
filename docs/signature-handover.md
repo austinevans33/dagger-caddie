@@ -37,8 +37,8 @@ The previous tracker references CH-01–07, LAB-01–12, and LR-01–04, with LR
 | Area | Open inspection items |
 |---|---|
 | Clubhouse | Header and seal proportions, destination placement and mobile navigation, meaningful active-round and data presentation, Ghost/course links and fallback states, visible authenticated status in Account |
-| Lab | Equipment artwork, chart type and units, gapping and metric selectors, included/excluded shot labels, session and equipment filters, loading and empty states |
-| Live Round | Outdoor readability, spacing and visual hierarchy, replace default blue styles, character-specific Ghost portraits, style legacy scorecard, muted-label contrast, align cockpit and scorecard typography |
+| Lab | Equipment card density, editor controls, chart type and units, gapping and metric selectors, included/excluded shot labels, session and equipment filters, loading and empty states |
+| Live Round | AI Caddy shot-recording presentation, outdoor readability, spacing and visual hierarchy, replace default blue styles, character-specific Ghost portraits, style legacy scorecard, muted-label contrast, align cockpit and scorecard typography |
 | Yardage and Ghost | Verified course and tee labels, real vs simulated shot labels, weather timestamp and fallback, map viewport and scoring dock, recovery of hole and Ghost history, Ghost momentum refinement |
 | Invitational | BUG-002 legacy layout on installed shortcut, old charcoal panel/lime CTA/controls, underlying Clubhouse visibility, wrong nav selection. Verify exact production assets and installed navigation after release. |
 | Ticket Window | Small-screen fit and dock, ticket artwork and engraving, entry and return from active rounds, Ghost and Money Room, honest local status and odds, wager history and Ledger totals, Dare entry without a pre-submitted bet |
@@ -101,3 +101,6 @@ The Creative Director approved the Dagger Equipment Collection. The Lab now uses
 Cloud Golf Bag uses the existing signed-in Firebase workflow from the Lab. Its existing cloud payload remains name and carry only. Same-named local club metadata survives a download. The existing recovery and wedge controls are still accessible from Lab Equipment while their remaining migration is tracked.
 
 The All Heart Dare now opens the reconstructed Ticket Window with the offered hole and follows the same local ticket rules. The staging rehearsal returns to Money Room before scoring. The mobile capture runners now select tees through the visible Starter’s Desk controls.
+
+
+The member artwork gallery was retired after creative approval. All seven approved WebPs remain in the bag, editor, and applicable Caddy selectors. Lab Equipment now hosts the existing cloud bag utility, local wedge feels, range-average imports, and bag backup/restore. Old bag-tools URLs and the setup import action redirect to The Lab. Older backups restore only fields they carry, and restore keeps a downloadable pre-restore copy. Range-average import preserves manual carry overrides and does not count those rows as measured shot history. Equipment card density, editor controls, and AI Caddy shot-recording presentation stay on the visual punch list.

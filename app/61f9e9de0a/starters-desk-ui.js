@@ -1,3 +1,4 @@
+import {loadHoleSketch} from './hole-sketch.js';
 import {invitationFrom} from './room-session.js';
 // Starter's Desk UI prototype. No fictitious course search results.
 // Opens on member request until a verified course catalog is connected.
@@ -54,7 +55,31 @@ export function mountStartersDesk({doc=document,storage=localStorage}={}){
  search.after(recent);
  const start=dialog.querySelector('#dcc-starter-start');
  const checkin=dialog.querySelector('#dcc-starter-checkin');
- let selected=null,available=[],requestId=0;
+ let selected=null,available=[],requestId=0,layoutRequest;
+ const layout=doc.createElement('p');
+ layout.hidden=true;
+ layout.setAttribute('role','status');
+ start.after(layout);
+ const clearLayout=()=>{
+  layoutRequest?.abort();
+  layout.hidden=true;
+ };
+ async function refreshLayout(){
+  clearLayout();
+  const tee=available[Number(tees.value)];
+  if(checkin.disabled||!selected||!tee)return;
+  const request=new AbortController();
+  layoutRequest=request;
+  layout.hidden=false;
+  layout.textContent='Checking starting-hole map coverage…';
+  try{
+   const sketch=await loadHoleSketch({course:selected,tee},Number(start.value),{signal:request.signal});
+   if(!request.signal.aborted)layout.textContent=sketch.coverage==='layout'?'Mapped starting hole · Yardage Book and House Ghost':
+    sketch.coverage==='partial'?'Partial starting-hole map · Scorecard available':'Scorecard available · No starting-hole map';
+  }catch{
+   if(!request.signal.aborted)layout.textContent='Starting-hole map unavailable · Scorecard available';
+  }
+ }
  const caddyPicker=dialog.querySelector('#dcc-starter-caddy');
  const validCaddies=new Set(['keith','reginald','vinny','kyle']);
  function syncCaddy(){try{const id=storage.getItem('dagger_selected_caddie');caddyPicker.value=validCaddies.has(id)?id:'keith';}catch{caddyPicker.value='keith';}}
@@ -71,6 +96,7 @@ export function mountStartersDesk({doc=document,storage=localStorage}={}){
  caddyPicker.addEventListener('change',chooseCaddy);
  search.addEventListener('click',async()=>{
   query.blur();
+  clearLayout();
   const current=++requestId;selected=null;available=[];checkin.disabled=true;tees.disabled=true;start.disabled=true;
   tees.replaceChildren(new Option('Select a course first',''));
   teeChoices.replaceChildren();
@@ -85,6 +111,7 @@ export function mountStartersDesk({doc=document,storage=localStorage}={}){
     const item=doc.createElement('button');item.type='button';item.className='secondary';
     item.textContent=course.name+' · '+course.region;
     item.addEventListener('click',async()=>{
+     clearLayout();
      const turn=++requestId;selected=null;checkin.disabled=true;tees.disabled=true;start.disabled=true;teeChoices.replaceChildren();
      results.textContent='Checking the available tees…';
      try{
@@ -121,7 +148,10 @@ export function mountStartersDesk({doc=document,storage=localStorage}={}){
  tees.addEventListener('change',()=>{
   checkin.disabled=!selected||!available[Number(tees.value)]||tees.value==='';
   for(const choice of teeChoices.children)choice.setAttribute('aria-pressed',String(choice.dataset.teeChoice===tees.value));
+  refreshLayout();
  });
+ start.addEventListener('change',refreshLayout);
+ dialog.addEventListener('close',clearLayout);
  checkin.addEventListener('click',()=>{
   const tee=available[Number(tees.value)];
   if(!selected||!tee||tees.value==='')return;
@@ -161,6 +191,7 @@ export function mountStartersDesk({doc=document,storage=localStorage}={}){
   const active=readActiveRound(storage);
   dialog.querySelector('#dcc-starter-current').textContent=active?`Checked in: ${active.selection.course.name} · ${active.selection.tee.name} · Hole ${active.selection.holeNumber}`:'No course checked in yet.';
   if(!dialog.open)dialog.showModal();
+  refreshLayout();
  });
  doc.addEventListener('dcc:request-new-round',()=>{
   const active=readActiveRound(storage);
