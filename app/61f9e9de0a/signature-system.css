@@ -96,3 +96,39 @@ body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play] #dccR62Accoun
 .equipment-category-art[hidden] {display:none!important}
 select + .equipment-category-art {margin-top:6px}
 .dcc-advice-club > .equipment-category-art {float:right;margin:0 0 5px 8px}
+
+/* One compact toolbar for the member shell and standalone routes. */
+body .signature-masthead,
+body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play] header.mast.signature-masthead,
+body header.mast.dcc-r62-header.signature-masthead {
+ display:flex!important;align-items:center;justify-content:space-between;gap:8px;
+ position:relative!important;width:100%;box-sizing:border-box;
+ min-height:48px!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+ background:var(--signature-canvas,#163426)!important;color:#fff5dd;
+ padding:4px max(12px,env(safe-area-inset-right)) 4px max(12px,env(safe-area-inset-left))!important;
+}
+body .signature-masthead img,
+body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play] .signature-masthead img.dcc-r62-approved-logo {
+ display:block;position:static!important;transform:none!important;margin:0!important;object-fit:contain;
+ width:auto!important;height:38px!important;max-width:150px!important;
+}
+body .signature-masthead #dccR106Handicap {display:none!important}
+body .signature-masthead .signature-account-action,
+body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play] .signature-masthead #dccR62Account {
+ display:inline-flex;align-items:center;justify-content:center;margin:0 0 0 auto!important;
+ position:static!important;min-height:44px!important;padding:0 8px!important;
+ border:0!important;background:transparent!important;color:#fff5dd!important;
+ text-decoration:none;font:600 13px system-ui!important;white-space:nowrap;
+}
+body .signature-masthead a {color:inherit}
+body .signature-masthead-cinematic img,
+body[data-active-tab="bets"]:has(#dccSimpleLedger [data-competition="ticket"][aria-current="page"]) .signature-masthead img {
+ display:none!important;
+}
+body.ghost-embedded .signature-masthead {display:none!important}
+html body.dcc-signature-shell .app-shell header.mast.dcc-r62-header.signature-masthead {
+ height:52px!important;min-height:52px!important;max-height:52px!important;
+}
+html body.dcc-signature-shell .signature-masthead img {
+ min-height:0!important;max-height:38px!important;
+}

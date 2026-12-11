@@ -1354,3 +1354,25 @@ test('The Grounds opens and records play in all seven game formats',async ({page
   await page.locator('#snSave').click();
   await expect(page.locator('#snEvent')).toHaveText('2');
 });
+
+test('the shared masthead keeps competition and standalone navigation compact',async ({page})=>{
+  await checkInRock(page,'Gold · 6728 yards');
+  const mast=page.locator('header.mast.signature-masthead');
+  const account=page.locator('#dccR62Account');
+  await expect(account).toBeVisible();
+  expect((await mast.boundingBox()).height).toBeLessThanOrEqual(60);
+  await expect(page.locator('#dccR106Handicap')).toBeHidden();
+  await page.locator('.signature-dock').getByRole('button',{name:'More',exact:true}).click();
+  await page.locator('[data-dcc-go="ticket"]').click();
+  await expect(mast.locator('img').first()).toBeHidden();
+  await expect(account).toBeVisible();
+  for(const route of ['yardage-preview.html','ghost-preview.html','club-record.html','19th-hole.html','app/61f9e9de0a/performance-lab.html']){
+    await page.goto(launch+route);
+    const header=page.locator('.signature-masthead');
+    await expect(header).toBeVisible();
+    await expect(header.getByRole('link',{name:'Account',exact:true})).toBeVisible();
+    expect((await header.boundingBox()).height).toBeLessThanOrEqual(60);
+  }
+  await page.getByRole('link',{name:'Account',exact:true}).click();
+  await expect(page.locator('body')).toHaveAttribute('data-active-tab','settings');
+});

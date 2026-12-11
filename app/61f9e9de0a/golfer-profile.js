@@ -174,6 +174,12 @@ function isCurrent(state) {
 }
 
 onAuthStateChanged(auth, async user => {
+  const account=document.getElementById('dccR62Account');
+  if(account){
+    const signedIn=Boolean(user&&!user.isAnonymous);
+    account.textContent=signedIn?'Signed in':'Account';
+    account.setAttribute('aria-label',signedIn?'Open member account (signed in)':'Open member account');
+  }
   const state = {user, ready: false, saving: false};
   profileState = state;
   setEnabled(false);

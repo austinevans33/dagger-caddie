@@ -1,5 +1,5 @@
 import {findEquipmentClub,illustrateClubSelect,readEquipmentBag} from './equipment-collection.js';
-import {applySignature,signatureDock,clubhouseIcon} from './signature-system.js?v=approved-lab-1';
+import {applySignature,signatureDock,clubhouseIcon,mountSignatureHeader} from './signature-system.js?v=approved-lab-1';
 import {SOLO_ARCHIVE_KEY} from './solo-round-reset.js';
 import {ghostEngraving,GHOST_TIER_NAMES} from './dagger-engravings.js';
 import {ghostRivalries} from './ghost-partial-archive.js';
@@ -111,7 +111,7 @@ function mount(){
  tripOpen.innerHTML=`<span class="signature-art" aria-hidden="true"></span><span class="signature-card-copy">
   <span class="signature-eyebrow">The Invitational</span><strong id="dccHomeUpcoming" class="signature-card-title"></strong>
   <span class="signature-sub" id="signatureTripDetails"></span></span>${arrow}`;
- // Retain the entire original header, saved state, and caddy infrastructure.
+ // Keep the existing account control and its listeners.
  // Expose only the approved Clubhouse doors in the home tab.
  document.body.classList.add('dcc-performance-shell','dcc-clubhouse-focus','dcc-signature-shell');
  const mast=document.querySelector('header.mast');
@@ -120,6 +120,7 @@ function mount(){
   seal.className='signature-seal';
   seal.src='dcc-approved-seal.png';seal.alt='Dagger Country Club circular seal';
   mast.prepend(seal);
+  mountSignatureHeader(mast,{account:document.getElementById('dccR62Account')});
  }
  const services=section.querySelector('.dcc-performance-tools');
  const actions={
@@ -144,6 +145,7 @@ function mount(){
  const requested=new URLSearchParams(location.search).get('signature');
  const tendency=document.querySelector('#shotTendenciesContent select');
  illustrateClubSelect(tendency,name=>findEquipmentClub(readEquipmentBag(),name));
+ if(requested==='account')window.addEventListener('load',()=>document.getElementById('dccR62Account')?.click(),{once:true});
  if(['play','trip','more'].includes(requested)){
   window.addEventListener('load',()=>actions[requested](),{once:true});
  }
