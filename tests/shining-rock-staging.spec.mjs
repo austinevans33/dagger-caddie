@@ -144,7 +144,8 @@ test('two staging sessions share Shining Rock scores, with a local ticket resolv
       expect(record.roundIdentity).toBe(record.round.selection.course.providerCourseId+'|gold|'+record.round.selectedAt);
       expect(record).not.toHaveProperty('paid');
     }
-    await page.locator('#dccSimpleLedger [data-competition=ticket]').click();
+    await page.getByRole('navigation',{name:'Dagger Signature navigation'}).getByRole('button',{name:'More',exact:true}).click();
+    await page.locator('[data-dcc-go="ticket"]').click();
     await page.getByRole('button',{name:'My Tickets',exact:true}).click();
     await ticket.locator('[data-result=yes]').click();
     await expect(ticket).toContainText('QA Rock Guest owes QA Rock Host $1.00');
