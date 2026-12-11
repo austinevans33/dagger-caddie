@@ -322,6 +322,9 @@ function lockRoom(message){
  $('roomEditor').hidden=true;
  for(const id of ['roomSaveHole','roomUndoHole','roomFinish','roomHole'])$(id).disabled=true;
  $('roomHostQr')?.remove();displayedQrLink='';
+ if(room&&$('roomScoreSection').querySelector('.sr-headquarters')){
+  renderRoomHeadquarters({id:roomId,model:room,results:compute(room),host,self:$('roomMe').value.trim(),serverFresh:false});
+ }
  if(message)status(message);
 }
 async function connect(id,{recovering=false}={}){

@@ -123,6 +123,7 @@ test('two staging sessions share Shining Rock scores, with a local ticket resolv
     try{
       await expect(page.locator('#roomStatus')).toContainText(/offline|scoring is locked/i);
       await expect(page.locator('#roomSaveHole')).toBeDisabled();
+      await expect(page.locator('.sr-settle')).toBeHidden();
       await capture(page.locator('#roomStatus'),'07-offline-room-lock');
       await expect(guest.locator('#roomStandings')).toContainText('QA Rock Host: −$1.00');
     }finally{await page.context().setOffline(false);}
