@@ -383,11 +383,11 @@ def expected_files():
         )),
     ):
         bundle[path] = object_bytes(equipment_collection, path)
-    masterpiece_consolidation = "7669217d4c6fd64ef3eafbe9faa668a0594d3615"
+    masterpiece_consolidation = "0d259acbf2a91ecf3d2893c15c024445b9800021"
     for path in (
         "index.html",
         *(PREFIX + name for name in (
-            "clubhouse-home.js", "lab-bag-tools.js", "lab-equipment.js", "masterpiece-grounds.js",
+            "clubhouse-home.js", "lab-bag-tools.js", "lab-equipment.js", "masterpiece-grounds.js", "ledger-simple.js",
             "performance-lab.css", "performance-lab.html", "performance-lab.js",
             "signature-clubhouse.css", "signature-ticket.js", "starters-desk-ui.js",
         )),
