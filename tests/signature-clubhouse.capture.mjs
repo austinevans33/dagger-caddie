@@ -94,7 +94,14 @@ try {
      {identity:'visual-test-round-a',card:{length:18,scores:Array(18).fill(4)}},
      {identity:'visual-test-round-b',card:{length:18,scores:[6,...Array(17).fill(4)]}}
     ]));
-    document.getElementById('dccR106Handicap').textContent='HCP 9.1';
+    let confirmed=document.getElementById('golferHandicap');
+    if(!confirmed){
+     confirmed=document.createElement('input');
+     confirmed.id='golferHandicap';confirmed.hidden=true;
+     document.body.append(confirmed);
+    }
+    confirmed.dataset.savedHandicap='9.1';
+    document.dispatchEvent(new Event('dcc:handicap-updated'));
     document.getElementById('dccR60MemberHeader').textContent='MEMBER PROFILE · Sample Golfer';
     localStorage.setItem('dcc_trip_championship_v1',JSON.stringify({version:1,trips:[
      {id:'visual-test-trip',name:'Cup De Diesel Nips',rounds:[{date:'2099-04-10',course:'Pinehurst'}]}
