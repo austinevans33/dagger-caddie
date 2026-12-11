@@ -168,7 +168,7 @@ body.masterpiece-ghost-open #dccGhostCard .dcc-ghost-hero button {
 #dccSimpleLedger #moneyRoomSection #roomSetup :is(input,select) {
  background:#19382a!important;color:#fbefd8!important;
 }
-#dccSimpleLedger #moneyRoomSection #roomSetup button {
+#dccSimpleLedger #moneyRoomSection #roomSetup :is(#roomCreate,#roomJoin) {
  background:#ead09b!important;color:#17291c!important;
 }
 
