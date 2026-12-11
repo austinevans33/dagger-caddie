@@ -231,7 +231,7 @@ export function mountSignatureLiveRound({doc,storage,dialog,body,onSave,onAdvanc
    set('slr-ghost',ghostName||'House Ghost');
    set('slr-ghost-state',ghostName?doc.getElementById('dccGhostPosition')?.textContent||'Match in progress':'Open competition');
    const portrait=view.querySelector('.slr-opponent img');
-   const artwork=ghostActive?ghostEngraving({personality:ghost?.personality,tier:ghost?.tier}):null;
+   const artwork=ghostName?ghostEngraving({tier:ghost.tier}):null;
    if(artwork&&portrait.src!==artwork)portrait.src=artwork;
    portrait.hidden=!artwork;
    view.querySelector('.slr-opponent svg').hidden=!!artwork;

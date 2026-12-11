@@ -118,6 +118,8 @@ try {
    assert.equal(await page.locator('#dccPerformanceIndex strong').textContent(),'9.1');
    assert.equal(await page.locator('#dccHomeUpcoming').textContent(),'Cup De Diesel Nips');
    assert.equal(await page.locator('#signatureRecord').textContent(),'1W – 0L – 0H');
+   assert.equal(await page.locator('#signatureOpponent').textContent(),'The Undertaker');
+   assert.match(await page.locator('.signature-rival .signature-art').evaluate(art=>getComputedStyle(art).backgroundImage),/ghost-art\/professional\.webp/);
    await page.screenshot({path:engine+'-clubhouse-'+width+'-stats-fixture.png'});
    await page.evaluate(()=>{
     localStorage.removeItem('dcc_trip_championship_v1');

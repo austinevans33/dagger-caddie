@@ -1299,3 +1299,58 @@ test('Ticket Window returns to the same active scorecard hole',async ({page})=>{
   await page.locator('#dcc-paper-dialog .dcc-paper-close').click();
   await expect(page.locator('[data-dcc-go=quick-games]')).toBeVisible();
 });
+
+test('The Grounds opens and records play in all seven game formats',async ({page})=>{
+  page.on('dialog',dialog=>dialog.accept());
+  await checkInRock(page,'Gold · 6728 yards');
+  await page.getByRole('button',{name:'The Grounds',exact:true}).click();
+  await page.locator('#dccPickMatch').click();
+  await expect(page.locator('#dccSelectedGamePanel')).toBeHidden();
+  await page.locator('#dccMpScore1').fill('4');
+  await page.locator('#dccMpScore2').fill('5');
+  await page.locator('#dccMpSave').click();
+  await expect(page.locator('#dccMpProgress')).toContainText('Next hole: 2');
+
+  async function openGame(format,heading){
+    await page.locator(`#gamesMenu .game-pick[data-game="${format}"]`).click();
+    await expect(page.locator('#dccMatchPlayPanel')).toBeHidden();
+    await expect(page.locator('#dccSelectedGamePanel').getByRole('heading',{name:heading,exact:true})).toBeVisible();
+  }
+  await openGame('bingo','Bingo Bango Bongo');
+  await page.locator('#gStart').click();
+  await page.locator('#gBingo').selectOption({index:1});
+  await page.locator('#gSave').click();
+  await expect(page.locator('#gHole')).toHaveText('2');
+  await expect(page.locator('#gTotal')).toHaveText('1');
+
+  for(const format of ['vegas','wolf']){
+    await openGame(format,format==='vegas'?'Vegas':'Wolf');
+    await page.locator('#vwStart').click();
+    for(const [index,score] of ['4','5','5','6'].entries()){
+      await page.locator('#vwScores input').nth(index).fill(score);
+    }
+    if(format==='wolf')await page.locator('#vwPartner').selectOption({index:1});
+    await page.locator('#vwSave').click();
+    await expect(page.locator('#vwHole')).toHaveText('2');
+    await page.locator('#vwDiscard').click();
+  }
+  await openGame('hammer','Hammer');
+  await page.locator('#hmStart').click();
+  await page.locator('#hmMult').fill('2');
+  await page.locator('#hmSave').click();
+  await expect(page.locator('#hmHole')).toHaveText('2');
+
+  await openGame('robin','6-6-6 / Round Robin');
+  await page.locator('#rrStart').click();
+  for(const [index,score] of ['4','5','5','6'].entries()){
+    await page.locator('#rrScores input').nth(index).fill(score);
+  }
+  await page.locator('#rrSave').click();
+  await expect(page.locator('#rrHole')).toHaveText('2');
+
+  await openGame('snake','Snake');
+  await page.locator('#snStart').click();
+  await page.locator('#snWho').selectOption({index:0});
+  await page.locator('#snSave').click();
+  await expect(page.locator('#snEvent')).toHaveText('2');
+});

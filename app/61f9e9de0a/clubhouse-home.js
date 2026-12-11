@@ -1,6 +1,7 @@
 import {findEquipmentClub,illustrateClubSelect,readEquipmentBag} from './equipment-collection.js';
 import {applySignature,signatureDock,clubhouseIcon} from './signature-system.js?v=approved-lab-1';
 import {SOLO_ARCHIVE_KEY} from './solo-round-reset.js';
+import {ghostEngraving,GHOST_TIER_NAMES} from './dagger-engravings.js';
 import {ghostRivalries} from './ghost-partial-archive.js';
 import {readSoloCard,summarizeSoloCard} from './solo-scorecard.js';
 import {readChampionships} from './trip-championship.js';
@@ -326,7 +327,11 @@ function mount(){
   const rivals=ghostRivalries(readHistory('dcc_house_ghost_archive_v1'));
   const total=entry=>entry.wins+entry.losses+entry.halves;
   const opponent=rivals.sort((a,b)=>total(b)-total(a))[0];
-  const name=Array.from(ghostTier?.options??[]).find(option=>option.value===opponent?.tier)?.textContent.trim().split(' · ')[0];
+  const name=Object.hasOwn(GHOST_TIER_NAMES,opponent?.tier)?GHOST_TIER_NAMES[opponent.tier]:null;
+  const engraving=ghostEngraving({tier:opponent?.tier});
+  const art=section.querySelector('.signature-rival .signature-art');
+  if(engraving)art.style.setProperty('--signature-rival-engraving',`url("${engraving}")`);
+  else art.style.removeProperty('--signature-rival-engraving');
   const record=section.querySelector('#signatureRecord');
   const courseHint=section.querySelector('#signatureRivalCourse');
   const course=opponent?.courses.sort((a,b)=>total(b)-total(a))[0];

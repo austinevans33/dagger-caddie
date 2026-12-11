@@ -108,7 +108,7 @@ body.dcc-signature-shell:not(.dcc-clubhouse-focus) #dccClubhouseHome.signature-h
 }
 .signature-home .signature-rival .signature-art{
  width:80px;background:linear-gradient(90deg,transparent 45%,#10251d),
-  url('./clubhouse-art/veteran.webp') center 22%/cover;
+  var(--signature-rival-engraving,url('./clubhouse-art/veteran.webp')) center 22%/cover;
  background-blend-mode:normal,luminosity;
 }
 #dccClubhouseHome.signature-home .signature-rival .signature-card-title{font:650 15px/1.15 system-ui,sans-serif}

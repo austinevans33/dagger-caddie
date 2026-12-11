@@ -12,3 +12,25 @@ Draft [PR #156](https://github.com/austinevans33/dagger-caddie/pull/156) reconst
 | 6. Global design and navigation | The five-destination Signature dock governs the member routes. Legacy competition content is isolated by destination. Handicap Index reads the last confirmed account value, and shows an empty state when unavailable. | Exercise active navigation, tap targets and page width. The hosted account fixture verifies confirmation, reload, write retry, account change and preserved bag/memory fields. Actual signed-in storage in the installed iPhone remains a device check. |
 
 The promotion and rollback procedure is in [production-promotion.md](production-promotion.md). Review hosted results on the exact candidate revision. Production promotion requires specific authorization for that revision and rollback pair.
+
+## Phase I release acceptance
+
+The Shining Rock rehearsal covers the joined two-session room, a score correction on both sessions, all 18 holes, final room balances and archive recovery. The same scenario records a separate local proposition ticket from All Heart, resolves it against the final result, confirms payment in Ledger, then records a hole in Bingo Bango Bongo. The rehearsal captures mobile evidence of the open ticket, populated room standings, final room payouts, resolved ticket, Ledger payment and the Games scoreboard. Staging names and amounts are isolated fixtures. Shared ticket acceptance and data-backed suggested odds remain outstanding.
+
+The production-root browser suite opens all seven game formats from The Grounds and records a hole or Snake event in each. The Clubhouse and Live Round use the official match tier portrait. Standalone practice retains its distinct player-selectable identities, including The Veteran. Clubhouse capture checks a populated record against its named rival and portrait.
+
+Before authorizing promotion, review the exact PR head's hosted gate and Shining Rock evidence with the rollback commit shown above. For installed acceptance after an authorized promotion:
+
+1. Open the existing iPhone shortcut. Keep the installed shortcut and site data.
+2. Confirm the Clubhouse and signed-in Account, then compare the saved Handicap Index, bag and carry estimates, measured shots and round history against the member's records.
+3. Resume the existing round. From its current hole, open Ticket Window and return to that hole. Open The Grounds, Money Room and Ledger, and check preserved competition records and balances.
+4. Confirm The Invitational opens through the same shortcut. Check House Ghost opponent selection and the Lab's Equipment tab.
+5. If essential member data appears missing, stop before editing it and identify the first affected screen. Follow the documented release rollback procedure if the candidate caused the loss of access.
+
+## Phase II punch list additions
+
+- Starter’s Desk presentation and iPhone search and keyboard refinement.
+- Advanced equipment settings, equipment card density, editor controls and AI Caddy shot-recording presentation.
+- Competition navigation density across The Grounds, Money Room, Ticket Window, Games and Ledger.
+
+These items supplement the [full Masterpiece punch list](signature-handover.md#masterpiece-punch-list).

@@ -254,7 +254,7 @@ function renderSignature(holeNumber,count,personality){
  const rivalry=!personality&&rivalries.find(row=>row.tier===ghostTier);
  document.querySelector('.ghost-record').hidden=!rivalry;
  if(rivalry){
-  $('rivalWins').textContent=rivalry.wins+' W';$('rivalLosses').textContent=rivalry.losses+' W';
+  $('rivalWins').textContent=rivalry.wins+' W';$('rivalLosses').textContent=rivalry.losses+' L';
   $('rivalHalves').textContent=rivalry.halves;
  }
  const facts=verifiedHoles.find(h=>h.number===holeNumber);
