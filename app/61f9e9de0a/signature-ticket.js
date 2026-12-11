@@ -62,6 +62,10 @@ function mount(){
   const message=get('dccPropMessage');
   if(message.textContent&&form.open)message.scrollIntoView({block:'nearest'});
  });});
+ function returnToRound(){
+  get('tab-play')?.click();
+  get('dccHomeScorecard')?.click();
+ }
  function openNew(){
   document.dispatchEvent(new CustomEvent('dcc:competition',{detail:'ticket'}));
   show('new');
@@ -70,7 +74,7 @@ function mount(){
   const entry=event.target.closest('[data-signature-ticket]');
   if(!entry)return;
   const mode=entry.dataset.signatureTicket;
-  if(mode==='round')context('Return to round',()=>get('dccHomeScorecard')?.click());
+  if(mode==='round')context('Return to round',returnToRound);
   if(mode==='room')context('Return to Money Room',()=>document.dispatchEvent(new CustomEvent('dcc:competition',{detail:'room'})));
   if(mode==='ghost')context('Return to House Ghost',()=>document.dispatchEvent(new CustomEvent('dcc:ghost-destination')));
   if(mode==='round'){
@@ -86,7 +90,7 @@ function mount(){
   openNew();
  });
  document.addEventListener('dcc:ticket-new',event=>{
-  context('Return to round',()=>get('dccHomeScorecard')?.click());
+  context('Return to round',returnToRound);
   const hole=event.detail?.hole;
   if(Number.isInteger(hole)&&hole>=1&&hole<=18)get('dccPropHole').value=String(hole);
   openNew();

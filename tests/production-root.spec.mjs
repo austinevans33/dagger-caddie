@@ -1296,4 +1296,6 @@ test('Ticket Window returns to the same active scorecard hole',async ({page})=>{
   await page.getByRole('button',{name:'Return to round',exact:true}).click();
   await expect(page.locator('#dcc-paper-dialog')).toBeVisible();
   await expect(page.locator('#dcc-paper-progress')).toContainText('HOLE 2');
+  await page.locator('#dcc-paper-dialog .dcc-paper-close').click();
+  await expect(page.locator('[data-dcc-go=quick-games]')).toBeVisible();
 });
