@@ -76,6 +76,12 @@ test('two staging sessions share Shining Rock scores, with a local ticket resolv
     await page.getByRole('button',{name:'Confirm QA Rock Guest has joined on their phone'}).click();
     await expect(page.locator('#roomHostQrCanvas')).toBeHidden();
     await expect(page.locator('.sr-roster')).toContainText('Host confirmed');
+    await page.locator('.sr-wagers').getByRole('button',{name:'Open Ticket Window'}).click();
+    await expect(page.locator('#dccPropMe')).toHaveValue('QA Rock Host');
+    await expect(page.locator('#dccPropOther')).toHaveValue('QA Rock Guest');
+    await expect(page.locator('#dccSimpleLedger .competition-links')).toBeHidden();
+    await page.getByRole('button',{name:'Return to Money Room',exact:true}).click();
+    await expect(page.locator('#roomScoreSection')).toBeVisible();
     await page.evaluate(async () => {
       const {startSoloCard,setSoloHole,saveSoloScore}=await import('./app/61f9e9de0a/solo-scorecard.js?v=premium-paper-9');
       startSoloCard(localStorage);

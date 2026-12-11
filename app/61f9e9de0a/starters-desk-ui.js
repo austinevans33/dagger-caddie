@@ -35,6 +35,7 @@ export function mountStartersDesk({doc=document,storage=localStorage}={}){
  const button=doc.createElement('button');button.id='dcc-starter-open';button.type='button';button.textContent='THE STARTER’S DESK';
  const dialog=doc.createElement('dialog');dialog.id='dcc-starter-dialog';
  dialog.setAttribute('aria-label','Dagger Country Club Starter’s Desk');
+ dialog.classList.add('signature-secondary');
  dialog.innerHTML=`<header class="dcc-starter-head"><h2>Starter’s Desk</h2></header><div class="dcc-starter-body"><p id="dcc-starter-current"></p><label for="dcc-starter-query">Course name</label><input id="dcc-starter-query" placeholder="Search a golf course by name" maxlength="100"/><button type="button" id="dcc-starter-search">Find courses</button><div id="dcc-starter-results" aria-live="polite"></div><label for="dcc-starter-tees">Your tees</label><select id="dcc-starter-tees" disabled><option value="">Select a course first</option></select><label for="dcc-starter-start">Starting hole</label><select id="dcc-starter-start" disabled><option value="1">Hole 1</option></select><label for="dcc-starter-caddy">Your caddy</label><select id="dcc-starter-caddy" aria-label="Choose your caddy"><option value="keith">Keith · Head Caddy</option><option value="reginald">Reginald · Traditions</option><option value="vinny">Vinny · Wagering</option><option value="kyle">Kyle · Almost enlisted</option></select><button type="button" id="dcc-starter-checkin" disabled>Begin Round</button><button class="secondary" id="dcc-starter-later" type="button">Back to Clubhouse</button><p style="font-size:10px;opacity:.75">Course data © OpenStreetMap contributors (ODbL 1.0) via OpenGolfAPI.</p></div>`;
  const query=dialog.querySelector('#dcc-starter-query');
  query.type='search';
@@ -81,6 +82,17 @@ export function mountStartersDesk({doc=document,storage=localStorage}={}){
   }
  }
  const caddyPicker=dialog.querySelector('#dcc-starter-caddy');
+ const options=doc.createElement('details');
+ options.className='signature-round-options';
+ options.hidden=true;
+ const optionsLabel=doc.createElement('summary');
+ optionsLabel.textContent='Round settings';
+ const startLabel=dialog.querySelector('[for="dcc-starter-start"]');
+ const caddyLabel=dialog.querySelector('[for="dcc-starter-caddy"]');
+ startLabel.before(options);
+ options.append(optionsLabel,startLabel,start,caddyLabel,caddyPicker);
+ options.after(layout);
+
  const validCaddies=new Set(['keith','reginald','vinny','kyle']);
  function syncCaddy(){try{const id=storage.getItem('dagger_selected_caddie');caddyPicker.value=validCaddies.has(id)?id:'keith';}catch{caddyPicker.value='keith';}}
  function chooseCaddy(){
@@ -96,6 +108,8 @@ export function mountStartersDesk({doc=document,storage=localStorage}={}){
  caddyPicker.addEventListener('change',chooseCaddy);
  search.addEventListener('click',async()=>{
   query.blur();
+  options.hidden=true;
+  options.open=false;
   clearLayout();
   const current=++requestId;selected=null;available=[];checkin.disabled=true;tees.disabled=true;start.disabled=true;
   tees.replaceChildren(new Option('Select a course first',''));
@@ -119,7 +133,9 @@ export function mountStartersDesk({doc=document,storage=localStorage}={}){
       if(turn!==requestId)return;
       if(!entries.length){results.textContent='No verified tees available for this course yet. Try another course or enter without checking in.';return;}
       selected=entries[0].course;available=entries[0].tees;
-      results.textContent='Selected: '+selected.name;
+      const selectionTitle=doc.createElement('strong');
+      selectionTitle.textContent=selected.name;
+      results.replaceChildren(selectionTitle);
       tees.replaceChildren(new Option('Select your tees',''),...available.map((t,i)=>new Option(t.name+' · '+t.totalYards+' yards',String(i))));
       teeChoices.replaceChildren(...available.map((tee,index)=>{
        const choice=doc.createElement('button');
@@ -139,6 +155,7 @@ export function mountStartersDesk({doc=document,storage=localStorage}={}){
       start.replaceChildren(...order.map(hole=>new Option('Hole '+hole,String(hole))));
       start.disabled=false;
       tees.disabled=false;
+      options.hidden=false;
      }catch{if(turn===requestId)results.textContent='Could not retrieve tee details. You can enter without checking in.';}
     });
     results.append(item);

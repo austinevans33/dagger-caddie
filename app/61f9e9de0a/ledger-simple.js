@@ -14,6 +14,7 @@ function mount(){
 
  const shell=document.createElement('div');
  shell.id='dccSimpleLedger';
+ shell.className='signature-secondary';
  const links='<nav class="signature-money-links competition-links" aria-label="Competition destinations">'+
   '<button type="button" data-competition="grounds">The Grounds</button>'+
   '<button type="button" data-competition="room">Money Room</button>'+

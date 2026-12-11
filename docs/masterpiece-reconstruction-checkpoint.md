@@ -1,0 +1,37 @@
+# Final reconstruction checkpoint
+
+## Recovered baseline
+
+- Production and rollback are `8f2ff71e7c7de047508a12c48d3763e66819aff0`.
+- PR #157 was reviewed at `ea54c685f4aa4532318666f0b1807902e45dd187`. The Production Promotion Gate, Shining Rock rehearsal, mobile review, Lab and Caddy checks passed on that commit. That evidence qualifies the reviewed revision only.
+- The nine-page Secondary Visual Acceptance report was rejected. Its Clubhouse capture remains the visual benchmark. Existing artwork and storage were retained.
+
+## Route and state inventory
+
+| Destination | Canonical entry | Changes in this checkpoint | Remaining work |
+|---|---|---|---|
+| Clubhouse | Root / Clubhouse | Reference only. Kept approved artwork, actions and typography | Installed device comparison |
+| Club Services | More | Existing directory and task return preserved | Each nested route at large text and keyboard-open on device |
+| Starter’s Desk | More / Starter’s Desk | Course selection before editable round settings; verified tees, map status, starting hole and caddy retained | Keyboard-open and larger text on iPhone, offline/error state evidence |
+| Yardage Book | More / Yardage Book, or active round | Shared member masthead; rendered verified Shining Rock Hole 18 and full-map state | Full measured-shot and Ghost trail matrix, unavailable-data and weather states |
+| House Ghost | More / House Ghost or Grounds | Shared member masthead and existing portrait/game paths | Active and completed presentation and state review |
+| The Grounds | More / The Grounds | Existing format launch and shared competition navigation retained | Reconstruct and compare setup and scoring interiors for all seven formats |
+| Competition Archive | Grounds archive or Ledger archive action | Record-family picker displays one existing result view. Backup and refresh use one secondary disclosure | Populated archive and restore checks across formats |
+| Money Room | More / Money Room | Live header owns format/stake/progress. Retired repeat format tiles and hid inactive setup. Existing QR and scorekeeper controls are retained | Verify full host and guest states, long rosters and long archives on device |
+| Ticket Window | More / Ticket Window or live context | Contextual composer suppresses competing route selection while editing. Local recording label is explicit. An active scorekeeper can reuse the confirmed room names in the draft | Shared acceptance blocked, manual and multi-participant journeys need more state evidence |
+| Ledger | More / Ledger | Reuses shared competition controls and existing settlement path | Visual review of receipts, outstanding and paid, correction flows and archive density |
+| Member Account | More / Member Account | Existing account route and stored data path retained | Visual reconstruction of all expanded, recovery and signed-in controls |
+| Club Record | More / Club Record | Existing record engine and approved direction retained | Full populated, empty and historical state verification |
+| Lab Equipment | More / Lab Equipment | Existing Lab and legacy route recovery retained | Verify equipment categories, all edits, measured records and selector labels on device |
+
+## Shared ticket acceptance and score propagation
+
+The deployed Firestore rules at `firestore.rules` deny both reads and writes on `/competitions/{competitionId}`. `/rooms/{roomId}` allows only the scorekeeper to update the shared scorecard. Guests can create or update their own invitation membership document, which authenticates a UID but does not make a roster display name a stable participant identity. The existing backend exports Tournament HQ and Caddy, with no ticket transaction endpoint. The current local ticket path can record and resolve agreed terms on one device and produces no shared obligations.
+
+The safe continuation is an authenticated transactional ticket endpoint that checks room membership, authenticated recipients, role-specific state transitions and idempotency. Reuse the existing financial record contract. Verify accept, decline, withdraw, concurrent decisions and corrections in staging. Ship the backend only after explicit authorization for the required functions deployment and any rules changes. Never use a room host write, display-name match or client-local flag as consent.
+
+The proven host prefill uses an exact current round identity and a known hole. Tournament HQ already has its own authenticated scoring transaction. General score propagation still needs a stable UID-to-player/competition mapping, a versioned authoritative player-hole record, and correction/undo rules that can drive existing competition engines. Begin with same-round scorekeeper strokes, verify conflict resolution and recovery with two sessions, then add consumers explicitly. Bingo Bango Bongo events and subjective propositions remain explicit entries.
+
+## Verification and release status
+
+Use the exact candidate in PR #157 for the production gate, Shining Rock rehearsal and mobile review. Preserve production until the visual matrix, shared acceptance dependency, score propagation and owner installed-device acceptance are addressed. Current browser emulation proves viewport behavior only. It cannot verify the installed shortcut, keyboard, or the owner’s authenticated data.

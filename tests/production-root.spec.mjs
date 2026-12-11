@@ -183,7 +183,10 @@ async function checkInRock(page, teeLabel, startHole) {
   await page.locator('#dcc-starter-search').click();
   await page.locator('#dcc-starter-results button').filter({hasText:'The Rock'}).click();
   await page.getByRole('group',{name:'Your tees'}).getByRole('button',{name:teeLabel,exact:true}).click();
-  if(startHole)await page.locator('#dcc-starter-start').selectOption(String(startHole));
+  if(startHole){
+    await page.getByText('Round settings',{exact:true}).click();
+    await page.locator('#dcc-starter-start').selectOption(String(startHole));
+  }
   await page.locator('#dcc-starter-checkin').click();
 }
 
@@ -699,6 +702,7 @@ test('shotgun solo check-in drives mid-round Ghost and local wager scoring by ph
   await page.locator('#dcc-starter-search').click();
   await page.locator('#dcc-starter-results button').filter({hasText:'The Rock'}).click();
   await page.getByRole('group',{name:'Your tees'}).getByRole('button',{name:'Gold · 6728 yards',exact:true}).click();
+  await page.getByText('Round settings',{exact:true}).click();
   await page.locator('#dcc-starter-start').selectOption('18');
   await page.locator('#dcc-starter-checkin').click();
   await page.locator('#dccHomeScorecard').click();
@@ -748,6 +752,7 @@ test('All Heart appears on the scorecard-only Verdae book and keeps the accepted
   await page.locator('#dcc-starter-search').click();
   await page.locator('#dcc-starter-results button').filter({hasText:'Greenville, SC'}).click();
   await page.getByRole('group',{name:'Your tees'}).getByRole('button',{name:'Black · 7104 yards',exact:true}).click();
+  await page.getByText('Round settings',{exact:true}).click();
   await page.locator('#dcc-starter-start').selectOption('12');
   await page.locator('#dcc-starter-checkin').click();
   // Pick an eligible draw in this isolated QA browser. The shipped UI has no force switch.
@@ -851,6 +856,7 @@ test('Sawgrass 17 shows the sourced exact-hole Legend and writes the Club Record
   await page.locator('#dcc-starter-search').click();
   await page.locator('#dcc-starter-results button').filter({hasText:'Ponte Vedra Beach, FL'}).click();
   await page.getByRole('group',{name:'Your tees'}).getByRole('button',{name:'The Players · 7245 yards',exact:true}).click();
+  await page.getByText('Round settings',{exact:true}).click();
   await page.locator('#dcc-starter-start').selectOption('17');
   await page.locator('#dcc-starter-checkin').click();
   await page.evaluate(async () => {
@@ -1406,4 +1412,22 @@ test('Club Services opens in place and competition uses one destination menu',as
     await expect(menu.getByRole('button',{name,exact:true})).toHaveAttribute('aria-current','page');
     await page.screenshot({path:testInfo.outputPath(name.toLowerCase().replaceAll(' ','-')+'.png')});
   }
+});
+
+test('Competition Archive selects a record family and keeps backup controls available',async ({page},testInfo)=>{
+  await checkInRock(page,'Gold · 6728 yards');
+  await page.locator('[data-dcc-go="quick-games"]').click();
+  const archive=page.locator('#dccSavedGamesPanel');
+  await archive.locator(':scope > summary').click();
+  const filter=archive.getByLabel('Competition history',{exact:true});
+  await filter.selectOption({label:'House Ghost'});
+  await expect(archive.locator('#dccGhostArchiveList')).toBeVisible();
+  await expect(archive.locator('#roomMatchHistory')).toBeHidden();
+  await filter.selectOption({label:'Money Room'});
+  await expect(archive.locator('#roomMatchHistoryList')).toBeVisible();
+  await expect(archive.locator('#dccGhostArchiveList')).toBeHidden();
+  await archive.getByText('Backup and refresh',{exact:true}).click();
+  await expect(archive.getByRole('button',{name:'Export Competition Backup'})).toBeVisible();
+  await archive.scrollIntoViewIfNeeded();
+  await page.screenshot({path:testInfo.outputPath('competition-archive.png')});
 });

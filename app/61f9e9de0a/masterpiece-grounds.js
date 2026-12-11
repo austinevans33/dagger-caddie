@@ -1,7 +1,51 @@
 import {ghostRivalries} from './ghost-partial-archive.js';
 import {GHOST_TIER_NAMES,ghostEngraving} from './dagger-engravings.js';
 
+function organizeArchive(doc){
+ const archive=doc.getElementById('dccSavedGamesPanel');
+ const content=archive?.querySelector('.dcc-saved-games-inner');
+ if(!content||content.querySelector('#signature-archive-format'))return;
+ const choices=[
+  ['dccSavedGamesList','Match Play'],
+  ['roomMatchHistory','Money Room'],
+  ['dccGhostArchivePanel','House Ghost'],
+  ['bbbArchivePanel','Bingo Bango Bongo'],
+  ['vwArchivePanel','Vegas and Wolf'],
+  ['hmArchivePanel','Hammer'],
+  ['rrArchivePanel','Round Robin'],
+  ['snArchivePanel','Snake']
+ ].map(([id,label])=>[doc.getElementById(id),label]).filter(([section])=>section);
+ content.classList.add('signature-archive','signature-secondary');
+ const label=doc.createElement('label');
+ label.htmlFor='signature-archive-format';
+ label.textContent='Competition history';
+ const filter=doc.createElement('select');
+ filter.id=label.htmlFor;
+ for(const [section,name] of choices){
+  filter.append(new Option(name,section.id));
+  section.classList.add('signature-archive-results');
+ }
+ function select(){
+  for(const [section] of choices){
+   section.hidden=section.id!==filter.value;
+   if(section.tagName==='DETAILS')section.open=!section.hidden;
+  }
+ }
+ filter.addEventListener('change',select);
+ const tools=doc.createElement('details');
+ tools.className='signature-archive-tools';
+ const summary=doc.createElement('summary');
+ summary.textContent='Backup and refresh';
+ tools.append(summary,...['dccSavedGamesRefresh','dccExportMatchLibrary','dccMatchExportStatus']
+  .map(id=>doc.getElementById(id)).filter(Boolean));
+ content.querySelector(':scope > p.note')?.remove();
+ content.prepend(label,filter);
+ content.append(tools);
+ select();
+}
+
 function mount(){
+ organizeArchive(document);
  const get=id=>document.getElementById(id);
  const panel=get('dccR91SoloPanel'), grounds=get('gamesMenu'), tier=get('dccGhostTier');
  if(!panel||!grounds||!tier)return;

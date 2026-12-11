@@ -62,6 +62,14 @@ export function mountSignatureHeader(header,{base='./',account,cinematic=false}=
  applySignature(doc);
  header.classList.add('signature-masthead');
  if(cinematic)header.classList.add('signature-masthead-cinematic');
+ if(!cinematic&&!header.querySelector('img[alt*="seal" i]')){
+  const seal=doc.createElement('img');
+  seal.className='signature-seal';
+  seal.src=base+'dcc-approved-seal.png';
+  seal.alt='Dagger Country Club seal';
+  header.prepend(seal);
+ }
+
  if(!account){
   account=doc.createElement('a');
   account.href=base+'?signature=account';
