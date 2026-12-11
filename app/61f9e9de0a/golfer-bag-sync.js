@@ -25,7 +25,7 @@ const app = getApps().length
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const locker = document.getElementById('playersLocker');
+const locker = document.querySelector('[data-cloud-bag-host]') || document.getElementById('playersLocker');
 
 const section = document.createElement('div');
 section.className = 'notice-card';
@@ -546,3 +546,4 @@ downloadButton.addEventListener('click', async () => {
 });
 // Keep the local preview current when returning to the app.
 window.addEventListener('focus', updateButtons);
+document.addEventListener('dcc:equipment-saved', updateButtons);

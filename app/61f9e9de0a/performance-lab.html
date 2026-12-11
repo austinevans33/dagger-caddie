@@ -21,7 +21,6 @@
 <div id="lab-overview" data-lab-panel>
  <div class="lab-bag">
   <div><span class="eyebrow">Current bag</span><strong id="lab-bag"></strong></div>
-  <svg class="bag-art" viewBox="0 0 90 70" aria-hidden="true"><defs><linearGradient id="steel"><stop stop-color="#53635e"/><stop offset=".45" stop-color="#e5e8e2"/><stop offset="1" stop-color="#788981"/></linearGradient></defs><path d="M9 9Q28 0 58 15L66 28Q49 42 10 30Z" fill="url(#steel)" stroke="#e5e8e2"/><path d="M16 13Q35 9 53 19L57 25Q38 32 17 25Z" fill="#354740" stroke="#e5e8e2"/><path d="M61 28L72 65" stroke="#b9c7bf" stroke-width="6"/></svg>
   <div><span class="eyebrow">Sample</span><strong id="lab-total"></strong><span id="lab-sessions-count"></span></div>
  </div>
  <section class="panel dispersion" aria-label="Shot dispersion">
@@ -47,13 +46,32 @@
   <section class="panel trend-card"><h2 class="eyebrow">Launch</h2><strong id="launch-mean">—</strong><p id="launch-label"></p><svg id="launch-trend" viewBox="0 0 150 32" role="img" aria-label="Average launch from dated sessions" hidden></svg></section>
  </div>
  <button class="panel equipment-link" id="compare-open" type="button">
-  <svg width="58" height="48" viewBox="0 0 58 48" aria-hidden="true"><path d="M7 8 Q25 0 43 14 L45 27 Q24 35 7 23Z" fill="#81928a" stroke="#d8ded7"/><path d="M12 13 L37 17 M12 17 L37 21 M12 21 L37 25 M44 25 L54 48" stroke="#e4e8e1" stroke-width="2"/></svg>
   <span><span class="eyebrow">Equipment comparison</span><strong>Compare configurations ›</strong></span>
  </button>
  <p class="subline" id="sample-size"></p>
  <p class="subline"><span id="chart-summary"></span> <span id="median"></span></p>
 </div>
 <section id="lab-equipment" class="lower" data-lab-panel hidden><h2>Equipment</h2>
+ <button id="lab-add-club" type="button" class="primary">Add club</button>
+ <p id="lab-equipment-status" role="status"></p>
+ <div id="lab-current-equipment" class="lab-current-equipment"></div>
+ <details hidden><summary>Former equipment</summary><ul id="lab-former-equipment"></ul></details>
+ <details id="lab-cloud-bag"><summary>Cloud Golf Bag</summary><div data-cloud-bag-host><p role="status"></p></div></details>
+ <details id="lab-bag-tools"><summary>Wedge feels, range imports and backups</summary>
+  <form id="lab-wedge-feels">
+   <div class="filters">
+    <label>50-yard feel <input name="50" type="number" inputmode="decimal" min="10" max="400" step="any"></label>
+    <label>75-yard feel <input name="75" type="number" inputmode="decimal" min="10" max="400" step="any"></label>
+    <label>100-yard feel <input name="100" type="number" inputmode="decimal" min="10" max="400" step="any"></label>
+   </div>
+   <button type="submit">Save wedge feels</button><button type="reset">Clear wedge feels</button>
+  </form>
+  <label>Import range averages CSV in yards <input type="file" id="lab-import-range" accept=".csv,text/csv"></label>
+  <button type="button" id="lab-export-bag">Export bag backup</button>
+  <label>Restore Dagger backup <input type="file" id="lab-restore-bag" accept=".json,application/json"></label>
+  <button type="button" id="lab-export-recovery">Export pre-restore recovery copy</button>
+  <p id="lab-bag-tools-status" role="status"></p>
+ </details>
   <details id="comparison"><summary>Compare equipment</summary>
    <div class="filters"><label>Configuration A <select id="compare-a"></select></label><label>Configuration B <select id="compare-b"></select></label></div>
    <div id="compare-results" aria-live="polite"></div>
@@ -72,6 +90,15 @@
  </div></details>
 </div>
 </main>
+<dialog id="lab-club-editor" aria-labelledby="lab-club-editor-title">
+ <form>
+  <header><h2 id="lab-club-editor-title"></h2><button type="button" class="close" data-close>Cancel</button></header>
+  <fieldset><label>Club name <input name="clubName" maxlength="60" required></label>
+  <label>Club category <select name="category"><option value="">Use club name</option></select></label>
+  <label>Saved carry estimate (yd) <input name="yards" type="number" inputmode="decimal" min="10" max="400" step="any" required></label></fieldset>
+  <p data-equipment-note></p><p role="status"></p><button type="submit" class="primary"></button>
+ </form>
+</dialog>
 <dialog id="recording" aria-labelledby="record-title">
 <form id="manual">
   <header><h2 id="record-title">Record a shot</h2><button type="button" class="close" data-close>Close</button></header>

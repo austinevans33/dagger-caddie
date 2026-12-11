@@ -37,8 +37,8 @@ The previous tracker references CH-01–07, LAB-01–12, and LR-01–04, with LR
 | Area | Open inspection items |
 |---|---|
 | Clubhouse | Header and seal proportions, destination placement and mobile navigation, meaningful active-round and data presentation, Ghost/course links and fallback states, visible authenticated status in Account |
-| Lab | Equipment artwork, chart type and units, gapping and metric selectors, included/excluded shot labels, session and equipment filters, loading and empty states |
-| Live Round | Outdoor readability, spacing and visual hierarchy, replace default blue styles, character-specific Ghost portraits, style legacy scorecard, muted-label contrast, align cockpit and scorecard typography |
+| Lab | Equipment card density, editor controls, chart type and units, gapping and metric selectors, included/excluded shot labels, session and equipment filters, loading and empty states |
+| Live Round | AI Caddy shot-recording presentation, outdoor readability, spacing and visual hierarchy, replace default blue styles, character-specific Ghost portraits, style legacy scorecard, muted-label contrast, align cockpit and scorecard typography |
 | Yardage and Ghost | Verified course and tee labels, real vs simulated shot labels, weather timestamp and fallback, map viewport and scoring dock, recovery of hole and Ghost history, Ghost momentum refinement |
 | Invitational | BUG-002 legacy layout on installed shortcut, old charcoal panel/lime CTA/controls, underlying Clubhouse visibility, wrong nav selection. Verify exact production assets and installed navigation after release. |
 | Ticket Window | Small-screen fit and dock, ticket artwork and engraving, entry and return from active rounds, Ghost and Money Room, honest local status and odds, wager history and Ledger totals, Dare entry without a pre-submitted bet |
@@ -85,3 +85,22 @@ The exact visual candidate remains in draft PR #155, on the original release and
 ## Official Dagger Engraving Collection
 
 The Creative Director approved the engraved collection. The release serves individual optimized WebP portraits and illustrations. House Ghost practice follows the chosen character, including the previously approved Veteran. Competition and Live Round use the saved opponent tier. The roster and gameplay identities remain authoritative. Club Record uses the member, trophy and achievement engravings. Tournament HQ uses the trophy, and the All Heart Legend uses the generic achievement illustration while historically identified Nicklaus moments retain their existing artwork.
+
+## Operation Masterpiece, Phase I reconstruction
+
+Production remains Signature PR #155 at `d4c71c60e24f5bdf34c1742fcc2e3c20353b68b1`, with 224 public URLs verified after Pages deployment 8450102995. The verified historical rollback for that promotion is `749a4a1253f7da585c95462720fec743a8c45651`. A future Masterpiece promotion has its own rollback target, the current production Signature commit.
+
+The owner’s installed-iPhone inspection identified inconsistent controls, old Ghost selection, stacked competition views, competing Ledger and Ticket labels, redundant Equipment Room, and an underspecified Starter’s Desk. Keep the existing punch-list sections above. The working branch reconstructs competition destinations while retaining all seven engines. Ticket Window writes and resolves local tickets, and Ledger displays ticket settlements and records explicit payment. Money Room continues to use Firebase and the existing QR, recovery and settlement flows. Shared ticket acceptance and evidence-backed suggested odds remain outstanding.
+
+The dedicated Ghost screen, Starter’s Desk, Lab equipment workflows, equipment artwork and compact navigation are on the reconstruction branch. The legacy backup, cloud bag and wedge utilities remain accessible during Lab consolidation. Current-form copy uses existing match state and rivalry counts use recorded matches. Complete cloud bag and backup integration and verification, warm-start iPhone checks for signed-in Handicap Index and existing scores, joined Money Room and two physical iPhones, and the comprehensive visual audit before promotion. Masterpiece production authorization is separate from the authorization for PR #155.
+
+Equipment collection art direction uses original studio renderings of the seven club categories with forest-green backdrops and antique-brass rim lighting. The optimized assets reside in `app/61f9e9de0a/equipment-art/`.
+
+The Creative Director approved the Dagger Equipment Collection. The Lab now uses the individual WebP plates on bag rows, historical equipment, club editing, dispersion selection and recording. AI Caddy’s shot selector and exact saved-club recommendations use the same category resolver. Club entries may carry an explicit category. Unrecognized names display without a plate. The illustration depicts the category only and is never used as proof of a brand or model.
+
+Cloud Golf Bag uses the existing signed-in Firebase workflow from the Lab. Its existing cloud payload remains name and carry only. Same-named local club metadata survives a download. The existing recovery and wedge controls are still accessible from Lab Equipment while their remaining migration is tracked.
+
+The All Heart Dare now opens the reconstructed Ticket Window with the offered hole and follows the same local ticket rules. The staging rehearsal returns to Money Room before scoring. The mobile capture runners now select tees through the visible Starter’s Desk controls.
+
+
+The member artwork gallery was retired after creative approval. All seven approved WebPs remain in the bag, editor, and applicable Caddy selectors. Lab Equipment now hosts the existing cloud bag utility, local wedge feels, range-average imports, and bag backup/restore. Old bag-tools URLs and the setup import action redirect to The Lab. Older backups restore only fields they carry, and restore keeps a downloadable pre-restore copy. Range-average import preserves manual carry overrides and does not count those rows as measured shot history. Equipment card density, editor controls, and AI Caddy shot-recording presentation stay on the visual punch list.

@@ -38,7 +38,7 @@ try {
   await desk.locator('#dcc-starter-query').fill('Shining Rock');
   await desk.locator('#dcc-starter-search').click();
   await desk.locator('#dcc-starter-results button').filter({hasText:'The Rock'}).click();
-  await desk.locator('#dcc-starter-tees').selectOption({label:'Gold · 6728 yards'});
+  await desk.getByRole('group',{name:'Your tees'}).getByRole('button',{name:'Gold · 6728 yards',exact:true}).click();
   await desk.locator('#dcc-starter-checkin').click();
   await dock.getByRole('button',{name:'Play',exact:true}).tap();
   const live=page.getByRole('dialog',{name:'Dagger Country Club scorecard'});
@@ -94,7 +94,14 @@ try {
      {identity:'visual-test-round-a',card:{length:18,scores:Array(18).fill(4)}},
      {identity:'visual-test-round-b',card:{length:18,scores:[6,...Array(17).fill(4)]}}
     ]));
-    document.getElementById('dccR106Handicap').textContent='HCP 9.1';
+    let confirmed=document.getElementById('golferHandicap');
+    if(!confirmed){
+     confirmed=document.createElement('input');
+     confirmed.id='golferHandicap';confirmed.hidden=true;
+     document.body.append(confirmed);
+    }
+    confirmed.dataset.savedHandicap='9.1';
+    document.dispatchEvent(new Event('dcc:handicap-updated'));
     document.getElementById('dccR60MemberHeader').textContent='MEMBER PROFILE · Sample Golfer';
     localStorage.setItem('dcc_trip_championship_v1',JSON.stringify({version:1,trips:[
      {id:'visual-test-trip',name:'Cup De Diesel Nips',rounds:[{date:'2099-04-10',course:'Pinehurst'}]}
@@ -111,6 +118,8 @@ try {
    assert.equal(await page.locator('#dccPerformanceIndex strong').textContent(),'9.1');
    assert.equal(await page.locator('#dccHomeUpcoming').textContent(),'Cup De Diesel Nips');
    assert.equal(await page.locator('#signatureRecord').textContent(),'1W – 0L – 0H');
+   assert.equal(await page.locator('#signatureOpponent').textContent(),'The Undertaker');
+   assert.match(await page.locator('.signature-rival .signature-art').evaluate(art=>getComputedStyle(art).backgroundImage),/ghost-art\/professional\.webp/);
    await page.screenshot({path:engine+'-clubhouse-'+width+'-stats-fixture.png'});
    await page.evaluate(()=>{
     localStorage.removeItem('dcc_trip_championship_v1');

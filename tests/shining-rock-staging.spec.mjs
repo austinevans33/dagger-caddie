@@ -7,8 +7,9 @@ if(!stagingConfig.includes('projectId: "'+project+'"')) throw Error('Explicit st
 const launch='http://127.0.0.1:8766/dagger-caddie/';
 
 test.use({viewport:{width:390,height:844},serviceWorkers:'block',actionTimeout:10000,navigationTimeout:20000});
-test('two staging sessions share Shining Rock room scores, corrections and final balances',async ({page,browser})=>{
-  test.setTimeout(210000);
+test('two staging sessions share Shining Rock scores, with a local ticket resolved and settled',async ({page,browser},testInfo)=>{
+  test.setTimeout(240000);
+  const capture=(locator,name)=>locator.screenshot({path:testInfo.outputPath(name+'.png'),animations:'disabled'});
   const guestContext=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
   const guest=await guestContext.newPage();
   async function prepare(client){
@@ -30,7 +31,7 @@ test('two staging sessions share Shining Rock room scores, corrections and final
     await client.locator('#dcc-starter-query').fill('Shining Rock');
     await client.locator('#dcc-starter-search').click();
     await client.locator('#dcc-starter-results button').filter({hasText:'The Rock'}).click();
-    await client.locator('#dcc-starter-tees').selectOption({label:'Gold · 6728 yards'});
+    await client.getByRole('group',{name:'Your tees'}).getByRole('button',{name:'Gold · 6728 yards',exact:true}).click();
     await client.locator('#dcc-starter-checkin').click();
     await client.getByRole('navigation',{name:'Dagger Signature navigation'}).getByRole('button',{name:'More',exact:true}).click();
     await client.locator('[data-dcc-go="money"]').click();
@@ -79,7 +80,7 @@ test('two staging sessions share Shining Rock room scores, corrections and final
       startSoloCard(localStorage);
       setSoloHole(localStorage,17);
     });
-    await page.locator('#tab-play:visible, .signature-dock button[aria-current=page]:visible').click();
+    await page.locator('body > .signature-dock').getByRole('button',{name:'Clubhouse',exact:true}).click();
     await page.locator('#dccHomeScorecard').click();
     const dare=page.getByRole('region',{name:'All Heart Moment',exact:true});
     await dare.getByRole('button',{name:'Open Ticket Window'}).click();
@@ -87,7 +88,19 @@ test('two staging sessions share Shining Rock room scores, corrections and final
     await expect(page.locator('#dccPropHole')).toHaveValue('17');
     await expect(page.locator('#dccPropStake')).toHaveValue('');
     expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('dcc_side_bets_local_r66_v1')||'[]'))).toEqual([]);
-    await page.locator('#dccPropNew').click();
+    const proposition='QA Rock Guest wins the Shining Rock match';
+    await page.locator('#dccPropText').fill(proposition);
+    await page.locator('#dccPropMe').fill('QA Rock Host');
+    await page.locator('#dccPropOther').fill('QA Rock Guest');
+    await page.locator('#dccPropStake').fill('1');
+    await page.locator('#dccPropSide').selectOption('yes');
+    await expect(page.locator('#stw-profit')).toHaveText('$1.00');
+    await page.locator('#dccPropForm button[type=submit]').click();
+    const ticket=page.locator('#dccPropList article').filter({hasText:proposition});
+    await expect(ticket).toContainText('OPEN');
+    await capture(ticket,'01-open-local-ticket');
+    expect(await guest.evaluate(()=>JSON.parse(localStorage.getItem('dcc_side_bets_local_r66_v1')||'[]'))).toEqual([]);
+    await page.locator('#dccSimpleLedger [data-competition=room]').click();
     async function saveHole(hole,a,b){
       await page.locator('#roomHole').selectOption(String(hole));
       const inputs=page.locator('#roomScoreRows input');
@@ -100,6 +113,7 @@ test('two staging sessions share Shining Rock room scores, corrections and final
     await expect(guest.locator('#roomStandings')).toContainText('QA Rock Host: +$1.00');
     await saveHole(1,6,5);
     await expect(guest.locator('#roomStandings')).toContainText('QA Rock Host: −$1.00');
+    await capture(guest.locator('#roomStandings'),'02-live-room-standings');
     await page.reload();await guest.reload();
     // Successful recovery navigates to the room. Clicking either navigation
     // control here races that transition and can lose the element mid-click.
@@ -116,6 +130,7 @@ test('two staging sessions share Shining Rock room scores, corrections and final
     await expect(guest.locator('#roomFinalStatus')).toHaveText('OFFICIAL FINAL RESULT');
     await expect(guest.locator('#roomFinalPayouts')).toContainText('QA Rock Host−$1.00');
     await expect(guest.locator('#roomFinalPayouts')).toContainText('QA Rock Guest+$1.00');
+    await capture(guest.locator('#roomFinalPayouts'),'03-final-room-payouts');
     for(const client of [page,guest]){
       await client.reload();
       const localResults=()=>client.evaluate(id=>{
@@ -129,5 +144,32 @@ test('two staging sessions share Shining Rock room scores, corrections and final
       expect(record.roundIdentity).toBe(record.round.selection.course.providerCourseId+'|gold|'+record.round.selectedAt);
       expect(record).not.toHaveProperty('paid');
     }
+    await page.getByRole('navigation',{name:'Dagger Signature navigation'}).getByRole('button',{name:'More',exact:true}).click();
+    await page.locator('[data-dcc-go="ticket"]').click();
+    await page.getByRole('button',{name:'My Tickets',exact:true}).click();
+    await ticket.locator('[data-result=yes]').click();
+    await expect(ticket).toContainText('QA Rock Guest owes QA Rock Host $1.00');
+    await expect(ticket).toContainText('UNSETTLED');
+    await capture(ticket,'04-resolved-local-ticket');
+    await page.locator('#dccSimpleLedger [data-competition=ledger]').click();
+    const payment=page.locator('#dccPropSettlementList article').filter({hasText:proposition});
+    await payment.locator('[data-paid="1"]').click();
+    await expect(payment).toContainText('marked paid');
+    await capture(payment,'05-ledger-ticket-settlement');
+    await page.locator('#dccSimpleLedger [data-competition=grounds]').click();
+    await page.locator('#gamesMenu [data-game=bingo]').click();
+    await page.locator('#gP1').fill('QA Rock Host');
+    await page.locator('#gP2').fill('QA Rock Guest');
+    await page.locator('#gStart').click();
+    await page.locator('#gBingo').selectOption({label:'QA Rock Host'});
+    await page.locator('#gSave').click();
+    await expect(page.locator('#gHole')).toHaveText('2');
+    await expect(page.locator('#bbbLiveStandings')).toContainText('QA Rock Host');
+    await capture(page.locator('#bbbLiveStandings'),'06-games-bingo-standings');
+    await page.reload();
+    await expect.poll(()=>page.evaluate(text=>{
+      const tickets=JSON.parse(localStorage.getItem('dcc_side_bets_local_r66_v1')||'[]');
+      return tickets.find(ticket=>ticket.text===text)?.settled;
+    },proposition)).toBe(true);
   }finally{await guestContext.close();}
 });

@@ -14,7 +14,7 @@ HOTFIX_FILES = frozenset({"app/61f9e9de0a/clubhouse-home.js", "app/61f9e9de0a/cl
 LEGACY = "390b501ffd0b923c6b009ca70509e32319b2e032"
 # Reviewable successor pin. Every changed runtime byte comes from this immutable source.
 SUCCESSOR = "d9bc012add5d3ffddf292eb19351d3a49130c77c"
-PRE_RELEASE = "749a4a1253f7da585c95462720fec743a8c45651"
+PRE_RELEASE = "d4c71c60e24f5bdf34c1742fcc2e3c20353b68b1"
 KINGDOM_SOURCE = "227f400e0c358c6abda06f70fa5efa17b6e712dd"
 GAMEPLAY_SOURCE = "daa3da1216430076328afc918686e6ee3b64c0e0"
 HEART_SOURCE = "00b6fa3f70f12d2164df630cf1b87ccb417e6ee7"
@@ -358,6 +358,47 @@ def expected_files():
         )),
     ):
         bundle[path] = object_bytes(signature_release, path)
+    masterpiece = "c01b92d9abf5459f791774d9d50ea88a464b6d0b"
+    for path in (
+        "index.html", "ghost-preview.html",
+        *(PREFIX + name for name in (
+            "clubhouse-home.js", "ledger-simple.js", "money-room.js", "starters-desk-ui.js",
+            "signature-clubhouse.css", "signature-system.css", "signature-ghost.css",
+            "signature-ticket.css", "signature-ticket.js", "masterpiece-grounds.js", "on-course-simple.js",
+            "performance-lab.css", "performance-lab.html", "performance-lab.js", "lab-equipment.js",
+            "equipment-art/driver.webp", "equipment-art/mini.webp", "equipment-art/fairway.webp",
+            "equipment-art/hybrid.webp", "equipment-art/iron.webp", "equipment-art/wedge.webp",
+            "equipment-art/putter.webp",
+        )),
+    ):
+        bundle[path] = object_bytes(masterpiece, path)
+    equipment_collection = "eff0bbd03eb0c1527a7b17a153e4819aa3575d45"
+    for path in (
+        "index.html",
+        *(PREFIX + name for name in (
+            "ai-chat.js", "all-heart-inround.js", "clubhouse-home.js",
+            "equipment-collection.js", "golfer-bag-sync.js", "lab-equipment.js",
+            "performance-lab.css", "performance-lab.html", "performance-lab.js",
+            "signature-system.css", "signature-ticket.js",
+        )),
+    ):
+        bundle[path] = object_bytes(equipment_collection, path)
+    masterpiece_consolidation = "7dddb1ef6b317b3260ea308d68a52501bcffcaca"
+    for path in (
+        "index.html",
+        *(PREFIX + name for name in (
+            "clubhouse-home.js", "lab-bag-tools.js", "lab-equipment.js", "masterpiece-grounds.js", "ledger-simple.js",
+            "performance-lab.css", "performance-lab.html", "performance-lab.js",
+            "signature-clubhouse.css", "signature-ticket.js", "starters-desk-ui.js",
+        )),
+    ):
+        bundle[path] = object_bytes(masterpiece_consolidation, path)
+    masterpiece_portraits = "a888915ba783d029fa36e566d68b91e3eb0fa1e9"
+    for path in (
+        "ghost-preview.html",
+        *(PREFIX + name for name in ("clubhouse-home.js", "signature-clubhouse.css", "signature-live-round.js")),
+    ):
+        bundle[path] = object_bytes(masterpiece_portraits, path)
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 

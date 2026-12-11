@@ -1,3 +1,6 @@
+import {mountBagTools} from './lab-bag-tools.js';
+import {equipmentImage,findEquipmentClub,illustrateClubSelect,readEquipmentBag} from './equipment-collection.js';
+import {mountLabEquipment} from './lab-equipment.js';
 import {applySignature,signatureDock,clubhouseIcon} from './signature-system.js?v=approved-lab-1';
 import {bagGapping,compareEquipment,filterPerformanceRows,measuredPerformanceRows,performanceSession,performanceTrends,summarizePerformance} from './performance-analytics.js';
 import {normalizeShotMeasurement} from './measured-shot-dispersion.js';
@@ -15,6 +18,10 @@ const club=$('club'), sample=$('sample'), session=$('session'), equipment=$('equ
 const manual=$('manual'), importer=$('import'), edit=$('edit'), chart=$('chart');
 const round=value=>Math.round(value*10)/10;
 let selected=null, plotted=[], displayed=[];
+let bagEntries=[];
+const resolveClub=name=>findEquipmentClub(bagEntries,name);
+const updateClubArt=illustrateClubSelect(club,resolveClub);
+const updateRecordingArt=illustrateClubSelect(manual.elements.club,resolveClub);
 
 function readList(name){
  const data=JSON.parse(localStorage.getItem(name)??'[]');
@@ -129,7 +136,7 @@ function renderGaps(rows){
   const bar=make('i',undefined,'gap-bar');
   bar.style.height=52*row.mean/max+'px';
   bar.setAttribute('aria-hidden','true');
-  button.append(make('span',String(round(row.mean))),bar,label);
+  button.append(equipmentImage(document,resolveClub(row.name)),make('span',String(round(row.mean))),bar,label);
   button.onclick=()=>{club.value=row.name;render();club.focus();};
   return button;
  });
@@ -162,12 +169,18 @@ function renderTrendChart(id,days,key){
 }
 function render(){
  try{
-  const bag=readList('dagger_profile').map(row=>row?.name).filter(name=>typeof name==='string'&&name.trim());
+  bagEntries=readEquipmentBag();
+  const effectiveCarry=row=>row.manualCarry??row.carry??0;
+  const bag=[...new Set(bagEntries.filter(row=>typeof row?.name==='string'&&row.name.trim())
+   .sort((a,b)=>effectiveCarry(b)-effectiveCarry(a)).map(row=>row.name))];
+  const ordered=bag.map(name=>[name,name]);
   const rows=measuredPerformanceRows(readList(key));
   $('lab-bag').textContent=equipment.value||(bag.length?bag.length+' clubs':'No bag clubs');
-  options(club,labelPairs([...bag,...rows.map(row=>row.shot.club)]),'Choose a club');
+  options(club,[...ordered,...labelPairs(rows.map(row=>row.shot.club).filter(name=>!bag.includes(name)))],'Choose a club');
   if(!club.value&&rows.length)club.value=rows.at(-1).shot.club;
-  options(manual.elements.club,labelPairs(bag),'Choose a bag club');
+  options(manual.elements.club,ordered,'Choose a bag club');
+  updateClubArt();
+  updateRecordingArt();
   options(session,labelPairs(rows.map(row=>performanceSession(row.shot))),'All sessions');
   const configurations=labelPairs(rows.flatMap(row=>typeof row.shot.lab?.equipment==='string'&&row.shot.lab.equipment?[row.shot.lab.equipment]:[]));
   options(equipment,configurations,'All equipment');
@@ -267,6 +280,7 @@ $('compare-open').onclick=()=>viewButtons[2].click();
 for(const filter of [club,sample,session,equipment,$('from'),$('to'),$('compare-a'),$('compare-b')])filter.onchange=render;
 $('record').onclick=()=>{
  manual.elements.club.value=club.value;
+ updateRecordingArt();
  $('record-status').textContent='';
  $('recording').showModal();
 };
@@ -360,4 +374,23 @@ chart.onclick=event=>{
 window.addEventListener('resize',()=>renderChart(displayed));
 window.addEventListener('storage',event=>{if(event.key===key||event.key==='dagger_profile')render();});
 window.addEventListener('pageshow',render);
+function refreshBag(){
+ render();
+ document.dispatchEvent(new Event('dcc:equipment-saved'));
+}
+const refreshEquipment=mountLabEquipment($('lab-equipment'),refreshBag);
+mountBagTools($('lab-bag-tools'),()=>{refreshEquipment();refreshBag();});
+const cloud=$('lab-cloud-bag');
+cloud.addEventListener('toggle',async()=>{
+ if(!cloud.open||cloud.querySelector('.dcc-cloud-utility'))return;
+ const status=cloud.querySelector('[data-cloud-bag-host] > p');
+ status.textContent='Connecting to Cloud Golf Bag…';
+ try{
+  await import('./golfer-bag-sync.js');
+  status.hidden=true;
+ }catch{
+  status.textContent='Cloud Golf Bag is unavailable. Reopen The Lab when you have a connection.';
+ }
+});
+if(new URLSearchParams(location.search).get('view')==='equipment')viewButtons[2].click();
 render();

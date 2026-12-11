@@ -1,10 +1,7 @@
 #dccPropBets.dcc-simple-ledger{background:#081e16!important;color:#f8ebce!important}
 .stw-hero{color:#fff0cc;background:linear-gradient(0deg,#081e16 0%,#081e1655 55%,#071b13d9 100%),url('./signature-money-clubhouse.webp') center 50%/cover;padding:12px 8px 16px;border-radius:10px 10px 0 0}
-.stw-brand{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:19px}
-.stw-brand img:first-child{width:128px;height:auto}.stw-brand img:last-child{width:48px;height:48px;object-fit:contain;border-radius:50%}
 .stw-title{display:flex;align-items:center;gap:10px}.stw-title svg{width:48px;flex:none;transform:rotate(-12deg)}
 #dccSimpleLedger .stw-title h2{font:italic 700 clamp(27px,7.7vw,53px)/1 Georgia,serif!important;color:inherit!important;margin:0!important}
-.stw-hero p{font:650 10px/1.4 system-ui;letter-spacing:.19em;text-transform:uppercase;margin:10px 0 0 58px}
 .stw-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:3px;border:1px solid #70694e;border-radius:11px;background:#0e2a1e}
 .stw-tabs button{background:transparent;border:0;color:#f6ecd6;font:600 12px system-ui;min-height:44px;padding:4px;border-radius:8px}
 .stw-tabs button[aria-pressed=true]{background:#ead09b;color:#17291c}
@@ -40,19 +37,12 @@
 #dccSimpleLedger #dccPropForm label,
 #dccSimpleLedger #dccPropForm .dcc-r66-note {color:#e9d5a6!important}
 #dccSimpleLedger #dccPropForm .stw-send {font:italic 700 24px/1.2 Georgia,serif!important}
-#dccSimpleLedger .stw-dock {display:none}
-#dccSimpleLedger[data-stw-view]:not([data-stw-view=all]) .stw-dock {display:grid!important}
-#dccSimpleLedger .stw-dock .signature-icon {fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 #dccSimpleLedger .dcc-r66-slip .dcc-r66-pill {background:#102b20!important;color:#f2d18b!important;border:1px solid #b69050}
 #dccSimpleListHost .dcc-r66-slip header strong {font:700 18px/1.25 Georgia,serif}
 #dccSimpleListHost .dcc-r66-slip header strong::before {
  content:"";display:inline-block;width:25px;height:17px;margin-right:7px;vertical-align:middle;
  background:#d7b473;clip-path:polygon(0 0,100% 0,100% 28%,89% 38%,89% 62%,100% 72%,100% 100%,0 100%,0 72%,11% 62%,11% 38%,0 28%);
 }
-#dccSimpleLedger[data-stw-view]:not([data-stw-view=all]) {
- padding-bottom:calc(var(--signature-dock) + env(safe-area-inset-bottom,0px));
-}
-#dccSimpleLedger[data-stw-view]:not([data-stw-view=all])>:is(.dcc-simple-head,.dcc-simple-numbers) {display:none!important}
 #dccPropBets #dccSimpleLedger #dccPropFormWrap #dccPropForm {
  background:transparent!important;color:#f8eac9!important;padding:0!important;
 }
@@ -63,8 +53,6 @@
 #dccPropBets #dccSimpleLedger #dccPropForm .dcc-r66-note {margin:8px 0!important;padding:0!important}
 #dccSimpleLedger .stw-title h2 {font-size:clamp(21px,6.1vw,48px)!important}
 #dccSimpleLedger .stw-title svg {width:clamp(30px,10vw,48px)}
-#dccSimpleLedger .stw-hero p {margin-left:clamp(40px,13vw,58px)}
-#dccSimpleLedger .stw-brand {margin-bottom:12px}
 #dccSimpleListHost .dcc-r66-slip .dcc-r66-actions {
  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;
 }
@@ -73,12 +61,123 @@
  border:1px solid #9d895c!important;
 }
 #dccSimpleListHost .dcc-r66-slip .dcc-r66-actions button:only-child {grid-column:1/-1}
-@media(max-width:480px) {
- #dccPropBets.dcc-simple-ledger:has(#dccSimpleLedger[data-stw-view]:not([data-stw-view=all])) {padding-inline:6px!important}
-}
 
 #dccSimpleLedger .stw-hero {scroll-margin-block-start:38px}
 #dccSimpleLedger .stw-return {
  border-radius:9px;
  background:linear-gradient(120deg,#34402a,#192f22 58%,#34402a);
+}
+
+#dccSimpleLedger [hidden] {display:none!important}
+#dccSimpleLedger #moneyRoomSection {margin:0!important}
+#dccSimpleLedger [data-competition-panel="ticket"] .dcc-simple-tickets-title {display:none}
+#dccSimpleLedger :is(.dcc-ticket-balances,#dccRecordedSettlements,.dcc-r66-archive) {color:#f8ebce!important}
+#dccSimpleLedger .dcc-ticket-balances:not(:has(.dcc-r70-account-row)) {display:block!important}
+#dccSimpleLedger .dcc-r70-clear {display:block;color:#e4d6b7}
+#dccSimpleLedger .dcc-r66-empty {color:#e4d6b7}
+.competition-links {margin:0 0 12px}
+.competition-links button {min-height:44px;min-width:0;text-transform:none!important;letter-spacing:0!important}
+.competition-links button[aria-current=page] {background:#ead09b!important;color:#17291c!important}
+#gamesMenu .games-desk-heading {padding:0;border:0;background:none}
+#gamesMenu .games-desk-heading > :not(h2),body.dcc-signature-shell .dcc-competition-portal,
+body.dcc-signature-shell :is(.dcc-r162-seal-footer,#dccR159ClubSeal) {display:none!important}
+body.dcc-signature-shell #gamesMenu {background:#102d21!important;color:#f5edda!important;border-color:#385045!important}
+body.dcc-signature-shell #gamesMenu h2 {color:inherit!important}
+
+body.dcc-signature-shell:not(.masterpiece-ghost-open) #dccR91SoloPanel,
+body.masterpiece-ghost-open #gamesMenu,
+body.masterpiece-ghost-open #dccR91SoloPanel > summary,
+.masterpiece-engine-control {display:none!important}
+body.masterpiece-ghost-open #dccR91SoloPanel {background:#102d21!important;padding:0!important}
+.masterpiece-ghost-feature {
+ display:flex;align-items:center;gap:14px;width:100%;padding:0 14px 0 0!important;
+ color:#f5edda!important;background:#18382b!important;border:1px solid #9a8050!important;
+ text-align:left;margin:0 0 12px!important;overflow:hidden;
+}
+.masterpiece-ghost-feature img {width:88px;height:98px;object-fit:cover}
+.masterpiece-ghost-feature span {display:block}
+.masterpiece-ghost-feature strong {display:block;font:700 25px Georgia,serif}
+.masterpiece-ghost-feature small,.masterpiece-rivalry {color:#dec18b}
+.masterpiece-ghost-roster {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#dccGhostCard .masterpiece-ghost-roster button {
+ min-width:0;display:grid;gap:5px;align-content:start;white-space:normal;
+ padding:6px!important;background:#103025!important;color:#f5edda!important;
+ border:1px solid #5e725f!important;text-transform:none!important;letter-spacing:0!important;
+}
+.masterpiece-ghost-roster img {width:100%;height:clamp(65px,25vw,130px);object-fit:cover;object-position:50% 32%;border-radius:6px}
+.masterpiece-ghost-roster strong {font:700 15px/1.2 Georgia,serif}
+#dccGhostCard .masterpiece-ghost-roster button[aria-pressed=true] {border-color:#ebc980!important;background:#254533!important}
+
+#dccTicketFinancialHistory article {padding:10px;margin-block:8px;border:1px solid #657258;border-radius:10px}
+#dccTicketFinancialHistory :is(h3,p,strong) {color:#f5edda!important}
+#dccTicketFinancialHistory button {min-height:44px;background:#183a2b!important;color:#f4ddb0!important}
+#dccSimpleLedger #moneyRoomSection {background:#102b20!important;color:#f5edda!important;border:0!important}
+#moneyRoomSection .dcc-r95-live-head {background:transparent!important;color:#f5edda!important;padding:8px 0!important}
+#moneyRoomSection .dcc-r95-live-head :is(strong,p) {color:inherit!important}
+#moneyRoomSection #roomSetup[open] > summary {display:none}
+#moneyRoomSection:has(#roomSetup[open]) .dcc-r95-open-room {display:none!important}
+#gamesMenu .game-pick {background:#18382b!important;color:#f5edda!important;border:1px solid #647560!important}
+#gamesMenu .game-pick :is(strong,small) {color:inherit!important}
+#gamesMenu .game-pick.selected {border-color:#e5c58b!important}
+
+#roomSetup :is(.room-setup-join,.room-setup-host) {padding:12px 0;border-top:1px solid #526457;margin-top:12px}
+#roomSetup :is(h3,p,label) {color:#f5edda!important}
+#roomSetup :is(input,select) {min-height:44px;font-size:16px!important}
+
+body.dcc-signature-shell .content > #gamesMenu,
+body.masterpiece-ghost-open .content #dccR91SoloPanel #dccGhostCard {
+ background:#102d21!important;color:#f5edda!important;border-color:#385045!important;
+}
+body.masterpiece-ghost-open #dccR91SoloPanel #dccGhostCard .dcc-ghost-hero {
+ display:block!important;background:#102d21!important;text-align:left!important;
+}
+body.masterpiece-ghost-open #dccGhostCard .dcc-ghost-hero > span {display:none!important}
+body.masterpiece-ghost-open #dccGhostCard .dcc-ghost-hero :is(a,button) {
+ display:inline-grid;align-items:center;min-height:44px;color:#f5edda!important;
+ margin:0 8px 5px 0!important;text-decoration:none!important;
+}
+body.dcc-signature-shell :is(#gamesMenu,#dccSimpleLedger) .competition-links {
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;
+}
+body.dcc-signature-shell :is(#gamesMenu,#dccSimpleLedger) .competition-links button {
+ background:#18382b!important;color:#f5edda!important;border:1px solid #647560!important;
+ font:650 12px/1.2 system-ui!important;min-height:44px;margin:0!important;
+}
+body.dcc-signature-shell :is(#gamesMenu,#dccSimpleLedger) .competition-links button[aria-current=page] {
+ background:#ead09b!important;color:#17291c!important;
+}
+body.dcc-signature-shell .content #gamesMenu .game-picks .game-pick {background:#18382b!important;color:#f5edda!important}
+body.dcc-signature-shell #gamesMenu .dcc-game-filter,
+body.dcc-signature-shell #gamesMenu #dccGameSearch {
+ background:#17382a!important;color:#f5edda!important;border-color:#647560!important;
+}
+body.dcc-signature-shell #gamesMenu .dcc-game-filter label {color:#f5edda!important}
+body.dcc-performance-shell.dcc-signature-shell #dcc-starter-dialog {
+ background:#102d21!important;color:#f5edda!important;
+}
+body.dcc-performance-shell.dcc-signature-shell #dcc-starter-dialog #dcc-starter-checkin {
+ min-height:44px;background:#ead09b!important;color:#17291c!important;
+}
+body.dcc-performance-shell.dcc-signature-shell #dcc-starter-dialog .dcc-starter-head h2 {
+ font:400 30px/1.1 Georgia,serif!important;
+}
+
+body.dcc-signature-shell .content > [data-tab=bets]:not(#dccPropBets) {display:none!important}
+body.dcc-signature-shell[data-active-tab=games] .content section#gamesMenu.card {
+ background:#102d21!important;color:#f5edda!important;
+}
+body.dcc-signature-shell[data-active-tab=games] #gamesMenu .games-desk-heading h2 {
+ color:#f5edda!important;
+}
+body.masterpiece-ghost-open #dccGhostCard .dcc-ghost-hero h2 {
+ color:#f5edda!important;border-color:#647560!important;
+}
+body.masterpiece-ghost-open #dccGhostCard .dcc-ghost-hero button {
+ background:#18382b!important;color:#f5edda!important;border:1px solid #647560!important;
+}
+#dccSimpleLedger #moneyRoomSection #roomSetup :is(input,select) {
+ background:#19382a!important;color:#fbefd8!important;
+}
+#dccSimpleLedger #moneyRoomSection #roomSetup button {
+ background:#ead09b!important;color:#17291c!important;
 }

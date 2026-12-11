@@ -1,3 +1,5 @@
+import {loadHoleSketch} from './hole-sketch.js';
+import {invitationFrom} from './room-session.js';
 // Starter's Desk UI prototype. No fictitious course search results.
 // Opens on member request until a verified course catalog is connected.
 import {readActiveRound,clearActiveRound,saveActiveRound} from './starters-desk-session.js';
@@ -5,26 +7,29 @@ import {searchOpenGolfCourses,loadOpenGolfTees} from './opengolf-catalog.js';
 import {getRoundEnvironment} from './round-environment.js';
 import {roundHoleOrder} from './round-hole-order.js';
 import {readSoloCard} from './solo-scorecard.js?v=premium-paper-9';
-import {archiveAndClearSoloRound} from './solo-round-reset.js';
+import {SOLO_ARCHIVE_KEY,archiveAndClearSoloRound} from './solo-round-reset.js';
 export function mountStartersDesk({doc=document,storage=localStorage}={}){
  if(doc.getElementById('dcc-starter-open'))return;
  const style=doc.createElement('style');
  style.textContent=`
  #dcc-starter-open{border:1px solid #b79c62;background:#173528;color:#f3e9d3;border-radius:12px;padding:10px 14px;font:700 12px system-ui;cursor:pointer}
- #dcc-starter-dialog{border:1px solid #b79c62;border-radius:18px;background:#f5f0e5;color:#143126;max-width:min(92vw,490px);width:100%;padding:0;box-shadow:0 15px 60px #0008}
+ #dcc-starter-dialog{border:1px solid #b79c62;border-radius:18px;background:#102d21;color:#f5edda;max-width:min(94vw,490px);max-height:calc(100dvh - 28px);overscroll-behavior:contain;width:100%;padding:0;box-shadow:0 15px 60px #0008}
  #dcc-starter-dialog::backdrop{background:#101e19b8}
- .dcc-starter-head{background:#173528;color:#f3e9d3;text-align:center;padding:28px 22px;border-radius:17px 17px 0 0}
+ .dcc-starter-head{background:#173528;color:#f3e9d3;text-align:center;padding:16px 18px;border-radius:17px 17px 0 0}
  #dcc-starter-dialog .dcc-starter-eyebrow{color:#d8ba77;letter-spacing:.18em;font:800 10px system-ui}
  #dcc-starter-dialog .dcc-starter-head h2{font:normal 30px Georgia,serif;margin:10px 0;color:#f3e9d3!important;opacity:1}
- .dcc-starter-body{padding:24px;display:grid;gap:14px}
- .dcc-starter-body p{margin:0;line-height:1.5}\n .dcc-starter-body input,.dcc-starter-body select{padding:11px;border-radius:8px;width:100%;box-sizing:border-box;border:1px solid #b79c62}\n #dcc-starter-results{display:grid;gap:6px;max-height:200px;overflow:auto}
+ .dcc-starter-body{padding:16px;display:grid;gap:9px}
+ .dcc-starter-body p{margin:0;line-height:1.5}\n .dcc-starter-body input,.dcc-starter-body select{padding:11px;border-radius:8px;width:100%;box-sizing:border-box;border:1px solid #b79c62}\n .dcc-starter-choices{display:flex;gap:6px;flex-wrap:wrap}
+ #dcc-starter-dialog .dcc-starter-choices button{min-height:44px;text-align:left;padding:7px 10px;color:#f5edda}
+ #dcc-starter-dialog .dcc-starter-choices button[aria-pressed=true]{background:#e0c189;color:#112a1f}
+ #dcc-starter-results{display:grid;gap:6px;max-height:200px;overflow:auto}
  .dcc-starter-body button{padding:12px;border-radius:10px;border:1px solid #b79c62;background:#173528;color:#f3e9d3;cursor:pointer}
- #dcc-starter-dialog .dcc-starter-body,#dcc-starter-dialog .dcc-starter-body label,#dcc-starter-dialog #dcc-starter-current,#dcc-starter-dialog #dcc-starter-results{color:#173528}
+ #dcc-starter-dialog .dcc-starter-body,#dcc-starter-dialog .dcc-starter-body label,#dcc-starter-dialog #dcc-starter-current,#dcc-starter-dialog #dcc-starter-results{color:#f5edda}
  #dcc-starter-dialog .dcc-starter-head p{color:#f3e9d3}
- #dcc-starter-dialog .dcc-starter-body input,#dcc-starter-dialog .dcc-starter-body select{background:#fffcf3;color:#173528}
- #dcc-starter-dialog .dcc-starter-body input::placeholder{color:#59695d;opacity:1}
+ #dcc-starter-dialog .dcc-starter-body input,#dcc-starter-dialog .dcc-starter-body select{background:#17382a;color:#f5edda;font-size:16px;min-height:44px}
+ #dcc-starter-dialog .dcc-starter-body input::placeholder{color:#b8c6bc;opacity:1}
  #dcc-starter-dialog .dcc-starter-body button:disabled{opacity:.55;cursor:not-allowed}
- .dcc-starter-body button.secondary{background:transparent;color:#173528}
+ .dcc-starter-body button.secondary{background:#17382a;color:#f5edda;text-align:left}
  `;
  doc.head.append(style);
  const button=doc.createElement('button');button.id='dcc-starter-open';button.type='button';button.textContent='THE STARTER’S DESK';
@@ -32,11 +37,49 @@ export function mountStartersDesk({doc=document,storage=localStorage}={}){
  dialog.setAttribute('aria-label','Dagger Country Club Starter’s Desk');
  dialog.innerHTML=`<header class="dcc-starter-head"><h2>Starter’s Desk</h2></header><div class="dcc-starter-body"><p id="dcc-starter-current"></p><label for="dcc-starter-query">Course name</label><input id="dcc-starter-query" placeholder="Search a golf course by name" maxlength="100"/><button type="button" id="dcc-starter-search">Find courses</button><div id="dcc-starter-results" aria-live="polite"></div><label for="dcc-starter-tees">Your tees</label><select id="dcc-starter-tees" disabled><option value="">Select a course first</option></select><label for="dcc-starter-start">Starting hole</label><select id="dcc-starter-start" disabled><option value="1">Hole 1</option></select><label for="dcc-starter-caddy">Your caddy</label><select id="dcc-starter-caddy" aria-label="Choose your caddy"><option value="keith">Keith · Head Caddy</option><option value="reginald">Reginald · Traditions</option><option value="vinny">Vinny · Wagering</option><option value="kyle">Kyle · Almost enlisted</option></select><button type="button" id="dcc-starter-checkin" disabled>Begin Round</button><button class="secondary" id="dcc-starter-later" type="button">Back to Clubhouse</button><p style="font-size:10px;opacity:.75">Course data © OpenStreetMap contributors (ODbL 1.0) via OpenGolfAPI.</p></div>`;
  const query=dialog.querySelector('#dcc-starter-query');
+ query.type='search';
+ query.enterKeyHint='search';
+ const search=dialog.querySelector('#dcc-starter-search');
+ query.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();search.click();}});
  const results=dialog.querySelector('#dcc-starter-results');
  const tees=dialog.querySelector('#dcc-starter-tees');
+ const teeChoices=doc.createElement('div');
+ teeChoices.className='dcc-starter-choices';
+ teeChoices.setAttribute('role','group');
+ teeChoices.setAttribute('aria-label','Your tees');
+ tees.after(teeChoices);
+ const recent=doc.createElement('div');
+ recent.className='dcc-starter-choices';
+ recent.setAttribute('role','group');
+ recent.setAttribute('aria-label','Previously played courses');
+ search.after(recent);
  const start=dialog.querySelector('#dcc-starter-start');
  const checkin=dialog.querySelector('#dcc-starter-checkin');
- let selected=null,available=[],requestId=0;
+ let selected=null,available=[],requestId=0,layoutRequest;
+ const layout=doc.createElement('p');
+ layout.hidden=true;
+ layout.setAttribute('role','status');
+ start.after(layout);
+ const clearLayout=()=>{
+  layoutRequest?.abort();
+  layout.hidden=true;
+ };
+ async function refreshLayout(){
+  clearLayout();
+  const tee=available[Number(tees.value)];
+  if(checkin.disabled||!selected||!tee)return;
+  const request=new AbortController();
+  layoutRequest=request;
+  layout.hidden=false;
+  layout.textContent='Checking starting-hole map coverage…';
+  try{
+   const sketch=await loadHoleSketch({course:selected,tee},Number(start.value),{signal:request.signal});
+   if(!request.signal.aborted)layout.textContent=sketch.coverage==='layout'?'Mapped starting hole · Yardage Book and House Ghost':
+    sketch.coverage==='partial'?'Partial starting-hole map · Scorecard available':'Scorecard available · No starting-hole map';
+  }catch{
+   if(!request.signal.aborted)layout.textContent='Starting-hole map unavailable · Scorecard available';
+  }
+ }
  const caddyPicker=dialog.querySelector('#dcc-starter-caddy');
  const validCaddies=new Set(['keith','reginald','vinny','kyle']);
  function syncCaddy(){try{const id=storage.getItem('dagger_selected_caddie');caddyPicker.value=validCaddies.has(id)?id:'keith';}catch{caddyPicker.value='keith';}}
@@ -51,20 +94,25 @@ export function mountStartersDesk({doc=document,storage=localStorage}={}){
  }
  syncCaddy();
  caddyPicker.addEventListener('change',chooseCaddy);
- dialog.querySelector('#dcc-starter-search').addEventListener('click',async()=>{
+ search.addEventListener('click',async()=>{
+  query.blur();
+  clearLayout();
   const current=++requestId;selected=null;available=[];checkin.disabled=true;tees.disabled=true;start.disabled=true;
   tees.replaceChildren(new Option('Select a course first',''));
+  teeChoices.replaceChildren();
   results.textContent='Consulting the course register…';
   try{
    const list=await searchOpenGolfCourses(query.value);
    if(current!==requestId)return;
    results.replaceChildren();
+   teeChoices.replaceChildren();
    if(!list.length){results.textContent='No courses found. Try another name, or enter the clubhouse without checking in.';return;}
    for(const course of list){
     const item=doc.createElement('button');item.type='button';item.className='secondary';
     item.textContent=course.name+' · '+course.region;
     item.addEventListener('click',async()=>{
-     const turn=++requestId;selected=null;checkin.disabled=true;tees.disabled=true;start.disabled=true;
+     clearLayout();
+     const turn=++requestId;selected=null;checkin.disabled=true;tees.disabled=true;start.disabled=true;teeChoices.replaceChildren();
      results.textContent='Checking the available tees…';
      try{
       const entries=await loadOpenGolfTees(course);
@@ -73,6 +121,20 @@ export function mountStartersDesk({doc=document,storage=localStorage}={}){
       selected=entries[0].course;available=entries[0].tees;
       results.textContent='Selected: '+selected.name;
       tees.replaceChildren(new Option('Select your tees',''),...available.map((t,i)=>new Option(t.name+' · '+t.totalYards+' yards',String(i))));
+      teeChoices.replaceChildren(...available.map((tee,index)=>{
+       const choice=doc.createElement('button');
+       choice.type='button';
+       choice.textContent=tees.options[index+1].textContent;
+       choice.dataset.teeChoice=String(index);
+       choice.setAttribute('aria-pressed','false');
+       choice.addEventListener('click',()=>{
+        tees.value=String(index);
+        tees.dispatchEvent(new Event('change',{bubbles:true}));
+       });
+       return choice;
+      }));
+      tees.hidden=true;
+      dialog.querySelector('[for="dcc-starter-tees"]').hidden=true;
       const order=roundHoleOrder({count:selected.holeCount??18});
       start.replaceChildren(...order.map(hole=>new Option('Hole '+hole,String(hole))));
       start.disabled=false;
@@ -83,7 +145,13 @@ export function mountStartersDesk({doc=document,storage=localStorage}={}){
    }
   }catch{if(current===requestId)results.textContent='Course register unavailable. Enter the clubhouse and try again later.';}
  });
- tees.addEventListener('change',()=>{checkin.disabled=!selected||!available[Number(tees.value)]||tees.value==='';});
+ tees.addEventListener('change',()=>{
+  checkin.disabled=!selected||!available[Number(tees.value)]||tees.value==='';
+  for(const choice of teeChoices.children)choice.setAttribute('aria-pressed',String(choice.dataset.teeChoice===tees.value));
+  refreshLayout();
+ });
+ start.addEventListener('change',refreshLayout);
+ dialog.addEventListener('close',clearLayout);
  checkin.addEventListener('click',()=>{
   const tee=available[Number(tees.value)];
   if(!selected||!tee||tees.value==='')return;
@@ -107,9 +175,23 @@ export function mountStartersDesk({doc=document,storage=localStorage}={}){
  });
  button.addEventListener('click',()=>{
   syncCaddy();
+  let names=[];
+  try{
+   const archive=JSON.parse(storage.getItem(SOLO_ARCHIVE_KEY)||'[]');
+   if(Array.isArray(archive))names=[...new Set(archive.filter(row=>row.card?.scores?.some(Number.isInteger))
+    .map(row=>row.selection?.course?.name).filter(name=>typeof name==='string'&&name.trim()))].slice(0,3);
+  }catch{/* Older or unreadable archives leave search available. */}
+  recent.replaceChildren(...names.map(name=>{
+   const shortcut=doc.createElement('button');
+   shortcut.type='button';shortcut.textContent=name;
+   shortcut.addEventListener('click',()=>{query.value=name;search.click();});
+   return shortcut;
+  }));
+  recent.hidden=!names.length;
   const active=readActiveRound(storage);
   dialog.querySelector('#dcc-starter-current').textContent=active?`Checked in: ${active.selection.course.name} · ${active.selection.tee.name} · Hole ${active.selection.holeNumber}`:'No course checked in yet.';
   if(!dialog.open)dialog.showModal();
+  refreshLayout();
  });
  doc.addEventListener('dcc:request-new-round',()=>{
   const active=readActiveRound(storage);
@@ -121,6 +203,7 @@ export function mountStartersDesk({doc=document,storage=localStorage}={}){
   if(!result.ok){results.textContent='Could not safely archive your round. Nothing was intentionally discarded.';return;}
   // Invalidate any previous course/tee requests so a late response cannot restore a stale selection.
   ++requestId;selected=null;available=[];query.value='';checkin.disabled=true;tees.disabled=true;start.disabled=true;tees.replaceChildren(new Option('Select a course first',''));
+  teeChoices.replaceChildren();
   results.textContent='Round archived. Search for a new course to check in.';
   dialog.querySelector('#dcc-starter-current').textContent='No course checked in yet.';
   doc.dispatchEvent(new CustomEvent('dcc:course-cleared'));
@@ -151,7 +234,7 @@ export function mountStartersDesk({doc=document,storage=localStorage}={}){
  // blocking the clubhouse on repeat opens when a user chose to skip.
  try{
   const destination=new URLSearchParams(doc.defaultView?.location.search).get('signature');
-  if(!['ticket','trip'].includes(destination)&&!readActiveRound(storage)&&sessionStorage.getItem('dcc_starter_skipped_session_v1')!=='1'){
+  if(!['ticket','trip','room','ledger','grounds','ghost','bag-tools'].includes(destination)&&!invitationFrom(doc.defaultView?.location.href)&&!readActiveRound(storage)&&sessionStorage.getItem('dcc_starter_skipped_session_v1')!=='1'){
    setTimeout(()=>{if(!dialog.open)button.click();},0);
   }
  }catch{/* Session storage can be disabled; manual entry remains available. */}

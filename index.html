@@ -4302,7 +4302,7 @@ section[data-tab="bets"] .dcc-action-front,section[data-tab="bets"] .dcc-r57-led
 <button class="active" id="tab-play" type="button" aria-label="The Caddy" title="The Caddy"><span class="nav-ico">⛳</span><span class="dcc-tab-title">The Caddy</span></button>
 <button id="tab-games" type="button" aria-label="The Grounds" title="The Grounds"><span class="nav-ico">🎲</span><span class="dcc-tab-title">The Grounds</span></button>
 <button id="tab-bets" type="button" aria-label="The Ledger" title="The Ledger"><span class="nav-ico">💵</span><span class="dcc-tab-title">The Ledger</span></button>
-<button id="tab-bag" type="button" aria-label="The Equipment Room" title="The Equipment Room"><span class="nav-ico">🗄</span><span class="dcc-tab-title">The Equipment Room</span></button>
+<button id="tab-bag" type="button" aria-label="Bag recovery tools" title="Bag recovery tools"><span class="dcc-tab-title">Bag recovery tools</span></button>
 <button id="tab-settings" type="button" aria-label="The Clubhouse" title="The Clubhouse"><span class="nav-ico">🏛</span><span class="dcc-tab-title">The Clubhouse</span></button>
 </nav>
 <section class="card" id="setupCard">
@@ -4586,7 +4586,7 @@ section[data-tab="bets"] .dcc-action-front,section[data-tab="bets"] .dcc-r57-led
 <p class="muted">Keith roasts the decision, not you. A reset is for recovering composure, not forcing a hero shot.</p>
 <button class="btn-primary" id="returnToPlay" type="button">RETURN TO PLAY</button>
 </section>
-<section class="dcc-r60-locker-hero" data-tab="bag"><div class="dcc-r60-kicker">DAGGER CC / EQUIPMENT &amp; PERFORMANCE</div><h2>The Equipment Room</h2><p>Your bag and actual on-course performance.</p></section><div data-tab="bag" id="shotTendencies" style="margin:16px 0;padding:16px;border:1px solid #b79c62;border-radius:14px;background:#173528;color:#f3e9d3;">
+<section class="dcc-r60-locker-hero" data-tab="bag"><div class="dcc-r60-kicker">DAGGER CC / EQUIPMENT &amp; PERFORMANCE</div><h2>Bag recovery tools</h2><p>Your bag and actual on-course performance.</p></section><div data-tab="bag" id="shotTendencies" style="margin:16px 0;padding:16px;border:1px solid #b79c62;border-radius:14px;background:#173528;color:#f3e9d3;">
 <div style="color:#d8ba77;font-size:11px;font-weight:700;letter-spacing:1.5px;">
     THE PERFORMANCE DEPARTMENT
   </div>
@@ -4733,6 +4733,7 @@ section[data-tab="bets"] .dcc-action-front,section[data-tab="bets"] .dcc-r57-led
  <p class="dcc-r66-note" id="dccPropPreview" aria-live="polite">Local ticket · agree the odds before recording.</p><button class="dcc-r66-mainbtn stw-send" type="submit" aria-describedby="dccPropPreview">Send Ticket</button>
  </form></details>
  <div id="dccPropList" class="dcc-r66-list" aria-live="polite"></div>
+ <section id="dccTicketFinancialHistory"><h3>Ticket settlements</h3><div id="dccPropSettlementList" aria-live="polite"></div></section>
  <details id="dccRecordedSettlements" hidden><summary>Recorded game settlements</summary><div id="dccBbbArchiveReceipts" class="dcc-r66-list" aria-label="Bingo Bango Bongo archived results" aria-live="polite"></div></details>
  <details id="dccPropHistoryWrap" class="dcc-ticket-balances"><summary>Outstanding balances <span id="dccPropUnsettled"></span></summary><div id="dccPropBalances" aria-live="polite"></div></details>
  </div>
@@ -4753,14 +4754,24 @@ section[data-tab="bets"] .dcc-action-front,section[data-tab="bets"] .dcc-r57-led
 <summary>
 <span>CREATE OR JOIN A MATCH</span>
 <small>Room setup · Players · Stakes · Invitations</small>
-</summary><div class="room-grid" style="margin-top:10px">
-<div><label>Your display name</label><input id="roomMe" maxlength="24" placeholder="Member"/></div>
-<div><label>Game format</label><select id="roomFormat"><option value="skins">Skins</option><option value="nassau">Nassau · 2 players</option><option value="hole">Match by hole · 2 players</option><option value="vegas">Vegas · 4 players</option></select></div>
-<div><label>Other golfers (comma-separated)</label><input id="roomPlayers" placeholder="Keith, Vinny, Kyle"/></div>
-<div><label>Stake · dollars</label><input id="roomStake" max="10000" min="0.5" step="0.5" type="number" value="5"/></div>
+</summary>
+<div class="room-setup-name"><label for="roomMe">Your display name</label><input id="roomMe" maxlength="24" placeholder="Member"/></div>
+<section class="room-setup-join" aria-labelledby="roomJoinTitle">
+<h3 id="roomJoinTitle">Join a Money Room</h3>
+<p>Scan the host’s QR code with your phone camera, or paste the invitation here.</p>
+<label for="roomCode">Room code or link</label><input id="roomCode" placeholder="Paste an invitation" autocapitalize="none" autocorrect="off"/>
+<button class="btn-secondary" id="roomJoin" type="button">Join room</button>
+</section>
+<section class="room-setup-host" aria-labelledby="roomHostTitle">
+<h3 id="roomHostTitle">Host a Money Room</h3>
+<div class="room-grid">
+<div><label for="roomFormat">Game format</label><select id="roomFormat"><option value="skins">Skins</option><option value="nassau">Nassau · 2 players</option><option value="hole">Match by hole · 2 players</option><option value="vegas">Vegas · 4 players</option></select></div>
+<div><label for="roomPlayers">Other golfers (comma-separated)</label><input id="roomPlayers" placeholder="Names of invited golfers"/></div>
+<div><label for="roomStake">Stake · dollars</label><input id="roomStake" max="10000" min="0.5" step="0.5" type="number" value="5"/></div>
 </div>
-<div class="room-controls"><button class="btn-primary" id="roomCreate" type="button">Create room</button><button class="btn-secondary" id="roomJoin" type="button">Join room</button></div>
-<div class="room-grid" style="margin-top:8px"><div><label>Room code / link</label><input id="roomCode" placeholder="Paste the invitation code"/></div><div><label>Invitation</label><button class="btn-secondary" id="roomCopy" type="button">Copy invite link</button></div></div>
+<button class="btn-primary" id="roomCreate" type="button">Create room</button>
+<button class="btn-secondary" id="roomCopy" type="button" hidden>Copy invite link</button>
+</section>
 </details>
 <div class="room-status" id="roomWho">
   No active shared room.
@@ -5734,12 +5745,15 @@ Wagering and settlement integration are coming next.
 </div>
 </main>
 <script>
+const labEquipmentURL='./app/61f9e9de0a/performance-lab.html?view=equipment';
+if(new URLSearchParams(location.search).get('signature')==='bag-tools')location.replace(labEquipmentURL);
 const $=id=>document.getElementById(id);
 const escapeHTML=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let currentClub='', lastDecision=null, loggedShots=[];
 let betState={opponent:'',stake:10,currentHole:1,results:Array(18).fill(null),presses:0};
 
 function switchTab(tab) {
+  if(tab==='bag'){location.assign(labEquipmentURL);return;}
   // Never blank the whole application for an obsolete or invalid tab key.
   const validTabs = ['play', 'games', 'bets', 'bag', 'settings'];
   if (!validTabs.includes(tab)) {
@@ -6281,8 +6295,26 @@ async function init(){
   loggedShots=read('dagger_shot_log',[]);
   betState=read('dagger_bet_state',betState);
   if(!Array.isArray(betState.results)||betState.results.length!==18) betState.results=Array(18).fill(null);
-  showLog();switchTab(new URLSearchParams(location.search).get('view')==='ledger'?'bets':'play');render();
+  showLog();
+  const route = new URLSearchParams(location.search);
+  const destination = route.get('signature');
+  const startTab = ['ticket','ledger','room'].includes(destination)||route.get('view')==='ledger'||
+    (route.has('room')&&route.has('invite'))?'bets':
+    ['ghost','grounds'].includes(destination)?'games':'play';
+  switchTab(document.body.dataset.activeTab||startTab);
+  render();
 }
+
+window.addEventListener('storage',event=>{
+ if(event.storageArea===localStorage&&event.key==='dagger_wedges')wedgeFeels=read('dagger_wedges',{});
+ if(event.storageArea===localStorage&&event.key==='dagger_shot_log'){loggedShots=read('dagger_shot_log',[]);showLog();}
+ if(event.key==='dagger_profile'&&event.storageArea===localStorage&&event.newValue!==null){
+  const incoming=read('dagger_profile',null);
+  if(!Array.isArray(incoming))return;
+  profile=incoming;
+  render();
+ }
+});
 
 $('manualclub').onchange=syncManualField;
 $('savemanual').onclick=()=>{const p=profile[Number($('manualclub').value)], v=validCarry($('manualcarry').value); if(!p||v===null){$('manualstatus').textContent='Choose a club and enter a carry between 10 and 400 yards.';return} p.manualCarry=v; store('dagger_profile',profile); render(); $('manualstatus').textContent=`Saved ${p.name}: ${v} yd carry.`;};
@@ -6292,7 +6324,7 @@ $('fresh').onclick=()=>{ if(!confirm('Replace your current bag with an empty one
 $('useAustinMini').onclick=()=>chooseProfile('austin');
 $('useAustin').onclick=()=>chooseProfile('austin');
 $('buildMine').onclick=()=>chooseProfile('empty');
-$('jumpUpload').onclick=()=>{ store('dagger_setup_complete',true); render(); switchTab('bag'); $('uploadSection').scrollIntoView({behavior:'smooth',block:'start'}); };
+$('jumpUpload').onclick=()=>{ store('dagger_setup_complete',true); render(); location.assign(labEquipmentURL); };
 $('saveWedges').onclick=()=>{ let vals={}; [50,75,100].forEach(k=>{const v=validCarry($(k===50?'w50':k===75?'w75':'w100').value); if(v!==null) vals[k]=v;}); wedgeFeels=vals; store('dagger_wedges',wedgeFeels); $('wedgestatus').textContent=Object.keys(vals).length? 'Saved wedge feels locally.' : 'No wedge feels saved.'; };
 $('clearWedges').onclick=()=>{ wedgeFeels={}; store('dagger_wedges',wedgeFeels); $('wedgestatus').textContent='Cleared wedge feels.'; render(); };
 $('personality').onchange=()=>{store('dagger_personality',$('personality').value); renderMastQuip();};
@@ -10819,7 +10851,7 @@ $('roastOpponent').onclick=()=>{
 <script src="./app/61f9e9de0a/ai-chat.js?v=performance-1" type="module"></script>
 <script src="./app/61f9e9de0a/golfer-account.js" type="module"></script>
 <script src="./app/61f9e9de0a/golfer-profile.js" type="module"></script>
-<script src="./app/61f9e9de0a/golfer-bag-sync.js" type="module"></script>
+
 <script src="./app/61f9e9de0a/golfer-memories.js" type="module"></script>
 <script>
 /* R13 archive explorer: observes renderFoursome() DOM output; never writes wagering data. */
@@ -11306,7 +11338,11 @@ $('dccPropTotal').textContent=(net>0?'+':net<0?'−':'')+money(Math.abs(net));
 $('dccPropTotal').dataset.position=net>0?'up':net<0?'down':'even';
 $('dccPropTotal').title='Net of all resolved local tickets, including outstanding payments';
 $('dccPropOpenCount').textContent=a.filter(b=>b.result==='open').length;$('dccPropUnsettled').textContent=a.filter(b=>obligation(b)&&!b.settled).length||'';
-$('dccPropList').innerHTML=a.length?a.slice().reverse().map(b=>{const due=obligation(b);return `<article class="dcc-r66-slip" data-ticket-state="${b.result==='open'?'open':'resolved'}"><header><strong>${esc(b.text)}</strong><span class="dcc-r66-pill">${due?(b.settled?'SETTLED':'UNSETTLED'):outcome(b)}</span></header><p>${esc(b.me)} vs ${esc(b.other)}${b.hole?' · Hole '+b.hole:''}</p><p class="dcc-r66-small">${money(b.stake)} stake · ${b.odds}:1 agreed odds · ${esc(b.me)} backed ${b.side.toUpperCase()}</p>${due?`<p><b>${esc(due.from)} owes ${esc(due.to)} ${money(due.amount)}</b>${b.settled?' · marked paid':''}</p>`:''}<div class="dcc-r66-actions">${b.result==='open'?`<button data-bid="${esc(b.id)}" data-result="yes">YES happened</button><button data-bid="${esc(b.id)}" data-result="no">NO didn't</button><button data-bid="${esc(b.id)}" data-result="void">Void</button>`:due?`<button data-bid="${esc(b.id)}" data-paid="${b.settled?'0':'1'}">${b.settled?'Undo paid':'Mark paid'}</button>`:''}${b.result==='open'?`<button data-bid="${esc(b.id)}" data-delete="1">Cancel draft</button>`:''}</div></article>`}).join(''):'<p class="dcc-r66-empty">No tickets yet.</p>';
+$('dccPropList').innerHTML=a.length?a.slice().reverse().map(b=>{const due=obligation(b);return `<article class="dcc-r66-slip" data-ticket-state="${b.result==='open'?'open':'resolved'}"><header><strong>${esc(b.text)}</strong><span class="dcc-r66-pill">${due?(b.settled?'SETTLED':'UNSETTLED'):outcome(b)}</span></header><p>${esc(b.me)} vs ${esc(b.other)}${b.hole?' · Hole '+b.hole:''}</p><p class="dcc-r66-small">${money(b.stake)} stake · ${b.odds}:1 agreed odds · ${esc(b.me)} backed ${b.side.toUpperCase()}</p>${due?`<p><b>${esc(due.from)} owes ${esc(due.to)} ${money(due.amount)}</b>${b.settled?' · marked paid':''}</p>`:''}<div class="dcc-r66-actions">${b.result==='open'?`<button data-bid="${esc(b.id)}" data-result="yes">YES happened</button><button data-bid="${esc(b.id)}" data-result="no">NO didn't</button><button data-bid="${esc(b.id)}" data-result="void">Void</button>`:''}${b.result==='open'?`<button data-bid="${esc(b.id)}" data-delete="1">Cancel draft</button>`:''}</div></article>`}).join(''):'<p class="dcc-r66-empty">No tickets yet.</p>';
+$('dccPropSettlementList').innerHTML=a.slice().reverse().filter(b=>obligation(b)).map(b=>{
+ const due=obligation(b);
+ return `<article><strong>${esc(b.text)}</strong><p>${esc(due.from)} owes ${esc(due.to)} ${money(due.amount)}${b.settled?' · marked paid':''}</p><button type="button" data-bid="${esc(b.id)}" data-paid="${b.settled?'0':'1'}">${b.settled?'Undo paid':'Mark paid'}</button></article>`;
+}).join('')||'<p>No ticket settlements recorded.</p>';
 }
 function preview(){
  const stake=Number($('dccPropStake').value),odds=Number($('dccPropOdds').value);
@@ -11322,7 +11358,7 @@ newBetButton.setAttribute('aria-controls','dccPropFormWrap');betFormWrap.addEven
 newBetButton.addEventListener('click',()=>{betFormWrap.open=!betFormWrap.open;syncBetForm();if(betFormWrap.open)$('dccPropText').focus();else newBetButton.focus()});['dccPropStake','dccPropOdds'].forEach(id=>$(id).addEventListener('input',preview));preview();
 $('dccPropForm').addEventListener('submit',e=>{e.preventDefault();const text=$('dccPropText').value.trim(),me=$('dccPropMe').value.trim(),other=$('dccPropOther').value.trim(),stake=Number($('dccPropStake').value),odds=Number($('dccPropOdds').value),hole=$('dccPropHole').value; if(!text||!me||!other||me.toLowerCase()===other.toLowerCase()||!Number.isFinite(stake)||stake<.01||stake>100000||!Number.isFinite(odds)||odds<.01||odds>1000||(hole&&(!Number.isInteger(Number(hole))||Number(hole)<1||Number(hole)>18))){status('Please enter a proposition, two different names, valid stake, agreed odds, and an optional hole 1–18.');return}
 const a=read();a.push({id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),text,me,other,stake:Math.round(stake*100)/100,odds,hole:hole||'',side:$('dccPropSide').value,result:'open',settled:false,created:new Date().toISOString()});try{write(a);$('dccPropForm').reset();preview();$('dccPropFormWrap').open=false;render();status('Side bet recorded on this device.')}catch{status('Could not save this bet. Check browser storage settings.')}});
-$('dccPropList').addEventListener('click',e=>{const btn=e.target.closest('button[data-bid]');if(!btn)return;const a=read(),b=a.find(x=>x.id===btn.dataset.bid);if(!b)return;if(btn.dataset.delete){if(b.result!=='open'){status('Resolved bets cannot be deleted. Export your ledger for a permanent record.');return;}if(!confirm('Discard this open prediction? This cannot be undone.'))return;a.splice(a.indexOf(b),1)}else if(btn.dataset.result&&b.result==='open'){if(!confirm('Record this result? Once scored, the bet remains in the history.'))return;b.result=btn.dataset.result;b.resolvedAt=new Date().toISOString()}else if(['0','1'].includes(btn.dataset.paid)&&obligation(b)){
+$('dccPropBets').addEventListener('click',e=>{const btn=e.target.closest('#dccPropList button[data-bid], #dccPropSettlementList button[data-bid]');if(!btn)return;const a=read(),b=a.find(x=>x.id===btn.dataset.bid);if(!b)return;if(btn.dataset.delete){if(b.result!=='open'){status('Resolved bets cannot be deleted. Export your ledger for a permanent record.');return;}if(!confirm('Discard this open prediction? This cannot be undone.'))return;a.splice(a.indexOf(b),1)}else if(btn.dataset.result&&b.result==='open'){if(!confirm('Record this result? Once scored, the bet remains in the history.'))return;b.result=btn.dataset.result;b.resolvedAt=new Date().toISOString()}else if(['0','1'].includes(btn.dataset.paid)&&obligation(b)){
  const paid=btn.dataset.paid==='1';
  if(Boolean(b.settled)===paid)return;
  if(!confirm(paid?'Confirm this amount has actually been paid?':'Reopen this payment as outstanding?'))return;
@@ -12098,33 +12134,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   const link=document.createElement('a');link.textContent='⛳ Check the Yardage Book';link.style.cssText='font-weight:700;color:inherit;text-decoration:underline';
   link.href='yardage-preview.html';
   link.addEventListener('click',()=>{let hole=1;try{const n=Number(sessionStorage.getItem('dccFridayYardageHole'));if(Number.isInteger(n)&&n>=1&&n<=18)hole=n}catch{}link.href='yardage-preview.html?hole='+hole;});
-  const ticket=document.createElement('button');ticket.id='dccGamesTicketWindow';ticket.type='button';
-  ticket.textContent='🎟 Open Ticket Window';ticket.className='btn-secondary';
-  ticket.style.cssText='display:block;margin:10px auto 0;min-height:44px';
-  ticket.addEventListener('click',()=>{
-   const ledgerTab=document.getElementById('tab-bets');
-   const openTicket=document.getElementById('dccPropNew');
-   const ticketForm=document.getElementById('dccPropFormWrap');
-   if(!ledgerTab||!openTicket||!ticketForm)return;
-   ledgerTab.click();
-   // Let the Ticket Window's own handler manage form visibility and focus.
-   if(!ticketForm.open)openTicket.click();
-   document.getElementById('dccPropText')?.focus();
-  });
-  const room=document.createElement('button');room.id='dccGamesMoneyRoom';room.type='button';
-  room.textContent='👥 Join / Open Money Room';room.className='btn-secondary';
-  room.style.cssText='display:block;margin:10px auto 0;min-height:44px';
-  room.addEventListener('click',()=>{
-   const ledgerTab=document.getElementById('tab-bets');
-   const destination=document.getElementById('moneyRoomSection');
-   if(!ledgerTab||!destination)return;
-   ledgerTab.click();
-   // Reuse the active room; do not reset form fields, session, or score data.
-   destination.scrollIntoView({block:'start'});
-   const launch=destination.querySelector('.dcc-r95-open-room');
-   if(launch&&document.getElementById('roomScoreSection')?.hidden)launch.focus();
-  });
-  row.append(link,ticket,room);panel.append(row);
+  row.append(link);document.getElementById("gamesMenu")?.append(row);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();</script>
@@ -12134,8 +12144,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script type="module" src="./app/61f9e9de0a/yardage-return.js?v=roundtrip1"></script>
 <script type="module" src="./app/61f9e9de0a/yardage-caddy-arrival.js?v=friday-ledger-2"></script>
 <script type="module" src="./app/61f9e9de0a/round-score-pulse.js?v=score-bridge1"></script>
-<link rel="stylesheet" href="./app/61f9e9de0a/ledger-simple.css?v=ledger-connected-4"><script src="./app/61f9e9de0a/ledger-simple.js?v=ledger-connected-2" defer></script>
-<link rel="stylesheet" href="./app/61f9e9de0a/signature-ticket.css"><script type="module" src="./app/61f9e9de0a/signature-ticket.js"></script>
+<link rel="stylesheet" href="./app/61f9e9de0a/ledger-simple.css?v=ledger-connected-4"><script src="./app/61f9e9de0a/ledger-simple.js?v=masterpiece-1" defer></script>
+<link rel="stylesheet" href="./app/61f9e9de0a/signature-ticket.css"><script type="module" src="./app/61f9e9de0a/signature-ticket.js?v=masterpiece-1"></script>
+<script type="module" src="./app/61f9e9de0a/masterpiece-grounds.js"></script>
 <link rel="stylesheet" href="./app/61f9e9de0a/on-course-simple.css?v=caddy-turn-1">
 <script src="./app/61f9e9de0a/on-course-simple.js?v=caddy-turn-1" defer></script>
 </body>
