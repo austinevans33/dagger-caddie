@@ -240,3 +240,22 @@ body.dcc-signature-shell[data-active-tab=bets] .app-shell > .content:not(:has(#d
 body.dcc-signature-shell[data-active-tab=bets] #dccPropBets > #dccSimpleLedger {
  margin-top:0!important;
 }
+body.dcc-signature-shell #gamesMenu #dccSavedGamesPanel > summary,
+body.dcc-signature-shell #gamesMenu #dccSavedGamesPanel .signature-archive {
+ background:var(--signature-surface)!important;color:var(--signature-ivory)!important;
+ border:0!important;box-shadow:none!important;
+}
+body.dcc-signature-shell #gamesMenu #dccSavedGamesPanel > summary :is(span,small) {
+ color:var(--signature-ivory)!important;
+}
+body.dcc-signature-shell #gamesMenu #dccSavedGamesPanel .signature-archive :is(label,p,.note) {
+ color:var(--signature-ivory)!important;
+}
+body.dcc-signature-shell #gamesMenu #dccSavedGamesPanel .signature-archive :is(.ledger-detail,.notice-card,.signature-archive-tools) {
+ background:transparent!important;color:var(--signature-ivory)!important;border-color:var(--signature-border)!important;
+}
+body.dcc-signature-shell #gamesMenu #dccSavedGamesPanel .signature-archive-tools > summary,
+body.dcc-signature-shell #gamesMenu #dccSavedGamesPanel .signature-archive-tools > button {
+ background:var(--signature-raised)!important;color:var(--signature-ivory)!important;
+ border:1px solid var(--signature-border)!important;
+}
