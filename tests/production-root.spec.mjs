@@ -1287,7 +1287,7 @@ test('legacy bag tools open in the Lab and preserve tracked data through recover
 test('Ticket Window returns to the same active scorecard hole',async ({page})=>{
   await checkInRock(page,'Gold · 6728 yards');
   await page.locator('#dccHomeScorecard').click();
-  await page.locator('#dcc-paper-next').click();
+  await page.getByRole('button',{name:'Pencil 4 strokes for hole 1',exact:true}).click();
   await expect(page.locator('#dcc-paper-progress')).toContainText('HOLE 2');
   await page.locator('[data-signature-ticket="round"]').click();
   await expect(page.locator('#dccPropHole')).toHaveValue('2');
