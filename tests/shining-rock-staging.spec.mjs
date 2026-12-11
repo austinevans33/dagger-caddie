@@ -87,7 +87,7 @@ test('two staging sessions share Shining Rock room scores, corrections and final
     await expect(page.locator('#dccPropHole')).toHaveValue('17');
     await expect(page.locator('#dccPropStake')).toHaveValue('');
     expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('dcc_side_bets_local_r66_v1')||'[]'))).toEqual([]);
-    await page.getByRole('button',{name:'My Tickets',exact:true}).click();
+    await page.locator('#dccSimpleLedger [data-competition=room]').click();
     async function saveHole(hole,a,b){
       await page.locator('#roomHole').selectOption(String(hole));
       const inputs=page.locator('#roomScoreRows input');

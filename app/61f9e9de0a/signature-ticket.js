@@ -66,6 +66,11 @@ function mount(){
   entry.closest('dialog')?.close();
   openNew();
  });
+ document.addEventListener('dcc:ticket-new',event=>{
+  const hole=event.detail?.hole;
+  if(Number.isInteger(hole)&&hole>=1&&hole<=18)get('dccPropHole').value=String(hole);
+  openNew();
+ });
  show('all');
  const params=new URLSearchParams(location.search);
  if(params.get('signature')==='ticket'){

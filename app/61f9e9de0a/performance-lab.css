@@ -21,7 +21,6 @@ button,select{background:none;border:0}
 .lab-bag>div:first-child{flex:1;min-width:0}
 .lab-bag strong{font:italic 22px Georgia,serif;display:block;overflow-wrap:anywhere}
 .lab-bag>div:last-child{border-left:1px solid var(--line);padding-left:12px;min-width:90px}
-.bag-art{width:68px;height:56px;flex:none}
 .panel,.lower{border:1px solid var(--line);border-radius:15px;background:var(--panel);padding:10px;margin-bottom:8px}
 .dispersion{display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px}
 .dispersion select{width:100%;font:21px Georgia,serif;padding:0 3px;max-width:100%}
@@ -75,7 +74,6 @@ dialog details,#history{margin-top:12px;border-top:1px solid var(--line)}
  .lab-bag{gap:6px}
  .lab-bag strong{font-size:19px}
  .lab-bag>div:last-child{min-width:75px}
- .bag-art{width:42px}
 }
 .lab-current-equipment {display:grid;gap:8px;margin-block:12px}
 .lab-current-equipment article {background:#18382b;border:1px solid #526457;border-radius:10px;padding:12px}
@@ -89,3 +87,8 @@ dialog details,#history{margin-top:12px;border-top:1px solid var(--line)}
 #lab-equipment-collection figure {margin:0;border:1px solid #526457;border-radius:8px;overflow:hidden}
 #lab-equipment-collection img {display:block;width:100%;height:auto}
 #lab-equipment-collection figcaption {padding:7px;color:#f5edda}
+.lab-equipment-identity,#lab-former-equipment > li {display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.lab-equipment-identity > div {min-width:0}
+.gap-row .equipment-category-art {width:31px;height:31px;border-radius:4px}
+#lab-club-editor .equipment-category-art {margin-top:8px}
+#lab-equipment select,#lab-club-editor select,#recording select,#club {width:100%;min-width:0;max-width:100%;min-height:44px}

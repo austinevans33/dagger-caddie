@@ -88,3 +88,11 @@ body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play] #dccR62Accoun
 #dccClubhouseHome.signature-home .signature-actions :is(a,button){overflow-wrap:anywhere}
 #dccClubhouseHome.signature-home .dcc-current-round{padding:12px 16px!important}
 #dccClubhouseHome.signature-home .dcc-current-round #dccHomeScorecard{padding-inline:12px!important}
+
+.equipment-category-art {
+ display:block;width:64px;height:64px;object-fit:contain;aspect-ratio:1;
+ border-radius:8px;background:#0c2318;flex:none;
+}
+.equipment-category-art[hidden] {display:none!important}
+select + .equipment-category-art {margin-top:6px}
+.dcc-advice-club > .equipment-category-art {float:right;margin:0 0 5px 8px}

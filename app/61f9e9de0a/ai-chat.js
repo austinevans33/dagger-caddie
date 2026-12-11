@@ -1,3 +1,4 @@
+import {equipmentImage,findEquipmentClub,illustrateClubSelect,readEquipmentBag} from './equipment-collection.js';
 import {parseLaunchMonitorCsv,launchMonitorBatch,mergeLaunchMonitorBatch,readMonitorExport,mapMonitorExport,reviseImportedMeasurement} from './launch-monitor-import.js';
 import {readSoloCard} from './solo-scorecard.js?v=premium-paper-9';
 import {buildCaddyTarget} from './caddy-target-policy.js';
@@ -135,6 +136,8 @@ let shotQuality = null;
 let shotHorizontal = null;
 let shotVertical = null;
 
+const resolveBagClub=name=>findEquipmentClub(readEquipmentBag(),name);
+const refreshShotClubArt=illustrateClubSelect($('aiShotClub'),resolveBagClub);
 function refreshShotClubs() {
   const select = document.getElementById('aiShotClub');
   if (!select) return;
@@ -174,6 +177,7 @@ function refreshShotClubs() {
   if (clubs.includes(previous)) {
     select.value = previous;
   }
+  refreshShotClubArt();
 }
 
 refreshShotClubs();
@@ -664,6 +668,11 @@ function renderDaggerAdvice(target, reply) {
     const el=document.createElement('section'); el.className=className;
     const h=document.createElement('div');h.className='dcc-advice-label';h.textContent=heading;
     const body=document.createElement('div');body.className='dcc-advice-copy';body.textContent=value;
+    if(className==='dcc-advice-club'){
+      const recommendation=value.split('\n')[0].trim().replace(/^\*\*|\*\*$/g,'');
+      const club=readEquipmentBag().find(entry=>entry?.name?.trim().toLowerCase()===recommendation.toLowerCase());
+      if(club)el.append(equipmentImage(document,club));
+    }
     el.append(h,body);card.append(el);
   };
   if(intro) section('dcc-advice-intro','CADDY NOTE',intro);

@@ -23,7 +23,7 @@ try{
   await desk.locator('#dcc-starter-query').fill('Shining Rock');
   await desk.locator('#dcc-starter-search').click();
   await desk.locator('#dcc-starter-results button').filter({hasText:'The Rock'}).click();
-  await desk.locator('#dcc-starter-tees').selectOption({label:'Gold · 6728 yards'});
+  await desk.getByRole('group',{name:'Your tees'}).getByRole('button',{name:'Gold · 6728 yards',exact:true}).click();
   if(width===390)await page.screenshot({path:output+'/'+env+'-starter.png'});
   await desk.locator('#dcc-starter-checkin').click();
   await desk.waitFor({state:'hidden'});

@@ -57,7 +57,8 @@
  <div id="lab-current-equipment" class="lab-current-equipment"></div>
  <details hidden><summary>Former equipment</summary><ul id="lab-former-equipment"></ul></details>
  <details class="equipment-collection"><summary>Dagger Equipment Collection</summary><div id="lab-equipment-collection"></div></details>
- <p><a href="../../?signature=bag-tools">Bag backups, cloud sync and wedge settings</a></p>
+ <details id="lab-cloud-bag"><summary>Cloud Golf Bag</summary><div data-cloud-bag-host><p role="status"></p></div></details>
+ <p><a href="../../?signature=bag-tools">Bag backups and wedge settings</a></p>
   <details id="comparison"><summary>Compare equipment</summary>
    <div class="filters"><label>Configuration A <select id="compare-a"></select></label><label>Configuration B <select id="compare-b"></select></label></div>
    <div id="compare-results" aria-live="polite"></div>
@@ -80,6 +81,7 @@
  <form>
   <header><h2 id="lab-club-editor-title"></h2><button type="button" class="close" data-close>Cancel</button></header>
   <fieldset><label>Club name <input name="clubName" maxlength="60" required></label>
+  <label>Club category <select name="category"><option value="">Use club name</option></select></label>
   <label>Saved carry estimate (yd) <input name="yards" type="number" inputmode="decimal" min="10" max="400" step="any" required></label></fieldset>
   <p data-equipment-note></p><p role="status"></p><button type="submit" class="primary"></button>
  </form>

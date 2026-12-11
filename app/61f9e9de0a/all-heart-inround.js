@@ -33,19 +33,14 @@ export function mountAllHeartInRound({doc, storage, root, record}) {
       const answer=accepted=>{
         try {
           if(accepted && offer.moment.action==='open-ticket-window'){
-            const openTicket=doc.getElementById('dccGamesTicketWindow');
-            const ticketForm=doc.getElementById('dccPropFormWrap');
-            const holeField=doc.getElementById('dccPropHole');
-            if(!openTicket||!ticketForm||!holeField||
+            if(!doc.querySelector('[data-competition-panel="ticket"]')||
                 confirmedDareRoomPlayers(current.card.identity,offer.hole)<2){
               refresh(current.active,current.card);
               return;
             }
             if(!respondToAllHeart(storage,current.card,offer,true))return;
-            const alreadyOpen=ticketForm.open;
             root.closest('dialog')?.close();
-            openTicket.click();
-            if(!alreadyOpen&&!holeField.value)holeField.value=String(offer.hole);
+            doc.dispatchEvent(new CustomEvent('dcc:ticket-new',{detail:{hole:offer.hole}}));
             return;
           }
           if(respondToAllHeart(storage,current.card,offer,accepted)) refresh(current.active,current.card);

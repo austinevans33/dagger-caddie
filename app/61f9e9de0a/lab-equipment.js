@@ -1,7 +1,4 @@
-const collection=[
- ['driver','Driver'],['mini','Mini driver'],['fairway','Fairway wood'],['hybrid','Hybrid'],
- ['iron','Iron'],['wedge','Wedge'],['putter','Putter']
-];
+import {EQUIPMENT_COLLECTION,equipmentCategory,equipmentImage,showEquipmentArt} from './equipment-collection.js';
 
 const bagKey='dagger_profile';
 const historyKey='dagger_equipment_history_v1';
@@ -23,11 +20,10 @@ export function mountLabEquipment(container,onSave){
  const status=container.querySelector('#lab-equipment-status');
  const history=container.querySelector('#lab-former-equipment');
  const gallery=container.querySelector('#lab-equipment-collection');
- for(const [slug,label] of collection){
+ for(const [slug,label] of Object.entries(EQUIPMENT_COLLECTION)){
   const figure=document.createElement('figure');
-  const image=document.createElement('img');
+  const image=equipmentImage(document,{category:slug});
   const caption=document.createElement('figcaption');
-  image.src='./equipment-art/'+slug+'.webp';
   image.loading='lazy';image.alt='';
   image.width=240;image.height=240;
   caption.textContent=label;
@@ -36,6 +32,13 @@ export function mountLabEquipment(container,onSave){
  }
  const dialog=document.getElementById('lab-club-editor');
  const form=dialog.querySelector('form');
+ const picker=form.elements.category;
+ for(const [slug,label] of Object.entries(EQUIPMENT_COLLECTION))picker.add(new Option(label,slug));
+ const preview=equipmentImage(document);
+ form.querySelector('fieldset').append(preview);
+ const refreshPreview=()=>showEquipmentArt(preview,{name:form.elements.clubName.value,category:picker.value});
+ form.elements.clubName.addEventListener('input',refreshPreview);
+ picker.addEventListener('change',refreshPreview);
  let draft;
  function render(){
   list.replaceChildren();
@@ -51,14 +54,19 @@ export function mountLabEquipment(container,onSave){
      title.textContent=club.name;
      const yards=carry(club);
      source.textContent=Number.isFinite(yards)?yards+' yd · '+(Number.isFinite(club.manualCarry)?'Saved carry estimate':'Saved range average'):'No saved carry';
-     item.append(title,source,button('Edit',()=>open('Edit',index)),button('Replace',()=>open('Replace',index)),button('Retire',()=>open('Retire',index)));
+     const identity=document.createElement('div');
+     identity.className='lab-equipment-identity';
+     const copy=document.createElement('div');
+     copy.append(title,source);
+     identity.append(equipmentImage(document,club),copy);
+     item.append(identity,button('Edit',()=>open('Edit',index)),button('Replace',()=>open('Replace',index)),button('Retire',()=>open('Retire',index)));
      list.append(item);
     });
    if(!list.children.length)list.textContent='Add a club and its carry estimate to start your bag.';
    for(const row of archive){
     if(typeof row?.club?.name!=='string')continue;
     const item=document.createElement('li');
-    item.textContent=row.club.name+(Number.isFinite(carry(row.club))?' · '+carry(row.club)+' yd':'');
+    item.append(equipmentImage(document,row.club),document.createTextNode(row.club.name+(Number.isFinite(carry(row.club))?' · '+carry(row.club)+' yd':'')));
     history.append(item);
    }
    history.parentElement.hidden=!history.children.length;
@@ -73,6 +81,8 @@ export function mountLabEquipment(container,onSave){
    dialog.querySelector('h2').textContent=action+' club';
    dialog.querySelector('[role=status]').textContent='';
    form.elements.clubName.value=action==='Edit'?club.name:'';
+   picker.value=action==='Edit'&&Object.hasOwn(EQUIPMENT_COLLECTION,club.category)?club.category:'';
+   refreshPreview();
    form.elements.yards.value=action==='Edit'&&Number.isFinite(carry(club))?carry(club):'';
    const retire=action==='Retire';
    form.querySelector('fieldset').hidden=retire;
@@ -98,6 +108,8 @@ export function mountLabEquipment(container,onSave){
     const edited=action==='Edit'?
      {...club,name,...(yards===carry(club)?{}:{manualCarry:yards})}:
      {name,carry:yards,manualCarry:yards,n:0,off:15};
+    if(Object.hasOwn(EQUIPMENT_COLLECTION,picker.value))edited.category=picker.value;
+    else if(equipmentCategory(name)||Object.hasOwn(edited,'category'))delete edited.category;
     if(action==='Add')next.push(edited);
     else next[index]=edited;
    }

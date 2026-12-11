@@ -1210,12 +1210,18 @@ test('Lab equipment edits the existing bag and retains previous clubs and shot r
   await page.goto(launch+'app/61f9e9de0a/performance-lab.html?view=equipment');
   const list=page.locator('#lab-current-equipment');
   await expect(list).toContainText('150 yd · Saved range average');
+  await expect(list.locator('img')).toHaveAttribute('data-equipment-category','iron');
   const editor=page.getByRole('dialog');
   await page.getByRole('button',{name:'Add club',exact:true}).click();
   await editor.getByLabel('Club name').fill('Mini driver');
   await editor.getByLabel('Saved carry estimate (yd)').fill('240');
   await editor.getByRole('button',{name:'Add club',exact:true}).click();
   await expect(list.locator('h3').first()).toHaveText('Mini driver');
+  await expect(list.locator('article').first().locator('img')).toHaveAttribute('data-equipment-category','mini');
+  await page.getByRole('button',{name:'Overview',exact:true}).click();
+  await page.getByRole('combobox',{name:'Select club',exact:true}).selectOption('Mini driver');
+  await expect(page.locator('#club + img')).toHaveAttribute('data-equipment-category','mini');
+  await page.getByRole('button',{name:'Equipment',exact:true}).click();
   const iron=list.locator('article').filter({hasText:'7 Iron'});
   await iron.getByRole('button',{name:'Edit',exact:true}).click();
   await editor.getByLabel('Saved carry estimate (yd)').fill('157');

@@ -1,3 +1,4 @@
+import {findEquipmentClub,illustrateClubSelect,readEquipmentBag} from './equipment-collection.js';
 import {applySignature,signatureDock,clubhouseIcon} from './signature-system.js?v=approved-lab-1';
 import {SOLO_ARCHIVE_KEY} from './solo-round-reset.js';
 import {ghostRivalries} from './ghost-partial-archive.js';
@@ -137,7 +138,14 @@ function mount(){
  new MutationObserver(syncDock).observe(document.body,{attributes:true,attributeFilter:['class','data-active-tab']});
  syncDock();
  const requested=new URLSearchParams(location.search).get('signature');
- if(requested==='bag-tools')window.addEventListener('load',()=>openTab('bag'),{once:true});
+ if(requested==='bag-tools'){
+  window.addEventListener('load',()=>openTab('bag'),{once:true});
+  const select=document.getElementById('manualclub');
+  const update=illustrateClubSelect(select,()=>readEquipmentBag()[Number(select.value)]);
+  if(select)new MutationObserver(update).observe(select,{childList:true});
+ }
+ const tendency=document.querySelector('#shotTendenciesContent select');
+ illustrateClubSelect(tendency,name=>findEquipmentClub(readEquipmentBag(),name));
  if(['play','trip','more'].includes(requested)){
   window.addEventListener('load',()=>actions[requested](),{once:true});
  }

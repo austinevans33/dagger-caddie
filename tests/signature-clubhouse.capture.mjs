@@ -38,7 +38,7 @@ try {
   await desk.locator('#dcc-starter-query').fill('Shining Rock');
   await desk.locator('#dcc-starter-search').click();
   await desk.locator('#dcc-starter-results button').filter({hasText:'The Rock'}).click();
-  await desk.locator('#dcc-starter-tees').selectOption({label:'Gold · 6728 yards'});
+  await desk.getByRole('group',{name:'Your tees'}).getByRole('button',{name:'Gold · 6728 yards',exact:true}).click();
   await desk.locator('#dcc-starter-checkin').click();
   await dock.getByRole('button',{name:'Play',exact:true}).tap();
   const live=page.getByRole('dialog',{name:'Dagger Country Club scorecard'});
