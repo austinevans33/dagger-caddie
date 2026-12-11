@@ -9,6 +9,7 @@ function read(key){
  return value;
 }
 const carry=club=>Number.isFinite(club.manualCarry)?club.manualCarry:club.carry;
+const hasCarry=yards=>Number.isFinite(yards)&&yards>0;
 const button=(label,action)=>{
  const node=document.createElement('button');
  node.type='button';node.textContent=label;node.addEventListener('click',action);
@@ -53,7 +54,7 @@ export function mountLabEquipment(container,onSave){
      const source=document.createElement('p');
      title.textContent=club.name;
      const yards=carry(club);
-     source.textContent=Number.isFinite(yards)?yards+' yd · '+(Number.isFinite(club.manualCarry)?'Saved carry estimate':'Saved range average'):'No saved carry';
+     source.textContent=hasCarry(yards)?yards+' yd · '+(Number.isFinite(club.manualCarry)?'Saved carry estimate':club.n>0?'Saved range average':'Saved carry'):'No saved carry';
      const identity=document.createElement('div');
      identity.className='lab-equipment-identity';
      const copy=document.createElement('div');
@@ -66,7 +67,7 @@ export function mountLabEquipment(container,onSave){
    for(const row of archive){
     if(typeof row?.club?.name!=='string')continue;
     const item=document.createElement('li');
-    item.append(equipmentImage(document,row.club),document.createTextNode(row.club.name+(Number.isFinite(carry(row.club))?' · '+carry(row.club)+' yd':'')));
+    item.append(equipmentImage(document,row.club),document.createTextNode(row.club.name+(hasCarry(carry(row.club))?' · '+carry(row.club)+' yd':'')));
     history.append(item);
    }
    history.parentElement.hidden=!history.children.length;
@@ -83,7 +84,7 @@ export function mountLabEquipment(container,onSave){
    form.elements.clubName.value=action==='Edit'?club.name:'';
    picker.value=action==='Edit'&&Object.hasOwn(EQUIPMENT_COLLECTION,club.category)?club.category:'';
    refreshPreview();
-   form.elements.yards.value=action==='Edit'&&Number.isFinite(carry(club))?carry(club):'';
+   form.elements.yards.value=action==='Edit'&&hasCarry(carry(club))?carry(club):'';
    const retire=action==='Retire';
    form.querySelector('fieldset').hidden=retire;
    form.querySelector('fieldset').disabled=retire;
