@@ -14,7 +14,7 @@ HOTFIX_FILES = frozenset({"app/61f9e9de0a/clubhouse-home.js", "app/61f9e9de0a/cl
 LEGACY = "390b501ffd0b923c6b009ca70509e32319b2e032"
 # Reviewable successor pin. Every changed runtime byte comes from this immutable source.
 SUCCESSOR = "d9bc012add5d3ffddf292eb19351d3a49130c77c"
-PRE_RELEASE = "d4c71c60e24f5bdf34c1742fcc2e3c20353b68b1"
+PRE_RELEASE = "8f2ff71e7c7de047508a12c48d3763e66819aff0"
 KINGDOM_SOURCE = "227f400e0c358c6abda06f70fa5efa17b6e712dd"
 GAMEPLAY_SOURCE = "daa3da1216430076328afc918686e6ee3b64c0e0"
 HEART_SOURCE = "00b6fa3f70f12d2164df630cf1b87ccb417e6ee7"
@@ -399,6 +399,20 @@ def expected_files():
         *(PREFIX + name for name in ("clubhouse-home.js", "signature-clubhouse.css", "signature-live-round.js")),
     ):
         bundle[path] = object_bytes(masterpiece_portraits, path)
+    masterpiece_masthead = "5c27ef8f1ace2b91fc54b90079b7851a970f851f"
+    for path in (
+        "19th-hole.html",
+        "app/61f9e9de0a/clubhouse-home.js",
+        "app/61f9e9de0a/golfer-profile.js",
+        "app/61f9e9de0a/performance-lab.js",
+        "app/61f9e9de0a/signature-record.js",
+        "app/61f9e9de0a/signature-system.css",
+        "app/61f9e9de0a/signature-system.js",
+        "app/61f9e9de0a/starters-desk-ui.js",
+        "ghost-preview.html",
+        "yardage-preview.html",
+    ):
+        bundle[path] = object_bytes(masterpiece_masthead, path)
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 
