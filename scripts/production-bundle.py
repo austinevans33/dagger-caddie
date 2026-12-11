@@ -424,6 +424,9 @@ def expected_files():
         "app/61f9e9de0a/starters-desk-ui.js",
     ):
         bundle[path] = object_bytes(masterpiece_secondary, path)
+    for name in ("signature-clubhouse.css", "signature-money.css"):
+        path = PREFIX + name
+        bundle[path] = object_bytes("c461cae59c4b1c7f4e0ad59d1e997ecd35d33799", path)
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 
