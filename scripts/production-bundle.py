@@ -383,7 +383,7 @@ def expected_files():
         )),
     ):
         bundle[path] = object_bytes(equipment_collection, path)
-    masterpiece_consolidation = "0d259acbf2a91ecf3d2893c15c024445b9800021"
+    masterpiece_consolidation = "7dddb1ef6b317b3260ea308d68a52501bcffcaca"
     for path in (
         "index.html",
         *(PREFIX + name for name in (
