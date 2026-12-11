@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // The callable enforces membership and serializes all state transitions.
+    match /multiplayerV1/{roomId}/{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

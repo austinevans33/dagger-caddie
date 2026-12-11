@@ -138,7 +138,7 @@ body.dcc-signature-shell :is(#gamesMenu,#dccSimpleLedger) .competition-links {
  border:0;background:#112d22;border-radius:10px;
 }
 body.dcc-signature-shell :is(#gamesMenu,#dccSimpleLedger) .competition-links button {
- background:transparent!important;border:0!important;text-align:center;
+ background:transparent!important;color:var(--signature-ivory)!important;border:0!important;text-align:center;
  min-width:0;min-height:44px;padding:3px!important;font:600 11px/1.15 system-ui!important;
 }
 body.dcc-signature-shell :is(#gamesMenu,#dccSimpleLedger) .competition-links [aria-current=page] {
