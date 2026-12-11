@@ -1,5 +1,5 @@
 import {applySignature,signatureDock} from './signature-system.js';
-import {bagGapping,compareEquipment,filterPerformanceRows,measuredPerformanceRows,performanceSession,summarizePerformance} from './performance-analytics.js';
+import {bagGapping,compareEquipment,filterPerformanceRows,measuredPerformanceRows,performanceSession,performanceTrends,summarizePerformance} from './performance-analytics.js';
 import {normalizeShotMeasurement} from './measured-shot-dispersion.js';
 import {launchMonitorBatch,mergeLaunchMonitorBatch,parseLaunchMonitorCsv,readMonitorExport,mapMonitorExport} from './launch-monitor-import.js';
 
@@ -60,25 +60,27 @@ function renderChart(rows){
  const side=Math.max(10,Math.ceil(Math.max(...lateral.map(Math.abs))/5)*5);
  const min=Math.max(0,Math.floor((Math.min(...carries)-5)/10)*10);
  const max=Math.ceil((Math.max(...carries)+5)/10)*10;
- const x=v=>left+(v-min)/(max-min)*(right-left);
- const y=v=>top+(side-v)/(2*side)*(bottom-top);
+ const x=v=>left+(v+side)/(2*side)*(right-left);
+ const y=v=>bottom-(v-min)/(max-min)*(bottom-top);
  ctx.font='11px system-ui';
  for(let i=0;i<=4;i++){
-  const carry=min+(max-min)*i/4,offset=side-side*i/2;
-  ctx.strokeStyle='#3e524e';
-  ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(x(carry),top);ctx.lineTo(x(carry),bottom);ctx.stroke();
-  ctx.strokeStyle=offset===0?'#a1c7b9':'#3e524e';ctx.setLineDash(offset===0?[4,4]:[]);
-  ctx.beginPath();ctx.moveTo(left,y(offset));ctx.lineTo(right,y(offset));ctx.stroke();
-  ctx.fillStyle='#ccdcd4';ctx.textAlign='right';ctx.fillText((offset>0?'+':'')+round(offset),left-6,y(offset)+4);
-  ctx.textAlign='center';ctx.fillText(round(carry),x(carry),bottom+15);
+  const carry=min+(max-min)*i/4,offset=-side+side*i/2;
+  ctx.strokeStyle=offset===0?'#a1c7b9':'#3e524e';
+  ctx.setLineDash(offset===0?[4,4]:[]);
+  ctx.beginPath();ctx.moveTo(x(offset),top);ctx.lineTo(x(offset),bottom);ctx.stroke();
+  ctx.strokeStyle='#3e524e';ctx.setLineDash([]);
+  ctx.beginPath();ctx.moveTo(left,y(carry));ctx.lineTo(right,y(carry));ctx.stroke();
+  ctx.fillStyle='#ccdcd4';ctx.textAlign='right';ctx.fillText(round(carry),left-6,y(carry)+4);
+  ctx.textAlign='center';ctx.fillText(offset===0?'Target':round(Math.abs(offset))+(offset<0?' L':' R'),x(offset),bottom+15);
  }
- ctx.fillText('Carry (yd)',(left+right)/2,height-3);
+ ctx.textAlign='left';
+ ctx.fillText('Carry (yd)',left,11);
  ctx.fillStyle='#c1eedb';
  for(const row of rows){
-  const point={x:x(row.measurement.carryYards),y:y(row.measurement.lateralYards),row};
+  const point={x:x(row.measurement.lateralYards),y:y(row.measurement.carryYards),row};
   ctx.beginPath();ctx.arc(point.x,point.y,3.6,0,2*Math.PI);ctx.fill();plotted.push(point);
  }
- label.textContent='Dashed line = target. Left is negative. Tap a shot to inspect it.';
+ label.textContent='Tap a shot to inspect its carry and miss.';
 }
 function renderGaps(rows){
  const profiles=bagGapping(rows);
@@ -109,6 +111,7 @@ function render(){
  try{
   const bag=readList('dagger_profile').map(row=>row?.name).filter(name=>typeof name==='string'&&name.trim());
   const rows=measuredPerformanceRows(readList(key));
+  $('lab-bag').textContent=(bag.length?bag.length+' bag clubs':'No bag clubs')+' · '+rows.length+' recorded shots';
   options(club,labelPairs([...bag,...rows.map(row=>row.shot.club)]),'Choose a club');
   if(!club.value&&rows.length)club.value=rows.at(-1).shot.club;
   options(manual.elements.club,labelPairs(bag),'Choose a bag club');
@@ -137,12 +140,23 @@ function render(){
   $('lab-error').hidden=true;
   renderChart(displayed);
   renderGaps(subset);
-  const nodes=[...displayed].reverse().map(row=>{
+  const days=performanceTrends(displayed);
+  const trend=days.map(({date,carry,spin})=>make('p',date+' · '+round(carry.median)+' yd median · '+carry.count+' shots'+(spin?' · '+round(spin.median)+' rpm median ('+spin.count+' measured)':''),'lab-history-row'));
+  $('trend-list').replaceChildren(...(trend.length?trend:[make('p','Record dated measurements to see trends.','subline')]));
+  const history=filterPerformanceRows(rows,{...criteria,club:club.value,equipment:equipment.value,includeExcluded:true})
+   .filter(row=>row.shot.club===club.value);
+  const sessionCounts=new Map();
+  for(const {shot} of history){
+   const label=performanceSession(shot);
+   sessionCounts.set(label,(sessionCounts.get(label)||0)+1);
+  }
+  $('session-history').replaceChildren(...[...sessionCounts].reverse().map(([label,count])=>make('p',label+' · '+count+' shots','lab-history-row')));
+  const nodes=[...history].reverse().map(row=>{
    const {shot,measurement}=row;
    const spin=Number.isFinite(shot.lab?.spin)?' · '+round(shot.lab.spin)+' rpm':'';
    const button=make('button',round(measurement.carryYards)+' yd carry · '+directional(measurement.lateralYards)+spin,'shot-row');
    button.type='button';
-   button.append(make('small',performanceSession(shot)+(shot.lab?.equipment?' · '+shot.lab.equipment:'')+(shot.lab?.marked?' · Marked':'')));
+   button.append(make('small',performanceSession(shot)+(shot.lab?.equipment?' · '+shot.lab.equipment:'')+(shot.lab?.marked?' · Marked':'')+(shot.lab?.excluded===true?' · Excluded':'')));
    button.onclick=()=>beginEdit(row);
    return button;
   });
@@ -154,6 +168,7 @@ function beginEdit(row){
  edit.elements.carry.value=row.measurement.carryYards;
  edit.elements.lateral.value=row.measurement.lateralYards;
  edit.elements.marked.checked=row.shot.lab?.marked===true;
+ edit.elements.excluded.checked=row.shot.lab?.excluded===true;
  $('edit-status').textContent='';
  $('editing').showModal();
 }
@@ -162,12 +177,18 @@ function saveEdit(remove){
   const shots=readList(key),shot=shots[selected.index];
   if(JSON.stringify(shot)!==selected.snapshot)throw Error('This shot changed in another window. Reopen it to edit.');
   if(remove)shots.splice(selected.index,1);
-  else shots[selected.index]={...shot,measurement:validate(edit.elements),lab:{...shot.lab,marked:edit.elements.marked.checked}};
+  else shots[selected.index]={...shot,measurement:validate(edit.elements),lab:{...shot.lab,marked:edit.elements.marked.checked,excluded:edit.elements.excluded.checked}};
   write(shots);
   $('editing').close();
   render();
  }catch(error){$('edit-status').textContent=error.message;}
 }
+const viewButtons=document.querySelectorAll('[data-lab-view]');
+for(const button of viewButtons)button.addEventListener('click',()=>{
+ for(const tab of viewButtons)tab.setAttribute('aria-pressed',String(button===tab));
+ for(const panel of document.querySelectorAll('[data-lab-panel]'))panel.hidden=panel.id!=='lab-'+button.dataset.labView;
+ if(button.dataset.labView==='overview')renderChart(displayed);
+});
 for(const filter of [club,sample,session,equipment,$('from'),$('to'),$('compare-a'),$('compare-b')])filter.onchange=render;
 $('record').onclick=()=>{
  manual.elements.club.value=club.value;

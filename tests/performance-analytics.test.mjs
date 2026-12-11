@@ -35,3 +35,15 @@ test('carry gaps and overlapping ranges require samples from both clubs',()=>{
  assert.equal(second.overlap,true);
  assert.equal(third.gap,null);
 });
+
+test('excluded measurements stay in history and leave Lab and Caddy summaries',async()=>{
+ const {measuredClubProfile}=await import('../app/61f9e9de0a/measured-shot-dispersion.js');
+ const {performanceTrends}=await import('../app/61f9e9de0a/performance-analytics.js');
+ const shots=[shot(150,'A'),shot(170,'A',{date:'2026-12-06',spin:6200}),shot(250,'A',{excluded:true})];
+ const rows=measuredPerformanceRows(shots);
+ assert.equal(filterPerformanceRows(rows,{includeExcluded:true}).length,3);
+ assert.equal(measuredClubProfile(shots,'7 iron').typicalCarry,160);
+ assert.deepEqual(performanceTrends(filterPerformanceRows(rows)).map(row=>[row.date,row.carry.median,row.spin?.median]),[
+  ['2026-12-06',170,6200],['2026-12-07',150,undefined]
+ ]);
+});
