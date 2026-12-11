@@ -427,6 +427,7 @@ def expected_files():
     for name in ("signature-clubhouse.css", "signature-money.css"):
         path = PREFIX + name
         bundle[path] = object_bytes("c461cae59c4b1c7f4e0ad59d1e997ecd35d33799", path)
+    bundle[PREFIX + "signature-clubhouse.css"] = object_bytes("56426791d8f74ed3be1fd81b5a3a37f4eadb8cbd", PREFIX + "signature-clubhouse.css")
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 
