@@ -36,6 +36,27 @@ function mount(){
  get('dccLedgerRecordsLinks').removeAttribute('data-tab');
  const localHistory=get('actionRecords');
  localHistory.querySelector('summary span').textContent='Local game settlements';
+ const gameBackup=document.createElement('button');
+ const gameBackupStatus=document.createElement('p');
+ gameBackup.type='button';
+ gameBackup.className='btn-secondary';
+ gameBackup.textContent='Export games and bets backup';
+ gameBackupStatus.setAttribute('role','status');
+ gameBackup.addEventListener('click',()=>{
+  try{
+   const read=(key,fallback)=>JSON.parse(localStorage.getItem(key)??fallback);
+   const data={
+    activeW:read('dagger_foursome_active','null'),wHistory:read('dagger_foursome_history','[]'),
+    activeG:read('dagger_bbb_active','null'),gHistory:read('dagger_bbb_history','[]')
+   };
+   const link=document.createElement('a');
+   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+   link.href=url;link.download='dagger-games-and-bets-backup.json';link.click();
+   setTimeout(()=>URL.revokeObjectURL(url),1000);
+   gameBackupStatus.textContent='Game backup exported.';
+  }catch{gameBackupStatus.textContent='Saved games could not be read. Check local storage and try again.';}
+ });
+ localHistory.append(gameBackup,gameBackupStatus);
  panels.ledger.append(get('dccTicketFinancialHistory'),get('dccRecordedSettlements'),get('dccPropHistoryWrap'),
   localHistory,get('dccLedgerRecordsLinks'),desk.querySelector('.dcc-r66-archive'));
 

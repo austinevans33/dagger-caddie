@@ -7,6 +7,7 @@ const fields = {
  selectedCaddie:'dagger_selected_caddie', personality:'dagger_personality', roast:'dagger_roast',
  betState:'dagger_bet_state'
 };
+const caddies=new Set(['keith','reginald','vinny','kyle']);
 const arrays=new Set(['profile','loggedShots','equipmentHistory','rangeSessions','importSignatures']);
 const objects=new Set(['wedgeFeels','greens','holeNotes','betState']);
 const stored=(key,fallback)=>JSON.parse(localStorage.getItem(key)??JSON.stringify(fallback));
@@ -32,7 +33,9 @@ function snapshot(){
  const result={};
  for(const [field,key] of Object.entries(fields)){
   const raw=localStorage.getItem(key);
-  if(raw!==null)result[field]=JSON.parse(raw);
+  if(raw===null)continue;
+  // Older Starter’s Desk builds also wrote the caddie ID as a raw string.
+  result[field]=field==='selectedCaddie'&&caddies.has(raw)?raw:JSON.parse(raw);
  }
  result.profile??=[];
  return result;
@@ -48,7 +51,7 @@ function validateBackup(backup){
   if(!Object.hasOwn(backup,field))continue;
   const value=backup[field];
   if(arrays.has(field)&&!Array.isArray(value)||objects.has(field)&&!isObject(value))throw Error('The backup contains invalid '+field+'.');
-  if(field==='selectedCaddie'&&!['keith','reginald','vinny','kyle'].includes(value))continue;
+  if(field==='selectedCaddie'&&!caddies.has(value))continue;
   if(field==='personality'&&!['pro','dry','smart'].includes(value))continue;
   if(field==='roast'&&![0,1,2,3].includes(Number(value)))continue;
   if(field==='betState'&&(!Array.isArray(value.results)||value.results.length!==18))throw Error('The backup contains an invalid round record.');

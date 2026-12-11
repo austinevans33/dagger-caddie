@@ -1248,6 +1248,7 @@ test('legacy bag tools open in the Lab and preserve tracked data through recover
   await page.addInitScript(()=>{
     if(localStorage.getItem('equipment-tools-fixture'))return;
     localStorage.setItem('equipment-tools-fixture','1');
+    localStorage.setItem('dagger_selected_caddie','keith');
     localStorage.setItem('dagger_profile',JSON.stringify([{name:'7 Iron',carry:150,manualCarry:154,off:5,n:2}]));
     localStorage.setItem('dagger_wedges',JSON.stringify({50:48}));
     localStorage.setItem('dagger_shot_log',JSON.stringify([{club:'7 Iron',result:'Keep measured history'}]));
@@ -1282,6 +1283,7 @@ test('legacy bag tools open in the Lab and preserve tracked data through recover
   expect(after.shots[0].result).toBe('Keep measured history');
   expect(after.wedges).toEqual({50:48,75:72.5});
   expect(after.recovery.profile[0]).toMatchObject({name:'7 Iron',manualCarry:154,n:3});
+  expect(after.recovery.selectedCaddie).toBe('keith');
 });
 
 test('Ticket Window returns to the same active scorecard hole',async ({page})=>{
