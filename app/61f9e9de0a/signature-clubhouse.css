@@ -194,3 +194,34 @@ body.dcc-signature-shell[data-active-tab=settings] .content .dcc-account-drawer 
 body.dcc-signature-shell[data-active-tab=settings] .content [data-tab=settings] :is(h2,h3) {
  font-family:Georgia,serif;
 }
+
+/* Account owns its own editorial title and a single authentication surface. */
+body.dcc-signature-shell .content #dccR86Clubhouse {
+ background:none!important;border:0!important;padding:2px 12px 12px!important;box-shadow:none!important;
+}
+#dccR86Clubhouse :is(.dcc-r86-eyebrow,.dcc-r86-title,.dcc-r158-clubhouse-tagline) {display:none!important}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-r86-account {
+ background:#10271e!important;color:#f5edda!important;border:0!important;padding:12px 14px!important;
+}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-r86-account h3 {
+ color:inherit;font:500 27px Georgia,serif;
+}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-r86-desc {color:#c7cec0}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-r86-account .dcc-account-drawer {
+ color:#f5edda!important;border:0!important;background:none!important;
+}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-r86-account .dcc-account-drawer > summary {
+ color:inherit!important;border-block-start:1px solid #8e795b70;
+}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-account-body {
+ background:none!important;border:0!important;box-shadow:none!important;padding:0!important;
+}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-account-body :is(label,.note,.muted) {color:#ddd5bd!important}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-account-body :is(input,select) {
+ background:#1b392b!important;color:#fbefda!important;border:1px solid #8f7b59!important;
+ min-height:44px;font-size:16px!important;
+}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-account-body input::placeholder {color:#b4b9ad}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-account-body :is(.notice-card,.acct-status) {
+ background:#173427!important;color:inherit!important;box-shadow:none!important;
+}

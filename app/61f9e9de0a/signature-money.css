@@ -165,3 +165,10 @@ body.dcc-signature-shell #dccSimpleLedger :is(#actionRecords,#dccLedgerRecordsLi
 body.dcc-signature-shell #dccSimpleLedger :is(#actionRecords,#dccLedgerRecordsLinks,#newWagers) > summary {
  background:none!important;color:#f5edda!important;border:0!important;box-shadow:none!important;
 }
+body.masterpiece-ghost-open .content #dccGhostCard {
+ border:0!important;box-shadow:none!important;background:transparent!important;
+}
+body.masterpiece-ghost-open #dccGhostCard #dccGhostRules {
+ background:#10271e!important;border:0!important;color:#f5edda!important;
+}
+body.masterpiece-ghost-open #dccGhostCard #dccGhostRules :is(summary,p) {color:inherit!important}
