@@ -225,3 +225,6 @@ body.dcc-signature-shell #dccR86Clubhouse .dcc-account-body input::placeholder {
 body.dcc-signature-shell #dccR86Clubhouse .dcc-account-body :is(.notice-card,.acct-status) {
  background:#173427!important;color:inherit!important;box-shadow:none!important;
 }
+body.dcc-signature-shell #dccR86Clubhouse .dcc-r86-account :is(h3,#accountStatus) {color:#f5edda!important}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-r86-account :is(.dcc-r86-desc,.tiny-print) {color:#c7cec0!important}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-account-drawer[open] > summary {display:none!important}
