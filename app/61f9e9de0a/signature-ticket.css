@@ -136,16 +136,6 @@ body.masterpiece-ghost-open #dccGhostCard .dcc-ghost-hero :is(a,button) {
  display:inline-grid;align-items:center;min-height:44px;color:#f5edda!important;
  margin:0 8px 5px 0!important;text-decoration:none!important;
 }
-body.dcc-signature-shell :is(#gamesMenu,#dccSimpleLedger) .competition-links {
- display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;
-}
-body.dcc-signature-shell :is(#gamesMenu,#dccSimpleLedger) .competition-links button {
- background:#18382b!important;color:#f5edda!important;border:1px solid #647560!important;
- font:650 12px/1.2 system-ui!important;min-height:44px;margin:0!important;
-}
-body.dcc-signature-shell :is(#gamesMenu,#dccSimpleLedger) .competition-links button[aria-current=page] {
- background:#ead09b!important;color:#17291c!important;
-}
 body.dcc-signature-shell .content #gamesMenu .game-picks .game-pick {background:#18382b!important;color:#f5edda!important}
 body.dcc-signature-shell #gamesMenu .dcc-game-filter,
 body.dcc-signature-shell #gamesMenu #dccGameSearch {

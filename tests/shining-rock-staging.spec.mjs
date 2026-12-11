@@ -63,6 +63,7 @@ test('two staging sessions share Shining Rock scores, with a local ticket resolv
     await expect(page.locator('#roomHostQrCanvas')).toBeVisible();
     await expect(page.locator('#roomHostQr input')).toHaveValue(code);
     await prepare(guest);
+    await guest.getByRole('button',{name:'Join a match',exact:true}).click();
     await guest.locator('#roomMe').fill('QA Rock Guest');
     await guest.locator('#roomCode').fill(code);
     await guest.locator('#roomJoin').click();
@@ -76,8 +77,10 @@ test('two staging sessions share Shining Rock scores, with a local ticket resolv
     await expect(page.locator('#roomHostQrCanvas')).toBeHidden();
     await expect(page.locator('.sr-roster')).toContainText('Host confirmed');
     await page.evaluate(async () => {
-      const {startSoloCard,setSoloHole}=await import('./app/61f9e9de0a/solo-scorecard.js?v=premium-paper-9');
+      const {startSoloCard,setSoloHole,saveSoloScore}=await import('./app/61f9e9de0a/solo-scorecard.js?v=premium-paper-9');
       startSoloCard(localStorage);
+      setSoloHole(localStorage,1);
+      saveSoloScore(localStorage,4);
       setSoloHole(localStorage,17);
     });
     await page.locator('body > .signature-dock').getByRole('button',{name:'Clubhouse',exact:true}).click();
@@ -109,6 +112,8 @@ test('two staging sessions share Shining Rock scores, with a local ticket resolv
       await expect(page.locator('#roomLedgerBody tr').nth(hole-1).locator('td').nth(1)).toHaveText(String(a));
       await expect(page.locator('#roomLedgerBody tr').nth(hole-1).locator('td').nth(2)).toHaveText(String(b));
     }
+    await page.locator('#roomHole').selectOption('1');
+    await expect(page.locator('#roomScoreRows input').first()).toHaveValue('4');
     await saveHole(1,4,5);
     await expect(guest.locator('#roomStandings')).toContainText('QA Rock Host: +$1.00');
     await saveHole(1,6,5);

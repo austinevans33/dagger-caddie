@@ -234,7 +234,7 @@ export function mountStartersDesk({doc=document,storage=localStorage}={}){
  // blocking the clubhouse on repeat opens when a user chose to skip.
  try{
   const destination=new URLSearchParams(doc.defaultView?.location.search).get('signature');
-  if(!['ticket','trip','room','ledger','grounds','ghost','bag-tools','account'].includes(destination)&&!invitationFrom(doc.defaultView?.location.href)&&!readActiveRound(storage)&&sessionStorage.getItem('dcc_starter_skipped_session_v1')!=='1'){
+  if(!['ticket','trip','room','ledger','grounds','ghost','bag-tools','account','more'].includes(destination)&&!invitationFrom(doc.defaultView?.location.href)&&!readActiveRound(storage)&&sessionStorage.getItem('dcc_starter_skipped_session_v1')!=='1'){
    setTimeout(()=>{if(!dialog.open)button.click();},0);
   }
  }catch{/* Session storage can be disabled; manual entry remains available. */}

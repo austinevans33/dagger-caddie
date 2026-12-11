@@ -1376,3 +1376,34 @@ test('the shared masthead keeps competition and standalone navigation compact',a
   await page.getByRole('link',{name:'Account',exact:true}).click();
   await expect(page.locator('body')).toHaveAttribute('data-active-tab','settings');
 });
+
+test('Club Services opens in place and competition uses one destination menu',async ({page},testInfo)=>{
+  await checkInRock(page,'Gold · 6728 yards');
+  const dock=page.locator('body > .signature-dock');
+  const services=page.getByRole('dialog',{name:'Club Services'});
+  const menu=page.getByRole('navigation',{name:'Competition destinations'});
+  await page.screenshot({path:testInfo.outputPath('clubhouse.png')});
+  await dock.getByRole('button',{name:'More',exact:true}).click();
+  await expect(services).toBeVisible();
+  await page.screenshot({path:testInfo.outputPath('club-services.png')});
+  await services.getByRole('button',{name:'Money Room',exact:true}).click();
+  await expect(services).toBeHidden();
+  await expect(menu).toHaveCount(1);
+  await expect(menu.getByRole('button',{name:'Money Room'})).toHaveAttribute('aria-current','page');
+  await expect(page.locator('#roomCreate')).toBeVisible();
+  await expect(page.locator('#roomJoin')).toBeHidden();
+  await page.screenshot({path:testInfo.outputPath('money-room-host.png')});
+  await page.getByRole('button',{name:'Join a match',exact:true}).click();
+  await expect(page.locator('#roomJoin')).toBeVisible();
+  await expect(page.locator('#roomCreate')).toBeHidden();
+  await page.screenshot({path:testInfo.outputPath('money-room-join.png')});
+  await dock.getByRole('button',{name:'More',exact:true}).click();
+  await services.getByRole('button',{name:'Close Club Services'}).click();
+  await expect(page.locator('#roomJoin')).toBeVisible();
+  for(const name of ['Ticket Window','Ledger','The Grounds']){
+    await menu.getByRole('button',{name,exact:true}).click();
+    await expect(menu).toHaveCount(1);
+    await expect(menu.getByRole('button',{name,exact:true})).toHaveAttribute('aria-current','page');
+    await page.screenshot({path:testInfo.outputPath(name.toLowerCase().replaceAll(' ','-')+'.png')});
+  }
+});

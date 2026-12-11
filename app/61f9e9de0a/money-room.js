@@ -5,6 +5,7 @@ installLedgerSettlement(window);
 installBingoMoney();
 import {firebaseConfig} from './firebase-config.js';
 import {readActiveRound} from './starters-desk-session.js';
+import {readSoloCard} from './solo-scorecard.js?v=premium-paper-9';
 import {createRoomSession,singleFlight,invitationFrom} from './room-session.js';
 import {createInvitationSharing, drawInvitationQr} from './invitation-qr.js';
 import {rememberRoom,forgetRoom,recoverRoom,readWithDeadline,saveRoomArchive} from './room-recovery.js';
@@ -240,7 +241,18 @@ function render(){
  $('roomFinish').disabled=!host||room.archived||!roomServerFresh;
  $('roomHole').disabled=!host||room.archived||!roomServerFresh;
  }
-function buildInputs(h){const scores=room?.holes?.[h]||[];$('roomScoreRows').innerHTML='';(room?.players||[]).forEach((name,i)=>{const tr=document.createElement('tr'),first=document.createElement('td'),td=document.createElement('td'),input=document.createElement('input'),wrap=document.createElement('div');first.textContent=name;input.type='number';input.min='1';input.max='20';input.inputMode='numeric';input.dataset.player=String(i);input.value=scores[i]||'';input.disabled=!host||room.archived||!roomServerFresh;wrap.className='room-score-step';
+function personalScoreForRoomHole(hole){
+ if(!host||!roomServerFresh||!room?.roundIdentity||room.players[0]!==room.hostName)return null;
+ const round=readActiveRound(roomStore);
+ if(!round)return null;
+ const {course,tee}=round.selection;
+ const identity=[course.providerCourseId,tee.providerTeeId,round.selectedAt].join('|');
+ if(room.roundIdentity!==identity)return null;
+ const card=readSoloCard(roomStore);
+ return card?.identity===identity?card.scores[hole-1]:null;
+}
+function buildInputs(h){const scores=room?.holes?.[h]||[];
+ const hostStroke=personalScoreForRoomHole(h);$('roomScoreRows').innerHTML='';(room?.players||[]).forEach((name,i)=>{const tr=document.createElement('tr'),first=document.createElement('td'),td=document.createElement('td'),input=document.createElement('input'),wrap=document.createElement('div');first.textContent=name;input.type='number';input.min='1';input.max='20';input.inputMode='numeric';input.dataset.player=String(i);input.value=scores[i]??(i===0?hostStroke:null)??'';input.disabled=!host||room.archived||!roomServerFresh;wrap.className='room-score-step';
 const step=(sign)=>{const b=document.createElement('button');b.type='button';b.textContent=sign===1?'+':'−';b.disabled=!host||room.archived||!roomServerFresh;b.setAttribute('aria-label',(sign===1?'Increase ':'Decrease ')+name+' score');b.onclick=()=>{input.value=String(Math.max(1,Math.min(20,(Number(input.value)||4)+sign)));};return b;};wrap.append(step(-1),input,step(1));td.append(wrap);tr.append(first,td);$('roomScoreRows').append(tr);});}
 $('roomHole').onchange=()=>{if(room)buildInputs(Number($('roomHole').value));};
 function archiveLocal(){

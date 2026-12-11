@@ -125,3 +125,43 @@ body[data-active-tab=bets]:has(#dccSimpleLedger[data-stw-view]:not([data-stw-vie
 #moneyRoomSection .sr-invite-body button,#moneyRoomSection .sr-wagers button {
  background:#213c2d!important;color:#f6e0ad!important;border:1px solid #897547!important;
 }
+
+/* Give each destination one surface. Keep existing forms and financial records in place. */
+body.dcc-signature-shell :is(#gamesMenu,#dccPropBets,#dccSimpleLedger,#moneyRoomSection) {
+ box-shadow:none!important;
+}
+body.dcc-signature-shell :is(#dccPropBets,#dccSimpleLedger,#moneyRoomSection) {
+ border:0!important;background:none!important;padding-inline:0!important;
+}
+body.dcc-signature-shell :is(#gamesMenu,#dccSimpleLedger) .competition-links {
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:2px;
+ border:0;background:#112d22;border-radius:10px;
+}
+body.dcc-signature-shell :is(#gamesMenu,#dccSimpleLedger) .competition-links button {
+ background:transparent!important;border:0!important;text-align:center;
+ min-width:0;min-height:44px;padding:3px!important;font:600 11px/1.15 system-ui!important;
+}
+body.dcc-signature-shell :is(#gamesMenu,#dccSimpleLedger) .competition-links [aria-current=page] {
+ background:#ead09b!important;color:#17291c!important;
+}
+#moneyRoomSection .signature-room-entry {display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+#moneyRoomSection .signature-room-entry button {margin:0!important;min-width:0;min-height:44px}
+#moneyRoomSection .signature-room-entry [aria-pressed=true] {background:#ead09b!important;color:#17291c!important}
+#moneyRoomSection #roomSetup :is(.room-setup-host,.room-setup-join) {
+ border:0!important;background:transparent!important;box-shadow:none!important;
+ padding-inline:0!important;
+}
+#moneyRoomSection #roomSetup [hidden] {display:none!important}
+#moneyRoomSection #roomSetup :is(.room-setup-host,.room-setup-join) h3 {
+ font:500 21px Georgia,serif!important;color:#f6ebd2!important;
+}
+body.dcc-signature-shell :is(#gamesMenu,#dccSimpleLedger) .competition-links {display:grid!important}
+body.dcc-signature-shell #moneyRoomSection .signature-room-entry button[aria-pressed=false] {
+ background:#173829!important;color:#f5edda!important;border-color:#71806b!important;
+}
+body.dcc-signature-shell #dccSimpleLedger :is(#actionRecords,#dccLedgerRecordsLinks,#newWagers) {
+ border:0!important;background:#10271e!important;box-shadow:none!important;padding:8px 12px!important;
+}
+body.dcc-signature-shell #dccSimpleLedger :is(#actionRecords,#dccLedgerRecordsLinks,#newWagers) > summary {
+ background:none!important;color:#f5edda!important;border:0!important;box-shadow:none!important;
+}

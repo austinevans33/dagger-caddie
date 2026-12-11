@@ -158,15 +158,39 @@ body>.signature-dock.signature-clubhouse-dock [aria-current=page]::after{
 #dccClubhouseHome.signature-home .signature-rematch small{color:#c8a66a}
 
 
-.signature-home .signature-services > div {
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px 0;
+dialog.signature-services {
+ box-sizing:border-box;width:min(440px,calc(100% - 24px));max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+ padding:16px 18px;border:1px solid #978355;border-radius:16px;background:#10271e;color:#f5edda;
+ font:15px/1.4 system-ui;overscroll-behavior:contain;
 }
-#dccClubhouseHome.signature-home .signature-services > div > :is(a,button) {
- display:grid;place-items:center;width:100%;min-height:44px;margin:0;
- padding:7px!important;text-align:center;text-decoration:none!important;
- border:1px solid #516455!important;background:#18382b!important;color:#f5edda!important;
- border-radius:8px;text-transform:none!important;letter-spacing:0!important;
- font:650 13px/1.2 system-ui!important;
+.signature-services::backdrop {background:#06120de0}
+.signature-services header {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.signature-services h2 {margin:0;font:500 28px Georgia,serif;color:inherit}
+.signature-services > div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}
+body .signature-services > div > :is(a,button) {
+ display:flex;align-items:center;min-height:44px;width:100%;margin:0!important;padding:6px 8px!important;
+ border:0!important;border-bottom:1px solid #a78e594d!important;border-radius:0!important;
+ background:transparent!important;color:inherit!important;text-decoration:none!important;text-align:left;
+ text-transform:none!important;letter-spacing:0!important;font:600 14px/1.2 system-ui!important;
 }
+.signature-services [hidden] {display:none!important}
+.signature-services > div > h3 {grid-column:1/-1;margin:16px 0 0;font:600 12px system-ui;color:#e2c38d}
+body .signature-services .signature-services-close {
+ min-width:44px;min-height:44px;margin:0!important;padding:0!important;border:0!important;
+ background:transparent!important;color:inherit!important;font:24px Georgia,serif!important;
+}
+.signature-services :focus-visible {outline:2px solid #e2c38d;outline-offset:2px}
+body .signature-services .signature-services-close {width:44px!important;flex:0 0 44px}
 
-#dccClubhouseHome .signature-services > div > h3 {grid-column:1/-1;margin:6px 0 0;font:650 12px/1.2 system-ui;color:#e2c38d}
+body.dcc-signature-shell[data-active-tab=settings] .content > section.dcc-r60-club-hero[data-tab=settings] {
+ display:none!important;
+}
+body.dcc-signature-shell[data-active-tab=settings] .content > :is(section,details)[data-tab=settings]:not([hidden]) {
+ box-shadow:none!important;border:0!important;border-radius:10px;
+}
+body.dcc-signature-shell[data-active-tab=settings] .content .dcc-account-drawer {
+ border:0!important;box-shadow:none!important;background:#10271e!important;
+}
+body.dcc-signature-shell[data-active-tab=settings] .content [data-tab=settings] :is(h2,h3) {
+ font-family:Georgia,serif;
+}
