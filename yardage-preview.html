@@ -26,6 +26,15 @@
   <section class="panel" id="ghost"><div class="eyebrow">House Ghost</div><p id="ghost-progress" class="muted">No match on this hole</p><button type="button" id="ghost-shot" class="tool" hidden>Next simulated shot</button><a class="tool" id="watchGhost" href="ghost-preview.html">Watch House Ghost →</a><a class="tool" id="openGhostMatch" href="ghost-preview.html?match=1" hidden>Open match playback</a></section>
  </aside>
 </div>
+<details class="pocket-note" id="member-hole-notes" hidden>
+ <summary>My hole notes</summary>
+ <form id="member-hole-note-form">
+  <label for="member-hole-note">Note for this hole</label>
+  <textarea id="member-hole-note" maxlength="240" rows="3"></textarea>
+  <button type="submit">Save note</button>
+  <p id="member-hole-note-status" role="status"></p>
+ </form>
+</details>
 <details class="pocket-note"><summary id="pocketCaddyName">Caddy notes</summary><p id="strategy-note"></p><p id="pocketNoteOne"></p><p id="pocketNoteTwo"></p></details>
 <div id="yardageFactBindings" hidden aria-hidden="true"><span id="position"></span><span id="name"></span><span id="par"></span><span id="yards"></span><span id="coverage"></span><span id="strokeIndex"></span></div>
 <div class="book-links"><button id="return" type="button">Return to the round</button></div>
@@ -58,6 +67,7 @@ import {readSoloCard,startSoloCard,saveSoloScore,setSoloHole,soloPlayOrder,SOLO_
 import {recordAllHeartScore} from './app/61f9e9de0a/all-heart-journal.js';
 import {readYardageJSON,yardageTargets,saveYardageTarget,yardageClubAdvice,yardageGhostMatch,yardageGhostPlayback} from './app/61f9e9de0a/signature-yardage-context.js';
 import {composeHoleQuestion,saveHoleQuestion} from './app/61f9e9de0a/yardage-caddy-handoff.js?v=friday-book-1';
+import {readMemberHoleNote,saveMemberHoleNote} from './app/61f9e9de0a/member-hole-notes.js';
 const $=id=>document.getElementById(id),params=new URLSearchParams(location.search);
 const requested=params.has('hole')?Number(params.get('hole')):null;
 let number=Number.isInteger(requested)&&requested>=1&&requested<=18?requested:readYardageHole({session:sessionStorage,local:localStorage});
@@ -67,6 +77,26 @@ function cachedState(){
  return resolveYardageState({active,context,holeNumber:number});
 }
 let latest=cachedState();let spatialGeneration=0;let spatialPending=null;let activeAnnotations=null;let currentSketch=null;let roundGeneration=0;let mapMode='all';let mapSelected=null;
+let memberNoteContext='';
+function showMemberNote(course,hole,force=false){
+ const context=course?course+'|'+hole:'';
+ $('member-hole-notes').hidden=!context;
+ if(context===memberNoteContext&&!force)return;
+ memberNoteContext=context;
+ const field=$('member-hole-note');
+ field.value='';
+ $('member-hole-note-status').textContent='';
+ if(!context)return;
+ try{field.value=readMemberHoleNote(localStorage,course,hole);}
+ catch(error){$('member-hole-note-status').textContent=error.message;}
+}
+$('member-hole-note-form').onsubmit=event=>{
+ event.preventDefault();
+ try{
+  saveMemberHoleNote(localStorage,latest.selection?.course?.name,number,$('member-hole-note').value);
+  $('member-hole-note-status').textContent='Saved on this device.';
+ }catch(error){$('member-hole-note-status').textContent=error.message;}
+};
 const palette={green:['#607f4d','#b4c994'],fairway:['#435f3c','#80996a'],bunker:['#d9c594','#9e8a63'],
  water:['#456b71','#a6c7c3'],rough:['#233e2d','#4f6b4d'],tee:['#71845d','#afbf93']};
 const ns='http://www.w3.org/2000/svg';
@@ -233,6 +263,7 @@ function draw({refreshSketch=true}={}){
  const {page}=resolveYardageState({active:{selection},context:{state,holes:latest.holes||[],selection},holeNumber:number});
  const holeCount=coverage.expectedHoles;
  number=page.holeNumber;
+ showMemberNote(selection?.course?.name,number);
  if($('hole').options.length!==holeCount){
   $('hole').replaceChildren(...Array.from({length:holeCount},(_,i)=>new Option('Hole '+(i+1),String(i+1))));
  }

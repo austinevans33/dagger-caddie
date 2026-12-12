@@ -35,7 +35,7 @@ function mountCaddyTurn(){
  if(!heading)return;
  const bar=document.createElement('section');bar.id='dccCaddyTurnHead';bar.className='dcc-caddy-turn-head';
  bar.setAttribute('aria-label','Your on-course caddy');
- bar.innerHTML='<div class="dcc-caddy-turn-top"><button type="button" id="dccBackToHole">← Back to hole</button><button type="button" id="dccTurnChangeCaddy">Change caddy</button></div><div class="dcc-caddy-turn-person"><img id="dccTurnPortrait" alt="" loading="eager"><div><small>ON YOUR BAG</small><h2 id="dccTurnName"></h2><p id="dccTurnRole"></p></div></div><p class="dcc-caddy-turn-prompt">What are we thinking on this shot?</p>';
+ bar.innerHTML='<div class="dcc-caddy-turn-top"><button type="button" id="dccBackToHole">← Back to hole</button><button type="button" id="dccTurnChangeCaddy" aria-controls="dccCaddySettings" aria-expanded="false">Caddy settings</button></div><div class="dcc-caddy-turn-person"><img id="dccTurnPortrait" alt="" loading="eager"><div><small>ON YOUR BAG</small><h2 id="dccTurnName"></h2><p id="dccTurnRole"></p></div></div><div id="dccCaddySettings" hidden></div>';
  heading.before(bar);
  function refresh(){
   const id=caddyId(),caddy=CADDIES[id];
@@ -44,35 +44,71 @@ function mountCaddyTurn(){
   $('dccTurnName').textContent=caddy.name;
   $('dccTurnRole').textContent=caddy.role;
  }
- $('dccBackToHole').addEventListener('click',returnHole);
- $('dccTurnChangeCaddy').addEventListener('click',()=>{
-  const starter=$('dcc-starter-open');
-  if(starter)starter.click();
-  else{
-   // Fall back to the original roster without rewriting its selection logic.
-   document.body.classList.remove('dcc-caddy-turn');
-   document.querySelector('.caddie-roster')?.scrollIntoView({block:'start'});
-  }
+  $('dccBackToHole').addEventListener('click',()=>{
+  try{if(sessionStorage.getItem('dccCaddyTurn')==='1'){returnHole();return;}}catch{}
+  $('tab-play')?.click();
  });
+ try{if(sessionStorage.getItem('dccCaddyTurn')!=='1')$('dccBackToHole').textContent='← Clubhouse';}catch{}
+ const settings=bar.querySelector('#dccCaddySettings');
+ $('dccTurnChangeCaddy').addEventListener('click',()=>{
+  settings.hidden=!settings.hidden;
+  $('dccTurnChangeCaddy').setAttribute('aria-expanded',String(!settings.hidden));
+ });
+ function movePreferences(){
+  const staff=document.querySelector('.staff-office');
+  const previous=staff?.closest('.dcc-r65-drawer');
+  const roster=document.querySelector('.caddie-roster');
+  const profiles=document.createElement('details');
+  const profileTitle=document.createElement('summary');
+  profileTitle.textContent='Meet the caddies';
+  profiles.append(profileTitle);
+  const officeRoster=$('officeRoster');
+  if(officeRoster){
+   officeRoster.hidden=true;
+   officeRoster.previousElementSibling.hidden=true;
+  }
+  for(const node of [...(roster?.children??[]),staff,$('legacyKeithPersonality'),$('aiVoiceToggle'),$('aiReset'),$('aiSaveMemory')]){
+   if(!node)continue;
+   node.removeAttribute('data-tab');
+   node.classList.remove('hidden-panel');
+   node.removeAttribute('aria-hidden');
+   node.removeAttribute('inert');
+   (node===staff?profiles:settings).append(node);
+  }
+  if(staff)settings.append(profiles);
+  if(previous&&!previous.querySelector('section,.staff-office'))previous.hidden=true;
+ }
+ queueMicrotask(movePreferences);
  document.addEventListener('dcc:caddy-selected',refresh);
  document.querySelectorAll('.staff-pick[data-caddie]').forEach(pick=>pick.addEventListener('click',refresh));
  window.addEventListener('storage',event=>{if(event.key==='dagger_selected_caddie')refresh()});
  refresh();
- let activated=false;
- try{activated=sessionStorage.getItem('dccCaddyTurn')==='1'}catch{}
- if(!activated)return;
- $('tab-play')?.click();
- document.body.classList.remove('dcc-clubhouse-focus');
- document.body.classList.add('dcc-caddy-turn');
- // An explicit Clubhouse tab selection exits the conversation cleanly.
+ function activate(){
+  let turn=false;
+  try{turn=sessionStorage.getItem('dccCaddyTurn')==='1';}catch{}
+  $('tab-play')?.click();
+  if(turn)try{sessionStorage.setItem('dccCaddyTurn','1');}catch{}
+  $('dccBackToHole').textContent=turn?'← Back to hole':'← Clubhouse';
+  document.body.classList.remove('dcc-clubhouse-focus');
+  document.body.classList.add('dcc-caddy-turn');
+  ai.scrollIntoView({block:'start',behavior:'instant'});
+ }
+ document.addEventListener('dcc:caddy-open',activate);
+ const viewport=window.visualViewport;
+ const syncKeyboard=()=>{
+  const inComposer=document.activeElement===$('aiInput');
+  document.body.classList.toggle('dcc-caddy-keyboard',!!viewport&&inComposer&&innerHeight-viewport.height>120);
+ };
+ viewport?.addEventListener('resize',syncKeyboard);
+ $('aiInput')?.addEventListener('focus',syncKeyboard);
+ $('aiInput')?.addEventListener('blur',()=>document.body.classList.remove('dcc-caddy-keyboard'));
+
  $('tab-play')?.addEventListener('click',()=>{
   try{sessionStorage.removeItem('dccCaddyTurn')}catch{}
   document.body.classList.remove('dcc-caddy-turn');
-  document.body.classList.add('dcc-clubhouse-focus');
  });
- // Keep the actual AI input, handler and history, rather than creating a fake assistant.
- ai.scrollIntoView({block:'start',behavior:'instant'});
- // Auto focus can cause Safari to zoom/jump; focus after user taps into the input.
+ try{if(sessionStorage.getItem('dccCaddyTurn')==='1')queueMicrotask(activate);}catch{}
+
 }
 function mount(){mountCaddyTurn();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();

@@ -33,6 +33,23 @@ function labeledValue(lines, label) {
  return values.length === 1 ? values[0] : '';
 }
 
+// Trackman Course Play summaries explicitly identify the round but may only show its total.
+const months = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+function roundSummary(lines) {
+ const summaries = lines.flatMap((line, index) => {
+  const date = line.match(/^([A-Z][a-z]{2}) (\d{1,2}), (\d{4})\s*[·•«]\s*Course Play$/);
+  const columns = lines[index + 1]?.match(/^Points\s+Holes\s+Strokes$/i);
+  if (!date || !columns || !months.includes(date[1]) || !lines[index - 1]) return [];
+  const subtitle = lines[index - 1].match(/^Course\s+[A-Z]\s*(?:[/-]\s*)?[A-Z]$/i);
+  const title = subtitle ? lines[index - 2] : lines[index - 1];
+  if (!title || !/[a-z]{3}/i.test(title)) return [];
+  const course = title.replace(/[:.]$/, '') + (subtitle ? ' · ' + subtitle[0] : '');
+  const month = String(months.indexOf(date[1]) + 1).padStart(2, '0');
+  return [{course, date: date[3] + '-' + month + '-' + date[2].padStart(2, '0')}];
+ });
+ return summaries.length === 1 ? summaries[0] : {};
+}
+
 // Match an explicit hole order before assigning a run of numeric cells.
 // Leave unmatched or conflicting segments for the member to transcribe.
 export function extractScorecard(text) {
@@ -71,9 +88,10 @@ export function extractScorecard(text) {
    });
   }
  }
- const date = labeledValue(lines, 'Date|Round date');
+ const summary = roundSummary(lines);
+ const date = labeledValue(lines, 'Date|Round date') || summary.date || '';
  return {
-  course: labeledValue(lines, 'Course|Golf course').slice(0, 100),
+  course: (labeledValue(lines, 'Course|Golf course') || summary.course || '').slice(0, 100),
   tee: labeledValue(lines, 'Tees?|Tee box').slice(0, 60),
   date: /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date)) &&
    new Date(date).toISOString().slice(0, 10) === date ? date : '',

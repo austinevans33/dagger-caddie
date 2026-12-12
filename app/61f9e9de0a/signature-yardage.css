@@ -63,3 +63,10 @@ h1{font:36px/1 Georgia,serif;margin:1px 0 4px}
 .ghost-trace-dot{fill:#ffca76;stroke:#13291c;stroke-width:1.5}
 .book-tabs a,button,select{-webkit-tap-highlight-color:transparent}
 #dispersion{height:auto;aspect-ratio:150/88}
+
+#member-hole-note{
+ display:block;width:100%;margin:8px 0;padding:8px;resize:vertical;
+ background:var(--panel);color:var(--ivory);border:1px solid var(--edge);
+ border-radius:8px;font:16px/1.45 system-ui,sans-serif;
+}
+#member-hole-note-form{padding-block:8px}

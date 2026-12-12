@@ -43,3 +43,11 @@ test('verified metrics can be corrected without a second scorecard',()=>{
  assert.deepEqual(event.cards[0].metrics,[{label:'Total putts',value:'31'}]);
  assert.equal(event.corrections[0].previous.metrics[0].value,'32');
 });
+
+test('a Trackman Course Play summary extracts round metadata without turning totals into hole strokes',()=>{
+ const card=extractScorecard('Princenbosch Golfclub:\nCourse B C\nJan 19, 2026 « Course Play\nPoints Holes Strokes\n46 18 96');
+ assert.equal(card.course,'Princenbosch Golfclub · Course B C');
+ assert.equal(card.date,'2026-01-19');
+ assert.equal(card.tee,'');
+ assert.ok(card.scores.every(score=>score===''));
+});
