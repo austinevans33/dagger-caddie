@@ -44,3 +44,11 @@ tr.tour-player{background:#183729;font-weight:700}
 .tour-broadcast-art p{max-width:56ch}
 #tour-season-progress{margin-bottom:0;color:#bed0c2}
 #tour-trophies article{padding:12px;margin-bottom:8px;border:1px solid #8f784a;border-radius:8px;background:#183729}
+
+#tour-cut-story:empty,#tour-rivalry:empty{display:none}
+#tour-cut-story,#tour-qualification{color:var(--tour-brass)}
+#tour-field article,#tour-trophies article{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start}
+#tour-field article img,#tour-trophies article img{width:64px;aspect-ratio:1;object-fit:cover;border:1px solid #8f784a;border-radius:6px}
+#tour-field article strong{display:block;font:400 22px Georgia,serif;margin-top:4px}
+#tour-archive details{padding:7px 0;border-bottom:1px solid var(--tour-line)}
+.tour-portrait{display:block;width:64px;aspect-ratio:1;background-size:400% 400%;border:1px solid #8f784a;border-radius:6px}
