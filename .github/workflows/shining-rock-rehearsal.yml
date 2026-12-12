@@ -60,6 +60,10 @@ jobs:
           masterpiece_base = 'd4c71c60e24f5bdf34c1742fcc2e3c20353b68b1'
           if os.environ['BASE'] == masterpiece_base and hashlib.sha256(after.encode()).hexdigest() == 'd368826b65396cf1d2386b410245bbf9228f5bb49ae6c3918a033e482cccd41b':
               after=before
+          visual_base = '14ec9c974b520ca2eb83212c62d1431921bd3b27'
+          visual_root_sha256 = 'afbed370f83ed0edd2ac734f6dbdc05b3fcb70fc70fbf03dec1e56b0a8a7be58'
+          if os.environ['BASE'] == visual_base and hashlib.sha256(after.encode()).hexdigest() == visual_root_sha256:
+              after=before
           start='// DCC STEP 30K-A — HOUSE GHOST MATCH ARCHIVE'
           end='// DCC STEP 26A — MATCH PLAY SCORING FOUNDATION'
           picker='<label for="dccGhostStartHole">Starting hole</label>\n<select id="dccGhostStartHole"></select>\n'

@@ -456,6 +456,18 @@ def expected_files():
         bundle[path] = object_bytes(final_reconstruction, path)
     bundle["app/61f9e9de0a/signature-money.css"] = object_bytes("35e1c203edf8bd9c2eb632c797a8cbbbde84c695", "app/61f9e9de0a/signature-money.css")
     bundle["app/61f9e9de0a/signature-money.css"] = object_bytes("2b422457d3ab2bf789fd0a649bec4bd4145c9d6f", "app/61f9e9de0a/signature-money.css")
+    visual_source = "a4c4d66b8ce7778eae207b521a37aa8dd08876c8"
+    for path in (
+        "index.html", "club-record.html",
+        *(PREFIX + name for name in (
+            "clubhouse-home.js", "golfer-account.js", "ledger-simple.js",
+            "performance-lab.html", "performance-lab.js", "signature-invitational.css",
+            "signature-record.js", "signature-system.css", "signature-system.js",
+            "trip-championship-ui.js",
+        )),
+    ):
+        assert path in bundle, f"Unexpected visual runtime file: {path}"
+        bundle[path] = object_bytes(visual_source, path)
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 
