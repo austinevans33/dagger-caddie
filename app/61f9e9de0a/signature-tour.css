@@ -46,3 +46,13 @@ tr.tour-player{background:#183729;font-weight:700}
 .tour-signed strong{display:block;color:#ead3a0;font:2.6rem Georgia,serif}
 .tour-gross-label input{font:2.25rem Georgia,serif;text-align:center;max-width:10rem}
 #tour-image-previews{display:flex;flex-wrap:wrap;gap:.6rem;margin-block:.7rem}
+#tour-cut-story:empty,#tour-rivalry:empty{display:none}
+#tour-cut-story,#tour-qualification{color:var(--tour-brass)}
+#tour-field article,#tour-trophies article{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start}
+#tour-field article img,#tour-trophies article img{width:64px;aspect-ratio:1;object-fit:cover;border:1px solid #8f784a;border-radius:6px}
+#tour-field article strong{display:block;font:400 22px Georgia,serif;margin-top:4px}
+#tour-archive details{padding:7px 0;border-bottom:1px solid var(--tour-line)}
+.tour-portrait{display:block;width:64px;aspect-ratio:1;background-size:400% 400%;border:1px solid #8f784a;border-radius:6px}
+
+.tour-navigation { display:flex; flex-wrap:wrap; gap:.45rem .85rem; padding:.65rem 0; }
+.tour-navigation a { display:inline-flex; align-items:center; min-height:44px; }

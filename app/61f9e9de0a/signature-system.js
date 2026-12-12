@@ -1,4 +1,5 @@
 const paths={
+ tour:'M5 21h14M12 18v3M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v2a4 4 0 0 0 4 4m10-6h4v2a4 4 0 0 1-4 4',
  clubhouse:'M3 10l9-7 9 7v10H3z M9 20v-6h6v6',
  play:'M6 21V3l13 3-13 5 M3 21h6',
  lab:'M4 20V11m5 9V5m5 15v-8m5 8V8',
@@ -19,8 +20,8 @@ export function signatureDock(doc,{current,base='./',actions={},icon=signatureIc
  const entries=[
   ['clubhouse','Clubhouse',base],
   ['play','Play',base+'?signature=play'],
+  ['tour','The Tour',base+'tour.html'],
   ['lab',labLabel,base+'app/61f9e9de0a/performance-lab.html'],
-  ['trip','Invitational',base+'?signature=trip'],
   ['more','More',base+'?signature=more']
  ];
  for(const [id,label,href] of entries){
@@ -84,6 +85,7 @@ export function signatureHero(doc, {title, subtitle, art, account, base} = {}) {
 
 // Vector paths from the approved executable Clubhouse.
 const clubhouseIcons={
+ tour:'<path d="M5 21h14M12 18v3M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v2a4 4 0 0 0 4 4m10-6h4v2a4 4 0 0 1-4 4"/>',
  caddy:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/>',
  lab:'<path d="M3 20v-7h4v7zM10 20V8h4v12zM17 20V3h4v17z"/>',
  trip:'<path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v3a4 4 0 0 0 4 4m10-7h4v3a4 4 0 0 1-4 4M12 15v5m-5 1h10"/>',

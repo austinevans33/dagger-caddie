@@ -1,3 +1,4 @@
+import {loadTour} from './tour-career.js';
 import {loadHoleSketch} from './hole-sketch.js';
 import {invitationFrom} from './room-session.js';
 // Starter's Desk UI prototype. No fictitious course search results.
@@ -251,7 +252,7 @@ export function mountStartersDesk({doc=document,storage=localStorage}={}){
  // blocking the clubhouse on repeat opens when a user chose to skip.
  try{
   const destination=new URLSearchParams(doc.defaultView?.location.search).get('signature');
-  if(!['ticket','trip','room','ledger','grounds','ghost','bag-tools','account','more'].includes(destination)&&!invitationFrom(doc.defaultView?.location.href)&&!readActiveRound(storage)&&sessionStorage.getItem('dcc_starter_skipped_session_v1')!=='1'){
+  if(!['ticket','trip','room','ledger','grounds','ghost','bag-tools','account','more'].includes(destination)&&!invitationFrom(doc.defaultView?.location.href)&&!readActiveRound(storage)&&!loadTour(storage).events.length&&sessionStorage.getItem('dcc_starter_skipped_session_v1')!=='1'){
    setTimeout(()=>{if(!dialog.open)button.click();},0);
   }
  }catch{/* Session storage can be disabled; manual entry remains available. */}
