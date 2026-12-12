@@ -237,11 +237,7 @@ function mount(){
    document.dispatchEvent(new CustomEvent('dcc:competition',{detail:target==='money'?'room':target}));
   }
   else if(target==='caddy'){
-   openTab('play');
-   document.body.classList.remove('dcc-clubhouse-focus');
-   const field=document.getElementById('aiInput');
-   field?.scrollIntoView({block:'center'});
-   field?.focus({preventScroll:true});
+   document.dispatchEvent(new CustomEvent('dcc:caddy-open'));
   }
   else if(target==='account'){document.getElementById('dccR62Account')?.click();}
   else if(target==='bag'||target==='settings'){openTab(target)}

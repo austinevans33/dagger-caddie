@@ -1,3 +1,4 @@
+import {readMemberHoleNote} from './member-hole-notes.js';
 import {equipmentImage,findEquipmentClub,illustrateClubSelect,readEquipmentBag} from './equipment-collection.js';
 import {parseLaunchMonitorCsv,launchMonitorBatch,mergeLaunchMonitorBatch,readMonitorExport,mapMonitorExport,reviseImportedMeasurement} from './launch-monitor-import.js';
 import {readSoloCard} from './solo-scorecard.js?v=premium-paper-9';
@@ -726,7 +727,11 @@ const active=readActiveRound(localStorage);
 const draftHole=caddyDraftHole(active);
 const holeNumber=Number(draftHole ?? readSoloCard(localStorage)?.hole ?? document.getElementById('hole')?.value);
 const safeEnvironment=safeCaddyEnvironment(active,activeRoundEnvironment,roundEnvironmentFetchedAt);
-const courseBriefing=createCaddyCourseBriefing(safeEnvironment,holeNumber);
+let note='';
+try{note=readMemberHoleNote(localStorage,active?.selection?.course?.name,holeNumber);}
+catch{}
+const verifiedBriefing=createCaddyCourseBriefing(safeEnvironment,holeNumber);
+const courseBriefing=[verifiedBriefing?.slice(0,600),note?'Golfer’s saved note (unverified): '+note:null].filter(Boolean).join(' · ');
 const courseFacts=buildCaddyCourseFacts(safeEnvironment,holeNumber);
 const aim=buildCaddyTarget({remainingYards:golferConfirmedTarget?$('yards')?.value:null,lie:document.querySelector('#lieButtons .active')?.textContent||''});
 return {aimTarget:aim?.target||'center-green',remainingDistanceSource:aim?.distanceSource||'golfer-needed',courseBriefing:courseBriefing?.slice(0,900)||null,courseFacts,yardage:golferConfirmedTarget?$('yards')?.value:'',lie:document.querySelector('#lieButtons .active')?.textContent||'',wind:document.querySelector('#windButtons .active')?.textContent||'',pin:document.querySelector('#pinButtons .active')?.textContent||'',hazard:document.querySelector('#dangerButtons .active')?.textContent||'',clubs,money};}
