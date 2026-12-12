@@ -501,6 +501,15 @@ def expected_files():
         bundle[path] = object_bytes(tour_release, path)
     for path in git("ls-tree", "-r", "--name-only", tour_release, "--", PREFIX + "tour-art/").decode().splitlines():
         bundle[path] = object_bytes(tour_release, path)
+    signature_field = "3aaecec72f7c4260e40b709cd72ff50d2ea1cfe0"
+    for path in (
+        "tour.html",
+        *(PREFIX + name for name in (
+            "signature-tour.css", "signature-tour.js", "tour-career.js",
+            "tour-roster.js", "tour-universe.js",
+        )),
+    ):
+        bundle[path] = object_bytes(signature_field, path)
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 

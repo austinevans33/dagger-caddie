@@ -1546,3 +1546,27 @@ test('a saved Tour career resumes from Clubhouse and The Invitational remains in
   await expect(page.locator('#tour-event-title')).toHaveText('Sandhills Classic');
   await expect(page.locator('.signature-dock [aria-current=page]')).toHaveText('The Tour');
 });
+
+test('Tour Headquarters opens dedicated destinations and the canonical directory on mobile',async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto(launch+'tour.html?season=2026');
+  const navigation=page.getByRole('navigation',{name:'Tour Headquarters'});
+  const buttons=navigation.getByRole('link');
+  await expect(buttons).toHaveCount(6);
+  const rows=await buttons.evaluateAll(links=>links.map(link=>Math.round(link.getBoundingClientRect().top)));
+  expect([...new Set(rows)].map(top=>rows.filter(row=>row===top).length)).toEqual([3,3]);
+  for(const destination of ['The Gazette','Calendar','Leaderboard','Standings','Champions','The Field']){
+    await navigation.getByRole('link',{name:destination,exact:true}).click();
+    await expect(page.locator('[data-tour-destination]:not([hidden])')).toHaveCount(1);
+    await expect(page.locator('#tour-event-title')).toBeHidden();
+    if(destination!=='The Field')await page.getByRole('link',{name:'Tour Headquarters'}).click();
+  }
+  await expect(page.locator('.tour-golfer')).toHaveCount(60);
+  await page.getByRole('searchbox',{name:'Find a Golfer'}).fill('Valcarcel');
+  await page.getByRole('link',{name:/Darío Valcárcel/}).click();
+  await expect(page.locator('#tour-profile h3')).toHaveText('Darío Valcárcel');
+  await page.locator('#tour-profile').getByRole('link',{name:'The Field'}).click();
+  await expect(page.locator('.tour-golfer')).toHaveCount(1);
+  await page.getByRole('link',{name:'Tour Headquarters'}).click();
+  await expect(page.getByRole('button',{name:'Upload Scorecard'})).toBeVisible();
+});
