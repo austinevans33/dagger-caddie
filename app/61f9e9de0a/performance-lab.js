@@ -292,7 +292,6 @@ function openRecording(importSession = false){
  $('recording').showModal();
 }
 $('record').onclick=()=>openRecording();
-$('overview-record').onclick=()=>openRecording();
 $('overview-import').onclick=()=>openRecording(true);
 for(const button of document.querySelectorAll('[data-close]'))button.onclick=()=>button.closest('dialog').close();
 manual.onsubmit=event=>{

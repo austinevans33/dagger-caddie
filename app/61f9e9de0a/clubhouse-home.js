@@ -1,5 +1,5 @@
 import {findEquipmentClub,illustrateClubSelect,readEquipmentBag} from './equipment-collection.js';
-import {applySignature,signatureDock,clubhouseIcon,mountSignatureHeader,signatureHero} from './signature-system.js?v=visual-shell-1';
+import {applySignature,signatureDock,clubhouseIcon,mountSignatureHeader,signatureHero} from './signature-system.js?v=visual-shell-2';
 import {SOLO_ARCHIVE_KEY} from './solo-round-reset.js';
 import {ghostEngraving,GHOST_TIER_NAMES} from './dagger-engravings.js';
 import {ghostRivalries} from './ghost-partial-archive.js';
@@ -37,7 +37,7 @@ function mount(){
  section.dataset.tab='play';
  section.setAttribute('aria-label','Dagger Country Club Clubhouse shortcuts');
  section.classList.add('signature-home');
- applySignature(document);
+ const signatureStyles = applySignature(document);
  const style = document.createElement('link');
  style.rel = 'stylesheet';
  style.href = new URL('./signature-clubhouse.css?v=visual-shell-1', import.meta.url).href;
@@ -199,10 +199,6 @@ function mount(){
  syncHero();
  const tendency=document.querySelector('#shotTendenciesContent select');
  illustrateClubSelect(tendency,name=>findEquipmentClub(readEquipmentBag(),name));
- if(requested==='account')window.addEventListener('load',()=>document.getElementById('dccR62Account')?.click(),{once:true});
- if(['play','trip','more'].includes(requested)){
-  window.addEventListener('load',()=>actions[requested](),{once:true});
- }
  // An explicit Ask Your Caddy action from the Yardage Book may reveal its
  // existing editable composer; never let a hidden question appear "lost".
  if(document.getElementById('dccYardageCaddyArrival')||document.getElementById('aiInput')?.dataset.yardageDraftContext){
@@ -426,9 +422,15 @@ function mount(){
   document.addEventListener(event,refreshClubhouse);
  document.getElementById('tab-play')?.addEventListener('click',refreshClubhouse);
  window.addEventListener('pageshow',refreshClubhouse);
- const showSignature = () => document.documentElement.classList.remove('signature-starting');
- if (document.readyState === 'complete') showSignature();
- else window.addEventListener('load', showSignature, {once:true});
+ const ready = link => link.sheet ? Promise.resolve() : new Promise(resolve => {
+  link.addEventListener('load', resolve, {once:true});
+ });
+ Promise.all([ready(signatureStyles), ready(style)]).then(() => {
+  if (requested === 'account') document.getElementById('dccR62Account')?.click();
+  else if (requested === 'ghost') document.dispatchEvent(new CustomEvent('dcc:ghost-destination'));
+  else if (['play','trip','more'].includes(requested)) actions[requested]();
+  document.documentElement.classList.remove('signature-starting');
+ });
 
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();

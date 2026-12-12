@@ -6,7 +6,7 @@
 <title>Performance Lab · Dagger</title>
 <link rel="stylesheet" href="./performance-lab.css?v=approved-lab-1">
 <link rel="stylesheet" href="./signature-clubhouse.css">
-<script type="module" src="./performance-lab.js?v=visual-shell-1"></script>
+<script type="module" src="./performance-lab.js?v=visual-shell-2"></script>
 </head>
 <body>
 <main>
@@ -18,6 +18,17 @@
  <button type="button" aria-pressed="true" data-lab-view="overview">Overview</button><button type="button" aria-pressed="false" data-lab-view="sessions">Sessions</button><button type="button" aria-pressed="false" data-lab-view="equipment">Equipment</button><button type="button" aria-pressed="false" data-lab-view="trends">Trends</button>
 </nav>
 <div id="lab-error" role="alert" hidden></div>
+<div class="lab-tools">
+ <div class="lab-shot-actions">
+  <button type="button" class="primary" id="record">Record shots</button>
+  <button type="button" id="overview-import">Import session</button>
+ </div>
+ <details class="session-filter"><summary>Session and equipment filters</summary><div class="filters">
+  <label>Sample <select id="sample"><option value="all">All shots</option><option value="marked">Marked shots</option></select></label>
+  <label>Session <select id="session"></select></label><label>Equipment <select id="equipment"></select></label>
+  <label>From <input id="from" type="date"></label><label>Through <input id="to" type="date"></label>
+ </div></details>
+</div>
 <div id="lab-overview" data-lab-panel>
  <div class="lab-bag">
   <div><span class="eyebrow">Current bag</span><strong id="lab-bag"></strong></div>
@@ -34,10 +45,6 @@
   <div class="chart-frame">
    <canvas id="chart" aria-label="Measured carry and signed lateral yards. Exact values are in Shot history." role="img" hidden></canvas>
    <p id="chart-empty">Record measured shots to see dispersion.</p>
-   <div class="lab-shot-actions">
-    <button type="button" class="primary" id="overview-record">Record shots</button>
-    <button type="button" id="overview-import">Import session</button>
-   </div>
    <p id="chart-reading" aria-live="polite"></p>
   </div>
  </section>
@@ -85,14 +92,6 @@
   <details id="history"><summary>Shot history</summary><div id="shots"></div></details>
 </section>
 <section id="lab-trends" class="lower" data-lab-panel hidden><h2>Performance trends</h2><p class="subline">Recorded session days · Selected club and filters</p><div id="trend-list"></div></section>
-<div class="lab-tools">
- <button type="button" class="primary" id="record">Record shots</button>
- <details class="session-filter"><summary>Session and equipment filters</summary><div class="filters">
-  <label>Sample <select id="sample"><option value="all">All shots</option><option value="marked">Marked shots</option></select></label>
-  <label>Session <select id="session"></select></label><label>Equipment <select id="equipment"></select></label>
-  <label>From <input id="from" type="date"></label><label>Through <input id="to" type="date"></label>
- </div></details>
-</div>
 </main>
 <dialog id="lab-club-editor" aria-labelledby="lab-club-editor-title">
  <form>
