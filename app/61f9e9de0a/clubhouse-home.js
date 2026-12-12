@@ -65,6 +65,11 @@ function mount(){
   <button type="button" data-dcc-go="quick-games">${clubhouseIcon('trip')}<span>The Grounds</span></button>
   <button type="button" data-dcc-go="quick-money">${clubhouseIcon('money')}<span>Money Room</span></button>
  </div>
+ <a class="signature-resume signature-tour-entry" href="./tour.html">
+  <span class="signature-play" aria-hidden="true">${clubhouseIcon('trip')}</span>
+  <span class="signature-card-copy"><span class="signature-eyebrow">Professional career</span>
+   <strong class="signature-card-title">The Dagger Tour</strong><span class="signature-sub">Enter a championship</span></span>${arrow}
+ </a>
  <div class="signature-sectionhead"><span class="signature-eyebrow">Up next</span>
   <button type="button" data-dcc-go="trip">View All →</button></div>
  <div id="dccPerformanceTripAnchor" hidden></div>

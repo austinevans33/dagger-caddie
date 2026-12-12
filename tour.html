@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Dagger Tour</title>
+<link rel="stylesheet" href="./app/61f9e9de0a/signature-system.css">
+<link rel="stylesheet" href="./app/61f9e9de0a/signature-tour.css">
+<script type="module" src="./app/61f9e9de0a/signature-tour.js"></script>
+</head>
+<body>
+<main>
+ <div id="tour-hero"></div>
+ <section aria-labelledby="tour-card-title">
+  <small>Career</small><h2 id="tour-card-title">Tour Card</h2>
+  <p id="tour-card">Record an 18-hole scorecard to begin your career.</p>
+  <a class="tour-action" href="#round">Enter a round</a>
+ </section>
+ <section aria-labelledby="tour-calendar-title">
+  <small>Season programme</small><h2 id="tour-calendar-title">Championship calendar</h2>
+  <div id="tour-calendar"></div>
+ </section>
+ <section aria-labelledby="tour-event-title">
+  <small>Competition</small><h2 id="tour-event-title">Founders Open</h2>
+  <div class="tour-grid">
+   <label>Season <input type="number" id="tour-season" min="2000" max="9999" required form="tour-form"></label>
+   <label>Division <select id="tour-division" form="tour-form"><option value="simulator">Simulator</option><option value="outdoor">Outdoor</option></select></label>
+  </div>
+  <p id="tour-round-state"></p>
+  <p id="tour-gazette"></p>
+  <form id="tour-form">
+   <h3 id="round">Round desk</h3>
+   <div class="tour-grid">
+    <label>Golfer <input id="tour-member" maxlength="40" required></label>
+    <label>Round date <input id="tour-date" type="date" required></label>
+    <label>Course <input id="tour-course" maxlength="100" required></label>
+    <label>Tees <input id="tour-tee" maxlength="60" required></label>
+    <label>Putting <select id="tour-putting" required><option value="">Confirm</option><option value="manual">Manual</option><option value="auto">Automatic</option></select></label>
+    <label>Mulligans <select id="tour-mulligans" required><option value="">Confirm</option><option value="none">None</option><option value="allowed">Allowed</option></select></label>
+   </div>
+   <label id="tour-simulatorRules-label">Simulator and settings <input id="tour-simulatorRules" maxlength="120" placeholder="Simulator, auto-putt mode and other round settings"></label>
+   <label>18 hole scores <textarea id="tour-scores" rows="3" placeholder="Enter strokes in hole order, separated by spaces" required></textarea></label>
+   <label>Import hole scores CSV <input id="tour-import" type="file" accept=".csv,text/csv"></label>
+   <p class="tour-note">CSV format uses two columns, <code>hole,strokes</code>, with holes 1 through 18. Review the scores before confirming.</p>
+   <label id="tour-correct-label" hidden><input id="tour-correct" type="checkbox"> Correct the most recent round</label>
+   <button class="tour-action" type="submit">Confirm scorecard</button>
+  </form>
+  <p id="tour-status" role="status" aria-live="polite"></p>
+ </section>
+ <section aria-labelledby="tour-board-title">
+  <small>Gross strokes</small><h2 id="tour-board-title">Leaderboard</h2>
+  <p id="tour-pairing"></p>
+  <div id="tour-board"></div>
+ </section>
+ <section aria-labelledby="tour-season-title">
+  <small>Season points · Simulated purses</small><h2 id="tour-season-title">Season standings</h2>
+  <p class="tour-note">Points are 61 minus place, doubled at majors and the finale. Fictional earnings are $500 per point. Ties share place.</p>
+  <p id="tour-awards"></p>
+  <div id="tour-standings"></div>
+ </section>
+ <section aria-labelledby="tour-champions-title">
+  <small>Championship record</small><h2 id="tour-champions-title">Hall of Champions</h2>
+  <div id="tour-champions"></div>
+ </section>
+ <section aria-labelledby="tour-field-title">
+  <small>Fictional professionals</small><h2 id="tour-field-title">The field</h2>
+  <details><summary>Competitor profiles</summary><div id="tour-field"></div></details>
+ </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,139 @@
+export const TOUR_KEY = 'dcc_solo_tour_v1';
+export const calendar = [
+ ['founders','Founders Open',2], ['sandhills','Sandhills Classic',2],
+ ['heritage','Heritage Championship',4,'Major'], ['blackwood','Blackwood Invitational',2],
+ ['coastal','Coastal Open',2], ['sovereign','Sovereign Championship',4,'Major'],
+ ['iron','Iron Crown',4,'Major'], ['president','President’s Cup',0,'Team competition'],
+ ['dagger','Dagger Championship',4,'Major'], ['crown','Crown Final',4,'Season finale']
+].map(([id,name,rounds,tier='Championship'])=>({id,name,rounds,tier}));
+
+const given = ['Alden','Bennett','Callum','Dario','Elias','Felix','Hugo','Julian','Kieran','Luca'];
+const family = ['Ashcombe','Bellamy','Cavendish','Draycott','Ellery','Fairbourne'];
+const nations = ['United States','Scotland','Ireland','Spain','Sweden','Canada','France','Australia','South Africa','Italy'];
+const styles = [
+ ['Power player','Long approaches','Scrambling','Direct'],
+ ['Shotmaker','Iron play','Driving distance','Analytical'],
+ ['Grinder','Recovery play','Early scoring','Patient'],
+ ['Putting specialist','Putting','Long irons','Composed']
+];
+export const field = Array.from({length:59},(_,index)=>{
+ const [style,strength,weakness,personality]=styles[index%styles.length];
+ return {id:'pro-'+(index+1),name:given[index%10]+' '+family[Math.floor(index/10)],
+  nationality:nations[(index+Math.floor(index/10))%10],style,strength,weakness,personality,
+  baseline:68+Math.floor(index/8),fictional:true};
+});
+
+function draw(key){
+ let hash=2166136261;
+ for(const char of key)hash=Math.imul(hash^char.charCodeAt(0),16777619);
+ return (hash>>>0)%11;
+}
+export function proScore(event,pro,round){
+ return event.fictionalRounds?.[pro.id]?.[round-1]??(pro.baseline+draw([event.season,event.eventId,event.division,pro.id,round].join('|'))-5);
+}
+
+export function loadTour(storage) {
+ const raw=storage.getItem(TOUR_KEY);
+ if(!raw)return {version:1,careerId:null,events:[]};
+ const career=JSON.parse(raw);
+ if(career?.version!==1||!Array.isArray(career.events))throw Error('Tour data has an unsupported format. Your saved data has been retained.');
+ return career;
+}
+
+export function parseScores(value){
+ const tokens=String(value).trim().split(/[\s,]+/);
+ if(tokens.length!==18||tokens.some(n=>!/^\d{1,2}$/.test(n)||Number(n)<1||Number(n)>20))
+  throw Error('Enter exactly 18 hole scores, each from 1 to 20.');
+ return tokens.map(Number);
+}
+
+export function leaderboard(event,rounds){
+ if(rounds===undefined){
+  rounds=event.cards.length;
+  if(rounds===2&&event.rounds>2&&leaderboard(event,2).some(row=>row.id==='member'&&row.cut))
+   rounds=event.rounds;
+ }
+ if(!rounds)return [];
+ const cut=rounds>2?new Set(leaderboard(event,2).filter(row=>!row.cut).map(row=>row.id)):null;
+ const competitors=[{id:'member',name:event.member},...field];
+ const totals=competitors.map(player=>{
+  const played=cut&&!cut.has(player.id)?2:rounds;
+  const scores=Array.from({length:played},(_,i)=>player.fictional?proScore(event,player,i+1):event.cards[i].total);
+  return {...player,scores,total:scores.reduce((a,b)=>a+b,0),cut:!!cut&&!cut.has(player.id)};
+ }).sort((a,b)=>Number(a.cut)-Number(b.cut)||a.total-b.total||a.id.localeCompare(b.id));
+ const cutAt=rounds===2&&event.rounds>2?totals[29].total:Infinity;
+ let rank=0;
+ return totals.map((row,i)=>{
+  if(i===0||row.cut!==totals[i-1].cut||row.total!==totals[i-1].total)rank=i+1;
+  return {...row,rank,cut:row.cut||row.total>cutAt};
+ });
+}
+
+export function status(event){
+ if(event.cards.length===2&&event.rounds>2&&leaderboard(event).find(row=>row.id==='member').cut)return 'Missed cut';
+ return event.cards.length===event.rounds?'Complete':'In progress';
+}
+
+export function saveTourRound(storage,input){
+ const career=loadTour(storage);
+ const definition=calendar.find(item=>item.id===input.eventId);
+ const {season,division,date,putting,mulligans}=input;
+ const course=input.course.trim();
+ const tee=input.tee.trim();
+ const member=career.events[0]?.member??input.member.trim();
+ const simulatorRules=division==='simulator'?String(input.simulatorRules??'').trim():'';
+ if(!definition?.rounds||!Number.isInteger(season)||season<2000||season>9999||
+  !['simulator','outdoor'].includes(division)||!/^\d{4}-\d{2}-\d{2}$/.test(date)||
+  !Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date||!course||!tee||!member)
+  throw Error('Choose an event and provide the season, golfer, course, tees and round date.');
+ if(!['manual','auto'].includes(putting)||!['none','allowed'].includes(mulligans)||
+  (division==='outdoor'&&putting!=='manual'))
+  throw Error('Confirm the putting method and mulligan rules. Outdoor rounds require manual putting.');
+ if(division==='simulator'&&(!simulatorRules||simulatorRules.length>120))
+  throw Error('Confirm the simulator and putting settings so subsequent rounds use the same conditions.');
+ const scores=parseScores(input.scores);
+ const eventKey=[season,division,input.eventId].join('|');
+ let event=career.events.find(item=>item.key===eventKey);
+ const correction=input.correct===true;
+ const previous=event?.cards.at(-1);
+ if(correction&&!previous)throw Error('There is no confirmed round to correct.');
+ if(event&&!correction&&status(event)!=='In progress')throw Error('This championship has concluded for this division.');
+ const settings={course,tee,putting,mulligans,simulatorRules};
+ if(event&&Object.keys(settings).some(key=>(event[key]??'')!==settings[key]))
+  throw Error('Course, tees and competition conditions are locked for this championship.');
+ const signature=JSON.stringify([division,course.toLowerCase(),tee.toLowerCase(),date,scores]);
+ if(career.events.some(item=>item.cards.some(card=>card.signature===signature)))
+  throw Error('That scorecard is already recorded.');
+ const preceding=event?.cards[correction?event.cards.length-2:event.cards.length-1];
+ if(preceding&&date<preceding.date)throw Error('Round dates must follow play order.');
+ if(!event){
+  event={key:eventKey,season,division,eventId:definition.id,name:definition.name,rounds:definition.rounds,
+   tier:definition.tier,member,...settings,cards:[],corrections:[]};
+  event.fictionalRounds=Object.fromEntries(field.map(pro=>[pro.id,
+   Array.from({length:definition.rounds},(_,i)=>proScore(event,pro,i+1))]));
+  career.events.push(event);
+ }
+ const card={date,scores,total:scores.reduce((a,b)=>a+b,0),signature};
+ if(correction){
+  event.corrections.push({round:event.cards.length,previous,recordedAt:new Date().toISOString()});
+  event.cards[event.cards.length-1]=card;
+ } else event.cards.push(card);
+ career.careerId??=globalThis.crypto.randomUUID();
+ storage.setItem(TOUR_KEY,JSON.stringify(career));
+ return event;
+}
+
+export function seasonStandings(events){
+ const points=new Map();
+ for(const event of events.filter(e=>status(e)!=='In progress')){
+  const weight=event.tier==='Major'||event.tier==='Season finale'?2:1;
+  for(const row of leaderboard(event).filter(r=>!r.cut)){
+   const current=points.get(row.id)??{id:row.id,name:row.name,points:0,wins:0,earnings:0};
+   current.points+=Math.max(61-row.rank,0)*weight;
+   current.earnings+=Math.max(61-row.rank,0)*500*weight;
+   current.wins+=row.rank===1?1:0;
+   points.set(row.id,current);
+  }
+ }
+ return [...points.values()].sort((a,b)=>b.points-a.points||b.wins-a.wins||a.id.localeCompare(b.id));
+}
