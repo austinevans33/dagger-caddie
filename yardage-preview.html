@@ -41,6 +41,7 @@
  </div>
 </section>
 </main><script type="module">
+import {mountSignatureHeader} from './app/61f9e9de0a/signature-system.js';
 import {loadYardageState,resolveYardageState} from './app/61f9e9de0a/yardage-live.js';
 import {pocketCaddyNotes} from './app/61f9e9de0a/pocket-caddy-notes.js';
 import {readActiveRound,sameActiveRound,ACTIVE_ROUND_KEY} from './app/61f9e9de0a/starters-desk-session.js';
@@ -403,4 +404,6 @@ window.addEventListener('storage',event=>{
  if(event.key==='dcc_house_ghost_draft_v1')renderGhost();
 });
 refreshRound();
+
+mountSignatureHeader(document.querySelector('#book > header'));
 </script></body></html>

@@ -9,7 +9,7 @@ const formats = {skins:'Skins', nassau:'Nassau', hole:'Match by hole', vegas:'Ve
 const signedMoney = value => (value < 0 ? '−' : value > 0 ? '+' : '') + '$' + Math.abs(value).toFixed(2);
 const currency = value => '$' + Number(value).toFixed(2);
 const page = id => document.getElementById(id);
-let board, context, group, standings, momentum, wagers, roomFormat, settle;
+let board, context, group, standings, momentum, wagers, settle;
 let currentRoom, confirmed = new Set();
 
 function confirmKey(id) { return 'dcc_room_roster_confirmation_v1:' + id; }
@@ -34,13 +34,13 @@ function mount() {
   standings = element('ol', undefined, 'sr-standings');
   momentum = element('div', undefined, 'sr-momentum');
   wagers = element('div', undefined, 'sr-wagers');
-  roomFormat = element('div', undefined, 'sr-formats');
+
   const upper = element('div', undefined, 'sr-grid');
   const results = tile('Live standings', standings);
   results.append(element('h3', 'Match momentum'), momentum);
   upper.append(tile('The group', group), results);
   const lower = element('div', undefined, 'sr-grid');
-  lower.append(tile('Active wagers', wagers), tile('Game formats', roomFormat));
+  lower.append(wagers);
   settle = element('button', 'Settle & close', 'sr-settle');
   settle.type = 'button';
   settle.onclick = () => page('roomFinish').click();
@@ -82,8 +82,9 @@ export function renderRoomHeadquarters({id, model, results, host, self, serverFr
   }
   const names = model.players;
   const course = model.round?.selection?.course?.name;
+  const title = formats[model.format] || model.format;
   context.textContent = [model.archived ? 'Archived' : serverFresh ? 'Round live' : 'Reconnecting',
-    course, names.length + ' golfers', results.settled + ' of 18 scored'].filter(Boolean).join(' · ');
+    course, title, currency(model.stake) + ' per unit', results.settled + ' of 18 scored'].filter(Boolean).join(' · ');
   settle.hidden = !host || !serverFresh || model.archived;
   const spectators = names.slice(1);
   group.replaceChildren(...names.map((name, index) => {
@@ -122,18 +123,14 @@ export function renderRoomHeadquarters({id, model, results, host, self, serverFr
     return row;
   }));
   drawMomentum(results.ledger.filter(row=>row.scores), names);
-  const title = formats[model.format] || model.format;
-  wagers.replaceChildren(element('strong', model.archived ? 'Match settled' : title),
-    element('p', model.archived ? 'See the official final card.' : currency(model.stake) + ' per unit · ' + results.settled + ' of 18 scored'));
-  const ticket = element('button', 'Local tickets ›');
+  const ticket = element('button', 'Open Ticket Window', 'btn-secondary');
   ticket.type = 'button';
   ticket.dataset.signatureTicket = 'room';
-  wagers.append(ticket);
-  roomFormat.replaceChildren(...Object.values(formats).map(name => {
-    const label = element('span', name);
-    if (name === title) label.setAttribute('aria-current','true');
-    return label;
-  }));
+  if (serverFresh && host && !model.archived) {
+    ticket.dataset.ticketHost = names[0];
+    if (names.length === 2 && confirmed.has(names[1])) ticket.dataset.ticketOpponent = names[1];
+  }
+  wagers.replaceChildren(ticket);
   if (host) {
     const explanation = element('p', 'Confirm golfers after they join on their phones.', 'sr-confirm-note');
     if (!model.archived && serverFresh && !spectators.every(name => confirmed.has(name))) {

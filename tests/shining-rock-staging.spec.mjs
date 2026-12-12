@@ -63,6 +63,7 @@ test('two staging sessions share Shining Rock scores, with a local ticket resolv
     await expect(page.locator('#roomHostQrCanvas')).toBeVisible();
     await expect(page.locator('#roomHostQr input')).toHaveValue(code);
     await prepare(guest);
+    await guest.getByRole('button',{name:'Join a match',exact:true}).click();
     await guest.locator('#roomMe').fill('QA Rock Guest');
     await guest.locator('#roomCode').fill(code);
     await guest.locator('#roomJoin').click();
@@ -75,9 +76,17 @@ test('two staging sessions share Shining Rock scores, with a local ticket resolv
     await page.getByRole('button',{name:'Confirm QA Rock Guest has joined on their phone'}).click();
     await expect(page.locator('#roomHostQrCanvas')).toBeHidden();
     await expect(page.locator('.sr-roster')).toContainText('Host confirmed');
+    await page.locator('.sr-wagers').getByRole('button',{name:'Open Ticket Window'}).click();
+    await expect(page.locator('#dccPropMe')).toHaveValue('QA Rock Host');
+    await expect(page.locator('#dccPropOther')).toHaveValue('QA Rock Guest');
+    await expect(page.locator('#dccSimpleLedger .competition-links')).toBeHidden();
+    await page.getByRole('button',{name:'Return to Money Room',exact:true}).click();
+    await expect(page.locator('#roomScoreSection')).toBeVisible();
     await page.evaluate(async () => {
-      const {startSoloCard,setSoloHole}=await import('./app/61f9e9de0a/solo-scorecard.js?v=premium-paper-9');
+      const {startSoloCard,setSoloHole,saveSoloScore}=await import('./app/61f9e9de0a/solo-scorecard.js?v=premium-paper-9');
       startSoloCard(localStorage);
+      setSoloHole(localStorage,1);
+      saveSoloScore(localStorage,4);
       setSoloHole(localStorage,17);
     });
     await page.locator('body > .signature-dock').getByRole('button',{name:'Clubhouse',exact:true}).click();
@@ -109,11 +118,24 @@ test('two staging sessions share Shining Rock scores, with a local ticket resolv
       await expect(page.locator('#roomLedgerBody tr').nth(hole-1).locator('td').nth(1)).toHaveText(String(a));
       await expect(page.locator('#roomLedgerBody tr').nth(hole-1).locator('td').nth(2)).toHaveText(String(b));
     }
+    await page.locator('#roomHole').selectOption('1');
+    await expect(page.locator('#roomScoreRows input').first()).toHaveValue('4');
     await saveHole(1,4,5);
     await expect(guest.locator('#roomStandings')).toContainText('QA Rock Host: +$1.00');
     await saveHole(1,6,5);
     await expect(guest.locator('#roomStandings')).toContainText('QA Rock Host: −$1.00');
     await capture(guest.locator('#roomStandings'),'02-live-room-standings');
+    await page.context().setOffline(true);
+    try{
+      await expect(page.locator('#roomStatus')).toContainText(/offline|scoring is locked/i);
+      await expect(page.locator('#roomSaveHole')).toBeDisabled();
+      await expect(page.locator('.sr-settle')).toBeHidden();
+      await capture(page.locator('#roomStatus'),'07-offline-room-lock');
+      await expect(guest.locator('#roomStandings')).toContainText('QA Rock Host: −$1.00');
+    }finally{await page.context().setOffline(false);}
+    await expect(page.locator('#roomStatus')).toContainText('LIVE',{timeout:45000});
+    await expect(page.locator('#roomSaveHole')).toBeEnabled();
+
     await page.reload();await guest.reload();
     // Successful recovery navigates to the room. Clicking either navigation
     // control here races that transition and can lose the element mid-click.

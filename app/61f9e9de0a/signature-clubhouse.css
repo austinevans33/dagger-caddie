@@ -158,15 +158,85 @@ body>.signature-dock.signature-clubhouse-dock [aria-current=page]::after{
 #dccClubhouseHome.signature-home .signature-rematch small{color:#c8a66a}
 
 
-.signature-home .signature-services > div {
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px 0;
+dialog.signature-services {
+ box-sizing:border-box;width:min(440px,calc(100% - 24px));max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+ padding:16px 18px;border:1px solid #978355;border-radius:16px;background:#10271e;color:#f5edda;
+ font:15px/1.4 system-ui;overscroll-behavior:contain;
 }
-#dccClubhouseHome.signature-home .signature-services > div > :is(a,button) {
- display:grid;place-items:center;width:100%;min-height:44px;margin:0;
- padding:7px!important;text-align:center;text-decoration:none!important;
- border:1px solid #516455!important;background:#18382b!important;color:#f5edda!important;
- border-radius:8px;text-transform:none!important;letter-spacing:0!important;
- font:650 13px/1.2 system-ui!important;
+.signature-services::backdrop {background:#06120de0}
+.signature-services header {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.signature-services h2 {margin:0;font:500 28px Georgia,serif;color:inherit}
+.signature-services > div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}
+body .signature-services > div > :is(a,button) {
+ display:flex;align-items:center;min-height:44px;width:100%;margin:0!important;padding:6px 8px!important;
+ border:0!important;border-bottom:1px solid #a78e594d!important;border-radius:0!important;
+ background:transparent!important;color:inherit!important;text-decoration:none!important;text-align:left;
+ text-transform:none!important;letter-spacing:0!important;font:600 14px/1.2 system-ui!important;
+}
+.signature-services [hidden] {display:none!important}
+.signature-services > div > h3 {grid-column:1/-1;margin:16px 0 0;font:600 12px system-ui;color:#e2c38d}
+body .signature-services .signature-services-close {
+ min-width:44px;min-height:44px;margin:0!important;padding:0!important;border:0!important;
+ background:transparent!important;color:inherit!important;font:24px Georgia,serif!important;
+}
+.signature-services :focus-visible {outline:2px solid #e2c38d;outline-offset:2px}
+body .signature-services .signature-services-close {width:44px!important;flex:0 0 44px}
+
+body.dcc-signature-shell[data-active-tab=settings] .content > section.dcc-r60-club-hero[data-tab=settings] {
+ display:none!important;
+}
+body.dcc-signature-shell[data-active-tab=settings] .content > :is(section,details)[data-tab=settings]:not([hidden]) {
+ box-shadow:none!important;border:0!important;border-radius:10px;
+}
+body.dcc-signature-shell[data-active-tab=settings] .content .dcc-account-drawer {
+ border:0!important;box-shadow:none!important;background:#10271e!important;
+}
+body.dcc-signature-shell[data-active-tab=settings] .content [data-tab=settings] :is(h2,h3) {
+ font-family:Georgia,serif;
 }
 
-#dccClubhouseHome .signature-services > div > h3 {grid-column:1/-1;margin:6px 0 0;font:650 12px/1.2 system-ui;color:#e2c38d}
+/* Account owns its own editorial title and a single authentication surface. */
+body.dcc-signature-shell .content #dccR86Clubhouse {
+ background:none!important;border:0!important;padding:2px 12px 12px!important;box-shadow:none!important;
+}
+#dccR86Clubhouse :is(.dcc-r86-eyebrow,.dcc-r86-title,.dcc-r158-clubhouse-tagline) {display:none!important}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-r86-account {
+ background:#10271e!important;color:#f5edda!important;border:0!important;padding:12px 14px!important;
+}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-r86-account h3 {
+ color:inherit;font:500 27px Georgia,serif;
+}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-r86-desc {color:#c7cec0}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-r86-account .dcc-account-drawer {
+ color:#f5edda!important;border:0!important;background:none!important;
+}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-r86-account .dcc-account-drawer > summary {
+ color:inherit!important;border-block-start:1px solid #8e795b70;
+}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-account-body {
+ background:none!important;border:0!important;box-shadow:none!important;padding:0!important;
+}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-account-body :is(label,.note,.muted) {color:#ddd5bd!important}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-account-body :is(input,select) {
+ background:#1b392b!important;color:#fbefda!important;border:1px solid #8f7b59!important;
+ min-height:44px;font-size:16px!important;
+}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-account-body input::placeholder {color:#b4b9ad}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-account-body :is(.notice-card,.acct-status) {
+ background:#173427!important;color:inherit!important;box-shadow:none!important;
+}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-r86-account :is(h3,#accountStatus) {color:#f5edda!important}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-r86-account :is(.dcc-r86-desc,.tiny-print) {color:#c7cec0!important}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-account-drawer[open] > summary {display:none!important}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-r86-drawer :is(.dcc-r65-drawer,.dcc-r79-club-tools,.card,.staff-office) {
+ background:#10271e!important;color:#f5edda!important;border:0!important;box-shadow:none!important;
+}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-r86-drawer :is(summary,h2,h3,label,.note,.muted) {
+ color:#f5edda!important;overflow-wrap:anywhere;
+}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-r86-drawer :is(input,select) {
+ color:#fbefda!important;background:#1b392b!important;font-size:16px!important;min-height:44px;
+}
+body.dcc-signature-shell #dccR86Clubhouse .dcc-r86-drawer > details:is(#dccR79ClubTools,.dcc-r65-drawer) > summary {
+ display:none!important;
+}

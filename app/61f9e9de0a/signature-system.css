@@ -38,7 +38,7 @@ body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play] .mast .dcc-r6
 body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play] .mast .signature-seal{
  width:52px;height:auto;object-fit:contain;margin-left:auto;display:block;
 }
-body.dcc-signature-shell:not(.dcc-clubhouse-focus) .signature-seal,body.dcc-signature-shell:not([data-active-tab=play]) .signature-seal{display:none}
+
 body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play] #dccR62Account{position:static!important}
 #dccClubhouseHome.signature-home{
  max-width:660px;width:100%;margin-inline:auto!important;padding:0 0 calc(var(--signature-dock) + 16px)!important;
@@ -96,3 +96,96 @@ body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play] #dccR62Accoun
 .equipment-category-art[hidden] {display:none!important}
 select + .equipment-category-art {margin-top:6px}
 .dcc-advice-club > .equipment-category-art {float:right;margin:0 0 5px 8px}
+
+/* One compact toolbar for the member shell and standalone routes. */
+body .signature-masthead,
+body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play] header.mast.signature-masthead,
+body header.mast.dcc-r62-header.signature-masthead {
+ display:flex!important;align-items:center;justify-content:space-between;gap:8px;
+ position:relative!important;width:100%;box-sizing:border-box;
+ min-height:48px!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+ background:var(--signature-canvas,#163426)!important;color:#fff5dd;
+ padding:4px max(12px,env(safe-area-inset-right)) 4px max(12px,env(safe-area-inset-left))!important;
+}
+body .signature-masthead img,
+body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play] .signature-masthead img.dcc-r62-approved-logo {
+ display:block;position:static!important;transform:none!important;margin:0!important;object-fit:contain;
+ width:auto!important;height:38px!important;max-width:150px!important;
+}
+body .signature-masthead #dccR106Handicap {display:none!important}
+body .signature-masthead .signature-account-action,
+body.dcc-signature-shell.dcc-clubhouse-focus[data-active-tab=play] .signature-masthead #dccR62Account {
+ display:inline-flex;align-items:center;justify-content:center;margin:0 0 0 auto!important;
+ position:static!important;min-height:44px!important;padding:0 8px!important;
+ border:0!important;background:transparent!important;color:#fff5dd!important;
+ text-decoration:none;font:600 13px system-ui!important;white-space:nowrap;
+}
+body .signature-masthead a {color:inherit}
+body .signature-masthead-cinematic img,
+body[data-active-tab="bets"]:has(#dccSimpleLedger [data-competition="ticket"][aria-current="page"]) .signature-masthead img {
+ display:none!important;
+}
+body.ghost-embedded .signature-masthead {display:none!important}
+html body.dcc-signature-shell .app-shell header.mast.dcc-r62-header.signature-masthead {
+ height:52px!important;min-height:52px!important;max-height:52px!important;
+}
+html body.dcc-signature-shell .signature-masthead img {
+ min-height:0!important;max-height:38px!important;
+}
+
+/* Standard inner destinations carry the Clubhouse branding at readable scale.
+   The approved landing composition retains its own placement. */
+body:not(.dcc-clubhouse-focus[data-active-tab=play]) .signature-masthead:not(.signature-masthead-cinematic):has(img) {
+ display:grid!important;grid-template-columns:minmax(28px,1fr) minmax(0,150px) minmax(64px,1fr);gap:6px;
+ align-items:center;min-height:52px!important;
+}
+body:not(.dcc-clubhouse-focus[data-active-tab=play]) .signature-masthead:not(.signature-masthead-cinematic):has(img) .signature-account-action {
+ grid-area:1/3;justify-self:end;min-width:0;
+}
+body:not(.dcc-clubhouse-focus[data-active-tab=play]) .signature-masthead:not(.signature-masthead-cinematic):has(img) :is(a:not(.signature-account-action):has(img),img:not([alt*="seal" i])){
+ grid-area:1/2;justify-self:center;max-width:100%!important;
+}
+body:not(.dcc-clubhouse-focus[data-active-tab=play]) .signature-masthead:not(.signature-masthead-cinematic) img[alt*="seal" i] {
+ grid-area:1/1;justify-self:start;max-width:100%!important;
+}
+body[data-active-tab=bets]:has([data-competition="ticket"][aria-current="page"]) .signature-masthead .signature-account-action {
+ grid-column:3;
+}
+.signature-secondary :is(input:not([type=radio]):not([type=checkbox]),select,textarea) {
+ box-sizing:border-box;min-height:44px;min-width:0;max-width:100%;
+ font:400 16px/1.3 var(--signature-controls)!important;color:var(--signature-ivory)!important;
+ background:var(--signature-raised)!important;border:1px solid var(--signature-border)!important;border-radius:9px;
+}
+.signature-secondary :is(input,textarea)::placeholder{color:var(--signature-muted);opacity:1}
+.signature-secondary :is(button,a,input,select,textarea,summary):focus-visible {
+ outline:2px solid var(--signature-brass);outline-offset:2px;
+}
+.signature-secondary [hidden]{display:none!important}
+.signature-secondary :is(td,output,[role=status]){font-variant-numeric:tabular-nums}
+.signature-secondary details > summary{min-height:44px;cursor:pointer}
+
+#dcc-starter-dialog.signature-secondary {
+ background:var(--signature-canvas);border-color:var(--signature-border);
+ max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 24px);
+}
+#dcc-starter-dialog .dcc-starter-head {background:transparent;text-align:start;border-bottom:1px solid var(--signature-border)}
+#dcc-starter-dialog .dcc-starter-head h2 {margin:0}
+#dcc-starter-dialog #dcc-starter-results > strong {font:400 23px/1.2 var(--signature-editorial)}
+#dcc-starter-dialog .signature-round-options > label {display:block;margin-block:8px 4px}
+#dcc-starter-dialog .signature-round-options > select {margin-bottom:8px}
+#dcc-starter-dialog .signature-round-options > summary {border-top:1px solid var(--signature-border);padding-block:10px}
+#dcc-starter-dialog #dcc-starter-checkin {background:var(--signature-brass)!important;color:var(--signature-canvas)!important}
+#dcc-starter-dialog.signature-secondary .signature-round-options > summary {
+ color:var(--signature-ivory)!important;
+}
+#dcc-starter-dialog.signature-secondary .dcc-starter-body > p:not([hidden]) {
+ color:var(--signature-muted)!important;
+}
+#dcc-starter-dialog.signature-secondary .dcc-starter-choices button:not([aria-pressed=true]),
+#dcc-starter-dialog.signature-secondary #dcc-starter-search {
+ background:var(--signature-raised)!important;color:var(--signature-ivory)!important;
+ border-color:var(--signature-border)!important;
+}
+#dcc-starter-dialog.signature-secondary .dcc-starter-choices button[aria-pressed=true] {
+ background:var(--signature-brass)!important;color:var(--signature-canvas)!important;
+}

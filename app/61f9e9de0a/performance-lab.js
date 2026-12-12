@@ -1,12 +1,13 @@
 import {mountBagTools} from './lab-bag-tools.js';
 import {equipmentImage,findEquipmentClub,illustrateClubSelect,readEquipmentBag} from './equipment-collection.js';
 import {mountLabEquipment} from './lab-equipment.js';
-import {applySignature,signatureDock,clubhouseIcon} from './signature-system.js?v=approved-lab-1';
+import {applySignature,signatureDock,clubhouseIcon,mountSignatureHeader} from './signature-system.js?v=approved-lab-1';
 import {bagGapping,compareEquipment,filterPerformanceRows,measuredPerformanceRows,performanceSession,performanceTrends,summarizePerformance} from './performance-analytics.js';
 import {normalizeShotMeasurement} from './measured-shot-dispersion.js';
 import {launchMonitorBatch,mergeLaunchMonitorBatch,parseLaunchMonitorCsv,readMonitorExport,mapMonitorExport} from './launch-monitor-import.js';
 
 applySignature(document);
+mountSignatureHeader(document.querySelector('.lab-brand'),{base:'../../'});
 document.body.classList.add('signature-lab-route');
 const dock=signatureDock(document,{base:'../../',current:'lab',icon:clubhouseIcon,labLabel:'The Lab'});
 dock.classList.add('signature-clubhouse-dock');

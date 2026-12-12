@@ -55,3 +55,27 @@ const clubhouseIcons={
 export function clubhouseIcon(name){
  return '<svg class="signature-icon" viewBox="0 0 24 24" aria-hidden="true">'+clubhouseIcons[name]+'</svg>';
 }
+
+export function mountSignatureHeader(header,{base='./',account,cinematic=false}={}){
+ if(!header)return;
+ const doc=header.ownerDocument;
+ applySignature(doc);
+ header.classList.add('signature-masthead');
+ if(cinematic)header.classList.add('signature-masthead-cinematic');
+ if(!cinematic&&!header.querySelector('img[alt*="seal" i]')){
+  const seal=doc.createElement('img');
+  seal.className='signature-seal';
+  seal.src=base+'dcc-approved-seal.png';
+  seal.alt='Dagger Country Club seal';
+  header.prepend(seal);
+ }
+
+ if(!account){
+  account=doc.createElement('a');
+  account.href=base+'?signature=account';
+  account.textContent='Account';
+  header.append(account);
+ }
+ account.classList.add('signature-account-action');
+ return header;
+}

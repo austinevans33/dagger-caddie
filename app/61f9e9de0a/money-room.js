@@ -5,6 +5,7 @@ installLedgerSettlement(window);
 installBingoMoney();
 import {firebaseConfig} from './firebase-config.js';
 import {readActiveRound} from './starters-desk-session.js';
+import {readSoloCard} from './solo-scorecard.js?v=premium-paper-9';
 import {createRoomSession,singleFlight,invitationFrom} from './room-session.js';
 import {createInvitationSharing, drawInvitationQr} from './invitation-qr.js';
 import {rememberRoom,forgetRoom,recoverRoom,readWithDeadline,saveRoomArchive} from './room-recovery.js';
@@ -240,7 +241,18 @@ function render(){
  $('roomFinish').disabled=!host||room.archived||!roomServerFresh;
  $('roomHole').disabled=!host||room.archived||!roomServerFresh;
  }
-function buildInputs(h){const scores=room?.holes?.[h]||[];$('roomScoreRows').innerHTML='';(room?.players||[]).forEach((name,i)=>{const tr=document.createElement('tr'),first=document.createElement('td'),td=document.createElement('td'),input=document.createElement('input'),wrap=document.createElement('div');first.textContent=name;input.type='number';input.min='1';input.max='20';input.inputMode='numeric';input.dataset.player=String(i);input.value=scores[i]||'';input.disabled=!host||room.archived||!roomServerFresh;wrap.className='room-score-step';
+function personalScoreForRoomHole(hole){
+ if(!host||!roomServerFresh||!room?.roundIdentity||room.players[0]!==room.hostName)return null;
+ const round=readActiveRound(roomStore);
+ if(!round)return null;
+ const {course,tee}=round.selection;
+ const identity=[course.providerCourseId,tee.providerTeeId,round.selectedAt].join('|');
+ if(room.roundIdentity!==identity)return null;
+ const card=readSoloCard(roomStore);
+ return card?.identity===identity?card.scores[hole-1]:null;
+}
+function buildInputs(h){const scores=room?.holes?.[h]||[];
+ const hostStroke=personalScoreForRoomHole(h);$('roomScoreRows').innerHTML='';(room?.players||[]).forEach((name,i)=>{const tr=document.createElement('tr'),first=document.createElement('td'),td=document.createElement('td'),input=document.createElement('input'),wrap=document.createElement('div');first.textContent=name;input.type='number';input.min='1';input.max='20';input.inputMode='numeric';input.dataset.player=String(i);input.value=scores[i]??(i===0?hostStroke:null)??'';input.disabled=!host||room.archived||!roomServerFresh;wrap.className='room-score-step';
 const step=(sign)=>{const b=document.createElement('button');b.type='button';b.textContent=sign===1?'+':'−';b.disabled=!host||room.archived||!roomServerFresh;b.setAttribute('aria-label',(sign===1?'Increase ':'Decrease ')+name+' score');b.onclick=()=>{input.value=String(Math.max(1,Math.min(20,(Number(input.value)||4)+sign)));};return b;};wrap.append(step(-1),input,step(1));td.append(wrap);tr.append(first,td);$('roomScoreRows').append(tr);});}
 $('roomHole').onchange=()=>{if(room)buildInputs(Number($('roomHole').value));};
 function archiveLocal(){
@@ -305,18 +317,22 @@ function renderMatchHistory(){
 function roomLink(){const url=new URL(window.location.href);url.search='';url.hash='';url.searchParams.set('room',roomId);url.searchParams.set('invite',invite);return url.toString();}
 function parseInvite(input){return invitationFrom(input)||{id:'',code:''};}
 const rand=(size)=>{const a=new Uint8Array(size);crypto.getRandomValues(a);return [...a].map(b=>b.toString(16).padStart(2,'0')).join('');};
+function lockRoom(message){
+ roomServerFresh=false;
+ $('roomEditor').hidden=true;
+ for(const id of ['roomSaveHole','roomUndoHole','roomFinish','roomHole'])$(id).disabled=true;
+ $('roomHostQr')?.remove();displayedQrLink='';
+ if(room&&$('roomScoreSection').querySelector('.sr-headquarters')){
+  renderRoomHeadquarters({id:roomId,model:room,results:compute(room),host,self:$('roomMe').value.trim(),serverFresh:false});
+ }
+ if(message)status(message);
+}
 async function connect(id,{recovering=false}={}){
  if(roomUnsub)roomUnsub();
  roomUnsub=null;
  // A previous room's controls must never survive the gap while connecting
  // to a different room, even before Firestore sends its first snapshot.
- roomServerFresh=false;
- $('roomEditor').hidden=true;
- $('roomSaveHole').disabled=true;
- $('roomUndoHole').disabled=true;
- $('roomFinish').disabled=true;
- $('roomHole').disabled=true;
- $('roomHostQr')?.remove();displayedQrLink='';
+ lockRoom();
  roomId=id;
  const version=++connectionVersion,uid=auth.currentUser?.uid;
  // Do not report a room as connected until a non-cached Firebase snapshot
@@ -348,14 +364,8 @@ async function connect(id,{recovering=false}={}){
     // Firebase can initially report an empty local cache before the server
     // confirms a perfectly valid room. Never reject an invite from cache alone.
     // Cache-only snapshots mean the server is unverified: lock scoring and QR.
-    if(snap.metadata?.fromCache){
-     roomServerFresh=false;
-     $('roomEditor').hidden=true;
-     $('roomSaveHole').disabled=true;
-     $('roomUndoHole').disabled=true;
-     $('roomFinish').disabled=true;
-     $('roomHostQr')?.remove();displayedQrLink='';
-     status('Waiting for the live Money Room server… Scoring is locked until reconnected.');
+    if(!navigator.onLine||snap.metadata?.fromCache){
+     lockRoom('Waiting for the live Money Room server… Scoring is locked until reconnected.');
      return;
     }
     if(!snap.exists()){
@@ -582,7 +592,22 @@ async function restoreSavedRoom(){
  }
 }
 const restoreOnce=singleFlight(restoreSavedRoom);
-window.addEventListener('online',()=>{if(authInitialized&&!roomId){if(incomingInvitation)joinOnce();else restoreOnce();}});
+window.addEventListener('offline',()=>{
+ if(roomId&&!room?.archived)lockRoom('You’re offline. Scoring will unlock after the server confirms your room.');
+});
+window.addEventListener('online',()=>{
+ if(!authInitialized)return;
+ if(roomId&&room&&!room.archived&&!roomServerFresh){
+  const id=roomId;
+  status('Reconnecting to your active Money Room…');
+  connect(id,{recovering:true}).catch(error=>{
+   if(roomId&&roomId!==id)return;
+   status('Could not reconnect: '+error.message+'. Reopen Money Room or use your invitation to rejoin.');
+  });
+ }else if(!roomId){
+  if(incomingInvitation)joinOnce();else restoreOnce();
+ }
+});
 // Restore the correct destination after the original profile initializer runs.
 const selector=$('manualclub');
 if(selector&&!selector.children.length){

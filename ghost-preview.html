@@ -59,7 +59,7 @@ import {loadHoleSketch,placeGhostShots,SKETCH_WIDTH,SKETCH_HEIGHT} from './app/6
 import {renderSharedHoleSketch} from './app/61f9e9de0a/shared-hole-sketch.js?v=founders-reference-2';
 import {readYardageHole} from './app/61f9e9de0a/yardage-navigation.js';
 import {GHOST_PERSONALITIES,planMappedGhostRecovery,styleGhostShot} from './app/61f9e9de0a/ghost-mapped-landings.js';
-import {signatureDock,clubhouseIcon} from './app/61f9e9de0a/signature-system.js';
+import {signatureDock,clubhouseIcon,mountSignatureHeader} from './app/61f9e9de0a/signature-system.js';
 import {ghostRivalries} from './app/61f9e9de0a/ghost-partial-archive.js';
 import {roundHoleOrder} from './app/61f9e9de0a/round-hole-order.js';
 import {ghostMomentum,renderGhostMomentum} from './app/61f9e9de0a/signature-ghost-results.js';
@@ -68,7 +68,10 @@ const $=id=>document.getElementById(id);let revealed=0;let lastRendered=0;let wa
 const params=new URLSearchParams(location.search);
 const embedded=window.parent!==window;
 if(embedded)document.body.classList.add('ghost-embedded');
-else document.body.append(signatureDock(document,{current:'play',icon:clubhouseIcon,labLabel:'The Lab'}));
+else {
+ mountSignatureHeader(document.querySelector('.ghost-brand'));
+ document.body.append(signatureDock(document,{current:'play',icon:clubhouseIcon,labLabel:'The Lab'}));
+}
 $('openGhostInfo').onclick=()=>$('ghostInfo').showModal();
 let matchDraft=null;
 let matchCourseHoles;

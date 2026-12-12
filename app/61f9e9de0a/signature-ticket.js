@@ -18,17 +18,40 @@ function mount(){
  back.className='btn-secondary stw-context-back';
  back.hidden=true;
  let returnTo;
+ const prefilled=new Map();
+ function useContext(id,value){
+  const field=get(id);
+  if(value&&!field.value){
+   field.value=String(value);
+   prefilled.set(field,field.value);
+  }
+ }
+ function clearPrefill(){
+  for(const [field,value] of prefilled)if(field.value===value)field.value='';
+  prefilled.clear();
+ }
  const context=(label,action)=>{
   back.textContent=label;
   returnTo=action;
   back.hidden=!action;
+  panel.classList.toggle('stw-contextual',Boolean(action));
  };
  back.addEventListener('click',()=>{
   const leave=returnTo;
   context('',null);
+  clearPrefill();
   leave?.();
  });
  header.after(back);
+ const clearReturn=()=>{
+  if(panel.hidden||document.body.dataset.activeTab!=='bets'){
+   context('',null);
+   clearPrefill();
+  }
+ };
+ const routeObserver=new MutationObserver(clearReturn);
+ routeObserver.observe(panel,{attributes:true,attributeFilter:['hidden']});
+ routeObserver.observe(document.body,{attributes:true,attributeFilter:['data-active-tab']});
  applySignature(document);
  const tabs=document.createElement('nav');
  tabs.className='stw-tabs';
@@ -57,7 +80,9 @@ function mount(){
  back.after(tabs);
  new MutationObserver(()=>show(form.open?'new':list.dataset.ticketView==='new'?'all':list.dataset.ticketView)).observe(list,{childList:true});
  form.addEventListener('toggle',()=>{if(form.open)show('new');else if(list.dataset.ticketView==='new')show('all');});
- get('dccPropForm').querySelector('.stw-send').insertAdjacentHTML('afterbegin',ticketArt);
+ const submit=get('dccPropForm').querySelector('.stw-send');
+ submit.textContent='Record local ticket';
+ submit.insertAdjacentHTML('afterbegin',ticketArt);
  get('dccPropForm').addEventListener('submit',()=>{requestAnimationFrame(()=>{
   const message=get('dccPropMessage');
   if(message.textContent&&form.open)message.scrollIntoView({block:'nearest'});
@@ -75,7 +100,11 @@ function mount(){
   if(!entry)return;
   const mode=entry.dataset.signatureTicket;
   if(mode==='round')context('Return to round',returnToRound);
-  if(mode==='room')context('Return to Money Room',()=>document.dispatchEvent(new CustomEvent('dcc:competition',{detail:'room'})));
+  if(mode==='room'){
+   context('Return to Money Room',()=>document.dispatchEvent(new CustomEvent('dcc:competition',{detail:'room'})));
+   useContext('dccPropMe',entry.dataset.ticketHost);
+   useContext('dccPropOther',entry.dataset.ticketOpponent);
+  }
   if(mode==='ghost')context('Return to House Ghost',()=>document.dispatchEvent(new CustomEvent('dcc:ghost-destination')));
   if(mode==='round'){
    get('dccPropHole').value='';

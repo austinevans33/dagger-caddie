@@ -131,6 +131,7 @@ try {
   await page.locator('#dcc-trip-close').tap();
   await dock.getByRole('button',{name:'More'}).tap();
   assert.ok(await page.getByRole('button',{name:'Ticket Window'}).isVisible());
+  await page.getByRole('button',{name:'Close Club Services'}).tap();
   await dock.getByRole('link',{name:'Lab',exact:true}).tap();
   await page.getByRole('heading',{name:'Performance Lab'}).waitFor();
   if(width===390||width===430)await page.screenshot({path:engine+'-clubhouse-'+width+'-lab-entry.png'});

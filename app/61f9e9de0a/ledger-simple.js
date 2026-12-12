@@ -14,6 +14,7 @@ function mount(){
 
  const shell=document.createElement('div');
  shell.id='dccSimpleLedger';
+ shell.className='signature-secondary';
  const links='<nav class="signature-money-links competition-links" aria-label="Competition destinations">'+
   '<button type="button" data-competition="grounds">The Grounds</button>'+
   '<button type="button" data-competition="room">Money Room</button>'+
@@ -69,29 +70,82 @@ function mount(){
   room.querySelector('.dcc-r95-live-head strong').textContent='Money Room';
   const archive=room.querySelector('.dcc-r95-archive');
   if(archive)panels.ledger.append(archive);
+  const utility=room.querySelector('.action-room-utilities');
+  const actions=document.createElement('details');
+  actions.className='action-room-utilities signature-room-records';
+  const label=document.createElement('summary');
+  label.textContent='Invitations and records';
+  actions.append(label,utility.querySelector('.action-room-utility-buttons'));
+  utility.replaceWith(actions);
   const groupWagers=get('newWagers');
   groupWagers.querySelector('summary span').textContent='Local group scoring';
   panels.room.append(room,get('dccLiveAction'),groupWagers);
  }
  if(get('dccVisibleTickets'))get('dccVisibleTickets').hidden=true;
  const games=get('gamesMenu');
- games?.querySelector('.games-desk-heading')?.insertAdjacentHTML('afterend',links);
+ const navigation=shell.querySelector('.competition-links');
+ const groundsHeading=games?.querySelector('.games-desk-heading');
+ const setup=get('roomSetup');
+ if(setup){
+  const name=setup.querySelector('.room-setup-name');
+  const host=setup.querySelector('.room-setup-host');
+  const join=setup.querySelector('.room-setup-join');
+  host.querySelector('h3').textContent='Match details';
+  join.querySelector('h3').textContent='Invitation';
+  const modes=document.createElement('div');
+  modes.className='signature-room-entry';
+  modes.setAttribute('role','group');
+  modes.setAttribute('aria-label','Room setup');
+  const controls=new Map();
+  for(const [panel,label] of [[host,'Host a match'],[join,'Join a match']]){
+   const button=document.createElement('button');
+   button.type='button';
+   button.textContent=label;
+   button.onclick=()=>selectMode(panel);
+   modes.append(button);
+   controls.set(panel,button);
+  }
+  function selectMode(active){
+   for(const [panel,button] of controls){
+    panel.hidden=active!==panel;
+    button.setAttribute('aria-pressed',String(active===panel));
+   }
+  }
+  name.before(modes);
+  selectMode(host);
+  setup.querySelector('summary span').textContent='Match setup';
+  setup.querySelector('summary small').remove();
+ }
+ function selectNavigation(view){
+  for(const control of navigation.querySelectorAll('[data-competition]')){
+   if(control.dataset.competition===view)control.setAttribute('aria-current','page');
+   else control.removeAttribute('aria-current');
+  }
+ }
+ function placeNavigation(){
+  if(document.body.dataset.activeTab==='games'&&groundsHeading){
+   groundsHeading.after(navigation);
+   selectNavigation('grounds');
+  }else{
+   shell.prepend(navigation);
+   selectNavigation(Object.keys(panels).find(view=>!panels[view].hidden));
+  }
+ }
+ new MutationObserver(placeNavigation).observe(document.body,{attributes:true,attributeFilter:['data-active-tab']});
 
  function show(view){
   if(view==='grounds'){
    document.body.classList.remove('masterpiece-ghost-open');
    get('tab-games')?.click();
+   placeNavigation();
    window.scrollTo(0,0);
    return;
   }
   if(!panels[view])return;
   for(const [name,panel] of Object.entries(panels))panel.hidden=name!==view;
-  for(const control of shell.querySelectorAll('[data-competition]')){
-   if(control.dataset.competition===view)control.setAttribute('aria-current','page');
-   else control.removeAttribute('aria-current');
-  }
   if(view==='room'&&get('roomScoreSection')?.hidden)get('roomSetup').open=true;
   get('tab-bets')?.click();
+  placeNavigation();
   window.scrollTo(0,0);
  }
  document.addEventListener('click',event=>{
@@ -99,7 +153,6 @@ function mount(){
   if(control)show(control.dataset.competition);
  });
  document.addEventListener('dcc:competition',event=>show(event.detail));
- games?.querySelector('[data-competition="grounds"]')?.setAttribute('aria-current','page');
 
  const invited=get('roomInvitationBanner');
  const syncInvitation=()=>{if(invited&&!invited.hidden)show('room');};
@@ -112,7 +165,8 @@ function mount(){
  const totals=desk.querySelector('.dcc-r66-stats');
  if(totals)new MutationObserver(sync).observe(totals,{childList:true,subtree:true});
  sync();
- shell.querySelector('[data-competition="ledger"]').setAttribute('aria-current','page');
+ panels.ledger.hidden=false;
+ placeNavigation();
  const requested=new URLSearchParams(location.search).get('signature');
  if(['grounds','ledger','room'].includes(requested))show(requested);
  syncInvitation();

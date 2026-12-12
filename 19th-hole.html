@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The 19th Hole · Dagger Country Club</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f0e7;color:#17352a;font:16px system-ui,sans-serif}
@@ -10,14 +10,15 @@ button{min-height:44px;border:0;border-radius:9px;background:#17352a;color:white
 pre{white-space:pre-wrap;font:16px/1.6 system-ui;overflow-wrap:anywhere;margin:0 0 16px}
 nav a{color:#17352a}.status{font-size:13px}
 </style></head><body><main>
-<nav><a href="./?view=ledger">← Back to The Ledger</a></nav>
-<p class="eyebrow">DAGGER COUNTRY CLUB</p><h1>The 19th Hole</h1>
+<header id="recap-masthead"><a href="./?view=ledger">← Back to The Ledger</a></header>
+<h1>The 19th Hole</h1>
 <section class="panel" aria-label="Round recap">
 <pre id="result"></pre>
 <button id="copy" type="button" hidden>Copy recap</button>
 <p id="status" class="status" role="status"></p>
 </section>
 </main><script type="module">
+import {mountSignatureHeader} from './app/61f9e9de0a/signature-system.js';
 import {readRoundRecap} from './app/61f9e9de0a/round-recap.js?v=1';
 const result = document.getElementById('result');
 const copy = document.getElementById('copy');
@@ -39,4 +40,6 @@ copy.addEventListener('click', async () => {
 });
 window.addEventListener('pageshow', render);
 render();
+
+mountSignatureHeader(document.getElementById('recap-masthead'),{cinematic:true});
 </script></body></html>

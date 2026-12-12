@@ -14,7 +14,7 @@ HOTFIX_FILES = frozenset({"app/61f9e9de0a/clubhouse-home.js", "app/61f9e9de0a/cl
 LEGACY = "390b501ffd0b923c6b009ca70509e32319b2e032"
 # Reviewable successor pin. Every changed runtime byte comes from this immutable source.
 SUCCESSOR = "d9bc012add5d3ffddf292eb19351d3a49130c77c"
-PRE_RELEASE = "d4c71c60e24f5bdf34c1742fcc2e3c20353b68b1"
+PRE_RELEASE = "8f2ff71e7c7de047508a12c48d3763e66819aff0"
 KINGDOM_SOURCE = "227f400e0c358c6abda06f70fa5efa17b6e712dd"
 GAMEPLAY_SOURCE = "daa3da1216430076328afc918686e6ee3b64c0e0"
 HEART_SOURCE = "00b6fa3f70f12d2164df630cf1b87ccb417e6ee7"
@@ -399,6 +399,63 @@ def expected_files():
         *(PREFIX + name for name in ("clubhouse-home.js", "signature-clubhouse.css", "signature-live-round.js")),
     ):
         bundle[path] = object_bytes(masterpiece_portraits, path)
+    masterpiece_masthead = "5c27ef8f1ace2b91fc54b90079b7851a970f851f"
+    for path in (
+        "19th-hole.html",
+        "app/61f9e9de0a/clubhouse-home.js",
+        "app/61f9e9de0a/golfer-profile.js",
+        "app/61f9e9de0a/performance-lab.js",
+        "app/61f9e9de0a/signature-record.js",
+        "app/61f9e9de0a/signature-system.css",
+        "app/61f9e9de0a/signature-system.js",
+        "app/61f9e9de0a/starters-desk-ui.js",
+        "ghost-preview.html",
+        "yardage-preview.html",
+    ):
+        bundle[path] = object_bytes(masterpiece_masthead, path)
+    masterpiece_secondary = "2d5dfd11f39e707a3de13ad0d449b7910969d4e6"
+    for path in (
+        "app/61f9e9de0a/clubhouse-home.js",
+        "app/61f9e9de0a/ledger-simple.js",
+        "app/61f9e9de0a/money-room.js",
+        "app/61f9e9de0a/signature-clubhouse.css",
+        "app/61f9e9de0a/signature-money.css",
+        "app/61f9e9de0a/signature-ticket.css",
+        "app/61f9e9de0a/starters-desk-ui.js",
+    ):
+        bundle[path] = object_bytes(masterpiece_secondary, path)
+    for name in ("signature-clubhouse.css", "signature-money.css"):
+        path = PREFIX + name
+        bundle[path] = object_bytes("c461cae59c4b1c7f4e0ad59d1e997ecd35d33799", path)
+    bundle[PREFIX + "signature-clubhouse.css"] = object_bytes("56426791d8f74ed3be1fd81b5a3a37f4eadb8cbd", PREFIX + "signature-clubhouse.css")
+    secondary_review = "fa1bed1811bde688137312a829ea59a7cb2b4fd6"
+    for path in (
+        "app/61f9e9de0a/clubhouse-home.js",
+        "app/61f9e9de0a/ledger-simple.js",
+        "app/61f9e9de0a/money-room.js",
+        "app/61f9e9de0a/signature-clubhouse.css",
+        "app/61f9e9de0a/signature-money.css",
+        "app/61f9e9de0a/signature-ticket.css",
+        "app/61f9e9de0a/signature-ticket.js",
+    ):
+        bundle[path] = object_bytes(secondary_review, path)
+    bundle["app/61f9e9de0a/signature-ticket.css"] = object_bytes("a3e7d16ccc7140a5ad9b15107f07d1d37f71d0eb", "app/61f9e9de0a/signature-ticket.css")
+    bundle["app/61f9e9de0a/money-room.js"] = object_bytes("7c6c1c3ca65770c300bb3c9c30a6d32e9dc06a3f", "app/61f9e9de0a/money-room.js")
+    final_reconstruction = "c88dae67cc125bb83061572baa0a41aa225e0480"
+    for path in (
+        "app/61f9e9de0a/ledger-simple.js",
+        "app/61f9e9de0a/masterpiece-grounds.js",
+        "app/61f9e9de0a/signature-money.css",
+        "app/61f9e9de0a/signature-room.js",
+        "app/61f9e9de0a/signature-system.css",
+        "app/61f9e9de0a/signature-system.js",
+        "app/61f9e9de0a/signature-ticket.css",
+        "app/61f9e9de0a/signature-ticket.js",
+        "app/61f9e9de0a/starters-desk-ui.js",
+    ):
+        bundle[path] = object_bytes(final_reconstruction, path)
+    bundle["app/61f9e9de0a/signature-money.css"] = object_bytes("35e1c203edf8bd9c2eb632c797a8cbbbde84c695", "app/61f9e9de0a/signature-money.css")
+    bundle["app/61f9e9de0a/signature-money.css"] = object_bytes("2b422457d3ab2bf789fd0a649bec4bd4145c9d6f", "app/61f9e9de0a/signature-money.css")
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 

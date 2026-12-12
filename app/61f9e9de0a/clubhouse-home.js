@@ -1,5 +1,5 @@
 import {findEquipmentClub,illustrateClubSelect,readEquipmentBag} from './equipment-collection.js';
-import {applySignature,signatureDock,clubhouseIcon} from './signature-system.js?v=approved-lab-1';
+import {applySignature,signatureDock,clubhouseIcon,mountSignatureHeader} from './signature-system.js?v=approved-lab-1';
 import {SOLO_ARCHIVE_KEY} from './solo-round-reset.js';
 import {ghostEngraving,GHOST_TIER_NAMES} from './dagger-engravings.js';
 import {ghostRivalries} from './ghost-partial-archive.js';
@@ -75,8 +75,9 @@ function mount(){
    <span class="signature-sub" id="signatureRivalLabel">Start a rivalry</span><span id="signatureRecord" hidden></span></span>
   <span class="signature-rematch" id="signatureRivalCourse" hidden><small>REMATCH</small><span></span></span>${arrow}
  </button>
- <details class="dcc-performance-tools signature-services" hidden>
-  <summary>Club services</summary>
+ <dialog class="signature-services" aria-labelledby="signature-services-title">
+  <header><h2 id="signature-services-title">Club Services</h2>
+   <button type="button" class="signature-services-close" aria-label="Close Club Services">×</button></header>
   <div>
    <h3>On the course</h3>
    <a id="dccHomeYardage" href="yardage-preview.html?hole=1">Yardage Book</a>
@@ -87,11 +88,12 @@ function mount(){
    <button type="button" data-dcc-go="ticket">Ticket Window</button>
    <button type="button" data-dcc-go="ledger">Ledger</button>
    <button type="button" data-dcc-go="money">Money Room</button>
-   <h3>Member records and equipment</h3>
+   <h3>Membership</h3>
+   <button type="button" data-dcc-go="account">Member Account</button>
    <a href="club-record.html">Club Record</a>
    <a href="./app/61f9e9de0a/performance-lab.html?view=equipment">Lab Equipment</a>
   </div>
- </details>
+ </dialog>
  <dialog id="dccHomeHandicapDialog" aria-label="Edit Handicap Index" style="width:min(90vw,400px);max-height:80dvh;overflow:auto;position:relative;padding:24px 20px;border:2px solid #b79c62;border-radius:18px;background:#f3ead7;color:#163b2c">
   <button type="button" id="dccHomeHandicapClose" aria-label="Close handicap editor" style="position:absolute;top:10px;right:10px;width:44px;height:44px;min-height:44px;min-width:44px;max-width:44px;margin:0;padding:0;border:1px solid #b79c62;border-radius:50%;background:#e8dcc2;color:#163b2c;font:normal 26px/1 Georgia,serif;box-shadow:none;-webkit-appearance:none">×</button>
   <h3 style="font:700 27px Georgia,serif;margin:8px 46px 12px 0">Handicap Index</h3>
@@ -111,7 +113,7 @@ function mount(){
  tripOpen.innerHTML=`<span class="signature-art" aria-hidden="true"></span><span class="signature-card-copy">
   <span class="signature-eyebrow">The Invitational</span><strong id="dccHomeUpcoming" class="signature-card-title"></strong>
   <span class="signature-sub" id="signatureTripDetails"></span></span>${arrow}`;
- // Retain the entire original header, saved state, and caddy infrastructure.
+ // Keep the existing account control and its listeners.
  // Expose only the approved Clubhouse doors in the home tab.
  document.body.classList.add('dcc-performance-shell','dcc-clubhouse-focus','dcc-signature-shell');
  const mast=document.querySelector('header.mast');
@@ -120,30 +122,42 @@ function mount(){
   seal.className='signature-seal';
   seal.src='dcc-approved-seal.png';seal.alt='Dagger Country Club circular seal';
   mast.prepend(seal);
+  mountSignatureHeader(mast,{account:document.getElementById('dccR62Account')});
  }
- const services=section.querySelector('.dcc-performance-tools');
+ document.addEventListener('toggle',event=>{
+  const outer=event.target;
+  if(!outer.matches?.('#dccR86Clubhouse > .dcc-r86-drawer[open]'))return;
+  const tools=outer.querySelector(':scope > details:is(#dccR79ClubTools,.dcc-r65-drawer)');
+  if(tools)tools.open=true;
+ },true);
+ const services=section.querySelector('.signature-services');
+ document.body.append(services);
+ services.querySelector('.signature-services-close').onclick=()=>services.close();
+ services.addEventListener('click',event=>{if(event.target===services)services.close();});
  const actions={
   clubhouse:()=>{openTab('play');window.scrollTo(0,0);},
   play:openScorecard,
   trip:()=>tripOpen.click(),
-  more:()=>{if(document.body.dataset.activeTab!=='play')openTab('play');services.hidden=false;services.open=true;services.scrollIntoView({block:'nearest'});services.querySelector('summary').focus();}
+  more:()=>{if(!services.open)services.showModal();}
  };
  const dock=signatureDock(document,{current:'clubhouse',actions,icon:clubhouseIcon,labLabel:'The Lab'});
  dock.classList.add('signature-clubhouse-dock');
  document.body.append(dock);
  const syncDock=()=>{
   const active=document.body.dataset.activeTab;
-  const selected=active==='play'?(document.body.classList.contains('dcc-clubhouse-focus')?0:1):4;
+  const selected=services.open?4:active==='play'?(document.body.classList.contains('dcc-clubhouse-focus')?0:1):4;
   for(const [index,control] of [...dock.children].entries()){
    if(index===selected)control.setAttribute('aria-current','page');
    else control.removeAttribute('aria-current');
   }
  };
  new MutationObserver(syncDock).observe(document.body,{attributes:true,attributeFilter:['class','data-active-tab']});
+ services.addEventListener('toggle',syncDock);
  syncDock();
  const requested=new URLSearchParams(location.search).get('signature');
  const tendency=document.querySelector('#shotTendenciesContent select');
  illustrateClubSelect(tendency,name=>findEquipmentClub(readEquipmentBag(),name));
+ if(requested==='account')window.addEventListener('load',()=>document.getElementById('dccR62Account')?.click(),{once:true});
  if(['play','trip','more'].includes(requested)){
   window.addEventListener('load',()=>actions[requested](),{once:true});
  }
@@ -170,9 +184,10 @@ function mount(){
  });
  function syncHole(){const hole=selectedHole();const label=document.getElementById('dccHomeHole');const link=document.getElementById('dccHomeYardage');if(label)label.textContent='HOLE '+hole;if(link)link.href='yardage-preview.html?hole='+hole}
  syncHole();
- section.addEventListener('click',function(e){
+ function serviceAction(e){
   const button=e.target.closest('[data-dcc-go]');
   if(!button)return;
+  if(services.contains(button))services.close();
   const target=button.dataset.dccGo.replace(/^quick-/,'');
   if(target==='score')openScorecard();
   else if(target==='games'){document.dispatchEvent(new CustomEvent('dcc:competition',{detail:'grounds'}));}
@@ -190,8 +205,11 @@ function mount(){
    field?.scrollIntoView({block:'center'});
    field?.focus({preventScroll:true});
   }
+  else if(target==='account'){document.getElementById('dccR62Account')?.click();}
   else if(target==='bag'||target==='settings'){openTab(target)}
- });
+ }
+ section.addEventListener('click',serviceAction);
+ services.addEventListener('click',serviceAction);
  // Direct popup; the existing Firebase Golfer Memory editor remains the only writer.
  const handicapDialog=section.querySelector('#dccHomeHandicapDialog');
  const handicapInput=section.querySelector('#dccHomeHandicapInput');
@@ -201,7 +219,7 @@ function mount(){
  function openHandicapPopup(){
   const source=document.getElementById('golferHandicap');
   if(!savingHandicap){
-   handicapInput.value=source?.dataset.savedHandicap??source?.value??'';
+   handicapInput.value=source?.dataset.savedHandicap??'';
    handicapStatus.textContent=source?.disabled?
     document.getElementById('golferProfileStatus')?.textContent||'Golfer Memory is unavailable.':
     'Your index is saved to your existing Golfer Memory.';
@@ -258,7 +276,7 @@ function mount(){
   button.addEventListener('click',()=>openTab('play'));
   first.insertBefore(button,first.firstChild);
  }
- section.querySelector('#dccHomeYardage').addEventListener('click',syncHole);
+ services.querySelector('#dccHomeYardage').addEventListener('click',syncHole);
  // Keep the House Ghost's real character picker in The Grounds as the source
  // of truth for the cinematic preview. Never modify a wager or match score.
  const ghostTier=document.getElementById('dccGhostTier');
@@ -348,7 +366,7 @@ function mount(){
   const hole=progress?card.hole:selectedHole();
   roundStatus.textContent=selection?selection.tee.name+' tees · Hole '+hole+
    (progress?' · '+progress.count+'/'+progress.length+' scored':''):'Choose your course and tees';
-  section.querySelector('#dccHomeYardage').hidden=!selection;
+  services.querySelector('#dccHomeYardage').hidden=!selection;
   let next;
   try{
    const today=new Date().toLocaleDateString('sv-SE');
