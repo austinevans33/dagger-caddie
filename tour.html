@@ -11,6 +11,11 @@
 <body>
 <main>
  <div id="tour-hero"></div>
+ <nav class="tour-navigation" aria-label="Tour navigation">
+  <a href="#tour-gazette-title">Gazette</a><a href="#tour-calendar-title">Calendar</a>
+  <a href="#tour-board-title">Leaderboard</a><a href="#tour-season-title">Standings</a>
+  <a href="#tour-champions-title">Champions</a><a href="#tour-field-title">The Field</a>
+ </nav>
  <section aria-labelledby="tour-card-title">
   <small>Career</small><h2 id="tour-card-title">Tour Card</h2>
   <p id="tour-card">Record an 18-hole scorecard to begin your career.</p>
@@ -20,9 +25,11 @@
    <small>The Dagger Tour Gazette</small>
    <h2 id="tour-gazette-title">Founders Open</h2>
    <p id="tour-gazette"></p>
-   <a class="tour-action" href="#round">Go to round desk</a>
+   <p id="tour-cut-story"></p>
+   <a class="tour-action" id="tour-round-link" href="#round">Go to round desk</a>
   </div>
   <p id="tour-season-progress"></p>
+  <p id="tour-qualification"></p>
  </section>
  <section aria-labelledby="tour-calendar-title">
   <small>Season programme</small><h2 id="tour-calendar-title">Championship calendar</h2>
@@ -93,9 +100,12 @@
   <div id="tour-champions"></div>
   <h3>Trophy collection</h3>
   <div id="tour-trophies"></div>
+  <h3>Season archive</h3>
+  <div id="tour-archive"></div>
  </section>
  <section aria-labelledby="tour-field-title">
   <small>Fictional professionals</small><h2 id="tour-field-title">The field</h2>
+  <p id="tour-rivalry"></p>
   <details><summary>Competitor profiles</summary><div id="tour-field"></div></details>
  </section>
 </main>

@@ -76,6 +76,15 @@ export function status(event){
  return event.cards.length===event.rounds?'Complete':'In progress';
 }
 
+export function crownQualification(events) {
+ if(events.some(event=>event.eventId==='crown'))return {eligible:true,reason:'Your Crown Final entry is locked.'};
+ const complete=events.filter(event=>event.eventId!=='crown'&&status(event)==='Complete');
+ const wonMajor=complete.some(event=>event.tier==='Major'&&leaderboard(event).some(row=>row.id==='member'&&row.rank===1&&!row.cut));
+ if(wonMajor)return {eligible:true,reason:'Qualified with a major victory this season.'};
+ if(complete.length>=3)return {eligible:true,reason:'Qualified after three completed championship finishes.'};
+ return {eligible:false,reason:'Crown Final entry requires a major victory or three completed championship finishes.'};
+}
+
 export function saveTourRound(storage,input){
  const career=loadTour(storage);
  const definition=calendar.find(item=>item.id===input.eventId);
@@ -97,6 +106,10 @@ export function saveTourRound(storage,input){
  const metrics=reviewScorecardMetrics(input.metrics??'');
  const eventKey=[season,division,input.eventId].join('|');
  let event=career.events.find(item=>item.key===eventKey);
+ if(input.eventId==='crown'&&!event){
+  const eligibility=crownQualification(career.events.filter(item=>item.season===season&&item.division===division));
+  if(!eligibility.eligible)throw Error(eligibility.reason);
+ }
  const correction=input.correct===true;
  const previous=event?.cards.at(-1);
  if(correction&&!previous)throw Error('There is no confirmed round to correct.');

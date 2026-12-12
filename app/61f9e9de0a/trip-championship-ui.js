@@ -563,8 +563,8 @@ export function mountTripChampionship({doc,storage,target}){
   panel.close();
   doc.querySelectorAll('body > .signature-dock > *')[position]?.click();
  };
- panel.append(signatureDock(doc,{current:'trip',icon:clubhouseIcon,labLabel:'The Lab',actions:{
-  clubhouse:homeControl(0),play:homeControl(1),trip:()=>showView('architect'),more:homeControl(4)
+ panel.append(signatureDock(doc,{current:'more',icon:clubhouseIcon,labLabel:'The Lab',actions:{
+  clubhouse:homeControl(0),play:homeControl(1),more:homeControl(4)
  }}));
  target.insertAdjacentElement('beforebegin',open);
  panel.prepend(signatureHero(doc, {
