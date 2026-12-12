@@ -50,3 +50,24 @@ test('major field cuts after two rounds, and low scores advance to a four-round 
  assert(leaderboard(event).some(row=>row.cut&&row.scores.length===2));
  assert.equal(seasonStandings([event])[0].wins,1);
 });
+
+test('a total-only round advances an existing career without adding fictional hole data',()=>{
+ const store=storage();
+ const original=saveTourRound(store,round);
+ const legacy=loadTour(store);
+ delete legacy.preferences;
+ store.setItem('dcc_solo_tour_v1',JSON.stringify(legacy));
+ assert.throws(()=>saveTourRound(store,{...round,scores:'',total:'72'}),/already recorded/);
+ const next=saveTourRound(store,{...round,date:'2026-12-13',scores:'',total:'74'});
+ assert.deepEqual(next.cards[0],original.cards[0]);
+ assert.deepEqual(next.fictionalRounds,original.fictionalRounds);
+ assert.equal(loadTour(store).careerId,legacy.careerId);
+ assert.equal(next.cards[1].total,74);
+ assert.equal('scores' in next.cards[1],false);
+ assert.equal(status(next),'Complete');
+ assert.equal(leaderboard(next).find(row=>row.id==='member').total,146);
+ const raw=store.getItem('dcc_solo_tour_v1');
+ assert.throws(()=>saveTourRound({...store,setItem(){throw Error('Storage full');}},
+  {...round,eventId:'sandhills',date:'2026-12-14',scores:'',total:'75'}),/Storage full/);
+ assert.equal(store.getItem('dcc_solo_tour_v1'),raw);
+});

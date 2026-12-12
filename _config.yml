@@ -7,5 +7,6 @@ exclude:
   - docs
   - scripts
   - firebase.json
+  - firebase.shared-tour.json
   - firestore.rules
   - playwright.config.mjs

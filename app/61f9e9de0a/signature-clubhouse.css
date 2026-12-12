@@ -240,3 +240,12 @@ body.dcc-signature-shell #dccR86Clubhouse .dcc-r86-drawer :is(input,select) {
 body.dcc-signature-shell #dccR86Clubhouse .dcc-r86-drawer > details:is(#dccR79ClubTools,.dcc-r65-drawer) > summary {
  display:none!important;
 }
+
+.signature-feature.signature-tour-entry {
+ display:grid; align-content:end; justify-items:start; gap:.35rem; min-height:220px; padding:1rem;
+ color:#fff3d8; text-decoration:none; background:
+ linear-gradient(180deg,rgba(7,24,17,.12) 5%,rgba(7,24,17,.94) 93%),
+ var(--signature-tour-art) center / cover;
+}
+.signature-tour-entry #signatureTourGazette:empty { display:none; }
+#signatureTourAction { color:#e8c784; margin-top:.3rem; }

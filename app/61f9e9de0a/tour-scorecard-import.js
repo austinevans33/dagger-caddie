@@ -1,11 +1,13 @@
+import {coursePlayMetadata,recognizeTrackmanGrid} from './tour-trackman-layout.js';
+
 const cdn = 'https://cdn.jsdelivr.net/npm/';
 const tesseract = cdn + 'tesseract.js@6.0.1/dist/';
 
-export async function readScorecardImage(file, onProgress) {
+export async function readScorecardImage(file, onProgress = () => {}) {
  if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 12 * 1024 * 1024)
   throw Error('Choose a PNG, JPEG or WebP scorecard image under 12 MB.');
 
- const {default: {createWorker, OEM}} = await import(tesseract + 'tesseract.esm.min.js');
+ const {default: {createWorker, OEM, PSM}} = await import(tesseract + 'tesseract.esm.min.js');
  const worker = await createWorker('eng', OEM.LSTM_ONLY, {
   workerPath: tesseract + 'worker.min.js',
   corePath: cdn + 'tesseract.js-core@6.0.0',
@@ -15,8 +17,16 @@ export async function readScorecardImage(file, onProgress) {
   }
  });
  try {
-  const {data} = await worker.recognize(file);
-  return data.text.trim();
+  await worker.setParameters({tessedit_pageseg_mode:PSM.SINGLE_BLOCK});
+  const {data}=await worker.recognize(file,{}, {text:true,tsv:true});
+  const text=data.text.trim();
+  if(!coursePlayMetadata(text.split(/\r?\n/).map(line=>line.trim()).filter(Boolean)).course)return text;
+  try{
+   const grid=await recognizeTrackmanGrid({file,tsv:data.tsv,worker,PSM});
+   return [text,grid].filter(Boolean).join('\n');
+  }catch{
+   return text;
+  }
  } finally {
   await worker.terminate();
  }
@@ -89,12 +99,15 @@ export function extractScorecard(text) {
   }
  }
  const summary = roundSummary(lines);
- const date = labeledValue(lines, 'Date|Round date') || summary.date || '';
+ const coursePlay=coursePlayMetadata(lines);
+ const gross=labeledValue(lines, 'Gross(?: score)?|Total strokes|Total gross score');
+ const date = labeledValue(lines, 'Date|Round date') || coursePlay.date || summary.date || '';
  return {
-  course: (labeledValue(lines, 'Course|Golf course') || summary.course || '').slice(0, 100),
-  tee: labeledValue(lines, 'Tees?|Tee box').slice(0, 60),
+  course: (labeledValue(lines, 'Course|Golf course') || coursePlay.course || summary.course || '').slice(0, 100),
+  tee: (labeledValue(lines, 'Tees?|Tee box') || coursePlay.tee || '').slice(0, 60),
   date: /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date)) &&
    new Date(date).toISOString().slice(0, 10) === date ? date : '',
+  ...(/^\d{2,3}$/.test(gross)&&Number(gross)>=18&&Number(gross)<=360?{total:Number(gross)}:{}),
   scores: holes.map(values => values.size === 1 ? [...values][0] : ''),
   metrics: metricLabels.flatMap(label => {
    const value = labeledValue(lines, label);
@@ -111,4 +124,26 @@ export function reviewScorecardMetrics(value) {
    throw Error('Enter each performance metric on a separate line, as Name: value.');
   return {label: match[1].trim(), value: match[2].trim()};
  });
+}
+
+// Only fill values that agree across the supplied views of a single round.
+export function mergeScorecardImages(cards){
+ const conflicts=[];
+ const agreed=(values,label)=>{
+  const unique=[...new Map(values.filter(value=>value!=='').map(value=>[String(value).toLowerCase(),value])).values()];
+  if(unique.length>1)conflicts.push(label);
+  return unique.length===1?unique[0]:'';
+ };
+ return {
+  course:agreed(cards.map(card=>card.course),'course'),
+  tee:agreed(cards.map(card=>card.tee),'tees'),
+  date:agreed(cards.map(card=>card.date),'date'),
+  total:agreed(cards.map(card=>card.total??''),'gross score'),
+  scores:Array.from({length:18},(_,index)=>agreed(cards.map(card=>card.scores[index]),'hole '+(index+1))),
+  metrics:metricLabels.flatMap(label=>{
+   const value=agreed(cards.map(card=>card.metrics.find(metric=>metric.label===label)?.value??''),label);
+   return value?[{label,value}]:[];
+  }),
+  conflicts
+ };
 }

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Shared Simulator Tour · Dagger Country Club</title>
+<link rel="stylesheet" href="./app/61f9e9de0a/signature-system.css">
+<link rel="stylesheet" href="./app/61f9e9de0a/signature-tour.css">
+<script type="module" src="./app/61f9e9de0a/signature-shared-tour.js"></script>
+</head>
+<body>
+<main>
+ <header><a class="tour-table-toggle" href="./tour.html">‹ The Tour</a><h1>Shared Simulator Tour</h1></header>
+ <p id="shared-status" role="status" aria-live="polite">Checking Dagger membership…</p>
+ <a class="tour-action" id="shared-account" href="./index.html?signature=account" hidden>Open Member Account</a>
+ <section id="shared-lobby" hidden>
+  <h2>Your Championships</h2><div id="shared-events"></div>
+  <form id="shared-join" hidden>
+   <h3>Championship Invitation</h3>
+   <label>Golfer Name <input name="displayName" maxlength="45" required autocomplete="name"></label>
+   <button class="tour-action">Join Championship</button>
+  </form>
+  <details id="shared-create"><summary>Start a Championship</summary>
+   <form>
+    <label>Championship Name <input name="name" maxlength="70" required></label>
+    <label>Golfer Name <input name="displayName" maxlength="45" required autocomplete="name"></label>
+    <div class="tour-grid">
+     <label>Course <input name="course" maxlength="100" required></label>
+     <label>Tees <input name="tees" maxlength="60" required></label>
+     <label>Simulator <select name="platform"><option>Full Swing Pro 2.0</option><option>TrackMan</option><option>Foresight / FSX</option><option>GSPro</option><option>E6 Connect</option><option>Golfzon</option><option>Uneekor</option></select></label>
+     <label>Putting <select name="putting"><option value="auto">Automatic</option><option value="gimme">Gimme</option><option value="manual">Manual</option></select></label>
+     <label>Round 1 Deadline <input name="round1" type="datetime-local" required></label>
+     <label>Round 2 Deadline <input name="round2" type="datetime-local" required></label>
+    </div>
+    <p>No mulligans. Gross stroke play. Round 2 opens after the Round 1 deadline. Deadlines use your device’s local time.</p>
+    <button class="tour-action">Create Championship</button>
+   </form>
+  </details>
+ </section>
+ <section id="shared-event" hidden>
+  <a class="tour-table-toggle" href="./shared-tour.html">‹ Your Championships</a>
+  <h2 id="shared-event-name"></h2>
+  <p id="shared-conditions"></p><p id="shared-windows"></p>
+  <button type="button" class="tour-table-toggle" id="shared-invite" hidden>Create an Invitation</button>
+  <label id="shared-invite-result" hidden>One-Use Invitation <input readonly></label>
+  <section id="shared-card-section" hidden>
+   <h3>Your Scorecard</h3>
+   <p id="shared-round"></p>
+   <form id="shared-card">
+    <label>Scorecard Photos <input type="file" accept="image/png,image/jpeg,image/webp" multiple></label>
+    <p id="shared-ocr" role="status"></p>
+    <div class="tour-grid">
+     <label>Course <input name="course" required maxlength="100"></label>
+     <label>Tees <input name="tees" required maxlength="60"></label>
+     <label>Round Date <input name="date" type="date" required></label>
+     <label>Gross Score <input name="gross" type="number" inputmode="numeric" min="18" max="360" required></label>
+    </div>
+    <details id="shared-hole-details"><summary>Review Hole Scores</summary>
+     <label>Optional Hole Scores <textarea name="scores" rows="2" inputmode="numeric"></textarea></label>
+    </details>
+    <label id="shared-reason" hidden>Correction Reason <input name="reason" maxlength="120"></label>
+    <label><input name="confirmed" type="checkbox" required> I confirm this round used the locked simulator, putting and mulligan settings.</label>
+    <button class="tour-action">Sign Scorecard</button>
+   </form>
+  </section>
+  <div id="shared-card-history"></div>
+  <details><summary>Championship Members</summary><div id="shared-members"></div></details>
+  <h3>Shared Leaderboard</h3><div id="shared-board"></div>
+  <section id="shared-season-section" hidden><h3>Season Standings</h3><div id="shared-season"></div></section>
+  <button type="button" class="tour-table-toggle" id="shared-withdraw">Withdraw from Championship</button>
+ </section>
+</main>
+</body>
+</html>

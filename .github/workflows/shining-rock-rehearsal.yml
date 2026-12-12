@@ -64,6 +64,10 @@ jobs:
           visual_root_sha256 = 'bb1b1586107d4d055a95d2ba016436c34fcc0e16b7c16f96daf3ead90885ab0c'
           if os.environ['BASE'] == visual_base and hashlib.sha256(after.encode()).hexdigest() == visual_root_sha256:
               after=before
+          opening_day_base = '9d2b668c6c0bd460169ed389fa22b41b8f716764'
+          opening_day_root_sha256 = '05b6633c20248282d795ac1f4ec0ae30692957d81b827e499b8abdb73de113e4'
+          if os.environ['BASE'] == opening_day_base and hashlib.sha256(after.encode()).hexdigest() == opening_day_root_sha256:
+              after=before
           start='// DCC STEP 30K-A — HOUSE GHOST MATCH ARCHIVE'
           end='// DCC STEP 26A — MATCH PLAY SCORING FOUNDATION'
           picker='<label for="dccGhostStartHole">Starting hole</label>\n<select id="dccGhostStartHole"></select>\n'

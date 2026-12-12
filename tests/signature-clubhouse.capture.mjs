@@ -126,7 +126,9 @@ try {
     localStorage.removeItem('dcc_house_ghost_archive_v1');
    });
   }
-  await dock.getByRole('button',{name:'Invitational'}).tap();
+  assert.equal(await dock.getByRole('link',{name:'The Tour',exact:true}).getAttribute('href'),'./tour.html');
+  await dock.getByRole('button',{name:'More',exact:true}).tap();
+  await page.getByRole('dialog',{name:'Club Services'}).getByRole('button',{name:'The Invitational',exact:true}).tap();
   await page.getByRole('dialog',{name:'The Invitational'}).waitFor();
   await page.locator('#dcc-trip-close').tap();
   await dock.getByRole('button',{name:'More'}).tap();
