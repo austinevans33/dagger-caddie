@@ -358,7 +358,7 @@ test('Ghost momentum follows recorded holes through the turn and survives playba
   await expect(page.locator('#momentumChart [data-hole]')).toHaveCount(3);
   await expect(page.locator('#prevHoleLabel')).toHaveText('Hole 2');
   await expect(page.locator('#nextHoleLabel')).toHaveText('Hole 4');
-  await expect(page.locator('.ghost-seal')).toHaveJSProperty('naturalWidth',490);
+  await expect(page.locator('.signature-hero-brand img[alt*=seal]')).toHaveJSProperty('naturalWidth',490);
 });
 
 test('existing local ticket resolves manually and requires explicit payment confirmation',async ({page,browser})=>{
@@ -430,7 +430,7 @@ test('standalone Ghost opens a local Ticket Window without requiring a course ch
     await expect(page.locator('#ghostPortrait')).toHaveAttribute('src',new RegExp('/'+persona+'\\.webp$'));
   }
   await page.locator('#ghostTicket').click();
-  await expect(page.locator('.stw-hero')).toBeVisible({timeout:15000});
+  await expect(page.getByRole('heading',{name:'Ticket Window',exact:true,level:1})).toBeVisible({timeout:15000});
   await expect(page.locator('#dccPropHole')).toHaveValue('7');
   await page.locator('#dccPropStake').click();
   await page.locator('#dccPropStake').fill('10');
@@ -508,8 +508,8 @@ test('Signature Yardage Book scores in play order and renders verified geometry,
   await expect(page.locator('#mapYards')).toHaveText('389 yds');
   await expect(page.locator('#wind')).toHaveText('9 mph from W');
   await expect(page.locator('.field-sketch .route-mark')).toHaveCount(1);
-  await expect(page.locator('img.seal')).toHaveJSProperty('naturalWidth',490);
-  expect(await page.locator('.seal').evaluate(node=>getComputedStyle(node).clipPath)).toContain('circle(');
+  await expect(page.locator('.signature-hero-brand img[alt*=seal]')).toHaveJSProperty('naturalWidth',490);
+  expect(await page.locator('.signature-hero-brand img[alt*=seal]').evaluate(node=>getComputedStyle(node).clipPath)).toContain('circle(');
   await page.getByLabel('Safe target · remaining yards').fill('172');
   await page.getByRole('button',{name:'Set',exact:true}).click();
   await expect(page.locator('#caddy-club')).toHaveText('7 Iron');
@@ -1370,14 +1370,19 @@ test('the shared masthead keeps competition and standalone navigation compact',a
   await expect(page.locator('#dccR106Handicap')).toBeHidden();
   await page.locator('.signature-dock').getByRole('button',{name:'More',exact:true}).click();
   await page.locator('[data-dcc-go="ticket"]').click();
-  await expect(mast.locator('img').first()).toBeHidden();
-  await expect(account).toBeVisible();
-  for(const route of ['yardage-preview.html','ghost-preview.html','club-record.html','19th-hole.html','app/61f9e9de0a/performance-lab.html']){
+  await expect(mast).toBeHidden();
+  const ticket = page.locator('.signature-destination-hero');
+  await expect(ticket.getByRole('heading',{name:'Ticket Window',exact:true})).toBeVisible();
+  await expect(ticket.getByRole('button',{name:'Account',exact:true})).toBeVisible();
+  for(const [route,title] of [
+    ['yardage-preview.html','Yardage Book'],['ghost-preview.html','House Ghost'],
+    ['19th-hole.html','The 19th Hole'],['club-record.html','Club Record'],
+    ['app/61f9e9de0a/performance-lab.html','The Lab']
+  ]){
     await page.goto(launch+route);
-    const header=page.locator('.signature-masthead');
-    await expect(header).toBeVisible();
+    const header=page.locator('.signature-destination-hero');
+    await expect(header.getByRole('heading',{name:title,exact:true})).toBeVisible();
     await expect(header.getByRole('link',{name:'Account',exact:true})).toBeVisible();
-    expect((await header.boundingBox()).height).toBeLessThanOrEqual(60);
   }
   await page.getByRole('link',{name:'Account',exact:true}).click();
   await expect(page.locator('body')).toHaveAttribute('data-active-tab','settings');
@@ -1397,6 +1402,8 @@ test('Club Services opens in place and competition uses one destination menu',as
   await expect(menu).toHaveCount(1);
   await expect(menu.getByRole('button',{name:'Money Room'})).toHaveAttribute('aria-current','page');
   await expect(page.locator('#roomCreate')).toBeVisible();
+  await page.locator('#roomFormat').selectOption('vegas');
+  await expect(page.locator('#roomPlayers')).toHaveAttribute('placeholder','Three names, separated by commas');
   await expect(page.locator('#roomJoin')).toBeHidden();
   await page.screenshot({path:testInfo.outputPath('money-room-host.png')});
   await page.getByRole('button',{name:'Join a match',exact:true}).click();
@@ -1430,4 +1437,25 @@ test('Competition Archive selects a record family and keeps backup controls avai
   await expect(archive.getByRole('button',{name:'Export Competition Backup'})).toBeVisible();
   await archive.scrollIntoViewIfNeeded();
   await page.screenshot({path:testInfo.outputPath('competition-archive.png')});
+});
+
+test('Signature startup covers the initial shell until the visual module mounts', async ({page}) => {
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  await page.route(/\/clubhouse-home\.js\?/, async route => {
+    await gate;
+    await route.continue();
+  }, {times:1});
+  const navigation = page.goto(launch);
+  // Keep the navigation promise handled while the module response is deferred.
+  void navigation.catch(() => {});
+  try {
+    await expect(page.getByRole('status').filter({hasText:'Opening the Clubhouse'})).toBeVisible();
+    expect(await page.locator('.app-shell').evaluate(shell => getComputedStyle(shell).visibility)).toBe('hidden');
+  } finally {
+    release();
+  }
+  await navigation;
+  await expect(page.locator('#signature-startup')).toBeHidden();
+  await expect(page.locator('#dccClubhouseHome')).toBeVisible();
 });

@@ -16,12 +16,9 @@ body.dcc-performance-shell #dcc-paper-dialog.signature-live-round[open]{display:
  background:linear-gradient(90deg,#061a12c9,#061a1220),linear-gradient(0deg,#061a12,transparent 55%),url('./live-round-art/landscape.webp') center 50%/cover;
  color:#f5edda;
 }
-.slr-brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}
-body.dcc-performance-shell #dcc-paper-dialog .slr-brand button.dcc-paper-close{
- padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;width:auto;
+#dcc-paper-dialog .slr .signature-hero-brand .dcc-paper-close{
+ width:44px;min-height:44px;border:0;background:transparent;color:#f5edda;font:28px Georgia,serif
 }
-.slr-brand button img{width:142px;height:auto;display:block;margin-left:-25px}
-.slr-brand .slr-seal{width:55px;height:auto;clip-path:circle(44% at 51% 54%)}
 .slr-heading{display:flex;align-items:end;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid #a6b6a34d}
 #dcc-paper-dialog .slr-heading h1{
  color:inherit;font:600 clamp(23px,6.7vw,32px)/1.08 Georgia,serif;
@@ -63,7 +60,7 @@ body.dcc-performance-shell #dcc-paper-dialog .slr-brand button.dcc-paper-close{
 .slr-caddy strong{display:block;font:600 26px/1.05 Georgia,serif;margin:4px 0;overflow-wrap:anywhere}
 .slr-caddy #slr-scatter{width:100%;color:#96b6a6}
 .slr-caddy circle{fill:#bce98e}
-.slr-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.slr-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
 #dcc-paper-dialog .slr-shortcuts :is(button,a){display:grid;justify-items:center;align-content:center;gap:3px;min-height:62px;text-align:center}
 .slr .signature-icon{width:25px;height:25px}
 #dcc-paper-dialog .slr button.slr-match{
@@ -125,3 +122,5 @@ body.dcc-performance-shell #dcc-paper-dialog.slr-outdoor{
  .slr-score{gap:5px}
  .slr-total strong{font-size:23px}
 }
+
+@media (min-width:520px){.slr-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr))}}

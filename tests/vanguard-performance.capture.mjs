@@ -14,7 +14,10 @@ try {
   await page.goto(base);
   await page.getByRole('link',{name:'Performance Lab'}).tap();
   assert.equal(await page.locator('#count').textContent(),'0');
-  await page.locator('.lab-brand img').evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
+  const brand = page.locator('.signature-hero-brand img');
+  await brand.first().waitFor();
+  assert.equal(await brand.count(),2);
+  await brand.evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
   if((width===390||width===430)&&process.env.VANGUARD_CAPTURE)await page.screenshot({path:engine+'-lab-'+width+'-empty.png'});
   await page.getByRole('button',{name:'Record shots'}).tap();
   const manual=page.locator('#manual');
@@ -99,7 +102,10 @@ try {
   page.once('dialog',dialog=>dialog.accept());
   await page.getByRole('button',{name:'Delete shot'}).tap();
   assert.equal(await page.locator('#count').textContent(),'0');
-  await page.locator('.lab-brand img').evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
+  const restoredBrand = page.locator('.signature-hero-brand img');
+  await restoredBrand.first().waitFor();
+  assert.equal(await restoredBrand.count(),2);
+  await restoredBrand.evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
   if((width===390||width===430)&&process.env.VANGUARD_CAPTURE)await page.screenshot({path:engine+'-lab-'+width+'-empty.png'});
   await page.getByRole('button',{name:'Record shots'}).tap();
   await page.getByText('Import measured CSV',{exact:true}).tap();

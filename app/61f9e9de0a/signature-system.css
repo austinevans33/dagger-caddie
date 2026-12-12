@@ -133,6 +133,28 @@ html body.dcc-signature-shell .signature-masthead img {
  min-height:0!important;max-height:38px!important;
 }
 
+.signature-destination-hero {
+ box-sizing:border-box;
+ padding:max(10px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 20px max(16px, env(safe-area-inset-left, 0px));
+ background:linear-gradient(90deg,#061c14 5%,#061c145c 82%),
+  linear-gradient(0deg,var(--signature-hero-canvas,#061c14),transparent 75%),
+  var(--signature-hero-art) center/cover;
+ color:#f5edda;
+}
+.signature-destination-hero[hidden] {display:none!important}
+.signature-hero-brand {display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+.signature-hero-brand img {display:block;width:min(44%,151px);height:auto;flex-shrink:0}
+.signature-hero-brand img:nth-child(2) {width:51px;clip-path:circle(44% at 51% 54%)}
+.signature-destination-hero h1 {margin:5px 0;color:#f5edda!important;font:400 clamp(28px,8vw,36px)/1.15 Georgia,serif}
+.signature-destination-hero small {color:#d8ba77;font:650 11px/1.35 system-ui;letter-spacing:.1em;text-transform:uppercase}
+.signature-hero-account {display:inline-flex;align-items:center;text-decoration:none;min-height:44px;border:0;background:none;color:inherit;font-size:14px}
+html body.dcc-signature-shell.signature-destination-active .app-shell header.mast.dcc-r62-header.signature-masthead {display:none!important}
+body.signature-destination-active[data-active-tab=games] #gamesMenu .games-desk-heading,
+body.signature-destination-active[data-active-tab=bets] #dccSimpleLedger .dcc-simple-head h2,
+body.signature-destination-active[data-active-tab=bets] #moneyRoomSection .dcc-r95-live-head strong,
+body.signature-destination-active[data-active-tab=settings] .dcc-r60-club-hero {display:none!important}
+
+
 /* Standard inner destinations carry the Clubhouse branding at readable scale.
    The approved landing composition retains its own placement. */
 body:not(.dcc-clubhouse-focus[data-active-tab=play]) .signature-masthead:not(.signature-masthead-cinematic):has(img) {
@@ -189,3 +211,48 @@ body[data-active-tab=bets]:has([data-competition="ticket"][aria-current="page"])
 #dcc-starter-dialog.signature-secondary .dcc-starter-choices button[aria-pressed=true] {
  background:var(--signature-brass)!important;color:var(--signature-canvas)!important;
 }
+
+.signature-standalone-hero {margin-inline:-12px}
+#lab-overview .dispersion {grid-template-columns:minmax(0,1fr)}
+#lab-overview .dispersion #club {font:16px system-ui}
+#lab-overview .dispersion:has(#chart-empty:not([hidden])) canvas {display:none}
+
+.lab-shot-actions {display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.lab-shot-actions button {padding:0 12px}
+
+body.signature-destination-active #dccSimpleLedger .stw-hero {display:none!important}
+.signature-destination-hero h1 svg {width:38px;height:auto;vertical-align:middle;margin-inline-end:8px}
+.signature-data-recovery {padding:12px 16px}
+body.signature-destination-active .app-shell .signature-destination-hero {margin-inline:-12px}
+#dccSimpleListHost #dccPropList :is(.stw-empty,.dcc-r66-empty) {color:#d9e2d9!important}
+#moneyRoomSection .dcc-r95-live-head:not(:has(button:not([hidden]))) {display:none!important}
+
+body.dcc-signature-shell[data-active-tab=settings] .signature-member-account .dcc-account-drawer {
+ background:#102d21!important;color:#f5edda!important;border:0!important;box-shadow:none!important;
+}
+body.dcc-signature-shell[data-active-tab=settings] .signature-member-account .dcc-account-body {
+ background:transparent!important;color:inherit!important;border:0!important;padding:0!important;
+}
+.signature-member-account #accountForm > label {display:block;margin:12px 0 4px}
+.signature-member-account #accountForm > input {width:100%}
+.signature-member-account .signature-reset-password {
+ color:#ead29c;background:transparent;border:0;text-align:start;min-height:44px;margin-block:6px
+}
+body.dcc-signature-shell[data-active-tab=settings] .signature-member-account #accountStatus {
+ background:#17382a!important;color:#f5edda!important;border-color:#3e5b4b!important;
+}
+
+html body.dcc-signature-shell #moneyRoomSection:has(#roomSetup[open]) .dcc-r95-live-head {display:none!important}
+body.signature-destination-active.masterpiece-ghost-open #dccGhostCard .dcc-ghost-hero h2 {display:none!important}
+body.signature-destination-active.masterpiece-ghost-open #dccGhostCard .dcc-ghost-hero button {
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+body.dcc-signature-shell :is(#dccSelectedGamePanel,#dccMatchPlayPanel) :is(
+ .game-live,.dcc-match-scoreboard,.dcc-match-lifecycle,.dcc-vw-scoreboard,.dcc-vw-ledger-panel
+) {
+ background:#16372a!important;color:#f5edda!important;border-color:#4a6756!important;
+ box-shadow:none!important;
+}
+body.dcc-signature-shell :is(#dccSelectedGamePanel,#dccMatchPlayPanel) :is(
+ .game-live,.dcc-match-scoreboard,.dcc-match-lifecycle,.dcc-vw-scoreboard,.dcc-vw-ledger-panel
+) :is(summary,strong,small,label,p) {color:inherit}

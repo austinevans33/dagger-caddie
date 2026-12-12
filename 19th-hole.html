@@ -1,24 +1,25 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The 19th Hole · Dagger Country Club</title>
+<link rel="stylesheet" href="./app/61f9e9de0a/signature-system.css?v=visual-shell-3">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f0e7;color:#17352a;font:16px system-ui,sans-serif}
-main{max-width:540px;margin:auto;padding:20px 16px 50px}h1{font:700 32px Georgia,serif;margin:8px 0}
+*{box-sizing:border-box}body{margin:0;background:#061c14;color:#f5edda;font:16px system-ui,sans-serif}
+main{max-width:540px;margin:auto;padding:0 12px 50px}h1{font:700 32px Georgia,serif;margin:8px 0}
 .eyebrow{font-size:11px;font-weight:800;letter-spacing:.17em;color:#75623e}
-.panel{background:#fffdf7;border:1px solid #c9bea2;border-radius:16px;padding:17px;margin:16px 0}
+.panel{background:#102d21;border:1px solid #3a5345;border-radius:16px;padding:17px;margin:16px 0}
 button{min-height:44px;border:0;border-radius:9px;background:#17352a;color:white;padding:12px;cursor:pointer;font:750 14px system-ui}
 pre{white-space:pre-wrap;font:16px/1.6 system-ui;overflow-wrap:anywhere;margin:0 0 16px}
-nav a{color:#17352a}.status{font-size:13px}
+.recap-return{color:#ead29c;display:inline-flex;align-items:center;min-height:44px}.status{font-size:13px}
 </style></head><body><main>
-<header id="recap-masthead"><a href="./?view=ledger">← Back to The Ledger</a></header>
-<h1>The 19th Hole</h1>
+<div id="recap-masthead"></div>
+<a class="recap-return" href="./?view=ledger">← Back to The Ledger</a>
 <section class="panel" aria-label="Round recap">
 <pre id="result"></pre>
 <button id="copy" type="button" hidden>Copy recap</button>
 <p id="status" class="status" role="status"></p>
 </section>
 </main><script type="module">
-import {mountSignatureHeader} from './app/61f9e9de0a/signature-system.js';
+import {signatureHero} from './app/61f9e9de0a/signature-system.js?v=visual-shell-3';
 import {readRoundRecap} from './app/61f9e9de0a/round-recap.js?v=1';
 const result = document.getElementById('result');
 const copy = document.getElementById('copy');
@@ -41,5 +42,7 @@ copy.addEventListener('click', async () => {
 window.addEventListener('pageshow', render);
 render();
 
-mountSignatureHeader(document.getElementById('recap-masthead'),{cinematic:true});
+const masthead=signatureHero(document,{title:'The 19th Hole', art:'./invitational-art/heritage.webp', base:'./'});
+masthead.classList.add('signature-standalone-hero');
+document.getElementById('recap-masthead').replaceWith(masthead);
 </script></body></html>

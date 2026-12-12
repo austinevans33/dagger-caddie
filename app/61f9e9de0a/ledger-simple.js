@@ -57,9 +57,19 @@ function mount(){
    gameBackupStatus.textContent='Game backup exported.';
   }catch{gameBackupStatus.textContent='Saved games could not be read. Check local storage and try again.';}
  });
- localHistory.append(gameBackup,gameBackupStatus);
+ const recovery = document.createElement('section');
+ recovery.dataset.tab = 'settings';
+ recovery.className = 'signature-secondary signature-data-recovery';
+ const tools = document.createElement('details');
+ const summary = document.createElement('summary');
+ summary.textContent = 'Competition backups';
+ const vault = desk.querySelector('.dcc-r66-archive');
+ vault.querySelector('summary').textContent = 'Saved side bets';
+ tools.append(summary, vault, gameBackup, gameBackupStatus);
+ recovery.append(tools);
+ get('memberRecapSection').before(recovery);
  panels.ledger.append(get('dccTicketFinancialHistory'),get('dccRecordedSettlements'),get('dccPropHistoryWrap'),
-  localHistory,get('dccLedgerRecordsLinks'),desk.querySelector('.dcc-r66-archive'));
+  localHistory,get('dccLedgerRecordsLinks'));
 
  const room=get('moneyRoomSection');
  if(room){
@@ -90,7 +100,7 @@ function mount(){
   const name=setup.querySelector('.room-setup-name');
   const host=setup.querySelector('.room-setup-host');
   const join=setup.querySelector('.room-setup-join');
-  host.querySelector('h3').textContent='Match details';
+  host.querySelector('h3').textContent='Set up the match';
   join.querySelector('h3').textContent='Invitation';
   const modes=document.createElement('div');
   modes.className='signature-room-entry';
@@ -115,6 +125,15 @@ function mount(){
   selectMode(host);
   setup.querySelector('summary span').textContent='Match setup';
   setup.querySelector('summary small').remove();
+  const format=get('roomFormat');
+  const roster=get('roomPlayers');
+  const updateRosterHint=()=>{
+   const count={nassau:1,hole:1,vegas:3}[format.value];
+   roster.placeholder=count === 1 ? 'Name of one golfer'
+    : count === 3 ? 'Three names, separated by commas' : 'One to three names, separated by commas';
+  };
+  format.addEventListener('change',updateRosterHint);
+  updateRosterHint();
  }
  function selectNavigation(view){
   for(const control of navigation.querySelectorAll('[data-competition]')){

@@ -1,4 +1,4 @@
-import {signatureDock,clubhouseIcon} from './signature-system.js';
+import {signatureDock,clubhouseIcon,signatureHero} from './signature-system.js?v=visual-shell-1';
 import {planTrip,refineTrip,tripCourses,tripCourseAccess} from './trip-architect.js';
 import {parseTreasuryAmount,splitTreasuryAmount,treasurySettlement,treasurySummary} from './trip-treasury.js';
 import {readActiveRound} from './starters-desk-session.js';
@@ -12,13 +12,9 @@ export function mountTripChampionship({doc,storage,target}){
  panel.className='signature-invitational';
  const styles=doc.createElement('link');
  styles.rel='stylesheet';
- styles.href=new URL('./signature-invitational.css',import.meta.url).href;
+ styles.href=new URL('./signature-invitational.css?v=visual-shell-1',import.meta.url).href;
  doc.head.append(styles);
  panel.innerHTML=`
- <header class="invite-hero">
-  <div class="invite-brand"><img src="./dcc-brand-transparent.png" width="412" height="160" alt="Dagger Country Club — As It Lies"><img class="invite-seal" src="./dcc-approved-seal.png" width="490" height="424" alt="Dagger Country Club circular seal"></div>
-  <h2>The Invitational</h2><small>Golf travel &amp; championships</small>
- </header>
  <div class="invite-tabs" role="group" aria-label="Invitational views">
   <button type="button" data-trip-tab="architect">✧ Trip Architect</button><button type="button" data-trip-tab="trips">My Trips</button><button type="button" data-trip-tab="hq">Tournaments</button><button type="button" data-trip-tab="history">History</button>
  </div>
@@ -571,6 +567,9 @@ export function mountTripChampionship({doc,storage,target}){
   clubhouse:homeControl(0),play:homeControl(1),trip:()=>showView('architect'),more:homeControl(4)
  }}));
  target.insertAdjacentElement('beforebegin',open);
+ panel.prepend(signatureHero(doc, {
+  title:'The Invitational', subtitle:'Golf travel & championships', art:'./invitational-art/heritage.webp'
+ }));
  doc.body.append(panel);
  synchronize();
 }

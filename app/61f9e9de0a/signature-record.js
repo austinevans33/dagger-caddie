@@ -1,4 +1,4 @@
-import {clubhouseIcon, signatureDock, mountSignatureHeader} from './signature-system.js';
+import {clubhouseIcon, signatureDock, signatureHero} from './signature-system.js?v=visual-shell-1';
 import {readChampionships} from './trip-championship.js';
 import {allHeartClubRecord} from './all-heart-journal.js';
 import {mountAllHeartReceipt} from './all-heart-moment-card.js';
@@ -9,7 +9,9 @@ import {SOLO_ARCHIVE_KEY} from './solo-round-reset.js';
 
 const get = id => document.getElementById(id);
 const tabs = [...document.querySelectorAll('.record-tabs a')];
-mountSignatureHeader(document.querySelector('.record-brand'),{cinematic:true});
+const hero = signatureHero(document, {title:'Club Record', subtitle:'Championships · Performance · Rivalries · Legacy', art:'./all-heart-art/heritage.webp', base:'./'});
+hero.classList.add('signature-standalone-hero');
+document.querySelector('.record-hero').replaceWith(hero);
 document.body.append(signatureDock(document, {current: 'more', icon: clubhouseIcon, labLabel: 'The Lab'}));
 
 function selectTab() {
