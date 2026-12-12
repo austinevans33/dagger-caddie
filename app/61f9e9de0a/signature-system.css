@@ -243,3 +243,7 @@ body.dcc-signature-shell[data-active-tab=settings] .signature-member-account #ac
 }
 
 html body.dcc-signature-shell #moneyRoomSection:has(#roomSetup[open]) .dcc-r95-live-head {display:none!important}
+body.signature-destination-active.masterpiece-ghost-open #dccGhostCard .dcc-ghost-hero h2 {display:none!important}
+body.signature-destination-active.masterpiece-ghost-open #dccGhostCard .dcc-ghost-hero button {
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
