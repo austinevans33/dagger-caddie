@@ -226,3 +226,20 @@ body.signature-destination-active #dccSimpleLedger .stw-hero {display:none!impor
 body.signature-destination-active .app-shell .signature-destination-hero {margin-inline:-12px}
 #dccSimpleListHost #dccPropList :is(.stw-empty,.dcc-r66-empty) {color:#d9e2d9!important}
 #moneyRoomSection .dcc-r95-live-head:not(:has(button:not([hidden]))) {display:none!important}
+
+body.dcc-signature-shell[data-active-tab=settings] .signature-member-account .dcc-account-drawer {
+ background:#102d21!important;color:#f5edda!important;border:0!important;box-shadow:none!important;
+}
+body.dcc-signature-shell[data-active-tab=settings] .signature-member-account .dcc-account-body {
+ background:transparent!important;color:inherit!important;border:0!important;padding:0!important;
+}
+.signature-member-account #accountForm > label {display:block;margin:12px 0 4px}
+.signature-member-account #accountForm > input {width:100%}
+.signature-member-account .signature-reset-password {
+ color:#ead29c;background:transparent;border:0;text-align:start;min-height:44px;margin-block:6px
+}
+body.dcc-signature-shell[data-active-tab=settings] .signature-member-account #accountStatus {
+ background:#17382a!important;color:#f5edda!important;border-color:#3e5b4b!important;
+}
+
+html body.dcc-signature-shell #moneyRoomSection:has(#roomSetup[open]) .dcc-r95-live-head {display:none!important}

@@ -1,6 +1,6 @@
 const {chromium,webkit}=require('playwright');
 const {execFileSync}=require('node:child_process');
-const baseline=new Map(['index.html','royal-standard.css','app/61f9e9de0a/clubhouse-home.js','app/61f9e9de0a/signature-system.js','app/61f9e9de0a/signature-system.css','app/61f9e9de0a/signature-clubhouse.css','app/61f9e9de0a/trip-championship-ui.js'].map(path=>[
+const baseline=new Map(['index.html','royal-standard.css','app/61f9e9de0a/clubhouse-home.js','app/61f9e9de0a/signature-system.js','app/61f9e9de0a/signature-system.css','app/61f9e9de0a/signature-clubhouse.css','app/61f9e9de0a/trip-championship-ui.js','app/61f9e9de0a/solo-scorecard-ui.js','app/61f9e9de0a/signature-live-round.js','app/61f9e9de0a/signature-live-round.css'].map(path=>[
  '/dagger-caddie/'+path,execFileSync('git',['show','origin/main:'+path])]));
 (async()=>{
 for(const engine of [chromium,webkit]){

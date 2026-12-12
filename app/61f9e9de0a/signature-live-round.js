@@ -1,5 +1,5 @@
 import {ghostEngraving,GHOST_TIER_NAMES} from './dagger-engravings.js';
-import {clubhouseIcon,signatureDock} from './signature-system.js?v=approved-lab-1';
+import {clubhouseIcon,signatureBrand,signatureDock} from './signature-system.js?v=visual-shell-3';
 import {readActiveRound,sameActiveRound} from './starters-desk-session.js';
 import {getRoundEnvironment} from './round-environment.js';
 import {describeCaddyConditions} from './caddy-conditions-ui.js?v=weather-cache-22';
@@ -11,6 +11,7 @@ import {yardageTargets,saveYardageTarget} from './signature-yardage-context.js';
 const paths={
  book:'m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15',
  target:'M12 1v5m0 12v5M1 12h5m12 0h5 M12 4a8 8 0 1 0 0 16 8 8 0 1 0 0-16 M12 10a2 2 0 1 0 0 4 2 2 0 1 0 0-4',
+ ticket:'M3 6h18v3a3 3 0 0 0 0 6v3H3v-3a3 3 0 0 0 0-6zM15 7v3m0 4v3',
  wind:'M3 10h12a3 3 0 1 0-3-3M2 14h17a3 3 0 1 1-3 3M5 18h5',
  sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19M12 7a5 5 0 1 0 0 10 5 5 0 1 0 0-10',
  ghost:'M4 21V10a8 8 0 0 1 16 0v11l-4-3-4 3-4-3zM9 10h.1m5.9 0h.1'
@@ -20,17 +21,13 @@ const icon=name=>'<svg class="signature-icon" viewBox="0 0 24 24" aria-hidden="t
 export function mountSignatureLiveRound({doc,storage,dialog,body,onSave,onAdvance}){
  const style=doc.createElement('link');
  style.rel='stylesheet';
- style.href=new URL('./signature-live-round.css',import.meta.url).href;
+ style.href=new URL('./signature-live-round.css?v=visual-shell-3',import.meta.url).href;
  doc.head.append(style);
  dialog.classList.add('signature-live-round');
  const view=doc.createElement('div');
  view.className='slr';
  view.innerHTML=`
   <header class="slr-hero">
-   <div class="slr-brand">
-    <button class="dcc-paper-close" type="button" aria-label="Back to Clubhouse"><img src="dcc-brand-transparent.png" width="412" height="160" alt="Dagger Country Club"></button>
-    <img class="slr-seal" src="dcc-approved-seal.png" width="490" height="424" alt="Dagger Country Club seal">
-   </div>
    <div class="slr-heading">
     <div><span class="slr-label">Live round</span><h1 id="slr-course"></h1><p class="slr-sub" id="slr-tee"></p></div>
     <div class="slr-weather"><strong id="slr-temperature">—</strong><p class="slr-sub" id="slr-wind">Weather unavailable</p></div>
@@ -48,7 +45,7 @@ export function mountSignatureLiveRound({doc,storage,dialog,body,onSave,onAdvanc
   <nav class="slr-shortcuts" aria-label="Round tools">
    <a id="dccPerformanceYardage" href="yardage-preview.html">${icon('book')}Yardage Book</a>
    <button type="button" data-slr="target">${icon('target')}Targets</button>
-   <button type="button" data-signature-ticket="round">Ticket Window</button>
+   <button type="button" data-signature-ticket="round">${icon('ticket')}Ticket Window</button>
    <button type="button" data-slr="weather">${icon('wind')}Wind / Weather</button>
   </nav>
   <button type="button" class="slr-panel slr-match" data-slr="competition">
@@ -72,6 +69,14 @@ export function mountSignatureLiveRound({doc,storage,dialog,body,onSave,onAdvanc
    <div id="slr-weather-detail" hidden><p id="slr-weather-source"></p><button type="button" data-slr="refresh">Refresh weather</button></div>
    <div id="slr-competition" hidden><button type="button" data-slr="ghost">House Ghost</button><button type="button" data-slr="games">Games</button><button type="button" data-slr="ticket">Wagers</button><button type="button" data-slr="money">Money Room</button></div>
   </div>`;
+ const brand=signatureBrand(doc);
+ const close=doc.createElement('button');
+ close.type='button';
+ close.className='dcc-paper-close';
+ close.setAttribute('aria-label','Back to Clubhouse');
+ close.textContent='‹';
+ brand.append(close);
+ view.querySelector('.slr-hero').prepend(brand);
  body.prepend(view);
  const $=id=>view.querySelector('#'+id);
  const set=(id,value)=>{$(id).textContent=value;};

@@ -3,10 +3,6 @@
 [hidden]{display:none!important}
 body{margin:0;background:var(--book);color:var(--ivory);font:14px/1.35 system-ui,sans-serif}
 main{max-width:820px;margin:auto;padding:8px 12px calc(128px + env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;justify-content:space-between;padding:0 4px 8px}
-header a{display:flex;align-items:center;min-height:44px}
-.wordmark{display:block;width:171px;height:auto}
-.seal{display:block;width:58px;height:auto;clip-path:circle(44% at 51% 54%)}
 a{color:var(--brass)}
 button,select,input{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--edge);border-radius:8px;min-height:44px}
 button,select{cursor:pointer}

@@ -39,7 +39,7 @@ export function applySignature(doc){
  if (existing) return existing;
  const sheet=doc.createElement('link');
  sheet.id='signature-styles';sheet.rel='stylesheet';
- sheet.href=new URL('./signature-system.css?v=visual-shell-1',import.meta.url).href;
+ sheet.href=new URL('./signature-system.css?v=visual-shell-3',import.meta.url).href;
  doc.head.append(sheet);
  return sheet;
 }

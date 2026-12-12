@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>House Ghost · Shot Trail | Dagger Country Club</title>
-<link rel="stylesheet" href="./app/61f9e9de0a/signature-system.css">
+<link rel="stylesheet" href="./app/61f9e9de0a/signature-system.css?v=visual-shell-3">
 <link rel="stylesheet" href="./app/61f9e9de0a/signature-ghost.css">
 </head><body><main>
-<header class="ghost-brand"><img src="dcc-brand-transparent.png" class="ghost-wordmark" width="412" height="160" alt="Dagger Country Club — As It Lies"><img src="dcc-approved-seal.png" class="ghost-seal" width="490" height="424" alt="Dagger Country Club circular seal"></header>
-<div class="ghost-heading"><a id="ghostBack" href="./" aria-label="Back to The Clubhouse">‹</a><h1>House Ghost</h1><button type="button" id="openGhostInfo" aria-label="About House Ghost">ⓘ</button></div>
+<div id="ghost-masthead"></div>
+<div class="ghost-heading"><a id="ghostBack" href="./" aria-label="Back to The Clubhouse">‹</a><button type="button" id="openGhostInfo" aria-label="About House Ghost">ⓘ</button></div>
 <dialog id="ghostInfo"><form method="dialog"><h2>House Ghost</h2><p>Ghost flights are simulated. Replay leaves your score and match result intact.</p><button>Close</button></form></dialog>
 <section class="ghost-hero" aria-label="Opponent">
  <div class="ghost-art"><img id="ghostPortrait" alt="" hidden><svg class="ghost-crest" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M11 39V22a13 13 0 0 1 26 0v17l-7-5-6 5-6-5zM20 23h.1m8 0h.1"/></svg></div>
@@ -59,7 +59,7 @@ import {loadHoleSketch,placeGhostShots,SKETCH_WIDTH,SKETCH_HEIGHT} from './app/6
 import {renderSharedHoleSketch} from './app/61f9e9de0a/shared-hole-sketch.js?v=founders-reference-2';
 import {readYardageHole} from './app/61f9e9de0a/yardage-navigation.js';
 import {GHOST_PERSONALITIES,planMappedGhostRecovery,styleGhostShot} from './app/61f9e9de0a/ghost-mapped-landings.js';
-import {signatureDock,clubhouseIcon,mountSignatureHeader} from './app/61f9e9de0a/signature-system.js';
+import {signatureDock,clubhouseIcon,signatureHero} from './app/61f9e9de0a/signature-system.js?v=visual-shell-3';
 import {ghostRivalries} from './app/61f9e9de0a/ghost-partial-archive.js';
 import {roundHoleOrder} from './app/61f9e9de0a/round-hole-order.js';
 import {ghostMomentum,renderGhostMomentum} from './app/61f9e9de0a/signature-ghost-results.js';
@@ -69,7 +69,9 @@ const params=new URLSearchParams(location.search);
 const embedded=window.parent!==window;
 if(embedded)document.body.classList.add('ghost-embedded');
 else {
- mountSignatureHeader(document.querySelector('.ghost-brand'));
+ const masthead=signatureHero(document,{title:'House Ghost', art:'./clubhouse-art/round.webp', base:'./'});
+ masthead.classList.add('signature-standalone-hero');
+ document.getElementById('ghost-masthead').replaceWith(masthead);
  document.body.append(signatureDock(document,{current:'play',icon:clubhouseIcon,labLabel:'The Lab'}));
 }
 $('openGhostInfo').onclick=()=>$('ghostInfo').showModal();

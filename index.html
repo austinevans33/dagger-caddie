@@ -4786,9 +4786,10 @@ setTimeout(() => {
 </section>
 <section class="room-setup-host" aria-labelledby="roomHostTitle">
 <h3 id="roomHostTitle">Host a Money Room</h3>
+<p>Choose your game and roster. Share the invitation after you open the room.</p>
 <div class="room-grid">
 <div><label for="roomFormat">Game format</label><select id="roomFormat"><option value="skins">Skins</option><option value="nassau">Nassau · 2 players</option><option value="hole">Match by hole · 2 players</option><option value="vegas">Vegas · 4 players</option></select></div>
-<div><label for="roomPlayers">Other golfers (comma-separated)</label><input id="roomPlayers" placeholder="Names of invited golfers"/></div>
+<div><label for="roomPlayers">Invited golfers</label><input id="roomPlayers" placeholder="Separate names with commas"/></div>
 <div><label for="roomStake">Stake · dollars</label><input id="roomStake" max="10000" min="0.5" step="0.5" type="number" value="5"/></div>
 </div>
 <button class="btn-primary" id="roomCreate" type="button">Create room</button>
@@ -10857,15 +10858,15 @@ $('roastOpponent').onclick=()=>{
  $('opponentRoastLine').textContent=CADDIES[selectedCaddie].name+': “'+lines[(roastIndex++)%lines.length].replaceAll('{name}',name)+'”';
 };
 </script>
-<script src="./app/61f9e9de0a/money-room.js?v=ledger-layout-1" type="module"></script>
+<script src="./app/61f9e9de0a/money-room.js?v=visual-shell-3" type="module"></script>
 <script type="module">
  import {mountStartersDesk} from './app/61f9e9de0a/starters-desk-ui.js?v=weather-cache-22';
- import {mountSoloScorecard} from './app/61f9e9de0a/solo-scorecard-ui.js?v=performance-1';
+ import {mountSoloScorecard} from './app/61f9e9de0a/solo-scorecard-ui.js?v=visual-shell-3';
  mountStartersDesk();
  mountSoloScorecard();
 </script>
 <script src="./app/61f9e9de0a/ai-chat.js?v=performance-1" type="module"></script>
-<script src="./app/61f9e9de0a/golfer-account.js?v=visual-shell-1" type="module"></script>
+<script src="./app/61f9e9de0a/golfer-account.js?v=visual-shell-3" type="module"></script>
 <script src="./app/61f9e9de0a/golfer-profile.js" type="module"></script>
 
 <script src="./app/61f9e9de0a/golfer-memories.js" type="module"></script>
@@ -12144,11 +12145,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <link rel="stylesheet" href="./app/61f9e9de0a/ledger-layout.css?v=3">
 <!-- Preserve the independent Ghost recovery hook when Grounds search is absent. -->
 <script src="./app/61f9e9de0a/dcc-game-search.js?v=118" defer></script>
-<script type="module" src="./app/61f9e9de0a/clubhouse-home.js?v=visual-shell-2"></script>
+<script type="module" src="./app/61f9e9de0a/clubhouse-home.js?v=visual-shell-3"></script>
 <script type="module" src="./app/61f9e9de0a/yardage-return.js?v=roundtrip1"></script>
 <script type="module" src="./app/61f9e9de0a/yardage-caddy-arrival.js?v=friday-ledger-2"></script>
 <script type="module" src="./app/61f9e9de0a/round-score-pulse.js?v=score-bridge1"></script>
-<link rel="stylesheet" href="./app/61f9e9de0a/ledger-simple.css?v=ledger-connected-4"><script src="./app/61f9e9de0a/ledger-simple.js?v=visual-shell-1" defer></script>
+<link rel="stylesheet" href="./app/61f9e9de0a/ledger-simple.css?v=ledger-connected-4"><script src="./app/61f9e9de0a/ledger-simple.js?v=visual-shell-3" defer></script>
 <link rel="stylesheet" href="./app/61f9e9de0a/signature-ticket.css"><script type="module" src="./app/61f9e9de0a/signature-ticket.js?v=masterpiece-1"></script>
 <script type="module" src="./app/61f9e9de0a/masterpiece-grounds.js"></script>
 <link rel="stylesheet" href="./app/61f9e9de0a/on-course-simple.css?v=caddy-turn-1">

@@ -1,4 +1,4 @@
-import {mountSignatureLiveRound} from './signature-live-round.js';
+import {mountSignatureLiveRound} from './signature-live-round.js?v=visual-shell-3';
 import {mountAllHeartInRound} from './all-heart-inround.js';
 // The Caddy's paper scorecard: presentation-only replacement for solo scoring.
 // Scores remain in the original isolated localStorage key; no bets/Ghost writes.

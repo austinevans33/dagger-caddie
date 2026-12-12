@@ -1,5 +1,5 @@
 import {findEquipmentClub,illustrateClubSelect,readEquipmentBag} from './equipment-collection.js';
-import {applySignature,signatureDock,clubhouseIcon,mountSignatureHeader,signatureHero} from './signature-system.js?v=visual-shell-2';
+import {applySignature,signatureDock,clubhouseIcon,mountSignatureHeader,signatureHero} from './signature-system.js?v=visual-shell-3';
 import {SOLO_ARCHIVE_KEY} from './solo-round-reset.js';
 import {ghostEngraving,GHOST_TIER_NAMES} from './dagger-engravings.js';
 import {ghostRivalries} from './ghost-partial-archive.js';
@@ -302,17 +302,6 @@ function mount(){
    equipmentDrawer.before(child);
   }
   equipmentDrawer.remove();
- }
- // Existing navigation handlers remain intact; these two doors are simply off the bottom bar.
- for(const tabName of ['bag','settings']){
-  const sections=Array.from(document.querySelectorAll('[data-tab="'+tabName+'"]')).filter(el=>el.tagName==='SECTION');
-  const first=sections[0];
-  if(!first||document.getElementById('dccReturnFrom'+tabName))continue;
-  const button=document.createElement('button');button.type='button';
-  button.id='dccReturnFrom'+tabName;button.className='dcc-home-return';
-  button.textContent='← Back to The Clubhouse';
-  button.addEventListener('click',()=>openTab('play'));
-  first.insertBefore(button,first.firstChild);
  }
  services.querySelector('#dccHomeYardage').addEventListener('click',syncHole);
  // Keep the House Ghost's real character picker in The Grounds as the source
