@@ -456,14 +456,15 @@ def expected_files():
         bundle[path] = object_bytes(final_reconstruction, path)
     bundle["app/61f9e9de0a/signature-money.css"] = object_bytes("35e1c203edf8bd9c2eb632c797a8cbbbde84c695", "app/61f9e9de0a/signature-money.css")
     bundle["app/61f9e9de0a/signature-money.css"] = object_bytes("2b422457d3ab2bf789fd0a649bec4bd4145c9d6f", "app/61f9e9de0a/signature-money.css")
-    visual_source = "0d7cfea67f65ca10e8771aa8ac8a0f591d13f066"
+    visual_source = "cb43a79ea7a1fdd07e33cf2d953a353edd7cdcb7"
     for path in (
-        "index.html", "club-record.html",
+        "index.html", "club-record.html", "ghost-preview.html", "yardage-preview.html", "19th-hole.html",
         *(PREFIX + name for name in (
             "clubhouse-home.js", "golfer-account.js", "ledger-simple.js",
             "performance-lab.html", "performance-lab.js", "signature-invitational.css",
             "signature-record.js", "signature-system.css", "signature-system.js",
-            "trip-championship-ui.js",
+            "trip-championship-ui.js", "money-room.js", "signature-yardage.css",
+            "signature-live-round.js", "signature-live-round.css", "solo-scorecard-ui.js",
         )),
     ):
         assert path in bundle, f"Unexpected visual runtime file: {path}"
