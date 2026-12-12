@@ -1,6 +1,6 @@
 const {chromium,webkit}=require('playwright');
 const {execFileSync}=require('node:child_process');
-const baseline=new Map(['index.html','royal-standard.css','app/61f9e9de0a/clubhouse-home.js','app/61f9e9de0a/signature-system.js','app/61f9e9de0a/signature-system.css','app/61f9e9de0a/signature-clubhouse.css'].map(path=>[
+const baseline=new Map(['index.html','royal-standard.css','app/61f9e9de0a/clubhouse-home.js','app/61f9e9de0a/signature-system.js','app/61f9e9de0a/signature-system.css','app/61f9e9de0a/signature-clubhouse.css','app/61f9e9de0a/trip-championship-ui.js'].map(path=>[
  '/dagger-caddie/'+path,execFileSync('git',['show','origin/main:'+path])]));
 (async()=>{
 for(const engine of [chromium,webkit]){
@@ -31,7 +31,7 @@ for(const engine of [chromium,webkit]){
   await desk.getByRole('group',{name:'Your tees'}).getByRole('button',{name:'Gold · 6728 yards',exact:true}).click();
   await capture('starters-desk',desk);
   await desk.locator('#dcc-starter-checkin').click();
-  await page.getByRole('navigation',{name:'Dagger Signature navigation'}).getByRole('button',{name:'Clubhouse',exact:true}).click();
+  await page.reload();
   await capture('clubhouse',page.locator('#dccClubhouseHome .dcc-home-header, #dccClubhouseHome .signature-hero'));
   await page.locator('#dccHomeScorecard').click();
   await capture('scorecard',page.locator('.dcc-paper-close'));
