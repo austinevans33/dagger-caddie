@@ -52,3 +52,17 @@ test('finalized flights award common champions only to complete, compatible memb
  assert.deepEqual(result.standings[0].champions,['b']);
  assert.deepEqual(result.standings[1].champions,[]);
 });
+
+test('the shared standings reveal only the reached portion of a frozen fictional field',()=>{
+ const edition={...event,flights:[{...event.flights[0],
+  fictionalField:[{id:'pro-1',name:'Alden Ashcombe',grossRounds:[71,69]}]}]};
+ const entries=[submit('firebase-a').entry];
+ const live=projectStandings(edition,entries)[0];
+ assert.equal(live.rows[0].memberId,'pro:pro-1');
+ assert.equal(live.rows[0].gross,71);
+ assert.equal(live.rows[0].eligible,false);
+ const final=projectStandings({...edition,state:'final'},entries)[0];
+ assert.equal(final.rows[0].gross,140);
+ assert.equal(final.rows[0].eligible,true);
+ assert.equal(final.rows.find(row=>row.memberId!=='pro:pro-1').gross,72);
+});

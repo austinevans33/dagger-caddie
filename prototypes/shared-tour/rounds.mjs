@@ -40,7 +40,24 @@ export function projectStandings(event, entries) {
    if (!member) return [];
    return [{memberId: member.publicId, name: member.displayName, rounds: entry.cards.length,
     gross: entry.cards.reduce((sum, card) => sum + card.gross, 0)}];
-  }).sort((a, b) => b.rounds - a.rounds || a.gross - b.gross || a.memberId.localeCompare(b.memberId));
+  });
+  // Publish only the fictional cards the real field has reached. A finalized
+  // flight reveals its full frozen schedule. Snapshots are server-owned.
+  const played = rows.reduce((max, row) => Math.max(max, row.rounds), 0);
+  const fictionalRounds = event.state === 'final' ? event.rounds : played;
+  if (played) {
+   const fictional = new Set(rows.map(row => row.memberId));
+   for (const player of flight.fictionalField ?? []) {
+    const memberId = 'pro:' + player.id;
+    if (fictional.has(memberId) || typeof player.name !== 'string' ||
+      !Array.isArray(player.grossRounds) || player.grossRounds.length !== event.rounds ||
+      player.grossRounds.some(gross => !Number.isInteger(gross) || gross < 18 || gross > 360)) continue;
+    fictional.add(memberId);
+    rows.push({memberId, name: player.name, rounds: fictionalRounds, fictional: true,
+     gross: player.grossRounds.slice(0, fictionalRounds).reduce((sum, gross) => sum + gross, 0)});
+   }
+  }
+  rows.sort((a, b) => b.rounds - a.rounds || a.gross - b.gross || a.memberId.localeCompare(b.memberId));
   let place = 0;
   return {flightId: flight.id, division: flight.division, final: event.state === 'final',
    rows: rows.map((row, index) => {
