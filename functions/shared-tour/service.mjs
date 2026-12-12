@@ -10,6 +10,11 @@ const label=(value,max)=>typeof value==='string'?value.trim().slice(0,max):'';
 const normalized=value=>label(value,120).toLowerCase().replace(/\s+/g,' ');
 const bounds=(value,min,max)=>Number.isInteger(value)&&value>=min&&value<=max;
 const day=86400000;
+function playingDate(timestamp,timeZone){
+ const parts=new Intl.DateTimeFormat('en-CA',{timeZone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(timestamp);
+ const byType=Object.fromEntries(parts.map(({type,value})=>[type,value]));
+ return [byType.year,byType.month,byType.day].join('-');
+}
 const rejected=(code,message)=>{throw Object.assign(new Error(message),{sharedTourCode:code});};
 const invalid=message=>rejected('invalid-argument',message);
 const state=message=>rejected('failed-precondition',message);
@@ -26,6 +31,8 @@ function fictionalScores(event,roster){
 function newEvent(body,uid,now,id,roster,member){
  const name=label(body.name,70),course=label(body.course,100),tees=label(body.tees,60);
  const putting=body.putting;
+ const timeZone=label(body.timeZone,80)||'UTC';
+ try{playingDate(now,timeZone);}catch{invalid('Invalid championship time zone.');}
  if(!name||!course||!tees||!platforms.includes(body.platform)||!['auto','gimme','manual'].includes(putting))invalid('Set the course, tees, simulator and putting rules.');
  if(!Array.isArray(body.windows)||body.windows.length!==2)invalid('Set two round deadlines.');
  let opensAt=now;
@@ -35,9 +42,9 @@ function newEvent(body,uid,now,id,roster,member){
   opensAt=closesAt;
   return window;
  });
- const event={id,name,course,tees,platform:body.platform,putting,mulligans:'none',division:'simulator',
+ const event={id,name,course,tees,platform:body.platform,putting,timeZone,mulligans:'none',division:'simulator',
   circuit:'simulator',season:new Date(now).getUTCFullYear(),rounds:2,windows,opensAt:now,
-  closesAt:windows.at(-1).closesAt,directorUid:uid,memberUids:[uid],members:[member],entries:[],
+  closesAt:windows.at(-1).closesAt,seriesId:id,directorUid:uid,memberUids:[uid],members:[member],entries:[],
   invitations:[],state:'open'};
  event.flights=[{id:'simulator',division:'simulator',fictionalField:fictionalScores(event,roster)}];
  return event;
@@ -75,8 +82,8 @@ function updateEntry(event,body,uid,now){
  if(!bounds(card.round,1,event.rounds))invalid('Invalid championship round.');
  const window=event.windows[card.round-1];
  if(now<window.opensAt||now>=window.closesAt)state('This round is outside its submission window.');
- const date=Date.parse(card.date);
- if(date+2*day<=window.opensAt||date>now+day)invalid('The playing date is outside the round window.');
+ if(card.date<playingDate(window.opensAt,event.timeZone)||card.date>playingDate(now,event.timeZone))
+  invalid('The playing date is outside the round window.');
  const prior=entry.cards.find(item=>item.round===card.round);
  if(body.action==='correct'){
   if(!prior||!reason)invalid('Select your saved scorecard and supply a correction reason.');
@@ -104,10 +111,11 @@ function snapshot(event,uid,now){
   const status=current?.withdrawn?'Withdrawn':!next?'Complete':now>=next.closesAt?'Missed Deadline':'Pending';
   return {memberId:member.publicId,name:member.displayName,rounds,status};
  });
- const {id,name,course,tees,platform,putting,mulligans,windows,state,season}=event;
- return {id,name,course,tees,platform,putting,mulligans,windows,state,season,serverNow:now,
-  director:event.directorUid===uid,memberId:event.members.find(member=>member.uid===uid).publicId,revision:entry?.revision??0,cards:entry?.cards??[],
-  membership:rows,standings,seasonStandings:event.archive?sharedSeasonStandings([{event,standings}],event):[]};
+ const {id,name,course,tees,platform,putting,timeZone,mulligans,windows,state,season}=event;
+ return {id,name,course,tees,platform,putting,timeZone,mulligans,windows,state,season,serverNow:now,
+  seriesId:event.seriesId,canContinue:event.state==='final'&&!event.successorId&&event.directorUid===uid,
+  inviteOpen:event.id===event.seriesId, director:event.directorUid===uid,memberId:event.members.find(member=>member.uid===uid).publicId,revision:entry?.revision??0,cards:entry?.cards??[],
+  membership:rows,standings};
 }
 
 // Store transactions serialize scores, membership, invitations and final results per event.
@@ -128,12 +136,22 @@ export function sharedTourService({store,roster,clock=Date.now}){
   if(action==='create'&&(!keyPattern.test(body.mutationId??'')||!member.displayName))invalid('Enter your golfer name.');
   const id=action==='create'?hash(uid+'|'+body.mutationId):body.eventId;
   if(typeof id!=='string'||!/^[a-f0-9]{64}$/.test(id))invalid('Invalid championship link.');
-  return store.transact(id,async tx=>{
+  const result=await store.transact(id,async tx=>{
    const now=clock();
    const stored=await tx.read();
    if(!stored){
     if(action!=='create')unavailable();
-    const event=newEvent(body,uid,now,id,roster,member);
+    let event=newEvent(body,uid,now,id,roster,member);
+    if(body.previousEvent){
+     if(typeof body.previousEvent!=='string'||!/^[a-f0-9]{64}$/.test(body.previousEvent))invalid('Invalid preceding championship.');
+     const previous=await tx.readEvent(body.previousEvent);
+     if(!previous||previous.directorUid!==uid)unavailable();
+     const final=finalize(previous,now);
+     if(final.state!=='final'||final.successorId)state('The preceding championship must be final and have no successor.');
+     if(final.season!==event.season)state('Start a new series for the new season.');
+     event={...event,seriesId:final.seriesId,memberUids:final.memberUids,members:final.members};
+     tx.writeEvent(final.id,{...final,successorId:id});
+    }
     tx.write(event);
     return snapshot(event,uid,now);
    }
@@ -149,7 +167,7 @@ export function sharedTourService({store,roster,clock=Date.now}){
    } else if(!joined)unavailable();
    if(action==='invite'){
     if(uid!==event.directorUid)rejected('permission-denied','Only the director can invite players.');
-    if(now>=event.windows[0].closesAt||event.members.length>=16)state('Championship entry has closed.');
+    if(event.id!==event.seriesId||now>=event.windows[0].closesAt||event.members.length>=16)state('Championship entry has closed.');
     const active=event.invitations.filter(item=>!item.claimed&&item.expiresAt>now);
     if(active.length>=16)state('Too many unused invitations.');
     const token=randomBytes(24).toString('base64url');
@@ -166,5 +184,10 @@ export function sharedTourService({store,roster,clock=Date.now}){
    if(event!==stored)tx.write(event);
    return snapshot(event,uid,now);
   });
+  if(!result.seriesId)return result;
+  const editions=await store.listSeries(result.seriesId);
+  return {...result,seasonStandings:sharedSeasonStandings(
+   editions.filter(event=>event.archive).map(event=>({event,standings:event.archive})),
+   {season:result.season,circuit:'simulator'})};
  };
 }

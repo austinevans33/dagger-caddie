@@ -54,3 +54,12 @@ jobs:
         run: |
           npm install --prefix functions/shared-tour
           npx --yes firebase-tools deploy --only functions:shared-tour:sharedTour --config firebase.shared-tour.json --project dagger-country-club-staging --non-interactive
+      - name: Verify real staging membership and score synchronization
+        env:
+          SHARED_TOUR_DIRECTOR_EMAIL: ${{ secrets.SHARED_TOUR_DIRECTOR_EMAIL }}
+          SHARED_TOUR_DIRECTOR_PASSWORD: ${{ secrets.SHARED_TOUR_DIRECTOR_PASSWORD }}
+          SHARED_TOUR_GUEST_EMAIL: ${{ secrets.SHARED_TOUR_GUEST_EMAIL }}
+          SHARED_TOUR_GUEST_PASSWORD: ${{ secrets.SHARED_TOUR_GUEST_PASSWORD }}
+          SHARED_TOUR_OUTSIDER_EMAIL: ${{ secrets.SHARED_TOUR_OUTSIDER_EMAIL }}
+          SHARED_TOUR_OUTSIDER_PASSWORD: ${{ secrets.SHARED_TOUR_OUTSIDER_PASSWORD }}
+        run: node scripts/shared-tour-staging.mjs

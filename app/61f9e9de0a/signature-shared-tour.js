@@ -4,7 +4,9 @@ import {extractScorecard, mergeScorecardImages, readScorecardImage} from './tour
 const el=name=>document.getElementById('shared-'+name);
 const lobby=el('lobby'), join=el('join'), create=el('create').querySelector('form'), card=el('card');
 const fragment=new URLSearchParams(location.hash.slice(1));
-const initialEvent=new URLSearchParams(location.search).get('event');
+const params=new URLSearchParams(location.search);
+const initialEvent=params.get('event');
+const previousEvent=params.get('after');
 const openEventUrl=id=>'./shared-tour.html?event='+encodeURIComponent(id);
 const status=text=>{el('status').textContent=text;};
 const formValues=form=>Object.fromEntries(new FormData(form));
@@ -34,13 +36,23 @@ function table(target,heads,rows,empty){
 
 function render(event){
  const previous=current;
+ const revisionChanged=previous?.id===event.id&&previous.revision!==event.revision;
  current=event;
+ if(revisionChanged){
+  correction=null;
+  card.reset();
+  el('reason').hidden=true;
+  el('ocr').textContent='';
+  status('Your saved entry changed. Review the current round before signing another scorecard.');
+ }
  lobby.hidden=true;
  el('event').hidden=false;
  el('event-name').textContent=event.name;
  el('conditions').textContent=[event.course,event.tees,event.platform,{auto:'Automatic Putting',gimme:'Gimme Putting',manual:'Manual Putting'}[event.putting],'No Mulligans'].join(' · ');
- el('windows').textContent=event.windows.map((window,i)=>'Round '+(i+1)+' closes '+new Date(window.closesAt).toLocaleString()).join(' · ');
- el('invite').hidden=!event.director||event.serverNow>=event.windows[0].closesAt;
+ el('windows').textContent=event.windows.map((window,i)=>'Round '+(i+1)+' closes '+new Date(window.closesAt).toLocaleString(undefined,{timeZone:event.timeZone,timeZoneName:'short'})).join(' · ');
+ el('invite').hidden=!event.director||!event.inviteOpen||event.serverNow>=event.windows[0].closesAt;
+ el('continue').hidden=!event.canContinue;
+ el('continue').href='./shared-tour.html?after='+encodeURIComponent(event.id);
  const self=event.membership.find(member=>member.memberId===event.memberId);
  const canEnter=event.state==='open'&&self?.status!=='Withdrawn';
  const number=correction??event.cards.length+1;
@@ -49,7 +61,7 @@ function render(event){
  el('card-section').hidden=!open;
  el('withdraw').hidden=!canEnter;
  el('round').textContent=correction?'Correct Round '+number:'Round '+number;
- if(previous?.id!==event.id){
+ if(previous?.id!==event.id||revisionChanged){
   card.elements.course.value=event.course;
   card.elements.tees.value=event.tees;
   card.elements.date.value=localDate();
@@ -110,7 +122,7 @@ create.onsubmit=async event=>{
  const windows=[new Date(round1).getTime(),new Date(round2).getTime()];
  const fingerprint=JSON.stringify([values,windows]);
  if(createAttempt?.fingerprint!==fingerprint)createAttempt={fingerprint,id:createId()};
- const result=await doAction('create',{...values,windows,mutationId:createAttempt.id});
+ const result=await doAction('create',{...values,windows,timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone,mutationId:createAttempt.id,...(previousEvent?{previousEvent}:{})});
  if(result)go(result.id);
 };
 el('invite').onclick=async()=>{
@@ -207,6 +219,7 @@ async function start(){
    return;
   }
   lobby.hidden=false;
+  if(previousEvent)el('create').open=true;
   const result=await doAction('list');
   if(!result||requestSession!==session)return;
   el('events').replaceChildren(...result.events.map(event=>{

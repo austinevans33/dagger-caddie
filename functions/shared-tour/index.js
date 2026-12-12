@@ -9,11 +9,17 @@ function configureSharedTour(admin){
    const query=await events.where('memberUids','array-contains',uid).select('id','name','state','closesAt').get();
    return query.docs.map(doc=>doc.data());
   },
+  async listSeries(seriesId){
+   const query=await events.where('seriesId','==',seriesId).select('id','season','state','circuit','archive').get();
+   return query.docs.map(doc=>doc.data());
+  },
   transact(id,operation){
    const ref=events.doc(id);
    return admin.firestore().runTransaction(transaction=>operation({
     async read(){return (await transaction.get(ref)).data();},
-    write(event){transaction.set(ref,event);}
+    write(event){transaction.set(ref,event);},
+    async readEvent(eventId){return (await transaction.get(events.doc(eventId))).data();},
+    writeEvent(eventId,event){transaction.set(events.doc(eventId),event);}
    }));
   }
  };

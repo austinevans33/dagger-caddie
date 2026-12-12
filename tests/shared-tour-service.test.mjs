@@ -11,9 +11,10 @@ function fixture(){
  let queue=Promise.resolve();
  let now=start;
  const store={
+  listSeries:async id=>[...events.values()].filter(event=>event.seriesId===id),
   list:async uid=>[...events.values()].filter(event=>event.memberUids.includes(uid)),
   transact(id,operation){
-   const next=queue.then(()=>operation({read:async()=>structuredClone(events.get(id)),write:event=>events.set(id,structuredClone(event))}));
+   const next=queue.then(()=>operation({read:async()=>structuredClone(events.get(id)),write:event=>events.set(id,structuredClone(event)),readEvent:async eventId=>structuredClone(events.get(eventId)),writeEvent:(eventId,event)=>events.set(eventId,structuredClone(event))}));
    queue=next.catch(()=>{});
    return next;
   }
@@ -80,4 +81,30 @@ test('submits once, rejects conflicts and conditions, applies correction, advanc
  const replay=await call('director','submit',{...command,round:2,gross:69,expectedRevision:2,mutationId:'submit-round-two-01'});
  assert.equal(replay.cards.length,2);
  await assert.rejects(call('director','correct',{...command,reason:'Late',expectedRevision:3,mutationId:'late-correction-01'}),{sharedTourCode:'failed-precondition'});
+});
+
+test('successor championships retain the group and add finalized results to one common season',async()=>{
+ const {call,setTime}=fixture();
+ const {id:eventId}=await call('director','create',create);
+ const {invite}=await call('director','invite',{eventId});
+ await call('guest','join',{eventId,invite});
+ await call('director','submit',{eventId,...submission});
+ setTime(start+3600000);
+ await call('director','submit',{eventId,...submission,round:2,expectedRevision:1,mutationId:'first-event-round-two'});
+ setTime(start+7200000);
+ const next={...create,previousEvent:eventId,mutationId:'create-championship-02',windows:[start+10800000,start+14400000]};
+ await assert.rejects(call('guest','create',next),{sharedTourCode:'not-found'});
+ const created=await call('director','create',next);
+ const guest=await call('guest','read',{eventId:created.id});
+ assert.equal(guest.seriesId,eventId);
+ assert.equal(guest.seasonStandings.find(row=>row.name==='director').completedEvents,1);
+ await assert.rejects(call('director','create',{...next,mutationId:'create-championship-03'}),{sharedTourCode:'failed-precondition'});
+ await assert.rejects(call('director','invite',{eventId:created.id}),{sharedTourCode:'failed-precondition'});
+ await call('director','submit',{eventId:created.id,...submission});
+ setTime(start+10800000);
+ await call('director','submit',{eventId:created.id,...submission,round:2,expectedRevision:1,mutationId:'second-event-round-two'});
+ setTime(start+14400000);
+ const season=await call('guest','read',{eventId:created.id});
+ assert.equal(season.seasonStandings.find(row=>row.name==='director').completedEvents,2);
+ assert.deepEqual(season.seasonStandings,(await call('director','read',{eventId:created.id})).seasonStandings);
 });
