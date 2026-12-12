@@ -146,14 +146,26 @@ export function clubhouseTour(storage,year){
  const eventId=current?.eventId??upcoming?.id??latest?.eventId??calendar[0].id;
  const identity=calendar.find(event=>event.id===eventId);
  const query=new URLSearchParams({event:eventId,season:String(season),division});
- const member=current?leaderboard(current).find(row=>row.id==='member'):null;
+ const fieldResults=current?leaderboard(current):[];
+ const member=fieldResults.find(row=>row.id==='member');
+ const table=seasonStandings(records);
+ const standing=table.find(row=>row.id==='member');
+ const rank=standing?1+table.findIndex(row=>row.points===standing.points&&row.wins===standing.wins):null;
+ const divisionEvents=events.filter(event=>event.division===division);
+ const {profiles,editions}=tourHistory(divisionEvents);
+ const victories=editions.filter(edition=>edition.winners.some(row=>row.id==='member')).length;
+ const rival=[...profiles.entries()].filter(([,record])=>record.duels>=2)
+  .sort(([idA,a],[idB,b])=>b.duels-a.duels||b.recent.date.localeCompare(a.recent.date)||idA.localeCompare(idB))[0];
+ const latestResult=latest&&status(latest)!=='In progress'?leaderboard(latest).find(row=>row.id==='member'):null;
  const headline=member
   ? `Gazette · ${current.cards.at(-1).total} in round ${current.cards.length} · Place ${member.rank}`
-  : latest?`Gazette · ${latest.name} · ${status(latest)}`:'';
+  : latestResult?`Gazette · ${latest.name} · ${latestResult.cut?'Missed the cut':latestResult.rank===1?'Victory':'Finished '+latestResult.rank}`:'';
+ const progress=rank?`Season rank ${rank}`:`${finished} of ${calendar.filter(event=>event.rounds).length} championships complete`;
+ const achievement=victories?` · ${victories} career ${victories===1?'victory':'victories'}`:'';
  return {href:'./tour.html?'+query+(current?'#round':''),art:identities[eventId].art,text:{
   Championship:identity.name,
-  Season:`${season} · ${division==='simulator'?'Simulator':'Outdoor'} · ${finished} of ${calendar.filter(event=>event.rounds).length} championships complete`,
-  Gazette:headline,
+  Season:`${season} · ${division==='simulator'?'Simulator':'Outdoor'} · ${progress}${current?'':achievement}`,
+  Gazette:!current&&rival&&!latestResult?.cut&&latestResult?.rank!==1?`Featured rival · ${roster[rival[0]].name}`:headline,
   Action:current?'Resume championship':upcoming?'Enter championship':'Open career'
  }};
 }

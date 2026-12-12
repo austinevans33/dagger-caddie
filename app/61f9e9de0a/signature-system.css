@@ -18,7 +18,7 @@
  text-decoration:none!important;padding:2px!important;margin:0!important;text-transform:none!important;letter-spacing:0;
 }
 .signature-dock [aria-current=page]{color:var(--signature-brass)!important}
-.signature-dock svg{width:21px;height:21px}
+.signature-dock svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 .signature-dock :focus-visible,.signature-home :focus-visible{
  outline:2px solid var(--signature-brass);outline-offset:2px
 }
