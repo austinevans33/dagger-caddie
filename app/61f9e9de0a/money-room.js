@@ -18,6 +18,9 @@ function memberRoomName(account){
  const name=account.displayName?.trim() || '';
  return name.length<=24 ? name : '';
 }
+function roomScorecardName(account){
+ return $('roomMe').value.trim()||memberRoomName(account);
+}
 function showRoomIdentity(account){
  const name=memberRoomName(account);
  const field=$('roomMe');
@@ -151,7 +154,7 @@ function render(){
  host=!!(user?.uid===room.hostUid);
  invitationSharing.prepare(roomLink());
  if(user?.uid&&roomId&&invite){
-  if(!room.archived&&!rememberRoom(roomStore,{uid:user.uid,id:roomId,invite,name:($('roomMe').value.trim()||room.hostName||'Guest').slice(0,24)}))status('Live room connected. Save your invitation link; this browser cannot remember the room.');
+  if(!room.archived&&!rememberRoom(roomStore,{uid:user.uid,id:roomId,invite,name:(roomScorecardName(user)||room.hostName||'Guest').slice(0,24)}))status('Live room connected. Save your invitation link; this browser cannot remember the room.');
  }
  $('roomScoreSection').hidden=false;
  $('roomEditor').hidden=!host||!!room.archived||!roomServerFresh; $('roomSpectator').hidden=host;
@@ -190,7 +193,7 @@ function render(){
  // dismiss the phone keyboard and interrupt the scorekeeper mid-entry.
  if(!(draftScores&&host&&!room.archived&&h===selectedHole&&draftScores.length===room.players.length))buildInputs(h);
  const x=compute(room);
- renderRoomHeadquarters({id:roomId,model:room,results:x,host,self:$('roomMe').value.trim(),serverFresh:roomServerFresh});
+ renderRoomHeadquarters({id:roomId,model:room,results:x,host,self:roomScorecardName(user)||'Guest',serverFresh:roomServerFresh});
  renderFinishSummary(room,x);
  $('roomStandings').textContent=room.players.map((name,i)=>`${name}: ${money(x.totals[i])}`).join(' · ')+(room.format==='skins'?(x.skinsPending?' · Later skins awaiting missing earlier scores':` · ${x.carry} skin(s) in next pot`):'')+` · ${x.settled} holes scored`;
  $('roomFormatDisplay').textContent=room.format.toUpperCase();$('roomStakeDisplay').textContent='$'+room.stake;$('roomNextDisplay').textContent=String(pending);
@@ -336,7 +339,7 @@ function lockRoom(message){
  for(const id of ['roomSaveHole','roomUndoHole','roomFinish','roomHole'])$(id).disabled=true;
  $('roomHostQr')?.remove();displayedQrLink='';
  if(room&&$('roomScoreSection').querySelector('.sr-headquarters')){
-  renderRoomHeadquarters({id:roomId,model:room,results:compute(room),host,self:$('roomMe').value.trim(),serverFresh:false});
+  renderRoomHeadquarters({id:roomId,model:room,results:compute(room),host,self:roomScorecardName(user)||'Guest',serverFresh:false});
  }
  if(message)status(message);
 }
@@ -421,7 +424,7 @@ async function create(){const attempt=++actionVersion;try{
  await initialization;
  if(!session)throw Error('Live syncing is not configured. Follow SETUP_FIREBASE.md.');
  user=await session.current();const operationUid=user.uid;
- const me=$('roomMe').value.trim()||memberRoomName(user);const others=$('roomPlayers').value.split(',').map(x=>x.trim()).filter(Boolean);const players=[me,...others];
+ const me=roomScorecardName(user);const others=$('roomPlayers').value.split(',').map(x=>x.trim()).filter(Boolean);const players=[me,...others];
  const format=$('roomFormat').value,needed=format==='vegas'?4:format==='hole'||format==='nassau'?2:null;
  if(!me||players.length<2||players.length>4||new Set(players.map(n=>n.toLowerCase())).size!==players.length)throw Error('Enter 2–4 distinct golfer names including yourself.');
  if(needed&&players.length!==needed)throw Error(`${format} requires ${needed} players.`);
@@ -444,7 +447,7 @@ async function join(){
  user=await session.current();const operationUid=user.uid;
   const {id,code}=parseInvite($('roomCode').value);
   if(!/^[0-9a-f]{32}$/.test(id)||!/^[0-9a-f]{16}$/.test(code))throw Error('Paste the complete invitation link or ID:code.');
-  const name=$('roomMe').value.trim()||memberRoomName(user)||'Guest';if(name.length>24)throw Error('Name is too long.');
+  const name=roomScorecardName(user)||'Guest';if(name.length>24)throw Error('Name is too long.');
   if(!user?.uid)throw Error('Anonymous authentication did not finish. Reload the app.');
   stage='member-registration';status('Verifying invitation and registering your membership…');
   const {doc,setDoc,getDocFromServer}=functions;
@@ -456,7 +459,7 @@ async function join(){
   assertOperation(attempt,operationUid);
   if(!snapshot.exists())throw Error('Room not found. Ask the scorekeeper for a new invitation.');
   if(snapshot.data()?.archived)throw Error('This Money Room is already archived. Ask the host to start a new room.');
-  invite=code;roomId=id;room=snapshot.data();$('roomMe').value=name;
+  invite=code;roomId=id;room=snapshot.data();
   stage='live-subscription';await connect(id);assertOperation(attempt,operationUid);status('LIVE · Membership verified and shared scorecard connected.');
  }catch(e){
   if(attempt!==actionVersion)return;
@@ -552,7 +555,7 @@ async function init(){if(!isConfigured){status('Local mode · Live sync is not c
  session=createRoomSession(auth,authMod.signInAnonymously);
  authMod.onAuthStateChanged(auth,next=>{
    if(user?.uid!==next?.uid){
-     if(user?.uid){++actionVersion;forgetRoom(roomStore,user.uid);$('roomMe').value='';}
+     if(user?.uid){++actionVersion;forgetRoom(roomStore,user.uid);}
      ++connectionVersion;if(roomUnsub)roomUnsub();roomUnsub=null;
      room=null;roomId='';invite='';host=false;roomServerFresh=false;invitationSharing.clear();
      $('roomHostQr')?.remove(); displayedQrLink='';
