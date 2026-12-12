@@ -1487,7 +1487,7 @@ test('Opening Day confirms and corrects one Tour card that drives Club Record',a
   await submit.click();
   await expect(status).toContainText('already recorded');
   page.once('dialog', dialog=>dialog.accept());
-  await page.getByText('Back to championship',{exact:true}).click();
+  await page.getByText('Back to Championship',{exact:true}).click();
   await page.getByRole('button',{name:'Correct Saved Scorecard',exact:true}).click();
   await page.locator('#tour-advanced summary').click();
   scores[0]=3;
