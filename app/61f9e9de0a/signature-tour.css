@@ -30,3 +30,17 @@ tr.tour-player{background:#183729;font-weight:700}
  display:block;width:100%;min-height:44px;background:none;color:var(--tour-brass);
  border:0;text-align:left;font:inherit;padding:8px 4px
 }
+
+#tour-screenshot-desk{padding:12px;border:1px solid var(--tour-line);border-radius:8px}
+#tour-image-preview{display:block;width:100%;max-height:360px;object-fit:contain;margin-bottom:10px}
+#tour-image-text{white-space:pre-wrap;overflow-wrap:anywhere}
+#tour-image-holes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;text-align:center}
+#tour-image-holes input{padding-inline:3px;text-align:center}
+#tour-image-review fieldset{border:1px solid var(--tour-line);margin:10px 0;min-width:0}
+#tour-image-status{color:var(--tour-brass)}
+
+.tour-broadcast-art{display:grid;align-content:end;justify-items:start;min-height:260px;padding:20px;border:1px solid #8f784a;border-radius:10px;background:linear-gradient(0deg,#081810 7%,#081810be 42%,#08181015 100%),var(--tour-event-art) center/cover}
+.tour-broadcast-art h2{font-size:clamp(28px,7vw,46px)}
+.tour-broadcast-art p{max-width:56ch}
+#tour-season-progress{margin-bottom:0;color:#bed0c2}
+#tour-trophies article{padding:12px;margin-bottom:8px;border:1px solid #8f784a;border-radius:8px;background:#183729}

@@ -1,3 +1,5 @@
+import {reviewScorecardMetrics} from './tour-scorecard-import.js';
+
 export const TOUR_KEY = 'dcc_solo_tour_v1';
 export const calendar = [
  ['founders','Founders Open',2], ['sandhills','Sandhills Classic',2],
@@ -92,6 +94,7 @@ export function saveTourRound(storage,input){
  if(division==='simulator'&&(!simulatorRules||simulatorRules.length>120))
   throw Error('Confirm the simulator and putting settings so subsequent rounds use the same conditions.');
  const scores=parseScores(input.scores);
+ const metrics=reviewScorecardMetrics(input.metrics??'');
  const eventKey=[season,division,input.eventId].join('|');
  let event=career.events.find(item=>item.key===eventKey);
  const correction=input.correct===true;
@@ -102,7 +105,8 @@ export function saveTourRound(storage,input){
  if(event&&Object.keys(settings).some(key=>(event[key]??'')!==settings[key]))
   throw Error('Course, tees and competition conditions are locked for this championship.');
  const signature=JSON.stringify([division,course.toLowerCase(),tee.toLowerCase(),date,scores]);
- if(career.events.some(item=>item.cards.some(card=>card.signature===signature)))
+ if(career.events.some(item=>item.cards.some(card=>card.signature===signature &&
+  (card!==previous||!correction||JSON.stringify(card.metrics??[])===JSON.stringify(metrics)))))
   throw Error('That scorecard is already recorded.');
  const preceding=event?.cards[correction?event.cards.length-2:event.cards.length-1];
  if(preceding&&date<preceding.date)throw Error('Round dates must follow play order.');
@@ -113,7 +117,7 @@ export function saveTourRound(storage,input){
    Array.from({length:definition.rounds},(_,i)=>proScore(event,pro,i+1))]));
   career.events.push(event);
  }
- const card={date,scores,total:scores.reduce((a,b)=>a+b,0),signature};
+ const card={date,scores,total:scores.reduce((a,b)=>a+b,0),signature,...(metrics.length?{metrics}:{})};
  if(correction){
   event.corrections.push({round:event.cards.length,previous,recordedAt:new Date().toISOString()});
   event.cards[event.cards.length-1]=card;
