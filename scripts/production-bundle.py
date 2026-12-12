@@ -480,6 +480,15 @@ def expected_files():
         )),
     ):
         bundle[path] = object_bytes(OPENING_DAY, path)
+    # Qualified scorecard signing delta relative to Opening Day.
+    for path in (
+        "tour.html",
+        *(PREFIX + name for name in (
+            "signature-system.css", "signature-tour.css", "signature-tour.js",
+            "tour-career.js", "tour-career-recovery.js", "tour-scorecard-import.js",
+        )),
+    ):
+        bundle[path] = object_bytes("9392de717a51ff9c6423ee1dc55a93d7538fb995", path)
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 
