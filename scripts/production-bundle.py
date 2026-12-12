@@ -14,7 +14,8 @@ HOTFIX_FILES = frozenset({"app/61f9e9de0a/clubhouse-home.js", "app/61f9e9de0a/cl
 LEGACY = "390b501ffd0b923c6b009ca70509e32319b2e032"
 # Reviewable successor pin. Every changed runtime byte comes from this immutable source.
 SUCCESSOR = "d9bc012add5d3ffddf292eb19351d3a49130c77c"
-PRE_RELEASE = "8f2ff71e7c7de047508a12c48d3763e66819aff0"
+PRE_RELEASE = "9d2b668c6c0bd460169ed389fa22b41b8f716764"
+OPENING_DAY = "8c6611818ffcf9add318f1169f96ebb59b6df78a"
 KINGDOM_SOURCE = "227f400e0c358c6abda06f70fa5efa17b6e712dd"
 GAMEPLAY_SOURCE = "daa3da1216430076328afc918686e6ee3b64c0e0"
 HEART_SOURCE = "00b6fa3f70f12d2164df630cf1b87ccb417e6ee7"
@@ -469,6 +470,15 @@ def expected_files():
     ):
         assert path in bundle, f"Unexpected visual runtime file: {path}"
         bundle[path] = object_bytes(visual_source, path)
+    for path in (
+        "index.html", "tour.html", "yardage-preview.html",
+        *(PREFIX + name for name in (
+            "ai-chat.js", "clubhouse-home.js", "golfer-account.js", "member-hole-notes.js",
+            "on-course-simple.css", "on-course-simple.js", "signature-record.js", "signature-tour.css",
+            "signature-tour.js", "signature-yardage.css", "tour-career.js", "tour-scorecard-import.js",
+        )),
+    ):
+        bundle[path] = object_bytes(OPENING_DAY, path)
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 

@@ -1459,3 +1459,57 @@ test('Signature startup covers the initial shell until the visual module mounts'
   await expect(page.locator('#signature-startup')).toBeHidden();
   await expect(page.locator('#dccClubhouseHome')).toBeVisible();
 });
+
+test('Opening Day confirms and corrects one Tour card that drives Club Record',async ({page})=>{
+  await page.goto(launch+'tour.html');
+  const fill=async fields=>{
+    for(const [key,value] of Object.entries(fields)) await page.locator('#tour-'+key).fill(value);
+  };
+  await fill({season:'2026',member:'Opening Day Golfer',date:'2026-12-06',course:'TPC Boston',
+    tee:'Blue',simulatorRules:'Simulator · automatic putting'});
+  await page.locator('#tour-putting').selectOption('auto');
+  await page.locator('#tour-mulligans').selectOption('none');
+  const scores=Array(18).fill(4);
+  const csv='hole,strokes\n'+scores.map((score,i)=>[i+1,score].join(',')).join('\n');
+  await page.locator('#tour-import').setInputFiles({name:'round.csv',mimeType:'text/csv',buffer:Buffer.from(csv)});
+  const status=page.locator('#tour-status');
+  const submit=page.getByRole('button',{name:'Confirm scorecard'});
+  await expect(status).toContainText('Scorecard loaded');
+  expect(await page.evaluate(()=>localStorage.getItem('dcc_solo_tour_v1'))).toBeNull();
+  await submit.click();
+  await expect(status).toContainText('Round 1 · 72 strokes');
+  await fill({scores:scores.join(' ')});
+  await submit.click();
+  await expect(status).toContainText('already recorded');
+  await page.getByLabel('Correct the most recent round').check();
+  scores[0]=3;
+  await fill({scores:scores.join(' ')});
+  await submit.click();
+  await expect(status).toContainText('Round 1 · 71 strokes');
+  await page.reload();
+  await expect(page.locator('#tour-card')).toContainText('1 confirmed simulator rounds');
+  const event=await page.evaluate(()=>JSON.parse(localStorage.getItem('dcc_solo_tour_v1')).events[0]);
+  expect(event.cards).toHaveLength(1);
+  expect(event.corrections[0].previous.total).toBe(72);
+  await page.goto(launch+'club-record.html');
+  await expect(page.getByText('Simulator Tour rounds',{exact:true}).locator('..')).toContainText('1');
+  await expect(page.getByText('Simulator Tour best gross',{exact:true}).locator('..')).toContainText('71');
+});
+
+test('Opening Day Yardage Book keeps a saved hole note and opens the Caddy composer',async ({page})=>{
+  await checkInRock(page,'Gold · 6728 yards');
+  await page.goto(launch+'yardage-preview.html?hole=1');
+  await page.getByText('My hole notes',{exact:true}).click();
+  await page.getByLabel('Note for this hole').fill('Long is better than short on this approach.');
+  await page.getByRole('button',{name:'Save note',exact:true}).click();
+  await expect(page.locator('#member-hole-note-status')).toHaveText('Saved on this device.');
+  await page.reload();
+  await page.getByText('My hole notes',{exact:true}).click();
+  await expect(page.getByLabel('Note for this hole')).toHaveValue('Long is better than short on this approach.');
+  await page.locator('#askHoleCaddy').click();
+  await expect(page.locator('#aiInput')).toBeVisible();
+  await page.getByRole('button',{name:'Caddy settings'}).click();
+  await expect(page.locator('#dccCaddySettings')).toBeVisible();
+  await page.getByRole('button',{name:'Back to hole'}).click();
+  await expect(page).toHaveURL(/yardage-preview.html\?hole=1/);
+});
