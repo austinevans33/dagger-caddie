@@ -13,3 +13,5 @@ The pure reducer demonstrates membership, ownership, a locked flight, a server-r
 ## Backend qualification
 
 Verify callable sign-in, nonmember denial, invite expiry/reuse, parallel round submissions, stale revision recovery, clean close vs. simultaneous writes, and read isolation against Firebase emulators. Preserve existing local solo careers. Introduce shared events through explicit signup and projected results, with no automatic import of prior local data. Archive finalized event and flight standings immutably, then derive member rivalries from repeated comparable finishes. Layer team formats on the existing captain authority after the member pilot.
+
+The isolated command adapter binds request.auth.uid, handles member-only reads, asks a server-side resolver for setup evidence and composes round writes and final archives into a single injected transaction. Its tests use a fixture transaction adapter. Firebase emulator verification and production registration remain separate.
