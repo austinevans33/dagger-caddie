@@ -1476,7 +1476,7 @@ test('Opening Day confirms and corrects one Tour card that drives Club Record',a
   const csv='hole,strokes\n'+scores.map((score,i)=>[i+1,score].join(',')).join('\n');
   await page.locator('#tour-import').setInputFiles({name:'round.csv',mimeType:'text/csv',buffer:Buffer.from(csv)});
   const status=page.locator('#tour-status');
-  const submit=page.getByRole('button',{name:'Sign scorecard'});
+  const submit=page.getByRole('button',{name:'Sign Scorecard'});
   await expect(status).toContainText('Scorecard loaded');
   expect(await page.evaluate(()=>localStorage.getItem('dcc_solo_tour_v1'))).toBeNull();
   await submit.click();
@@ -1487,8 +1487,8 @@ test('Opening Day confirms and corrects one Tour card that drives Club Record',a
   await submit.click();
   await expect(status).toContainText('already recorded');
   page.once('dialog', dialog=>dialog.accept());
-  await page.getByText('Back to championship',{exact:true}).click();
-  await page.getByRole('button',{name:'Correct saved scorecard',exact:true}).click();
+  await page.getByText('Back to Championship',{exact:true}).click();
+  await page.getByRole('button',{name:'Correct Saved Scorecard',exact:true}).click();
   await page.locator('#tour-advanced summary').click();
   scores[0]=3;
   await fill({scores:scores.join(' '),total:'71'});
@@ -1545,4 +1545,28 @@ test('a saved Tour career resumes from Clubhouse and The Invitational remains in
   await expect(page).toHaveURL(/event=sandhills&season=2026&division=outdoor#round/);
   await expect(page.locator('#tour-event-title')).toHaveText('Sandhills Classic');
   await expect(page.locator('.signature-dock [aria-current=page]')).toHaveText('The Tour');
+});
+
+test('Tour Headquarters opens dedicated destinations and the canonical directory on mobile',async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto(launch+'tour.html?season=2026');
+  const navigation=page.getByRole('navigation',{name:'Tour Headquarters'});
+  const buttons=navigation.getByRole('link');
+  await expect(buttons).toHaveCount(6);
+  const rows=await buttons.evaluateAll(links=>links.map(link=>Math.round(link.getBoundingClientRect().top)));
+  expect([...new Set(rows)].map(top=>rows.filter(row=>row===top).length)).toEqual([3,3]);
+  for(const destination of ['The Gazette','Calendar','Leaderboard','Standings','Champions','The Field']){
+    await navigation.getByRole('link',{name:destination,exact:true}).click();
+    await expect(page.locator('[data-tour-destination]:not([hidden])')).toHaveCount(1);
+    await expect(page.locator('#tour-event-title')).toBeHidden();
+    if(destination!=='The Field')await page.getByRole('link',{name:'Tour Headquarters'}).click();
+  }
+  await expect(page.locator('.tour-golfer')).toHaveCount(60);
+  await page.getByRole('searchbox',{name:'Find a Golfer'}).fill('Valcarcel');
+  await page.getByRole('link',{name:/Darío Valcárcel/}).click();
+  await expect(page.locator('#tour-profile h3')).toHaveText('Darío Valcárcel');
+  await page.locator('#tour-profile').getByRole('link',{name:'The Field'}).click();
+  await expect(page.locator('.tour-golfer')).toHaveCount(1);
+  await page.getByRole('link',{name:'Tour Headquarters'}).click();
+  await expect(page.getByRole('button',{name:'Upload Scorecard'})).toBeVisible();
 });

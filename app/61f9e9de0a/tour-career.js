@@ -1,3 +1,4 @@
+import {professionalRoster} from './tour-roster.js';
 import {reviewScorecardMetrics} from './tour-scorecard-import.js';
 
 export const TOUR_KEY = 'dcc_solo_tour_v1';
@@ -9,20 +10,11 @@ export const calendar = [
  ['dagger','Dagger Championship',4,'Major'], ['crown','Crown Final',4,'Season finale']
 ].map(([id,name,rounds,tier='Championship'])=>({id,name,rounds,tier}));
 
-const given = ['Alden','Bennett','Callum','Dario','Elias','Felix','Hugo','Julian','Kieran','Luca'];
-const family = ['Ashcombe','Bellamy','Cavendish','Draycott','Ellery','Fairbourne'];
-const nations = ['United States','Scotland','Ireland','Spain','Sweden','Canada','France','Australia','South Africa','Italy'];
-const styles = [
- ['Power player','Long approaches','Scrambling','Direct'],
- ['Shotmaker','Iron play','Driving distance','Analytical'],
- ['Grinder','Recovery play','Early scoring','Patient'],
- ['Putting specialist','Putting','Long irons','Composed']
-];
+// Existing solo events use 59 fictional starters and one member. The reserve
+// remains available to future formats without changing historical fields or cuts.
 export const field = Array.from({length:59},(_,index)=>{
- const [style,strength,weakness,personality]=styles[index%styles.length];
- return {id:'pro-'+(index+1),name:given[index%10]+' '+family[Math.floor(index/10)],
-  nationality:nations[(index+Math.floor(index/10))%10],style,strength,weakness,personality,
-  baseline:68+Math.floor(index/8),fictional:true};
+ const id='pro-'+(index+1);
+ return {...professionalRoster[id],baseline:68+Math.floor(index/8),fictional:true};
 });
 
 function draw(key){
