@@ -228,7 +228,11 @@ window.dccCompetitionIdentity = Object.freeze({
 });
 
 
+const membershipWait = setTimeout(() => {
+  status('Membership is taking longer than expected. Check your connection or reopen Member Account.');
+}, 12000);
 onAuthStateChanged(auth, user => {
+  clearTimeout(membershipWait);
   // Preserve the existing account display and controls.
   showAccount(user);
 
@@ -251,6 +255,9 @@ window.dccCompetitionIdentity = Object.freeze({
       detail: window.dccCompetitionIdentity
     })
   );
+}, () => {
+  clearTimeout(membershipWait);
+  status('Membership is unavailable. Check your connection and reopen the app.');
 });
 
 

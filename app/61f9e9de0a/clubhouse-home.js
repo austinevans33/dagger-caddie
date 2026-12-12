@@ -1,3 +1,4 @@
+import {clubhouseTour} from './tour-universe.js';
 import {findEquipmentClub,illustrateClubSelect,readEquipmentBag} from './equipment-collection.js';
 import {applySignature,signatureDock,clubhouseIcon,mountSignatureHeader,signatureHero} from './signature-system.js?v=visual-shell-3';
 import {SOLO_ARCHIVE_KEY} from './solo-round-reset.js';
@@ -53,6 +54,13 @@ function mount(){
    <div class="signature-stat"><span class="signature-eyebrow" title="Best saved 18-hole score">Best</span><strong id="signatureBest">—</strong></div>
   </div>
  </header>
+ <a class="signature-feature signature-tour-entry" href="./tour.html">
+  <span class="signature-eyebrow">The Dagger Tour</span>
+  <strong class="signature-card-title" id="signatureTourChampionship"></strong>
+  <span class="signature-sub" id="signatureTourSeason"></span>
+  <span class="signature-sub" id="signatureTourGazette"></span>
+  <span id="signatureTourAction"></span>
+ </a>
  <button class="signature-resume" id="dccHomeScorecard" type="button" data-dcc-go="score">
   <span class="signature-play" aria-hidden="true">▷</span>
   <span class="signature-card-copy"><span class="signature-eyebrow" id="dccPerformanceCourse"></span>
@@ -83,6 +91,7 @@ function mount(){
    <a id="dccHomeYardage" href="yardage-preview.html?hole=1">Yardage Book</a>
    <button type="button" data-dcc-go="course">Starter’s Desk</button>
    <h3>Competition</h3>
+   <button type="button" data-dcc-go="trip">The Invitational</button>
    <button type="button" data-dcc-go="games">The Grounds</button>
    <button type="button" data-dcc-go="ghost">House Ghost</button>
    <button type="button" data-dcc-go="ticket">Ticket Window</button>
@@ -237,11 +246,7 @@ function mount(){
    document.dispatchEvent(new CustomEvent('dcc:competition',{detail:target==='money'?'room':target}));
   }
   else if(target==='caddy'){
-   openTab('play');
-   document.body.classList.remove('dcc-clubhouse-focus');
-   const field=document.getElementById('aiInput');
-   field?.scrollIntoView({block:'center'});
-   field?.focus({preventScroll:true});
+   document.dispatchEvent(new CustomEvent('dcc:caddy-open'));
   }
   else if(target==='account'){document.getElementById('dccR62Account')?.click();}
   else if(target==='bag'||target==='settings'){openTab(target)}
@@ -353,6 +358,11 @@ function mount(){
  const roundTitle=section.querySelector('#dccHomeScorecard strong');
  const upcoming=section.querySelector('#dccHomeUpcoming');
  function refreshClubhouse(){
+  const tour=clubhouseTour(localStorage,new Date().getFullYear());
+  const feature=section.querySelector('.signature-tour-entry');
+  feature.href=tour.href;
+  feature.style.setProperty('--signature-tour-art',`url("${new URL(tour.art,import.meta.url).href}")`);
+  for(const [id,value] of Object.entries(tour.text))section.querySelector('#signatureTour'+id).textContent=value;
   syncHole();
   const active=readActiveRound(localStorage);
   const selection=active?.selection;
@@ -411,6 +421,7 @@ function mount(){
   document.addEventListener(event,refreshClubhouse);
  document.getElementById('tab-play')?.addEventListener('click',refreshClubhouse);
  window.addEventListener('pageshow',refreshClubhouse);
+ window.addEventListener('storage',refreshClubhouse);
  const ready = link => link.sheet ? Promise.resolve() : new Promise(resolve => {
   link.addEventListener('load', resolve, {once:true});
  });

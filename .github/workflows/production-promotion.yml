@@ -6,6 +6,7 @@ on:
     paths:
       - 'app/**'
       - 'index.html'
+      - 'tour.html'
       - 'yardage-preview.html'
       - 'ghost-preview.html'
       - '19th-hole.html'

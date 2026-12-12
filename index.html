@@ -4637,13 +4637,7 @@ setTimeout(() => {
 </div>
 <div class="status" id="wedgestatus" style="margin-top:8px">Optional, but extremely useful for actual scoring golf.</div>
 </section>
-<section class="card" data-tab="settings" id="legacyYardageBook">
-<h2>Keith's Yardage Book</h2><p class="muted">Save course-and-hole notes. No pretending Keith knows a hazard you haven't entered.</p>
-<div class="grid"><div><label>Course (uses Course &amp; GPS)</label><input id="noteCourse" placeholder="Bayonet at Puppy Creek"/></div><div><label>Hole</label><input id="noteHole" max="18" min="1" type="number" value="1"/></div></div>
-<div style="margin-top:10px"><label>Hole note</label><input id="holeNote" maxlength="240" placeholder="e.g. water right / center green best"/></div>
-<div class="grid" style="margin-top:10px"><button class="btn-primary" id="saveHoleNote">Save note</button><button class="btn-secondary" id="loadHoleNote">Load note into shot</button></div>
-<p id="notebookStatus" style="margin-top:8px">Saved locally on this phone.</p>
-</section>
+
 <section class="card" data-tab="settings" id="legacyCourseTools">
 <h2 style="display:none">Course &amp; GPS</h2>
 <div class="grid">
@@ -6415,15 +6409,9 @@ $('resetBetRound').onclick=()=>{ if(confirm('Reset the betting round and clear a
 
 // Dagger 4.4: keep all of the previous local profile and betting storage keys.
 let daggerMode='approach';
-let holeNotes=read('dagger_hole_notes',{});
-const nkey=()=>($('noteCourse').value||$('course').value||'').trim().toLowerCase()+'|'+String($('noteHole').value||'1');
 function setDaggerMode(mode){daggerMode=mode;store('dagger_shot_mode',mode);$('modeTee').classList.toggle('selected',mode==='tee');$('modeApproach').classList.toggle('selected',mode!=='tee');}
 $('modeApproach').onclick=()=>setDaggerMode('approach');
 $('modeTee').onclick=()=>{setDaggerMode('tee'); const b=document.querySelector('#lieButtons button');if(b && state.lie!=='Tee') {$('voiceStatus').textContent='Tee mode active. Select Tee lie for the correct call.';}};
-$('saveHoleNote').onclick=()=>{const note=$('holeNote').value.trim();if(!$('noteCourse').value.trim()||!note){$('notebookStatus').textContent='Enter a course and a note.';return;}holeNotes[nkey()]=note;store('dagger_hole_notes',holeNotes);$('notebookStatus').textContent='Hole note saved.';};
-$('loadHoleNote').onclick=()=>{const note=holeNotes[nkey()];if(!note){$('notebookStatus').textContent='No saved note for that course and hole.';return;}$('coursenote').value=note;$('notebookStatus').textContent='Loaded into the Play course note. Ask Keith again.';};
-$('noteCourse').onchange=()=>{$('holeNote').value=holeNotes[nkey()]||'';};
-$('noteHole').onchange=()=>{$('holeNote').value=holeNotes[nkey()]||'';};
 function voiceParse(raw){
  const s=raw.toLowerCase();let matched=false;
  const yd=s.match(/(?:^|\b)(\d{2,3})(?:\s*(?:yard|yards|yd|yds))?\b/);
@@ -6473,7 +6461,7 @@ decide=function(){
  $('keithMood').textContent=state.lie.includes('recovery')||state.danger!=='none'?'Keith: profoundly concerned':'Keith: suspiciously hopeful';
 };
 const origInit=init;
-init=async function(){await origInit();setDaggerMode(read('dagger_shot_mode','approach'));$('noteCourse').value=$('course').value;$('holeNote').value=holeNotes[nkey()]||'';};
+init=async function(){await origInit();setDaggerMode(read('dagger_shot_mode','approach'));};
 
 // ===== v4.5: privacy-friendly on-device field intelligence =====
 let sessionHistory=read('dagger_range_sessions',[]);
@@ -10865,8 +10853,8 @@ $('roastOpponent').onclick=()=>{
  mountStartersDesk();
  mountSoloScorecard();
 </script>
-<script src="./app/61f9e9de0a/ai-chat.js?v=performance-1" type="module"></script>
-<script src="./app/61f9e9de0a/golfer-account.js?v=visual-shell-3" type="module"></script>
+<script src="./app/61f9e9de0a/ai-chat.js?v=caddy-consolidation-1" type="module"></script>
+<script src="./app/61f9e9de0a/golfer-account.js?v=caddy-consolidation-1" type="module"></script>
 <script src="./app/61f9e9de0a/golfer-profile.js" type="module"></script>
 
 <script src="./app/61f9e9de0a/golfer-memories.js" type="module"></script>
@@ -11307,8 +11295,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var selectors=[
    ['#opponentRoastSection','Caddy Extras · Opponent roasting'],
    ['.staff-office[data-tab="settings"]','Meet the Caddies · Personnel files'],
-   ['#memberRecapSection','Member Services · Recap'],
-   ['#legacyCourseTools','Advanced · Manual course tools']
+   ['#memberRecapSection','Member Services · Recap']
   ];
   selectors.forEach(function(item){
    var node=document.querySelector(item[0]); if(!node||node.parentElement?.classList.contains('dcc-r65-drawer'))return;
@@ -11641,7 +11628,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  function init(){
   const hero=document.querySelector('.dcc-r60-club-hero[data-tab="settings"]');
   if(!hero||document.getElementById('dccR79ClubTools'))return;
-  const targets=['legacyYardageBook','legacyKeithPersonality','memberRecapSection'];
+  const targets=['memberRecapSection'];
   const sections=targets.map(id=>document.getElementById(id)).filter(el=>el&&el.matches('section[data-tab="settings"]'));
   const memberRoom=document.querySelector('section[data-tab="settings"].dcc-r58-member-room');
   if(memberRoom&&!sections.includes(memberRoom))sections.push(memberRoom);
@@ -11703,10 +11690,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    drawer.append(original);shell.append(drawer);
    original.style.display='';
   }
-  const staff=document.querySelector('.dcc-r65-drawer:has(.staff-office)')||document.querySelector('.staff-office');
-  if(staff)moveDrawer(staff,'Meet the Caddies');
   const tools=document.getElementById('dccR79ClubTools');
-  if(tools)moveDrawer(tools,'Member Services & Caddy Extras');
+  if(tools)moveDrawer(tools,'Member services and recovery');
   const reset=document.querySelector('section[data-tab="settings"]:has(#resetOptions)');
   if(reset) { if(tools) {reset.removeAttribute('data-tab');tools.append(reset)}else moveDrawer(reset,'Additional Member Services'); }
   // Previously hidden wrappers must be visible when their parent drawer opens.
@@ -12123,10 +12108,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 
-<!-- Friday QA: read-only Yardage Book access -->
-<script id="dccFridayYardageLink">
-(function(){function add(){if(document.getElementById('dccFridayYardage'))return;const panel=document.querySelector('[data-tab="play"].ai-card')||document.querySelector('section[data-tab="play"]');if(!panel)return;const details=document.createElement('details');details.id='dccFridayYardage';details.style.cssText='margin:12px 0;padding:10px 13px;border:1px solid #c8ba9d;border-radius:12px;background:#f8f2e6;color:#143126';const title=document.createElement('summary');title.textContent='Friday QA · Yardage Book';const picker=document.createElement('select');picker.setAttribute('aria-label','Yardage Book hole');picker.style.cssText='display:block;width:100%;min-height:44px;margin-top:10px';for(let n=1;n<=18;n++)picker.add(new Option('Hole '+n,String(n)));try{const n=Number(sessionStorage.getItem('dccFridayYardageHole'));if(Number.isInteger(n)&&n>=1&&n<=18)picker.value=String(n)}catch{}const link=document.createElement('a');link.href='yardage-preview.html?hole='+picker.value;link.textContent='Open selected hole in Yardage Book →';link.style.cssText='display:block;margin-top:10px;color:#143126;font-weight:700';picker.addEventListener('change',()=>{link.href='yardage-preview.html?hole='+picker.value;try{sessionStorage.setItem('dccFridayYardageHole',picker.value)}catch{}});details.append(title,picker,link);panel.append(details)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add,{once:true});else add()})();
-</script>
+
 
 <!-- Direct Yardage Book access while playing Games — no score or bet changes. -->
 <script id="dccGamesYardageAccess">(function(){
@@ -12136,7 +12118,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   const row=document.createElement('p');row.id='dccGamesYardageAccessLink';row.style.cssText='margin:12px 0;text-align:center';
   const link=document.createElement('a');link.textContent='⛳ Check the Yardage Book';link.style.cssText='font-weight:700;color:inherit;text-decoration:underline';
   link.href='yardage-preview.html';
-  link.addEventListener('click',()=>{let hole=1;try{const n=Number(sessionStorage.getItem('dccFridayYardageHole'));if(Number.isInteger(n)&&n>=1&&n<=18)hole=n}catch{}link.href='yardage-preview.html?hole='+hole;});
+  link.addEventListener('click',()=>{link.href='yardage-preview.html';});
   row.append(link);document.getElementById("gamesMenu")?.append(row);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
@@ -12145,15 +12127,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <link rel="stylesheet" href="./app/61f9e9de0a/ledger-layout.css?v=3">
 <!-- Preserve the independent Ghost recovery hook when Grounds search is absent. -->
 <script src="./app/61f9e9de0a/dcc-game-search.js?v=118" defer></script>
-<script type="module" src="./app/61f9e9de0a/clubhouse-home.js?v=visual-shell-3"></script>
+<script type="module" src="./app/61f9e9de0a/clubhouse-home.js?v=caddy-consolidation-1"></script>
 <script type="module" src="./app/61f9e9de0a/yardage-return.js?v=roundtrip1"></script>
 <script type="module" src="./app/61f9e9de0a/yardage-caddy-arrival.js?v=friday-ledger-2"></script>
 <script type="module" src="./app/61f9e9de0a/round-score-pulse.js?v=score-bridge1"></script>
 <link rel="stylesheet" href="./app/61f9e9de0a/ledger-simple.css?v=ledger-connected-4"><script src="./app/61f9e9de0a/ledger-simple.js?v=visual-shell-3" defer></script>
 <link rel="stylesheet" href="./app/61f9e9de0a/signature-ticket.css"><script type="module" src="./app/61f9e9de0a/signature-ticket.js?v=masterpiece-1"></script>
 <script type="module" src="./app/61f9e9de0a/masterpiece-grounds.js"></script>
-<link rel="stylesheet" href="./app/61f9e9de0a/on-course-simple.css?v=caddy-turn-1">
-<script src="./app/61f9e9de0a/on-course-simple.js?v=caddy-turn-1" defer></script>
+<link rel="stylesheet" href="./app/61f9e9de0a/on-course-simple.css?v=caddy-consolidation-1">
+<script src="./app/61f9e9de0a/on-course-simple.js?v=caddy-consolidation-1" defer></script>
 </body>
 </html>
 

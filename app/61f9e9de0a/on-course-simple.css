@@ -146,3 +146,53 @@ body.dcc-caddy-turn .tabbar{display:none!important}
  #gamesMenu #dccSavedGamesPanel>summary{padding:10px!important}
  #gamesMenu #dccSavedGamesPanel>summary small{font-size:11px!important}
 }
+
+body.dcc-signature-shell.dcc-caddy-turn section.ai-card[data-tab="play"]{
+ border:0!important;box-shadow:none!important;background:#061c14!important;
+}
+body.dcc-caddy-turn .dcc-caddy-turn-top{
+ display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;
+}
+body.dcc-caddy-turn .dcc-caddy-turn-top button{
+ background:transparent!important;color:#ead09e!important;border:0!important;min-height:44px;
+}
+body.dcc-caddy-turn .dcc-caddy-turn-person{
+ margin-top:4px;padding:8px 0;background:transparent;color:#f5edda;
+}
+body.dcc-caddy-turn .dcc-caddy-turn-person h2{color:#f5edda!important}
+body.dcc-caddy-turn .dcc-caddy-turn-person :is(small,p){color:#d8c49a}
+body.dcc-caddy-turn .dcc-caddy-turn-person img{width:52px;height:52px;flex-basis:52px}
+body.dcc-caddy-turn #dccCaddySettings:not([hidden]){
+ background:#123126;border-radius:8px;padding:10px;margin:8px 0;
+}
+body.dcc-caddy-turn #dccCaddySettings :is(.staff-office,#legacyKeithPersonality){
+ display:block!important;width:auto;max-width:100%;background:transparent!important;color:#f5edda!important;
+ box-shadow:none!important;border:0!important;margin:0 0 12px;
+}
+body.dcc-caddy-turn section.ai-card .ai-history{max-height:35dvh;min-height:85px}
+body.dcc-caddy-turn #aiInput{scroll-margin-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+
+#dccCaddySettings [hidden], #dccCaddySettings[hidden]{display:none!important}
+#dccCaddySettings .staff-grid{margin-block:8px}
+#dccCaddySettings .roster-heading > span{display:none!important}
+#dccCaddySettings > details{padding-block:8px}
+body.dcc-signature-shell.dcc-caddy-turn #dccCaddyTurnHead .dcc-caddy-turn-top button{
+ width:auto!important;flex:0 1 auto!important;padding:8px 4px!important;
+}
+body.dcc-signature-shell.dcc-caddy-turn #aiHistory{
+ background:#102d21!important;color:#f5edda!important;border:0!important;
+ box-shadow:none!important;min-height:70px;margin-block:6px!important;
+}
+body.dcc-signature-shell.dcc-caddy-turn #aiHistory .ai-bubble{
+ background:#17392b!important;color:#f5edda!important;border-color:#456151;
+}
+body.dcc-signature-shell.dcc-caddy-turn section.ai-card .ai-row.dcc-r55-composer{
+ display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:end!important;
+}
+body.dcc-signature-shell.dcc-caddy-turn #aiInput{
+ background:#142e23!important;color:#f5edda!important;border:1px solid #5b7564!important;
+ min-width:0;width:100%!important;font-size:16px;
+}
+body.dcc-signature-shell.dcc-caddy-turn #aiInput::placeholder{color:#b9c9bc}
+body.dcc-signature-shell.dcc-caddy-turn #aiSend{width:auto!important;min-width:64px!important}
+body.dcc-caddy-turn.dcc-caddy-keyboard > .signature-dock{display:none!important}

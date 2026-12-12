@@ -1,3 +1,4 @@
+import {loadTour,status as tourStatus,leaderboard as tourLeaderboard} from './tour-career.js';
 import {clubhouseIcon, signatureDock, signatureHero} from './signature-system.js?v=visual-shell-1';
 import {readChampionships} from './trip-championship.js';
 import {allHeartClubRecord} from './all-heart-journal.js';
@@ -113,6 +114,16 @@ function refreshRecord() {
     ['18-hole scorecards', rounds ? eighteens.length : '—'],
     ['9-hole scorecards', rounds ? nines.length : '—']
   ];
+  const tour=read(()=>loadTour(localStorage));
+  for(const [division,label] of [['simulator','Simulator'],['outdoor','Outdoor']]){
+    const events=tour?.events.filter(event=>event.division===division)??[];
+    const cards=events.flatMap(event=>event.cards);
+    if(!cards.length)continue;
+    stats.push([label+' Tour rounds',cards.length],
+      [label+' Tour best gross',Math.min(...cards.map(card=>card.total))],
+      [label+' Tour victories',events.filter(event=>tourStatus(event)==='Complete'&&
+        tourLeaderboard(event).some(row=>row.id==='member'&&!row.cut&&row.rank===1)).length]);
+  }
   get('record-career').replaceChildren(...stats.flatMap(([label,value]) => [element('dt',label),element('dd',value)]));
   const formatNames = {gross: 'Gross', net: 'Net', 'team-gross': 'Team gross', 'team-net': 'Team net', match: 'Match play', mixed: 'Mixed'};
   const earnedReceipts = (receipts || []).filter(entry => ['beat','matched','won'].includes(entry.receipt?.outcome));

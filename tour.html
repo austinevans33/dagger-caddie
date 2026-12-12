@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Dagger Tour</title>
+<link rel="stylesheet" href="./app/61f9e9de0a/signature-system.css">
+<link rel="stylesheet" href="./app/61f9e9de0a/signature-tour.css">
+<script type="module" src="./app/61f9e9de0a/signature-tour.js"></script>
+</head>
+<body>
+<main>
+ <div id="tour-hero"></div>
+ <nav class="tour-navigation" aria-label="Tour navigation">
+  <a href="#tour-gazette-title">Gazette</a><a href="#tour-calendar-title">Calendar</a>
+  <a href="#tour-board-title">Leaderboard</a><a href="#tour-season-title">Standings</a>
+  <a href="#tour-champions-title">Champions</a><a href="#tour-field-title">The Field</a>
+ </nav>
+ <section aria-labelledby="tour-card-title">
+  <small>Career</small><h2 id="tour-card-title">Tour Card</h2>
+  <p id="tour-card">Record an 18-hole scorecard to begin your career.</p>
+  <details><summary>Career backup</summary>
+   <p class="tour-note">Tour records live in this browser. A backup can be restored into an empty Tour.</p>
+   <button class="tour-table-toggle" type="button" id="tour-export" hidden>Download career backup</button>
+   <label id="tour-restore-label">Restore career backup <input type="file" id="tour-restore" accept=".json,application/json"></label>
+   <p id="tour-recovery-status" role="status"></p>
+  </details>
+ </section>
+ <section class="tour-broadcast" aria-labelledby="tour-gazette-title">
+  <div id="tour-broadcast-art" class="tour-broadcast-art">
+   <small>The Dagger Tour Gazette</small>
+   <h2 id="tour-gazette-title">Founders Open</h2>
+   <p id="tour-gazette"></p>
+   <p id="tour-cut-story"></p>
+   <a class="tour-action" id="tour-round-link" href="#round">Go to round desk</a>
+  </div>
+  <p id="tour-season-progress"></p>
+  <p id="tour-qualification"></p>
+ </section>
+ <section aria-labelledby="tour-calendar-title">
+  <small>Season programme</small><h2 id="tour-calendar-title">Championship calendar</h2>
+  <div id="tour-calendar"></div>
+ </section>
+ <section aria-labelledby="tour-event-title">
+  <small>Competition</small><h2 id="tour-event-title" tabindex="-1">Founders Open</h2>
+  <div class="tour-grid">
+   <label>Season <input type="number" id="tour-season" min="2000" max="9999" required form="tour-form"></label>
+   <label>Division <select id="tour-division" form="tour-form"><option value="simulator">Simulator</option><option value="outdoor">Outdoor</option></select></label>
+  </div>
+  <p id="tour-round-state"></p>
+  <h3 id="round">Sign your scorecard</h3>
+  <div id="tour-methods" class="tour-grid">
+   <button type="button" class="tour-action" id="tour-upload-method">Upload Scorecard</button>
+   <button type="button" class="tour-action" id="tour-enter-method">Enter Score</button>
+  </div>
+  <section id="tour-signed" class="tour-signed" hidden tabindex="-1" aria-labelledby="tour-signed-title">
+   <h2 id="tour-signed-title">Scorecard Signed</h2>
+   <p id="tour-signed-championship"></p>
+   <strong id="tour-signed-total"></strong>
+   <p id="tour-signed-position"></p>
+   <p id="tour-signed-next"></p>
+   <p>Recorded in Club Record on this device.</p>
+   <div class="tour-grid">
+    <a class="tour-action" href="#tour-board-title">View Leaderboard</a>
+    <a class="tour-action" id="tour-return-central" href="#tour-event-title">Return to Championship Central</a>
+   </div>
+  </section>
+  <div id="tour-saved-round"></div>
+   <details id="tour-screenshot-desk" hidden>
+    <summary>Review scorecard photos</summary>
+    <label>Scorecard image <input id="tour-image" type="file" multiple accept="image/png,image/jpeg,image/webp"></label>
+    <p class="tour-note">Image text is read in this browser. Check every suggestion against the image and fill any gaps before confirming.</p>
+    <p id="tour-image-status" role="status"></p>
+    <div id="tour-image-review" hidden>
+     <div id="tour-image-previews"></div>
+     <label>Gross score <input id="tour-image-total" type="number" inputmode="numeric" min="18" max="360"></label>
+     <p id="tour-image-nines"></p>
+     <div class="tour-grid">
+      <label>Course <input id="tour-image-course" maxlength="100"></label>
+      <label>Tees <input id="tour-image-tee" maxlength="60"></label>
+      <label>Round date <input id="tour-image-date" type="date"></label>
+     </div>
+     <details><summary>Review hole scores</summary><div id="tour-image-holes"></div></details>
+     <label>Performance metrics <textarea id="tour-image-metrics" rows="2" maxlength="800" placeholder="One per line, such as Total putts: 31"></textarea></label>
+     <button class="tour-table-toggle" id="tour-image-apply" type="button">Use reviewed values</button>
+    </div>
+    <button class="tour-table-toggle" id="tour-image-clear" type="button">Cancel upload</button>
+   </details>
+  <form id="tour-form" hidden>
+   <label class="tour-gross-label">Gross score <input id="tour-total" type="number" inputmode="numeric" min="18" max="360" placeholder="—"></label>
+   <div class="tour-grid">
+    <label>Golfer <input id="tour-member" maxlength="40" required></label>
+    <label>Round date <input id="tour-date" type="date" required></label>
+    <label>Course <input id="tour-course" maxlength="100" required></label>
+    <label>Tees <input id="tour-tee" maxlength="60" required></label>
+    <label>Putting <select id="tour-putting" required><option value="">Confirm</option><option value="auto">Automatic putting</option><option value="gimme">Gimme putting</option><option value="manual">Manual putting</option><option value="other">Other</option></select></label>
+    <label>Mulligans <select id="tour-mulligans" required><option value="">Confirm</option><option value="none">None</option><option value="allowed">Used</option></select></label>
+   </div>
+   <label id="tour-simulatorRules-label">Simulator
+    <select id="tour-platform"><option value="">Choose simulator</option><option>Full Swing Pro 2.0</option><option>TrackMan</option><option>Foresight / FSX</option><option>GSPro</option><option>E6 Connect</option><option>Golfzon</option><option>Uneekor</option><option>Other</option></select>
+   </label>
+   <label id="tour-custom-label" hidden>Simulator details <input id="tour-simulatorRules" maxlength="120"></label>
+   <details id="tour-advanced">
+    <summary>Advanced entry</summary>
+    <label>18 hole scores <textarea id="tour-scores" rows="2" placeholder="Strokes in hole order"></textarea></label>
+    <label>Import score CSV <input id="tour-import" type="file" accept=".csv,text/csv"></label>
+    <p class="tour-note">Use hole,strokes columns for holes 1 through 18.</p>
+    <label>Performance metrics <textarea id="tour-metrics" rows="2" maxlength="800" placeholder="Optional, one per line"></textarea></label>
+   </details>
+   <button type="button" id="tour-cancel-entry" class="tour-table-toggle">Back to championship</button>
+   <button class="tour-action" type="submit">Sign scorecard</button>
+  </form>
+  <p id="tour-status" role="status" aria-live="polite"></p>
+ </section>
+ <section aria-labelledby="tour-board-title">
+  <small>Gross strokes</small><h2 id="tour-board-title" tabindex="-1">Leaderboard</h2>
+  <p id="tour-pairing"></p>
+  <div id="tour-board"></div>
+ </section>
+ <section aria-labelledby="tour-season-title">
+  <small>Season points · Simulated purses</small><h2 id="tour-season-title">Season standings</h2>
+  <p class="tour-note">Points are 61 minus place, doubled at majors and the finale. Fictional earnings are $500 per point. Ties share place.</p>
+  <p id="tour-awards"></p>
+  <div id="tour-standings"></div>
+ </section>
+ <section aria-labelledby="tour-champions-title">
+  <small>Championship record</small><h2 id="tour-champions-title">Hall of Champions</h2>
+  <div id="tour-champions"></div>
+  <h3>Trophy collection</h3>
+  <div id="tour-trophies"></div>
+  <h3>Season archive</h3>
+  <div id="tour-archive"></div>
+ </section>
+ <section aria-labelledby="tour-field-title">
+  <small>Fictional professionals</small><h2 id="tour-field-title">The field</h2>
+  <p id="tour-rivalry"></p>
+  <details><summary>Competitor profiles</summary><div id="tour-field"></div></details>
+ </section>
+</main>
+</body>
+</html>

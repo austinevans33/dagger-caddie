@@ -1,0 +1,58 @@
+:root{color-scheme:dark;--tour-ink:#f5edda;--tour-green:#061c14;--tour-line:#3a5548;--tour-brass:#e3c587}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--tour-green);color:var(--tour-ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:740px;margin:auto;padding:0 16px calc(88px + env(safe-area-inset-bottom,0px))}
+.signature-destination-hero{margin-inline:-16px}
+section{padding-block:20px;border-bottom:1px solid var(--tour-line);scroll-margin-top:14px}
+h2,h3{font:400 30px/1.1 Georgia,serif;margin:6px 0 12px}
+h3{font-size:22px}
+small{color:var(--tour-brass);font-weight:650;letter-spacing:.09em;text-transform:uppercase}
+p{margin:8px 0 12px}
+a{color:var(--tour-brass)}
+.tour-action{display:inline-flex;align-items:center;color:#14291d;background:var(--tour-brass);text-decoration:none;border:0;border-radius:8px;padding:8px 14px;font-weight:700;min-height:44px}
+button,summary{cursor:pointer}
+#tour-calendar button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;gap:10px;min-height:44px;border:0;border-bottom:1px solid var(--tour-line);background:transparent;color:var(--tour-ink);padding:8px;font:inherit}
+#tour-calendar [aria-current=true]{background:#153729;color:var(--tour-brass)}
+#tour-calendar button:disabled{opacity:.7;cursor:default}
+.tour-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:block;margin-block:6px;min-width:0}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;color:inherit;background:#142e23;border:1px solid var(--tour-line);border-radius:7px;padding:8px;font:inherit;font-size:16px;min-height:44px}
+.tour-note{color:#bed0c2;font-size:13px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:7px 4px;text-align:left;border-bottom:1px solid var(--tour-line)}
+th:last-child,td:last-child{text-align:right}
+tr.tour-player{background:#183729;font-weight:700}
+#tour-field article{padding:8px 0;border-bottom:1px solid var(--tour-line)}
+#tour-status{color:var(--tour-brass)}
+
+.tour-table-toggle{
+ display:block;width:100%;min-height:44px;background:none;color:var(--tour-brass);
+ border:0;text-align:left;font:inherit;padding:8px 4px
+}
+
+#tour-screenshot-desk{padding:12px;border:1px solid var(--tour-line);border-radius:8px}
+#tour-image-holes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;text-align:center}
+#tour-image-holes input{padding-inline:3px;text-align:center}
+#tour-image-status{color:var(--tour-brass)}
+
+.tour-broadcast-art{display:grid;align-content:end;justify-items:start;min-height:260px;padding:20px;border:1px solid #8f784a;border-radius:10px;background:linear-gradient(0deg,#081810 7%,#081810be 42%,#08181015 100%),var(--tour-event-art) center/cover}
+.tour-broadcast-art h2{font-size:clamp(28px,7vw,46px)}
+.tour-broadcast-art p{max-width:56ch}
+#tour-season-progress{margin-bottom:0;color:#bed0c2}
+#tour-trophies article{padding:12px;margin-bottom:8px;border:1px solid #8f784a;border-radius:8px;background:#183729}
+
+.tour-signed{margin:.75rem 0;padding:1rem;border:1px solid #a88b53;border-radius:.75rem;background:#122f25}
+.tour-signed strong{display:block;color:#ead3a0;font:2.6rem Georgia,serif}
+.tour-gross-label input{font:2.25rem Georgia,serif;text-align:center;max-width:10rem}
+#tour-image-previews{display:flex;flex-wrap:wrap;gap:.6rem;margin-block:.7rem}
+#tour-cut-story:empty,#tour-rivalry:empty{display:none}
+#tour-cut-story,#tour-qualification{color:var(--tour-brass)}
+#tour-field article,#tour-trophies article{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start}
+#tour-field article img,#tour-trophies article img{width:64px;aspect-ratio:1;object-fit:cover;border:1px solid #8f784a;border-radius:6px}
+#tour-field article strong{display:block;font:400 22px Georgia,serif;margin-top:4px}
+#tour-archive details{padding:7px 0;border-bottom:1px solid var(--tour-line)}
+.tour-portrait{display:block;width:64px;aspect-ratio:1;background-size:400% 400%;border:1px solid #8f784a;border-radius:6px}
+
+.tour-navigation { display:flex; flex-wrap:wrap; gap:.45rem .85rem; padding:.65rem 0; }
+.tour-navigation a { display:inline-flex; align-items:center; min-height:44px; }
