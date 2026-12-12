@@ -8,7 +8,7 @@ Reuse the app’s existing Firebase Authentication UID and Auth-backed callable/
 
 The gross pilot uses competition flights with immutable course/version, tee, scoring, putting, mulligan and simulator setup policies. Players in separate flights play the same championship edition independently from different venues. Only equivalent setups share a gross leaderboard. Cross-course normalized competition requires verified course ratings/slope, an approved handicap policy and recorded course/tee provenance. Until then, course-specific gross scores remain in their own flights.
 
-The pure reducer demonstrates membership, ownership, a locked flight, one card per round, optimistic concurrency, exact retry handling, retained correction audit and a safe standings projection. Production adapters must validate transport schemas, derive flight compatibility from declared settings and server-owned course evidence, and use a transaction for idempotency receipts, entry mutation and materialization. Rounds require member attestation. A screenshot increases traceability and cannot independently authenticate how a round was played.
+The pure reducer demonstrates membership, ownership, a locked flight, a server-resolved setup match, one card per round, optimistic concurrency, exact retry handling, retained correction audit a safe standings projection and director-only finalization after close. Production adapters must validate transport schemas, derive flight compatibility from declared settings and server-owned course evidence, and use a transaction for idempotency receipts, entry mutation and materialization. Rounds require member attestation. A screenshot increases traceability and cannot independently authenticate how a round was played.
 
 ## Backend qualification
 

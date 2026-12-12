@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {recordRound,projectStandings} from './rounds.mjs';
+import {recordRound,projectStandings,finalizeEvent} from './rounds.mjs';
 
 const event={
- state:'open',opensAt:10,closesAt:30,rounds:2,
+ state:'open',directorUid:'director',opensAt:10,closesAt:30,rounds:2,
  members:[{uid:'firebase-a',publicId:'a',displayName:'A'},{uid:'firebase-b',publicId:'b',displayName:'B'}],
- flights:[{id:'sim-blue',division:'simulator'},{id:'outdoor-blue',division:'outdoor'}]
+ flights:[{id:'sim-blue',division:'simulator',setupId:'tpc-blue-sim'},{id:'outdoor-blue',division:'outdoor',setupId:'tpc-blue-outdoor'}]
 };
-const submit=(uid, patch={}, entry, now=20)=>recordRound({event,uid,now,entry,command:{
+const submit=(uid, patch={}, entry, now=20)=>recordRound({event,uid,now,entry,verifiedSetupId:patch.flightId==='outdoor-blue'?'tpc-blue-outdoor':'tpc-blue-sim',command:{
  id:'round-command-001',flightId:'sim-blue',expectedRevision:0,round:1,scores:Array(18).fill(4),...patch
 }});
 
@@ -34,4 +34,21 @@ test('idempotent retries and corrections keep one result and a private audit',()
  const [sim,out]=projectStandings(event,[second,outdoor]);
  assert.deepEqual(sim.rows,[{memberId:'a',name:'A',rounds:1,gross:54,place:1,eligible:false}]);
  assert.equal(out.rows[0].memberId,'b');
+});
+
+
+test('finalized flights award common champions only to complete, compatible members',()=>{
+ const a=submit('firebase-a').entry;
+ const b=submit('firebase-b').entry;
+ const complete=submit('firebase-b',{id:'round-command-002',expectedRevision:1,round:2},b).entry;
+ const mismatch=recordRound({event,uid:'firebase-a',now:20,verifiedSetupId:'other-course',command:{
+  id:'round-command-001',expectedRevision:0,round:1,flightId:'sim-blue',scores:Array(18).fill(4)
+ }});
+ assert.equal(mismatch.reason,'setup-not-eligible');
+ assert.equal(finalizeEvent({event,uid:'firebase-a',now:30,entries:[a,complete]}).reason,'not-the-director');
+ assert.equal(finalizeEvent({event,uid:'director',now:29,entries:[a,complete]}).reason,'event-not-ready');
+ const result=finalizeEvent({event,uid:'director',now:30,entries:[a,complete]});
+ assert.equal(result.event.state,'final');
+ assert.deepEqual(result.standings[0].champions,['b']);
+ assert.deepEqual(result.standings[1].champions,[]);
 });
