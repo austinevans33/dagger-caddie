@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {extractScorecard,reviewScorecardMetrics} from '../app/61f9e9de0a/tour-scorecard-import.js';
+import {extractScorecard,mergeScorecardImages,reviewScorecardMetrics} from '../app/61f9e9de0a/tour-scorecard-import.js';
 import {checkedNines} from '../app/61f9e9de0a/tour-trackman-layout.js';
 import {saveTourRound,loadTour} from '../app/61f9e9de0a/tour-career.js';
 
@@ -73,4 +73,15 @@ test('a cropped score row must reproduce its printed subtotal to suggest individ
  const rows=checkedNines('4 4 4 4 4 4 4 4 4 36\n4 5 4 4 4 4 4 4 4 36');
  assert.deepEqual(rows,[Array(9).fill(4),null]);
  assert.deepEqual(checkedNines('4 4 4 4 4 4 4 4 4 36'),[]);
+});
+
+test('two photos enrich one review and disagreements stay unresolved',()=>{
+ const first=extractScorecard('Course: Test Links\nTees: Blue\nTotal strokes: 72');
+ const second=extractScorecard('Course: Test Links\nTees: Gold\nTotal putts: 30');
+ const review=mergeScorecardImages([first,second]);
+ assert.equal(review.course,'Test Links');
+ assert.equal(review.total,72);
+ assert.equal(review.tee,'');
+ assert.deepEqual(review.conflicts,['tees']);
+ assert.deepEqual(review.metrics,[{label:'Total putts',value:'30'}]);
 });
