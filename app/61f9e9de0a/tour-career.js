@@ -112,7 +112,7 @@ export function saveTourRound(storage,input){
   (input.expectedRound!==event.cards.length||input.expectedSignature!==previous.signature||
    (input.expectedCard!==undefined&&input.expectedCard!==JSON.stringify(previous))))
   throw Error('This saved round changed. Reopen its scorecard to make a correction.');
- const signature=JSON.stringify([division,course.toLowerCase(),tee.toLowerCase(),date,scores]);
+ const signature=JSON.stringify([division,course.toLowerCase(),tee.toLowerCase(),date,scores??total]);
  const sameDetails=card=>JSON.stringify(card.scores??null)===JSON.stringify(scores);
  const duplicate=career.events.some(item=>item.division===division&&item.course.toLowerCase()===course.toLowerCase()&&
   item.tee.toLowerCase()===tee.toLowerCase()&&item.cards.some(card=>card.date===date&&card.total===total&&
