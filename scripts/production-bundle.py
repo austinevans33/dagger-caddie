@@ -456,7 +456,7 @@ def expected_files():
         bundle[path] = object_bytes(final_reconstruction, path)
     bundle["app/61f9e9de0a/signature-money.css"] = object_bytes("35e1c203edf8bd9c2eb632c797a8cbbbde84c695", "app/61f9e9de0a/signature-money.css")
     bundle["app/61f9e9de0a/signature-money.css"] = object_bytes("2b422457d3ab2bf789fd0a649bec4bd4145c9d6f", "app/61f9e9de0a/signature-money.css")
-    visual_source = "a4c4d66b8ce7778eae207b521a37aa8dd08876c8"
+    visual_source = "0d7cfea67f65ca10e8771aa8ac8a0f591d13f066"
     for path in (
         "index.html", "club-record.html",
         *(PREFIX + name for name in (
