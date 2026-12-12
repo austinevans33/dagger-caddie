@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {circuits,profileField,lockEdition,initialProgression,earnedPromotion,decidePromotion} from './circuits.mjs';
+import {circuits,profileField,lockEdition,initialProgression,earnedPromotion,decidePromotion,canEnterCircuit,projectCareerLegacy} from './circuits.mjs';
 import {outdoorSource,linkOutdoorResult} from './live-round.mjs';
 import {field} from '../../app/61f9e9de0a/tour-career.js';
 
@@ -62,4 +62,19 @@ test('one completed source round can be linked only once and never rewritten',()
  assert.throws(()=>linkOutdoorResult(linked,edition,record),/already counts/);
  assert.equal(outdoorSource({...record,card:{...record.card,length:9}}),null);
  assert.equal(outdoorSource({...record,card:{...record.card,scores:Array(18).fill(null)}}),null);
+});
+
+test('one career retains entire prior circuit records when its entry circuit advances',()=>{
+ const progress={outdoorCircuit:'championship',decisions:[]};
+ assert.equal(canEnterCircuit(progress,'challenger'),false);
+ assert.equal(canEnterCircuit(progress,'challenger',{alreadyEntered:true}),true);
+ assert.equal(canEnterCircuit(progress,'championship'),true);
+ assert.equal(canEnterCircuit(progress,'simulator'),true);
+ const win={editionId:'final',season:2026,circuit:'challenger',final:true,rank:1,major:true};
+ const legacy=projectCareerLegacy([win,{...win},{...win,circuit:'simulator',rank:2,major:false}]);
+ assert.equal(legacy.victories,1);
+ assert.equal(legacy.majors,1);
+ assert.equal(legacy.circuits.challenger.seasons[2026].points,120);
+ assert.equal(legacy.circuits.simulator.seasons[2026].points,59);
+ assert.equal(legacy.editions.length,2);
 });

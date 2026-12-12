@@ -88,3 +88,38 @@ export function decidePromotion(progress,evidence,season,decision){
  return {...progress,outdoorCircuit:decision==='accept'?offer.to:offer.from,
   decisions:[...progress.decisions,{...offer,decision}]};
 }
+
+export function canEnterCircuit(progress,circuit,{alreadyEntered=false}={}){
+ return Object.hasOwn(circuits,circuit)&&(alreadyEntered||circuit==='simulator'||circuit===progress.outdoorCircuit);
+}
+
+export function projectCareerLegacy(results){
+ const editions=new Map();
+ for(const result of results){
+  if(!result.final||!Object.hasOwn(circuits,result.circuit)||!result.editionId||
+   !Number.isInteger(result.season)||!Number.isInteger(result.rank)||result.rank<1)continue;
+  const key=JSON.stringify([result.season,result.circuit,result.editionId]);
+  const existing=editions.get(key);
+  if(existing&&(existing.rank!==result.rank||existing.major!==result.major))
+   throw Error('Conflicting records for a finalized edition.');
+  editions.set(key,{...result});
+ }
+ const summary=Object.fromEntries(Object.keys(circuits).map(circuit=>[circuit,{victories:0,majors:0,seasons:{}}]));
+ for(const event of editions.values()){
+  const record=summary[event.circuit];
+  const season=record.seasons[event.season]??{points:0,victories:0,events:0};
+  season.events++;
+  season.points+=Math.max(0,61-event.rank)*(event.major?2:1);
+  if(event.rank===1){
+   season.victories++;
+   record.victories++;
+   if(event.major)record.majors++;
+  }
+  record.seasons[event.season]=season;
+ }
+ return {
+  victories:Object.values(summary).reduce((total,record)=>total+record.victories,0),
+  majors:Object.values(summary).reduce((total,record)=>total+record.majors,0),
+  circuits:summary,editions:[...editions.values()]
+ };
+}
