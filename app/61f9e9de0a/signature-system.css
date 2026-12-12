@@ -247,3 +247,12 @@ body.signature-destination-active.masterpiece-ghost-open #dccGhostCard .dcc-ghos
 body.signature-destination-active.masterpiece-ghost-open #dccGhostCard .dcc-ghost-hero button {
  background:transparent!important;border:0!important;box-shadow:none!important;
 }
+body.dcc-signature-shell :is(#dccSelectedGamePanel,#dccMatchPlayPanel) :is(
+ .game-live,.dcc-match-scoreboard,.dcc-match-lifecycle,.dcc-vw-scoreboard,.dcc-vw-ledger-panel
+) {
+ background:#16372a!important;color:#f5edda!important;border-color:#4a6756!important;
+ box-shadow:none!important;
+}
+body.dcc-signature-shell :is(#dccSelectedGamePanel,#dccMatchPlayPanel) :is(
+ .game-live,.dcc-match-scoreboard,.dcc-match-lifecycle,.dcc-vw-scoreboard,.dcc-vw-ledger-panel
+) :is(summary,strong,small,label,p) {color:inherit}
