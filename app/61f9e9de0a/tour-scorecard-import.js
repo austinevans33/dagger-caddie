@@ -37,13 +37,13 @@ function labeledValue(lines, label) {
 const months = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 function roundSummary(lines) {
  const summaries = lines.flatMap((line, index) => {
-  const date = line.match(/^([A-Z][a-z]{2}) (\d{1,2}), (\d{4})\s*[·•«]\s*Course Play$/);
+  const date = line.match(/^([A-Z][a-z]{2}) (\d{1,2}), (\d{4})\s*[·•«+]\s*Course Play$/);
   const columns = lines[index + 1]?.match(/^Points\s+Holes\s+Strokes$/i);
   if (!date || !columns || !months.includes(date[1]) || !lines[index - 1]) return [];
-  const subtitle = lines[index - 1].match(/^Course\s+[A-Z]\s*(?:[/-]\s*)?[A-Z]$/i);
+  const subtitle = lines[index - 1].match(/^Course\s*[A-Z]\s*(?:[/-]\s*)?[A-Z]$/i);
   const title = subtitle ? lines[index - 2] : lines[index - 1];
   if (!title || !/[a-z]{3}/i.test(title)) return [];
-  const course = title.replace(/[:.]$/, '') + (subtitle ? ' · ' + subtitle[0] : '');
+  const course = title.replace(/[:.]$/, '') + (subtitle ? ' · Course ' + subtitle[0].slice(6).trim().replace(/^([A-Z])\s*[/-]?\s*([A-Z])$/i, '$1 $2') : '');
   const month = String(months.indexOf(date[1]) + 1).padStart(2, '0');
   return [{course, date: date[3] + '-' + month + '-' + date[2].padStart(2, '0')}];
  });

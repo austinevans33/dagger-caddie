@@ -45,7 +45,7 @@ test('verified metrics can be corrected without a second scorecard',()=>{
 });
 
 test('a Trackman Course Play summary extracts round metadata without turning totals into hole strokes',()=>{
- const card=extractScorecard('Princenbosch Golfclub:\nCourse B C\nJan 19, 2026 « Course Play\nPoints Holes Strokes\n46 18 96');
+ const card=extractScorecard('Princenbosch Golfclub:\nCourseBC\nJan 19, 2026 + Course Play\nPoints Holes Strokes\n46 18 96');
  assert.equal(card.course,'Princenbosch Golfclub · Course B C');
  assert.equal(card.date,'2026-01-19');
  assert.equal(card.tee,'');
