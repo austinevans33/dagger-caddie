@@ -54,5 +54,29 @@ tr.tour-player{background:#183729;font-weight:700}
 #tour-archive details{padding:7px 0;border-bottom:1px solid var(--tour-line)}
 .tour-portrait{display:block;width:64px;aspect-ratio:1;background-size:400% 400%;border:1px solid #8f784a;border-radius:6px}
 
-.tour-navigation { display:flex; flex-wrap:wrap; gap:.45rem .85rem; padding:.65rem 0; }
-.tour-navigation a { display:inline-flex; align-items:center; min-height:44px; }
+
+.tour-navigation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 0}
+.tour-navigation a,.tour-golfer{color:var(--tour-ink);text-decoration:none;border:1px solid #796746;border-radius:9px;background:#102d22}
+.tour-navigation a{display:grid;justify-items:center;align-content:center;text-align:center;gap:5px;min-height:64px;padding:6px 2px;font-size:clamp(11px,3.2vw,15px);font-weight:650}
+.tour-navigation svg{width:21px;height:21px;fill:none;stroke:var(--tour-brass);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.tour-navigation a:hover,.tour-golfer:hover{background:#1b3b2e}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--tour-brass);outline-offset:3px}
+.tour-table-toggle{color:var(--tour-brass);text-decoration:none}
+#tour-current-position{font:1.35rem Georgia,serif;color:var(--tour-brass)}
+#tour-current-position:empty,#tour-entry-eligibility:empty{display:none}
+main details:not([hidden]){border:1px solid var(--tour-line);border-radius:8px;padding:0 10px;margin-block:8px}
+main details>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;list-style:none;color:var(--tour-brass)}
+main details>summary::-webkit-details-marker{display:none}
+main details>summary::after{content:'+';font-size:20px}
+main details[open]>summary::after{content:'−'}
+#tour-calendar button{justify-content:flex-start;min-height:68px}
+#tour-calendar button img{width:76px;height:48px;object-fit:cover;border-radius:5px}
+#tour-calendar button small{display:block}
+#tour-field{display:grid;gap:8px;margin-top:10px}
+.tour-golfer{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:12px;padding:8px}
+.tour-golfer .tour-portrait{width:52px}
+.tour-golfer strong,.tour-golfer span span,.tour-golfer small{display:block}
+.tour-golfer strong{font:1.2rem Georgia,serif}
+.tour-golfer small{font-size:.73rem}
+#tour-profile .tour-portrait{width:112px;margin-block:8px}
+#tour-profile h4{font:1.2rem Georgia,serif;margin-bottom:0}

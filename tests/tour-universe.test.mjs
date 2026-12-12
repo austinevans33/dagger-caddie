@@ -1,14 +1,18 @@
 import test from 'node:test';
+import {createHash} from 'node:crypto';
+import * as competition from '../app/61f9e9de0a/tour-career.js';
 import assert from 'node:assert/strict';
 import {calendar,field,crownQualification,saveTourRound} from '../app/61f9e9de0a/tour-career.js';
 import {clubhouseTour,identities,roster,seasonArchive,tourHistory} from '../app/61f9e9de0a/tour-universe.js';
 
 test('every established competitor keeps their ID and a distinct stable biography and portrait',()=>{
  const pros=Object.values(roster);
- assert.equal(pros.length,59);
- assert.deepEqual(pros.map(pro=>pro.id),field.map(pro=>pro.id));
- assert.equal(new Set(pros.map(pro=>pro.bio)).size,59);
- assert.equal(new Set(pros.map(pro=>JSON.stringify(pro.portrait))).size,59);
+ assert.equal(pros.length,60);
+ assert.deepEqual(pros.map(pro=>pro.id),Array.from({length:60},(_,i)=>"pro-"+(i+1)));
+ for(const key of ["name","surname","abbreviation"])assert.equal(new Set(pros.map(pro=>pro[key].toLocaleLowerCase())).size,60);
+ assert.deepEqual(pros.slice(0,59).map(pro=>pro.id),field.map(pro=>pro.id));
+ assert.equal(new Set(pros.map(pro=>pro.bio)).size,60);
+ assert.equal(new Set(pros.map(pro=>JSON.stringify(pro.portrait))).size,60);
  assert.deepEqual(Object.keys(identities),calendar.map(event=>event.id));
 });
 
@@ -48,4 +52,19 @@ test('Clubhouse opens the saved active championship without creating a career en
  assert.match(resume.href,/season=2026&division=outdoor#round$/);
  assert.match(resume.text.Gazette,/72 in round 1/);
  assert.equal(resume.text.Action,'Resume championship');
+});
+function competitionDigest({calendar,leaderboard,seasonStandings,status}){
+ const events=calendar.filter(event=>event.rounds).flatMap(def=>[2026,2027].flatMap(season=>
+ ['simulator','outdoor'].flatMap(division=>[1,2,def.rounds].map((rounds,index)=>({
+  ...def,eventId:def.id,season,division,member:'Fixture',
+  cards:Array.from({length:rounds},()=>({total:index===0?72:index===1?94:69})),
+  ...(index===2?{fictionalRounds:{'pro-3':[72,70,80,65]}}:{})
+ })))));
+ const results=events.map(event=>[status(event),leaderboard(event).map(({id,rank,total,cut,scores})=>({id,rank,total,cut,scores}))]);
+ const standings=seasonStandings(events).map(({id,points,wins,earnings})=>({id,points,wins,earnings}));
+ return createHash('sha256').update(JSON.stringify({results,standings})).digest('hex');
+}
+
+test('identity presentation preserves the Opening Day competition digest',()=>{
+ assert.equal(competitionDigest(competition),'20d12c94bc52250cccead80e4f38249a1a75fc1a3d8129b9a4dacf7deaedf2af');
 });

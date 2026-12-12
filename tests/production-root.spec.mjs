@@ -1476,7 +1476,7 @@ test('Opening Day confirms and corrects one Tour card that drives Club Record',a
   const csv='hole,strokes\n'+scores.map((score,i)=>[i+1,score].join(',')).join('\n');
   await page.locator('#tour-import').setInputFiles({name:'round.csv',mimeType:'text/csv',buffer:Buffer.from(csv)});
   const status=page.locator('#tour-status');
-  const submit=page.getByRole('button',{name:'Sign scorecard'});
+  const submit=page.getByRole('button',{name:'Sign Scorecard'});
   await expect(status).toContainText('Scorecard loaded');
   expect(await page.evaluate(()=>localStorage.getItem('dcc_solo_tour_v1'))).toBeNull();
   await submit.click();
@@ -1488,7 +1488,7 @@ test('Opening Day confirms and corrects one Tour card that drives Club Record',a
   await expect(status).toContainText('already recorded');
   page.once('dialog', dialog=>dialog.accept());
   await page.getByText('Back to championship',{exact:true}).click();
-  await page.getByRole('button',{name:'Correct saved scorecard',exact:true}).click();
+  await page.getByRole('button',{name:'Correct Saved Scorecard',exact:true}).click();
   await page.locator('#tour-advanced summary').click();
   scores[0]=3;
   await fill({scores:scores.join(' '),total:'71'});

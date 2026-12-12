@@ -1,4 +1,5 @@
-import {calendar,crownQualification,field,leaderboard,loadTour,seasonStandings,status} from './tour-career.js';
+import {professionalRoster} from './tour-roster.js';
+import {calendar,crownQualification,leaderboard,loadTour,seasonStandings,status} from './tour-career.js';
 
 const previews = [
  ['Founders Hall','A white-column clubhouse overlooks the opening tee. The first trophy on the calendar belongs to the player who settles in fastest.'],
@@ -81,11 +82,9 @@ const biographies = [
  'The last player to earn his inaugural Tour spot. Has a printed picture of his first qualifying tee on his locker.'
 ];
 
-export const roster = Object.fromEntries(field.map((pro,index)=>[pro.id,{
+export const roster = Object.fromEntries(Object.values(professionalRoster).map((pro,index)=>[pro.id,{
  ...pro,
- role:index<6?'Headliner':index%5===3?'Rising prospect':index%3===1?'Tour veteran':'Season regular',
- bio:biographies[index],
- portrait:{sheet:Math.floor(index/16)+1, column:index%4, row:Math.floor(index/4)%4}
+ bio:biographies[index]??'A late arrival to elite golf who learned on municipal courses in Lagos. He is building his competitive record while awaiting a championship start.'
 }]));
 
 export function tourHistory(events) {
