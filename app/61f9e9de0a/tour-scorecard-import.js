@@ -1,3 +1,5 @@
+import {coursePlayMetadata,recognizeTrackmanGrid} from './tour-trackman-layout.js';
+
 const cdn = 'https://cdn.jsdelivr.net/npm/';
 const tesseract = cdn + 'tesseract.js@6.0.1/dist/';
 
@@ -5,7 +7,7 @@ export async function readScorecardImage(file, onProgress) {
  if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 12 * 1024 * 1024)
   throw Error('Choose a PNG, JPEG or WebP scorecard image under 12 MB.');
 
- const {default: {createWorker, OEM}} = await import(tesseract + 'tesseract.esm.min.js');
+ const {default: {createWorker, OEM, PSM}} = await import(tesseract + 'tesseract.esm.min.js');
  const worker = await createWorker('eng', OEM.LSTM_ONLY, {
   workerPath: tesseract + 'worker.min.js',
   corePath: cdn + 'tesseract.js-core@6.0.0',
@@ -15,8 +17,16 @@ export async function readScorecardImage(file, onProgress) {
   }
  });
  try {
-  const {data} = await worker.recognize(file);
-  return data.text.trim();
+  await worker.setParameters({tessedit_pageseg_mode:PSM.SINGLE_BLOCK});
+  const {data}=await worker.recognize(file,{}, {text:true,tsv:true});
+  const text=data.text.trim();
+  if(!coursePlayMetadata(text.split(/\r?\n/).map(line=>line.trim()).filter(Boolean)).course)return text;
+  try{
+   const grid=await recognizeTrackmanGrid({file,tsv:data.tsv,worker,PSM});
+   return [text,grid].filter(Boolean).join('\n');
+  }catch{
+   return text;
+  }
  } finally {
   await worker.terminate();
  }
@@ -89,10 +99,11 @@ export function extractScorecard(text) {
   }
  }
  const summary = roundSummary(lines);
- const date = labeledValue(lines, 'Date|Round date') || summary.date || '';
+ const coursePlay=coursePlayMetadata(lines);
+ const date = labeledValue(lines, 'Date|Round date') || coursePlay.date || summary.date || '';
  return {
-  course: (labeledValue(lines, 'Course|Golf course') || summary.course || '').slice(0, 100),
-  tee: labeledValue(lines, 'Tees?|Tee box').slice(0, 60),
+  course: (labeledValue(lines, 'Course|Golf course') || coursePlay.course || summary.course || '').slice(0, 100),
+  tee: (labeledValue(lines, 'Tees?|Tee box') || coursePlay.tee || '').slice(0, 60),
   date: /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date)) &&
    new Date(date).toISOString().slice(0, 10) === date ? date : '',
   scores: holes.map(values => values.size === 1 ? [...values][0] : ''),

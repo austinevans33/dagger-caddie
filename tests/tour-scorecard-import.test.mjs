@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {extractScorecard,reviewScorecardMetrics} from '../app/61f9e9de0a/tour-scorecard-import.js';
+import {checkedNines} from '../app/61f9e9de0a/tour-trackman-layout.js';
 import {saveTourRound,loadTour} from '../app/61f9e9de0a/tour-career.js';
 
 test('explicit hole order supports labeled totals and preserves missing and conflicting values',()=>{
@@ -50,4 +51,26 @@ test('a Trackman Course Play summary extracts round metadata without turning tot
  assert.equal(card.date,'2026-01-19');
  assert.equal(card.tee,'');
  assert.ok(card.scores.every(score=>score===''));
+});
+
+test('the Course Play detail recognizer reads tee, course and date from their labeled surroundings',()=>{
+ const scorecard=extractScorecard(`‹ Course Play
+Dec 11, 2026
+Practice Links SCORE
+Par 72-18 Holes 72
+Blue Tees - Stroke Play
+Scorecard
+Key Metrics
+FAIRWAY HITS GREENS IN REG.`);
+ assert.equal(scorecard.course,'Practice Links');
+ assert.equal(scorecard.tee,'Blue');
+ assert.equal(scorecard.date,'2026-12-11');
+ assert.deepEqual(scorecard.metrics,[]);
+ assert.ok(scorecard.scores.every(score=>score===''));
+});
+
+test('a cropped score row must reproduce its printed subtotal to suggest individual holes',()=>{
+ const rows=checkedNines('4 4 4 4 4 4 4 4 4 36\n4 5 4 4 4 4 4 4 4 36');
+ assert.deepEqual(rows,[Array(9).fill(4),null]);
+ assert.deepEqual(checkedNines('4 4 4 4 4 4 4 4 4 36'),[]);
 });
