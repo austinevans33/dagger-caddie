@@ -1,10 +1,19 @@
 <!DOCTYPE html>
 
-<html lang="en">
+<html lang="en" class="signature-starting">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <meta content="#143126" name="theme-color"/>
+<style>
+html.signature-starting,html.signature-starting body {background:#061c14!important}
+html.signature-starting body > :not(#signature-startup), html.signature-starting body > :not(#signature-startup) * {visibility:hidden!important}
+#signature-startup {display:none}
+html.signature-starting #signature-startup {
+ display:grid;align-content:center;justify-items:center;gap:12px;position:fixed;inset:0;
+ color:#f5edda;background:#061c14;z-index:2147483647;font:16px Georgia,serif;
+}
+</style>
 <link href="manifest.json" rel="manifest"/>
 <link href="dcc-icon-192.png" rel="apple-touch-icon" sizes="192x192"/>
 <link href="dcc-icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
@@ -4289,6 +4298,19 @@ section[data-tab="bets"] .dcc-action-front,section[data-tab="bets"] .dcc-r57-led
 <link rel="stylesheet" href="royal-standard.css">
 </head>
 <body data-active-tab="play">
+<div id="signature-startup" role="status">
+ <img src="dcc-approved-seal.png" alt="Dagger Country Club" width="64" height="56">
+ <span>Opening the Clubhouse…</span>
+ <button type="button" hidden onclick="location.reload()">Retry</button>
+</div>
+<script>
+setTimeout(() => {
+ if (!document.documentElement.classList.contains('signature-starting')) return;
+ const startup = document.getElementById('signature-startup');
+ startup.querySelector('span').textContent = 'Dagger Country Club is taking longer to load.';
+ startup.querySelector('button').hidden = false;
+}, 12000);
+</script>
 <main>
 <div class="app-shell">
 <header aria-label="Dagger Country Club" class="mast dcc-r62-header">
@@ -5091,11 +5113,6 @@ section[data-tab="bets"] .dcc-action-front,section[data-tab="bets"] .dcc-r57-led
 
 </div>
 
-<div class="dcc-game-filter" role="search" aria-label="Find a golf game">
-<label for="dccGameSearch">FIND YOUR GAME</label>
-<div class="dcc-game-filter-row"><input id="dccGameSearch" type="search" autocomplete="off" placeholder="Search formats, teams, points…" aria-controls="dccGameChoices"/><button id="dccGameSearchClear" type="button" aria-label="Clear game search" hidden>Clear</button></div>
-<p id="dccGameSearchSummary" role="status" aria-live="polite"></p>
-</div>
 <div class="game-picks" id="dccGameChoices">
 <!-- DCC R9-A — MAIN MENU MATCH PLAY -->
 <button class="game-pick" id="dccPickMatch" type="button">
@@ -5109,7 +5126,6 @@ section[data-tab="bets"] .dcc-action-front,section[data-tab="bets"] .dcc-r57-led
 <button class="game-pick" data-game="robin" type="button"><strong>↺ 6-6-6 / Round Robin</strong><small>Rotate teams every six holes</small></button>
 <button class="game-pick" data-game="snake" type="button"><strong>≈ Snake</strong><small>Track the dreaded 3-putt tax</small></button>
 </div>
-<p id="dccGameSearchEmpty" class="dcc-game-search-empty" hidden>No matching games. Try a different search.</p>
 <!-- R23 · Quick rules for the selected playable competition. Read-only guidance. -->
 <div aria-atomic="true" aria-live="polite" class="dcc-game-quick-rules" id="dccGameQuickRules" role="status">
 <strong id="dccGameQuickTitle">Bingo Bango Bongo · How to play</strong>
@@ -10849,7 +10865,7 @@ $('roastOpponent').onclick=()=>{
  mountSoloScorecard();
 </script>
 <script src="./app/61f9e9de0a/ai-chat.js?v=performance-1" type="module"></script>
-<script src="./app/61f9e9de0a/golfer-account.js" type="module"></script>
+<script src="./app/61f9e9de0a/golfer-account.js?v=visual-shell-1" type="module"></script>
 <script src="./app/61f9e9de0a/golfer-profile.js" type="module"></script>
 
 <script src="./app/61f9e9de0a/golfer-memories.js" type="module"></script>
@@ -11943,7 +11959,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  else applyFeatureLock();
 })();
 </script>
-<script src="./app/61f9e9de0a/dcc-game-search.js?v=118" defer></script>
 <link rel="stylesheet" href="./app/61f9e9de0a/dcc-r125-clubhouse-contrast.css?v=125" id="dcc-r125-clubhouse-contrast">
 <link rel="stylesheet" href="./app/61f9e9de0a/dcc-r126-ledger-debts.css?v=126" id="dcc-r126-ledger-debts">
 <link rel="stylesheet" href="./app/61f9e9de0a/dcc-r127-grounds-identity.css?v=127" id="dcc-r127-grounds-identity">
@@ -11993,20 +12008,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 <link rel="stylesheet" href="./app/61f9e9de0a/dcc-r143-vault-secondary.css?v=143" id="dcc-r143-vault-secondary">
 
-<!-- R143: place archival wager backup tools in secondary Clubhouse services. -->
-<script id="dcc-r143-vault-mover">
-(function(){'use strict';
- function relocateVault(){
-  const vault=document.querySelector('#dccPropBets > details.dcc-r66-archive');
-  const services=document.getElementById('dccR79ClubTools');
-  if(!vault||!services||services.contains(vault))return;
-  vault.classList.add('dcc-r143-vault-service');
-  services.append(vault); // Same DOM element: preserves export/import listeners and files.
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(relocateVault,380),{once:true});
- else setTimeout(relocateVault,380);
-})();
-</script>
+
 
 <!-- R159: Approved seal in two restrained, read-only placements. -->
 <style id="dcc-r159-heritage-seal">
@@ -12140,11 +12142,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();</script>
 
 <link rel="stylesheet" href="./app/61f9e9de0a/ledger-layout.css?v=3">
-<script type="module" src="./app/61f9e9de0a/clubhouse-home.js?v=performance-1"></script>
+<!-- Preserve the independent Ghost recovery hook when Grounds search is absent. -->
+<script src="./app/61f9e9de0a/dcc-game-search.js?v=118" defer></script>
+<script type="module" src="./app/61f9e9de0a/clubhouse-home.js?v=visual-shell-1"></script>
 <script type="module" src="./app/61f9e9de0a/yardage-return.js?v=roundtrip1"></script>
 <script type="module" src="./app/61f9e9de0a/yardage-caddy-arrival.js?v=friday-ledger-2"></script>
 <script type="module" src="./app/61f9e9de0a/round-score-pulse.js?v=score-bridge1"></script>
-<link rel="stylesheet" href="./app/61f9e9de0a/ledger-simple.css?v=ledger-connected-4"><script src="./app/61f9e9de0a/ledger-simple.js?v=masterpiece-1" defer></script>
+<link rel="stylesheet" href="./app/61f9e9de0a/ledger-simple.css?v=ledger-connected-4"><script src="./app/61f9e9de0a/ledger-simple.js?v=visual-shell-1" defer></script>
 <link rel="stylesheet" href="./app/61f9e9de0a/signature-ticket.css"><script type="module" src="./app/61f9e9de0a/signature-ticket.js?v=masterpiece-1"></script>
 <script type="module" src="./app/61f9e9de0a/masterpiece-grounds.js"></script>
 <link rel="stylesheet" href="./app/61f9e9de0a/on-course-simple.css?v=caddy-turn-1">

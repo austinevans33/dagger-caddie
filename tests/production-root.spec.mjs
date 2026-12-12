@@ -430,7 +430,7 @@ test('standalone Ghost opens a local Ticket Window without requiring a course ch
     await expect(page.locator('#ghostPortrait')).toHaveAttribute('src',new RegExp('/'+persona+'\\.webp$'));
   }
   await page.locator('#ghostTicket').click();
-  await expect(page.locator('.stw-hero')).toBeVisible({timeout:15000});
+  await expect(page.getByRole('heading',{name:'Ticket Window',exact:true,level:1})).toBeVisible({timeout:15000});
   await expect(page.locator('#dccPropHole')).toHaveValue('7');
   await page.locator('#dccPropStake').click();
   await page.locator('#dccPropStake').fill('10');
@@ -1370,14 +1370,22 @@ test('the shared masthead keeps competition and standalone navigation compact',a
   await expect(page.locator('#dccR106Handicap')).toBeHidden();
   await page.locator('.signature-dock').getByRole('button',{name:'More',exact:true}).click();
   await page.locator('[data-dcc-go="ticket"]').click();
-  await expect(mast.locator('img').first()).toBeHidden();
-  await expect(account).toBeVisible();
-  for(const route of ['yardage-preview.html','ghost-preview.html','club-record.html','19th-hole.html','app/61f9e9de0a/performance-lab.html']){
+  await expect(mast).toBeHidden();
+  const ticket = page.locator('.signature-destination-hero');
+  await expect(ticket.getByRole('heading',{name:'Ticket Window',exact:true})).toBeVisible();
+  await expect(ticket.getByRole('button',{name:'Account',exact:true})).toBeVisible();
+  for(const route of ['yardage-preview.html','ghost-preview.html','19th-hole.html']){
     await page.goto(launch+route);
     const header=page.locator('.signature-masthead');
     await expect(header).toBeVisible();
     await expect(header.getByRole('link',{name:'Account',exact:true})).toBeVisible();
     expect((await header.boundingBox()).height).toBeLessThanOrEqual(60);
+  }
+  for(const [route,title] of [['club-record.html','Club Record'],['app/61f9e9de0a/performance-lab.html','The Lab']]){
+    await page.goto(launch+route);
+    const header=page.locator('.signature-destination-hero');
+    await expect(header.getByRole('heading',{name:title,exact:true})).toBeVisible();
+    await expect(header.getByRole('link',{name:'Account',exact:true})).toBeVisible();
   }
   await page.getByRole('link',{name:'Account',exact:true}).click();
   await expect(page.locator('body')).toHaveAttribute('data-active-tab','settings');
@@ -1430,4 +1438,25 @@ test('Competition Archive selects a record family and keeps backup controls avai
   await expect(archive.getByRole('button',{name:'Export Competition Backup'})).toBeVisible();
   await archive.scrollIntoViewIfNeeded();
   await page.screenshot({path:testInfo.outputPath('competition-archive.png')});
+});
+
+test('Signature startup covers the initial shell until the visual module mounts', async ({page}) => {
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  await page.route(/\/clubhouse-home\.js\?/, async route => {
+    await gate;
+    await route.continue();
+  }, {times:1});
+  const navigation = page.goto(launch);
+  // Keep the navigation promise handled while the module response is deferred.
+  void navigation.catch(() => {});
+  try {
+    await expect(page.getByRole('status').filter({hasText:'Opening the Clubhouse'})).toBeVisible();
+    expect(await page.locator('.app-shell').evaluate(shell => getComputedStyle(shell).visibility)).toBe('hidden');
+  } finally {
+    release();
+  }
+  await navigation;
+  await expect(page.locator('#signature-startup')).toBeHidden();
+  await expect(page.locator('#dccClubhouseHome')).toBeVisible();
 });

@@ -38,8 +38,46 @@ export function applySignature(doc){
  if(doc.getElementById('signature-styles'))return;
  const sheet=doc.createElement('link');
  sheet.id='signature-styles';sheet.rel='stylesheet';
- sheet.href=new URL('./signature-system.css',import.meta.url).href;
+ sheet.href=new URL('./signature-system.css?v=visual-shell-1',import.meta.url).href;
  doc.head.append(sheet);
+}
+
+export function signatureBrand(doc, base = './') {
+ const brand = doc.createElement('div');
+ brand.className = 'signature-hero-brand';
+ for (const [file, alt, width, height] of [
+  ['dcc-brand-transparent.png', 'Dagger Country Club', 412, 160],
+  ['dcc-approved-seal.png', 'Dagger Country Club circular seal', 490, 424]
+ ]) {
+  const image = doc.createElement('img');
+  image.src = base + file;
+  image.alt = alt;
+  image.width = width;
+  image.height = height;
+  brand.append(image);
+ }
+ return brand;
+}
+
+export function signatureHero(doc, {title, subtitle, art, account, base} = {}) {
+ const header = doc.createElement('header');
+ header.className = 'signature-destination-hero';
+ const brand = signatureBrand(doc, base);
+ if (!account && base) {
+  account = doc.createElement('a');
+  account.href = base + '?signature=account';
+  account.textContent = 'Account';
+  account.className = 'signature-hero-account';
+ }
+ if (account) brand.append(account);
+ const heading = doc.createElement('h1');
+ heading.textContent = title;
+ const kicker = doc.createElement('small');
+ kicker.textContent = subtitle;
+ kicker.hidden = !subtitle;
+ header.append(brand, heading, kicker);
+ header.style.setProperty('--signature-hero-art', `url("${new URL(art, import.meta.url).href}")`);
+ return header;
 }
 
 // Vector paths from the approved executable Clubhouse.

@@ -6,7 +6,7 @@
 <title>Performance Lab · Dagger</title>
 <link rel="stylesheet" href="./performance-lab.css?v=approved-lab-1">
 <link rel="stylesheet" href="./signature-clubhouse.css">
-<script type="module" src="./performance-lab.js?v=approved-lab-1"></script>
+<script type="module" src="./performance-lab.js?v=visual-shell-1"></script>
 </head>
 <body>
 <main>
@@ -34,6 +34,10 @@
   <div class="chart-frame">
    <canvas id="chart" aria-label="Measured carry and signed lateral yards. Exact values are in Shot history." role="img" hidden></canvas>
    <p id="chart-empty">Record measured shots to see dispersion.</p>
+   <div class="lab-shot-actions">
+    <button type="button" class="primary" id="overview-record">Record shots</button>
+    <button type="button" id="overview-import">Import session</button>
+   </div>
    <p id="chart-reading" aria-live="polite"></p>
   </div>
  </section>
@@ -99,7 +103,8 @@
   <p data-equipment-note></p><p role="status"></p><button type="submit" class="primary"></button>
  </form>
 </dialog>
-<dialog id="recording" aria-labelledby="record-title">
+<dialog id="recording" aria-label="Measured shots">
+<button type="button" class="close" data-close data-import-close hidden>Close</button>
 <form id="manual">
   <header><h2 id="record-title">Record a shot</h2><button type="button" class="close" data-close>Close</button></header>
   <label>Club <select name="club" required></select></label>

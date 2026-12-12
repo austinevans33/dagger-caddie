@@ -64,7 +64,7 @@ section.innerHTML = `
     Checking membership...
   </div>
 
-  <div id="accountForm">
+  <div id="accountForm" hidden>
     <label for="golferEmail">Email address</label>
     <input id="golferEmail"
            type="email"
@@ -106,6 +106,7 @@ section.innerHTML = `
 
   
   <p class="tiny-print" id="accountIdentity"></p>
+  <p class="tiny-print" id="memberLocalData" hidden>Browser-only golf records stay on this device. Golfer Memory has its own save status.</p>
     </div>
   </details>
 `;
@@ -128,6 +129,11 @@ const status = message => {
 };
 
 function showAccount(user) {
+  const permanent = !!user && !user.isAnonymous;
+  $('accountForm').hidden = permanent;
+  $('memberLocalData').hidden = !permanent;
+  $('golferRegister').disabled = permanent;
+  section.querySelector('summary').textContent = permanent ? 'Membership' : 'Sign In / Create Membership';
   if (!user) {
     status('Membership not connected.');
     $('accountIdentity').textContent = '';
@@ -150,7 +156,6 @@ function showAccount(user) {
       'Permanent member account connected.';
   }
 
-  $('golferRegister').disabled = !user.isAnonymous;
 }
 
 

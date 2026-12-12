@@ -57,9 +57,19 @@ function mount(){
    gameBackupStatus.textContent='Game backup exported.';
   }catch{gameBackupStatus.textContent='Saved games could not be read. Check local storage and try again.';}
  });
- localHistory.append(gameBackup,gameBackupStatus);
+ const recovery = document.createElement('section');
+ recovery.dataset.tab = 'settings';
+ recovery.className = 'signature-secondary signature-data-recovery';
+ const tools = document.createElement('details');
+ const summary = document.createElement('summary');
+ summary.textContent = 'Competition backups';
+ const vault = desk.querySelector('.dcc-r66-archive');
+ vault.querySelector('summary').textContent = 'Saved side bets';
+ tools.append(summary, vault, gameBackup, gameBackupStatus);
+ recovery.append(tools);
+ get('memberRecapSection').before(recovery);
  panels.ledger.append(get('dccTicketFinancialHistory'),get('dccRecordedSettlements'),get('dccPropHistoryWrap'),
-  localHistory,get('dccLedgerRecordsLinks'),desk.querySelector('.dcc-r66-archive'));
+  localHistory,get('dccLedgerRecordsLinks'));
 
  const room=get('moneyRoomSection');
  if(room){

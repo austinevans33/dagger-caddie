@@ -1,11 +1,11 @@
 import {findEquipmentClub,illustrateClubSelect,readEquipmentBag} from './equipment-collection.js';
-import {applySignature,signatureDock,clubhouseIcon,mountSignatureHeader} from './signature-system.js?v=approved-lab-1';
+import {applySignature,signatureDock,clubhouseIcon,mountSignatureHeader,signatureHero} from './signature-system.js?v=visual-shell-1';
 import {SOLO_ARCHIVE_KEY} from './solo-round-reset.js';
 import {ghostEngraving,GHOST_TIER_NAMES} from './dagger-engravings.js';
 import {ghostRivalries} from './ghost-partial-archive.js';
 import {readSoloCard,summarizeSoloCard} from './solo-scorecard.js';
 import {readChampionships} from './trip-championship.js';
-import {mountTripChampionship} from './trip-championship-ui.js';
+import {mountTripChampionship} from './trip-championship-ui.js?v=visual-shell-1';
 /* Dagger Clubhouse: navigation facade only. Do not own scoring, bets or round state. */
 import {readYardageHole} from './yardage-navigation.js';
 import {readActiveRound} from './starters-desk-session.js';
@@ -38,9 +38,9 @@ function mount(){
  section.setAttribute('aria-label','Dagger Country Club Clubhouse shortcuts');
  section.classList.add('signature-home');
  applySignature(document);
- const style=document.createElement('link');
- style.rel='stylesheet';
- style.href=new URL('./signature-clubhouse.css',import.meta.url).href;
+ const style = document.createElement('link');
+ style.rel = 'stylesheet';
+ style.href = new URL('./signature-clubhouse.css?v=visual-shell-1', import.meta.url).href;
  document.head.append(style);
  const arrow='<span class="signature-arrow" aria-hidden="true">›</span>';
  section.innerHTML=`
@@ -155,6 +155,48 @@ function mount(){
  services.addEventListener('toggle',syncDock);
  syncDock();
  const requested=new URLSearchParams(location.search).get('signature');
+ const account = document.createElement('button');
+ account.type = 'button';
+ account.textContent = 'Account';
+ account.className = 'signature-hero-account';
+ account.addEventListener('click', () => document.getElementById('dccR62Account')?.click());
+ const hero = signatureHero(document, {
+  title:'Live Round', art:'./live-round-art/landscape.webp', account
+ });
+ mast?.after(hero);
+ const destinations = {
+  games:['The Grounds', './signature-fairway-640.webp'],
+  bets:['The Ledger', './signature-money-clubhouse.webp'],
+  settings:['Member Account', './invitational-art/heritage.webp'],
+  play:['AI Caddy', './live-round-art/landscape.webp']
+ };
+ function syncHero(){
+  const tab = document.body.dataset.activeTab;
+  const competition = document.querySelector('#dccSimpleLedger [data-competition][aria-current="page"]')?.dataset.competition;
+  const destination = tab === 'bets' && competition === 'room' ? ['Money Room', './signature-money-clubhouse.webp']
+   : tab === 'bets' && competition === 'ticket' ? ['Ticket Window', './signature-money-clubhouse.webp']
+   : tab === 'games' && document.body.classList.contains('masterpiece-ghost-open') ? ['House Ghost', './clubhouse-art/round.webp']
+   : destinations[tab];
+  const home = tab === 'play' && document.body.classList.contains('dcc-clubhouse-focus');
+  const show = !!destination && !home;
+  if (document.body.classList.contains('signature-destination-active') !== show)
+   document.body.classList.toggle('signature-destination-active', show);
+  hero.hidden = !show;
+  if (!show) return;
+  const [title, art] = destination;
+  const heading = hero.querySelector('h1');
+  heading.textContent = title;
+  const ticket = tab === 'bets' && competition === 'ticket' && document.querySelector('.stw-title svg');
+  if (ticket) heading.prepend(ticket.cloneNode(true));
+  hero.style.setProperty('--signature-hero-art', `url("${new URL(art, import.meta.url).href}")`);
+ }
+ new MutationObserver(syncHero).observe(document.body, {attributes:true,attributeFilter:['class','data-active-tab']});
+ document.addEventListener('dcc:competition', syncHero);
+ const competitionNav = document.querySelector('#dccSimpleLedger');
+ if (competitionNav) new MutationObserver(syncHero).observe(competitionNav, {
+  subtree:true,attributes:true,attributeFilter:['aria-current']
+ });
+ syncHero();
  const tendency=document.querySelector('#shotTendenciesContent select');
  illustrateClubSelect(tendency,name=>findEquipmentClub(readEquipmentBag(),name));
  if(requested==='account')window.addEventListener('load',()=>document.getElementById('dccR62Account')?.click(),{once:true});
@@ -384,6 +426,9 @@ function mount(){
   document.addEventListener(event,refreshClubhouse);
  document.getElementById('tab-play')?.addEventListener('click',refreshClubhouse);
  window.addEventListener('pageshow',refreshClubhouse);
+ const showSignature = () => document.documentElement.classList.remove('signature-starting');
+ if (document.readyState === 'complete') showSignature();
+ else window.addEventListener('load', showSignature, {once:true});
 
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();

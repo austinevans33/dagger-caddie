@@ -1,13 +1,15 @@
 import {mountBagTools} from './lab-bag-tools.js';
 import {equipmentImage,findEquipmentClub,illustrateClubSelect,readEquipmentBag} from './equipment-collection.js';
 import {mountLabEquipment} from './lab-equipment.js';
-import {applySignature,signatureDock,clubhouseIcon,mountSignatureHeader} from './signature-system.js?v=approved-lab-1';
+import {applySignature,signatureDock,clubhouseIcon,signatureHero} from './signature-system.js?v=visual-shell-1';
 import {bagGapping,compareEquipment,filterPerformanceRows,measuredPerformanceRows,performanceSession,performanceTrends,summarizePerformance} from './performance-analytics.js';
 import {normalizeShotMeasurement} from './measured-shot-dispersion.js';
 import {launchMonitorBatch,mergeLaunchMonitorBatch,parseLaunchMonitorCsv,readMonitorExport,mapMonitorExport} from './launch-monitor-import.js';
 
 applySignature(document);
-mountSignatureHeader(document.querySelector('.lab-brand'),{base:'../../'});
+const hero = signatureHero(document, {title:'The Lab', subtitle:'Player performance', art:'./lab-art/greeting.webp', base:'../../'});
+hero.classList.add('signature-standalone-hero');
+document.querySelector('.lab-mast').replaceWith(hero);
 document.body.classList.add('signature-lab-route');
 const dock=signatureDock(document,{base:'../../',current:'lab',icon:clubhouseIcon,labLabel:'The Lab'});
 dock.classList.add('signature-clubhouse-dock');
@@ -279,12 +281,19 @@ for(const button of viewButtons)button.addEventListener('click',()=>{
 });
 $('compare-open').onclick=()=>viewButtons[2].click();
 for(const filter of [club,sample,session,equipment,$('from'),$('to'),$('compare-a'),$('compare-b')])filter.onchange=render;
-$('record').onclick=()=>{
+function openRecording(importSession = false){
+ const imports = importer.closest('details');
+ manual.hidden = importSession;
+ imports.open = importSession;
+ $('recording').querySelector('[data-import-close]').hidden = !importSession;
  manual.elements.club.value=club.value;
  updateRecordingArt();
  $('record-status').textContent='';
  $('recording').showModal();
-};
+}
+$('record').onclick=()=>openRecording();
+$('overview-record').onclick=()=>openRecording();
+$('overview-import').onclick=()=>openRecording(true);
 for(const button of document.querySelectorAll('[data-close]'))button.onclick=()=>button.closest('dialog').close();
 manual.onsubmit=event=>{
  event.preventDefault();
