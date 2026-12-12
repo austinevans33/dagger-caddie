@@ -31,7 +31,7 @@ for(const engine of [chromium,webkit]){
   await desk.getByRole('group',{name:'Your tees'}).getByRole('button',{name:'Gold · 6728 yards',exact:true}).click();
   await capture('starters-desk',desk);
   await desk.locator('#dcc-starter-checkin').click();
-  await page.locator('#tab-play:visible, .signature-dock button[aria-current=page]:visible').click();
+  await page.getByRole('navigation',{name:'Dagger Signature navigation'}).getByRole('button',{name:'Clubhouse',exact:true}).click();
   await capture('clubhouse',page.locator('#dccClubhouseHome .dcc-home-header, #dccClubhouseHome .signature-hero'));
   await page.locator('#dccHomeScorecard').click();
   await capture('scorecard',page.locator('.dcc-paper-close'));
