@@ -14,7 +14,15 @@
  <section aria-labelledby="tour-card-title">
   <small>Career</small><h2 id="tour-card-title">Tour Card</h2>
   <p id="tour-card">Record an 18-hole scorecard to begin your career.</p>
-  <a class="tour-action" href="#round">Enter a round</a>
+ </section>
+ <section class="tour-broadcast" aria-labelledby="tour-gazette-title">
+  <div id="tour-broadcast-art" class="tour-broadcast-art">
+   <small>The Dagger Tour Gazette</small>
+   <h2 id="tour-gazette-title">Founders Open</h2>
+   <p id="tour-gazette"></p>
+   <a class="tour-action" href="#round">Go to round desk</a>
+  </div>
+  <p id="tour-season-progress"></p>
  </section>
  <section aria-labelledby="tour-calendar-title">
   <small>Season programme</small><h2 id="tour-calendar-title">Championship calendar</h2>
@@ -27,9 +35,27 @@
    <label>Division <select id="tour-division" form="tour-form"><option value="simulator">Simulator</option><option value="outdoor">Outdoor</option></select></label>
   </div>
   <p id="tour-round-state"></p>
-  <p id="tour-gazette"></p>
+  <h3 id="round">Round desk</h3>
+   <details id="tour-screenshot-desk">
+    <summary>Import a simulator scorecard screenshot</summary>
+    <label>Scorecard image <input id="tour-image" type="file" accept="image/png,image/jpeg,image/webp"></label>
+    <p class="tour-note">Image text is read in this browser. Check every suggestion against the image and fill any gaps before confirming.</p>
+    <p id="tour-image-status" role="status"></p>
+    <div id="tour-image-review" hidden>
+     <a id="tour-image-link" target="_blank" rel="noopener"><img id="tour-image-preview" alt="Uploaded simulator scorecard. Open for full size."></a>
+     <details><summary>Recognized text</summary><pre id="tour-image-text"></pre></details>
+     <div class="tour-grid">
+      <label>Course <input id="tour-image-course" maxlength="100"></label>
+      <label>Tees <input id="tour-image-tee" maxlength="60"></label>
+      <label>Round date <input id="tour-image-date" type="date"></label>
+     </div>
+     <fieldset><legend>Review strokes by hole</legend><div id="tour-image-holes"></div></fieldset>
+     <label>Performance metrics <textarea id="tour-image-metrics" rows="2" maxlength="800" placeholder="One per line, such as Total putts: 31"></textarea></label>
+     <button class="tour-table-toggle" id="tour-image-apply" type="button">Use reviewed values</button>
+     <button class="tour-table-toggle" id="tour-image-clear" type="button">Clear screenshot</button>
+    </div>
+   </details>
   <form id="tour-form">
-   <h3 id="round">Round desk</h3>
    <div class="tour-grid">
     <label>Golfer <input id="tour-member" maxlength="40" required></label>
     <label>Round date <input id="tour-date" type="date" required></label>
@@ -42,6 +68,10 @@
    <label>18 hole scores <textarea id="tour-scores" rows="3" placeholder="Enter strokes in hole order, separated by spaces" required></textarea></label>
    <label>Import hole scores CSV <input id="tour-import" type="file" accept=".csv,text/csv"></label>
    <p class="tour-note">CSV format uses two columns, <code>hole,strokes</code>, with holes 1 through 18. Review the scores before confirming.</p>
+   <details id="tour-metrics-panel">
+    <summary>Performance metrics</summary>
+    <label>Optional metrics <textarea id="tour-metrics" rows="2" maxlength="800" placeholder="One per line, such as Total putts: 31"></textarea></label>
+   </details>
    <label id="tour-correct-label" hidden><input id="tour-correct" type="checkbox"> Correct the most recent round</label>
    <button class="tour-action" type="submit">Confirm scorecard</button>
   </form>
@@ -61,6 +91,8 @@
  <section aria-labelledby="tour-champions-title">
   <small>Championship record</small><h2 id="tour-champions-title">Hall of Champions</h2>
   <div id="tour-champions"></div>
+  <h3>Trophy collection</h3>
+  <div id="tour-trophies"></div>
  </section>
  <section aria-labelledby="tour-field-title">
   <small>Fictional professionals</small><h2 id="tour-field-title">The field</h2>

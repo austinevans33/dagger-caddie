@@ -1,11 +1,13 @@
 import {signatureDock,signatureHero,clubhouseIcon} from './signature-system.js';
 import {calendar,field,leaderboard,loadTour,parseScores,saveTourRound,seasonStandings,status} from './tour-career.js';
 
+import {extractScorecard,readScorecardImage} from './tour-scorecard-import.js';
+
 const byId=name=>document.getElementById('tour-'+name);
 const form=byId('form');
 const value=name=>byId(name).value;
 const set=(name,text)=>{byId(name).textContent=text;};
-const fields=['member','date','course','tee','putting','mulligans','simulatorRules','scores'];
+const fields=['member','date','course','tee','putting','mulligans','simulatorRules','scores','metrics'];
 let eventId=calendar[0].id;
 const now=new Date();
 byId('season').value=now.getFullYear();
@@ -49,11 +51,23 @@ function table(target,head,rows){
  }
 }
 const money=value=>'$'+value.toLocaleString('en-US');
+const programmeArt={
+ founders:'invitational-art/heritage.webp',
+ sandhills:'invitational-art/course.webp',
+ heritage:'clubhouse-art/invitational.webp',
+ blackwood:'clubhouse-art/round.webp',
+ coastal:'invitational-art/green.webp',
+ sovereign:'signature-fairway-1200.webp',
+ iron:'clubhouse-art/veteran.webp',
+ dagger:'signature-money-clubhouse.webp',
+ crown:'record-art/trophy.webp'
+};
 function render({hydrate=false}={}){
  const career=loadTour(localStorage);
  const division=value('division'),season=Number(value('season'));
  const events=career.events.filter(e=>e.division===division&&e.season===season);
  byId('simulatorRules-label').hidden=division!=='simulator';
+ byId('screenshot-desk').hidden=division!=='simulator';
  byId('simulatorRules').required=division==='simulator';
  const current=events.find(e=>e.eventId===eventId);
  const def=calendar.find(e=>e.id===eventId);
@@ -65,6 +79,9 @@ function render({hydrate=false}={}){
   wins.length+' victories',wins.filter(e=>e.tier==='Major').length+' majors'
  ].join(' · '):'Record an 18-hole scorecard to begin your career.');
  set('event-title',def.name);
+ set('gazette-title',def.name);
+ byId('broadcast-art').style.setProperty('--tour-event-art',
+  'url("'+new URL(programmeArt[eventId],import.meta.url).href+'")');
  const roundState=current?status(current):'Open for entry';
  const previous=career.events.filter(e=>e.eventId===eventId&&e.division===division&&e.season<season&&status(e)!=='In progress')
   .sort((a,b)=>b.season-a.season)[0];
@@ -83,8 +100,8 @@ function render({hydrate=false}={}){
    lead.name+(complete?(tie?' shares the championship':' wins '+def.name):' leads')+' on '+lead.total+
     '. '+player.name+' sits '+(player.total-lead.total)+' strokes back.';
   const milestone=complete&&player.rank===1&&wins.length===1?' The member’s first Tour victory.':'';
-  set('gazette','Tour Gazette — '+headline+milestone);
- }else set('gazette','One member and 59 fictional professionals. Simulator and outdoor results are recorded separately.');
+  set('gazette',headline+milestone);
+ }else set('gazette',def.tier+' · '+def.rounds+' rounds · 60-player field');
  if(current?.cards.length===def.rounds-1&&!player.cut){
   const playing=rows.filter(row=>!row.cut).reverse();
   const position=playing.findIndex(row=>row.id==='member');
@@ -124,8 +141,16 @@ function render({hydrate=false}={}){
   return article;
  }));
  const soloEvents=calendar.filter(item=>item.rounds).length;
- const ended=events.filter(event=>status(event)!=='In progress').length===soloEvents;
- set('awards',ended&&standings.length?'Solo season points champion · '+standings[0].name:'');
+ const concluded=events.filter(event=>status(event)!=='In progress').length;
+ set('season-progress',season+' '+division+' season · '+concluded+' of '+soloEvents+' solo events concluded');
+ const seasonLeaders=standings.filter(row=>row.points===standings[0]?.points&&row.wins===standings[0]?.wins);
+ set('awards',concluded===soloEvents&&seasonLeaders.length?
+  'Season points '+(seasonLeaders.length===1?'champion':'co-champions')+' · '+seasonLeaders.map(row=>row.name).join(' & '):'');
+ byId('trophies').replaceChildren(...(wins.length?wins.map(event=>{
+  const trophy=node('article','');
+  trophy.append(node('small',String(event.season)+' · '+event.tier),node('h3',event.name));
+  return trophy;
+ }):[node('p','Win a championship to add a trophy to your collection.')]));
 
  byId('champions').replaceChildren(...(champions.length?champions.map(e=>{
   const finish=leaderboard(e);
@@ -148,7 +173,7 @@ function render({hydrate=false}={}){
  }
  for(const key of ['course','tee','putting','mulligans','simulatorRules'])byId(key).disabled=!!current;
  byId('member').readOnly=!!career.events.length;
- form.querySelector('button').disabled=roundState!=='In progress'&&roundState!=='Open for entry'&&!byId('correct').checked;
+ form.querySelector('[type=submit]').disabled=roundState!=='In progress'&&roundState!=='Open for entry'&&!byId('correct').checked;
 }
 for(const key of ['season','division'])byId(key).onchange=()=>{byId('correct').checked=false;render({hydrate:true});};
 byId('correct').onchange=()=>{
@@ -156,9 +181,93 @@ byId('correct').onchange=()=>{
   const record=loadTour(localStorage).events.find(e=>e.eventId===eventId&&e.season===Number(value('season'))&&e.division===value('division'));
   byId('date').value=record.cards.at(-1).date;
   byId('scores').value=record.cards.at(-1).scores.join(' ');
+  byId('metrics').value=formatMetrics(record.cards.at(-1).metrics??[]);
+  byId('metrics-panel').open=!!value('metrics');
  }
  render();
 };
+const formatMetrics=metrics=>metrics.map(({label,value})=>label+': '+value).join('\n');
+const imageHoles=Array.from({length:18},(_,i)=>{
+ const label=node('label',String(i+1));
+ const input=document.createElement('input');
+ input.inputMode='numeric';
+ input.maxLength=2;
+ input.setAttribute('aria-label','Screenshot hole '+(i+1)+' strokes');
+ label.append(input);
+ byId('image-holes').append(label);
+ return input;
+});
+const imageFields=['course','tee','date','metrics'];
+let imageUrl;
+let imageRevision=0;
+
+function clearImage(){
+ ++imageRevision;
+ if(imageUrl)URL.revokeObjectURL(imageUrl);
+ imageUrl=null;
+ byId('image').value='';
+ byId('image-preview').removeAttribute('src');
+ byId('image-link').removeAttribute('href');
+ byId('image-review').hidden=true;
+ set('image-status','');
+}
+
+byId('image-clear').onclick=clearImage;
+byId('image').onchange=async event=>{
+ const file=event.target.files[0];
+ if(!file)return;
+ clearImage();
+ if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>12*1024*1024){
+  set('image-status','Choose a PNG, JPEG or WebP image under 12 MB.');
+  return;
+ }
+ const revision=imageRevision;
+ imageUrl=URL.createObjectURL(file);
+ byId('image-preview').src=imageUrl;
+ byId('image-link').href=imageUrl;
+ for(const key of imageFields)byId('image-'+key).value='';
+ for(const input of imageHoles)input.value='';
+ set('image-text','');
+ byId('image-review').hidden=false;
+ byId('image-apply').disabled=true;
+ set('image-status','Reading screenshot…');
+ try{
+  const text=await readScorecardImage(file,progress=>{
+   if(revision===imageRevision)set('image-status','Reading screenshot · '+progress+'%');
+  });
+  if(revision!==imageRevision)return;
+  const card=extractScorecard(text);
+  set('image-text',text||'No text detected.');
+  for(const key of ['course','tee','date'])byId('image-'+key).value=card[key];
+  byId('image-metrics').value=formatMetrics(card.metrics);
+  imageHoles.forEach((input,i)=>{input.value=card.scores[i];});
+  set('image-status','Review every value against the screenshot. Fill any missing fields.');
+ }catch{
+  if(revision===imageRevision)set('image-status','Text recognition is unavailable. Enter the values from the preview.');
+ }finally{
+  if(revision===imageRevision)byId('image-apply').disabled=false;
+ }
+};
+
+byId('image-apply').onclick=()=>{
+ try{
+  const draft=Object.fromEntries(imageFields.map(key=>[key,value('image-'+key).trim()]));
+  const scores=parseScores(imageHoles.map(input=>input.value.trim()).join(' '));
+  for(const key of ['course','tee']){
+   if(!byId(key).disabled)continue;
+   if(draft[key]&&draft[key].toLowerCase()!==value(key).toLowerCase())
+    throw Error('The screenshot '+key+' differs from the locked championship settings.');
+   draft[key]=value(key);
+  }
+  if(!draft.course||!draft.tee||!draft.date)throw Error('Confirm the screenshot’s course, tees and round date.');
+  for(const key of imageFields)if(!byId(key).disabled)byId(key).value=draft[key];
+  byId('scores').value=scores.join(' ');
+  byId('metrics-panel').open=!!draft.metrics;
+  byId('screenshot-desk').open=false;
+  set('status','Screenshot values loaded. Confirm the competition settings and scorecard to count this round.');
+ }catch(error){set('image-status',error.message);}
+};
+
 byId('import').onchange=async event=>{
  try {
   const file=event.target.files[0];
@@ -184,7 +293,9 @@ form.onsubmit=event=>{
   set('status','Confirmed on this device · '+record.name+' · Round '+record.cards.length+' · '+record.cards.at(-1).total+' strokes');
   byId('correct').checked=false;
   byId('scores').value='';
+  byId('metrics').value='';
+  clearImage();
   render();
  }catch(error){set('status',error.message);}
 };
-try{render({hydrate:true});}catch(error){set('status',error.message);form.querySelector('button').disabled=true;}
+try{render({hydrate:true});}catch(error){set('status',error.message);form.querySelector('[type=submit]').disabled=true;}
