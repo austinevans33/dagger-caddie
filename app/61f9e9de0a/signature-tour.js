@@ -9,14 +9,17 @@ const form=byId('form');
 const value=name=>byId(name).value;
 const set=(name,text)=>{byId(name).textContent=text;};
 const fields=['member','date','course','tee','putting','mulligans','simulatorRules','scores','metrics'];
-let eventId=calendar[0].id;
+const route=new URLSearchParams(location.search);
+let eventId=calendar.find(event=>event.id===route.get('event'))?.id??calendar[0].id;
 const now=new Date();
-byId('season').value=now.getFullYear();
+const routeSeason=Number(route.get('season'));
+byId('season').value=Number.isInteger(routeSeason)&&routeSeason>=2000&&routeSeason<=9999?routeSeason:now.getFullYear();
+if(route.get('division')==='outdoor')byId('division').value='outdoor';
 byId('date').value=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
 
 byId('hero').replaceWith(signatureHero(document,{title:'The Dagger Tour',subtitle:'Your professional golf career',
  art:identities.founders.art,base:'./'}));
-document.body.append(signatureDock(document,{current:'clubhouse',icon:clubhouseIcon,labLabel:'The Lab'}));
+document.body.append(signatureDock(document,{current:'tour',icon:clubhouseIcon,labLabel:'The Lab'}));
 
 function node(tag,text){
  const el=document.createElement(tag);

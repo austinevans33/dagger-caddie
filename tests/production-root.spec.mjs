@@ -1513,3 +1513,28 @@ test('Opening Day Yardage Book keeps a saved hole note and opens the Caddy compo
   await page.getByRole('button',{name:'Back to hole'}).click();
   await expect(page).toHaveURL(/yardage-preview.html\?hole=1/);
 });
+
+test('a saved Tour career resumes from Clubhouse and The Invitational remains in Club Services',async ({page})=>{
+  await page.addInitScript(()=>{
+    localStorage.setItem('dagger_setup_complete','true');
+    if(location.pathname.endsWith('/'))localStorage.setItem('dcc_solo_tour_v1',JSON.stringify({version:1,events:[{
+      eventId:'sandhills',season:2026,division:'outdoor',name:'Sandhills Classic',rounds:2,member:'Fixture golfer',
+      cards:[{total:72,date:'2026-12-12',scores:Array(18).fill(4)}]
+    }]}));
+  });
+  await page.goto(launch);
+  const dock=page.locator('body > .signature-dock').first();
+  await expect(dock.locator(':scope > *')).toHaveText(['Clubhouse','Play','The Tour','The Lab','More']);
+  await expect(page.locator('#dcc-starter-dialog')).not.toBeVisible();
+  await dock.getByRole('button',{name:'More',exact:true}).click();
+  await page.locator('dialog.signature-services').getByRole('button',{name:'The Invitational',exact:true}).click();
+  await expect(page.locator('#dcc-trip-championship')).toBeVisible();
+  await page.keyboard.press('Escape');
+  const feature=page.locator('.signature-tour-entry');
+  await expect(feature).toContainText('Sandhills Classic');
+  await expect(feature).toContainText('72 in round 1');
+  await feature.click();
+  await expect(page).toHaveURL(/event=sandhills&season=2026&division=outdoor#round/);
+  await expect(page.locator('#tour-event-title')).toHaveText('Sandhills Classic');
+  await expect(page.locator('.signature-dock [aria-current=page]')).toHaveText('The Tour');
+});

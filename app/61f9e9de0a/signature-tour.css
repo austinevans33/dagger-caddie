@@ -52,3 +52,6 @@ tr.tour-player{background:#183729;font-weight:700}
 #tour-field article strong{display:block;font:400 22px Georgia,serif;margin-top:4px}
 #tour-archive details{padding:7px 0;border-bottom:1px solid var(--tour-line)}
 .tour-portrait{display:block;width:64px;aspect-ratio:1;background-size:400% 400%;border:1px solid #8f784a;border-radius:6px}
+
+.tour-navigation { display:flex; flex-wrap:wrap; gap:.45rem .85rem; padding:.65rem 0; }
+.tour-navigation a { display:inline-flex; align-items:center; min-height:44px; }

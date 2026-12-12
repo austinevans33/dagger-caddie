@@ -1,4 +1,4 @@
-import {calendar,field,leaderboard,seasonStandings,status} from './tour-career.js';
+import {calendar,crownQualification,field,leaderboard,loadTour,seasonStandings,status} from './tour-career.js';
 
 const previews = [
  ['Founders Hall','A white-column clubhouse overlooks the opening tee. The first trophy on the calendar belongs to the player who settles in fastest.'],
@@ -128,4 +128,32 @@ export function seasonArchive(editions) {
  return [...years.entries()].sort(([a],[b])=>b-a).map(([year,events])=>({
   year,eventCount:events.length,leaders:seasonStandings(events).slice(0,3)
  }));
+}
+
+export function clubhouseTour(storage,year){
+ let events=[];
+ try { events=loadTour(storage).events; } catch {}
+ const current=[...events].filter(event=>status(event)==='In progress')
+  .sort((a,b)=>b.cards.at(-1).date.localeCompare(a.cards.at(-1).date))[0];
+ const latest=[...events].sort((a,b)=>b.cards.at(-1).date.localeCompare(a.cards.at(-1).date))[0];
+ const season=(current??latest)?.season??year;
+ const division=(current??latest)?.division??'simulator';
+ const records=events.filter(event=>event.season===season&&event.division===division);
+ const finished=records.filter(event=>status(event)!=='In progress').length;
+ const upcoming=calendar.find(event=>event.rounds>0&&
+  (event.id!=='crown'||crownQualification(records).eligible)&&
+  !records.some(record=>record.eventId===event.id));
+ const eventId=current?.eventId??upcoming?.id??latest?.eventId??calendar[0].id;
+ const identity=calendar.find(event=>event.id===eventId);
+ const query=new URLSearchParams({event:eventId,season:String(season),division});
+ const member=current?leaderboard(current).find(row=>row.id==='member'):null;
+ const headline=member
+  ? `Gazette · ${current.cards.at(-1).total} in round ${current.cards.length} · Place ${member.rank}`
+  : latest?`Gazette · ${latest.name} · ${status(latest)}`:'';
+ return {href:'./tour.html?'+query+(current?'#round':''),art:identities[eventId].art,text:{
+  Championship:identity.name,
+  Season:`${season} · ${division==='simulator'?'Simulator':'Outdoor'} · ${finished} of ${calendar.filter(event=>event.rounds).length} championships complete`,
+  Gazette:headline,
+  Action:current?'Resume championship':upcoming?'Enter championship':'Open career'
+ }};
 }

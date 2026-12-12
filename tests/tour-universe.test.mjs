@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {calendar,field,crownQualification,saveTourRound} from '../app/61f9e9de0a/tour-career.js';
-import {identities,roster,seasonArchive,tourHistory} from '../app/61f9e9de0a/tour-universe.js';
+import {clubhouseTour,identities,roster,seasonArchive,tourHistory} from '../app/61f9e9de0a/tour-universe.js';
 
 test('every established competitor keeps their ID and a distinct stable biography and portrait',()=>{
  const pros=Object.values(roster);
@@ -36,4 +36,16 @@ test('archives preserve champion editions and derive consistent pro starts acros
  assert.equal(profiles.get('pro-1').starts,2);
  assert.equal(editions[0].winners[0].id,'member');
  assert.deepEqual(seasonArchive(editions).map(({year,eventCount})=>[year,eventCount]),[[2026,1],[2025,1]]);
+});
+
+test('Clubhouse opens the saved active championship without creating a career entry',()=>{
+ const empty=clubhouseTour({getItem:()=>null},2026);
+ assert.match(empty.href,/event=founders/);
+ assert.equal(empty.text.Action,'Enter championship');
+ const current={...completed('sandhills'),name:'Sandhills Classic',division:'outdoor',cards:[card(4)]};
+ const storage={getItem:()=>JSON.stringify({version:1,events:[current]})};
+ const resume=clubhouseTour(storage,2027);
+ assert.match(resume.href,/season=2026&division=outdoor#round$/);
+ assert.match(resume.text.Gazette,/72 in round 1/);
+ assert.equal(resume.text.Action,'Resume championship');
 });
