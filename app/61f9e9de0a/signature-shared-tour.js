@@ -212,7 +212,7 @@ async function start(){
  ]);
  const app=appSdk.getApps()[0]??appSdk.initializeApp(firebaseConfig);
  const auth=authSdk.getAuth(app);
- const callable=functionsSdk.httpsCallable(functionsSdk.getFunctions(app,'us-central1'),'sharedTour');
+ const callable=functionsSdk.httpsCallable(functionsSdk.getFunctions(app,'us-central1'),firebaseConfig.projectId==='dagger-caddie-money-room'?'sharedTourPilot':'sharedTour');
  invoke=async data=>(await callable(data)).data;
  authSdk.onAuthStateChanged(auth,async user=>{
   session++; const requestSession=session;

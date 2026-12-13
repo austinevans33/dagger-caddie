@@ -122,11 +122,13 @@ function snapshot(event,uid,now){
 
 // Store transactions serialize scores, membership, invitations and final results per event.
 // This service deliberately uses only the authenticated identity and server clock.
-export function sharedTourService({store,roster,clock=Date.now}){
+export function sharedTourService({store,roster,clock=Date.now,allowMember}){
  return async request=>{
   const uid=request.auth?.uid;
   if(!uid||request.auth.token?.firebase?.sign_in_provider==='anonymous')
    rejected('unauthenticated','Sign in to your Dagger member account.');
+  if(allowMember&&!(await allowMember(uid)))
+   rejected('permission-denied','This Dagger account is outside the Shared Tour pilot.');
   const body=request.data;
   if(!body||typeof body!=='object'||Array.isArray(body))invalid('Invalid Shared Tour request.');
   const {action}=body;
