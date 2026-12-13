@@ -22,7 +22,7 @@
  <a href="#tour-event-title" class="tour-table-toggle" id="tour-hq-return" hidden>‹ Tour Headquarters</a>
  <section aria-labelledby="tour-event-title">
   <small>Competition</small><h2 id="tour-event-title" tabindex="-1">Founders Open</h2>
-  <div class="tour-grid">
+  <div class="tour-grid" id="tour-tournament-options">
    <label>Season <input type="number" id="tour-season" min="2000" max="9999" required form="tour-form"></label>
    <label>Division <select id="tour-division" form="tour-form"><option value="simulator">Simulator</option><option value="outdoor">Outdoor</option></select></label>
   </div>
@@ -30,7 +30,7 @@
   <p id="tour-current-position"></p>
   <p id="tour-entry-eligibility" class="tour-note"></p>
   <h3 id="round">Sign Your Scorecard</h3>
-  <div id="tour-methods" class="tour-grid">
+  <div id="tour-methods" hidden class="tour-grid">
    <button type="button" class="tour-action" id="tour-upload-method">Upload Scorecard</button>
    <button type="button" class="tour-action" id="tour-enter-method">Enter Score</button>
   </div>
@@ -108,7 +108,7 @@
    <small>The Gazette</small>
    <h2 id="tour-gazette-title">Founders Open</h2>
    <p id="tour-gazette"></p>
-   <p id="tour-cut-story"></p>
+   <p id="tour-cut-story"></p><p id="tour-founders-rivalry"></p>
    <a class="tour-action" id="tour-round-link" href="#round">Championship Central</a>
   </div>
   <p id="tour-season-progress"></p>

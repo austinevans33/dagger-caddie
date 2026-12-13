@@ -143,9 +143,23 @@ function mount(){
  document.body.append(services);
  services.querySelector('.signature-services-close').onclick=()=>services.close();
  services.addEventListener('click',event=>{if(event.target===services)services.close();});
+ const playMenu=document.createElement('dialog');
+ playMenu.className='signature-services';
+ playMenu.setAttribute('aria-labelledby','signature-play-title');
+ playMenu.innerHTML=`<header><h2 id="signature-play-title">Play</h2>
+  <button type="button" class="signature-services-close" aria-label="Close Play">×</button></header>
+  <div class="signature-service-grid">
+   <button type="button" data-outdoor>Outdoor Round</button>
+   <a href="./tour.html?mode=simulator">Simulator Round</a>
+   <a href="./tour.html">Tour Championship</a>
+  </div>`;
+ document.body.append(playMenu);
+ playMenu.querySelector('.signature-services-close').onclick=()=>playMenu.close();
+ playMenu.querySelector('[data-outdoor]').onclick=()=>{playMenu.close();openScorecard();};
+ playMenu.addEventListener('click',event=>{if(event.target===playMenu)playMenu.close();});
  const actions={
   clubhouse:()=>{openTab('play');window.scrollTo(0,0);},
-  play:openScorecard,
+  play:()=>{if(!playMenu.open)playMenu.showModal();},
   trip:()=>tripOpen.click(),
   more:()=>{if(!services.open)services.showModal();}
  };

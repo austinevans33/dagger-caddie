@@ -1,4 +1,4 @@
-import {loadTour,status as tourStatus,leaderboard as tourLeaderboard} from './tour-career.js';
+import {loadTour,simulatorScorecards,status as tourStatus,leaderboard as tourLeaderboard} from './tour-career.js';
 import {clubhouseIcon, signatureDock, signatureHero} from './signature-system.js?v=visual-shell-1';
 import {readChampionships} from './trip-championship.js';
 import {allHeartClubRecord} from './all-heart-journal.js';
@@ -124,6 +124,9 @@ function refreshRecord() {
       [label+' Tour victories',events.filter(event=>tourStatus(event)==='Complete'&&
         tourLeaderboard(event).some(row=>row.id==='member'&&!row.cut&&row.rank===1)).length]);
   }
+  const simulator=tour?simulatorScorecards(tour):[];
+  if(simulator.length)stats.push(['Simulator rounds',simulator.length],
+    ['Best simulator gross',Math.min(...simulator.map(round=>round.total))]);
   get('record-career').replaceChildren(...stats.flatMap(([label,value]) => [element('dt',label),element('dd',value)]));
   const formatNames = {gross: 'Gross', net: 'Net', 'team-gross': 'Team gross', 'team-net': 'Team net', match: 'Match play', mixed: 'Mixed'};
   const earnedReceipts = (receipts || []).filter(entry => ['beat','matched','won'].includes(entry.receipt?.outcome));
@@ -153,6 +156,8 @@ function refreshRecord() {
   showList('record-editions', editionRows, editions ? 'No archived championships on this device.' : 'Championship history is unavailable.');
   showList('record-receipts', reception, receipts ? 'No earned All Heart receipts on this device.' : 'All Heart history is unavailable.');
   showList('record-matches', ghostRows, rivals ? 'No completed Ghost rivalries on this device.' : 'Ghost history is unavailable.');
+  for(const round of [...simulator].sort((a,b)=>b.date.localeCompare(a.date)))
+    roundRows.push(card(round.course,[round.source,round.tee,formatDate(round.date+'T12:00:00'),round.total+' gross'].join(' · ')));
   showList('record-rounds', roundRows, rounds ? 'No completed scorecards on this device.' : 'Scorecard history is unavailable.');
   get('record-latest').textContent = archived.length ? archived.length + (archived.length === 1 ? ' archived edition' : ' archived editions') : 'No archived editions';
   get('record-earned').textContent = earnedReceipts.length ? earnedReceipts.length + ' earned' : 'No earned receipts';

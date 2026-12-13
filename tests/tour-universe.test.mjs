@@ -68,3 +68,15 @@ function competitionDigest({calendar,leaderboard,seasonStandings,status}){
 test('identity presentation preserves the Opening Day competition digest',()=>{
  assert.equal(competitionDigest(competition),'20d12c94bc52250cccead80e4f38249a1a75fc1a3d8129b9a4dacf7deaedf2af');
 });
+
+test('the founding field has 54 American professionals and six named international professionals',()=>{
+ const players=Object.values(roster);
+ assert.equal(players.filter(player=>player.nationality==='United States').length,54);
+ assert.deepEqual(players.filter(player=>player.region==='International').map(player=>player.nationality).sort(),
+  ['Australia','Ireland','Japan','Scotland','South Africa','Sweden']);
+ const distribution={'Southeast':18,'Texas and Southwest':9,'Midwest':8,'Northeast':7,'West Coast':7,'Mountain West':5,'International':6};
+ for(const [region,count] of Object.entries(distribution))assert.equal(players.filter(player=>player.region===region).length,count);
+ assert.ok(players.every(player=>player.hometown.includes(', ')&&Number.isInteger(player.age)));
+ assert.deepEqual([roster['pro-1'].name,roster['pro-1'].age,roster['pro-1'].hometown],['Keith Longbottom',47,'Pinehurst, North Carolina']);
+ assert.deepEqual([roster['pro-2'].name,roster['pro-2'].age,roster['pro-2'].hometown],['Lance Minnows',29,'Myrtle Beach, South Carolina']);
+});
