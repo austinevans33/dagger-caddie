@@ -103,7 +103,7 @@ ROOT_ASSETS = ("manifest.json", "firebase-config.js", "profile.json", "dcc-appro
 SHARED = ("yardage-book.js", "yardage-selection.js", "round-yardage-transition.js", "house-ghost-trail.js",
           "house-ghost-round.js", "house-ghost-ledger.js", "house-ghost-playback.js", "round-receipt.js")
 STAGE_PROJECT = b"dagger-country-club-staging"
-EXCLUDED = ("playtest", "functions", "tests", "qa-scorecard", "docs", "scripts", "firebase.json", "firestore.rules")
+EXCLUDED = ("playtest", "functions", "tests", "qa-scorecard", "docs", "scripts", "firebase.json", "firebase.shared-tour.json", "firestore.rules")
 
 # Keep browser navigation, PWA assets and storage on the original document URL.
 ASSET = re.compile(r"""(?P<head>\b(?:src|href)\s*=\s*|\bfrom\s+|\bimport\s*\(\s*)(?P<quote>['"])(?:\.\.?/)?(?P<file>[\w-]+\.(?:js|css)(?:\?[^'"]*)?)(?P=quote)""")
@@ -510,6 +510,14 @@ def expected_files():
         )),
     ):
         bundle[path] = object_bytes(signature_field, path)
+    shared_tour = "638eadf92a93314dff16aa9dc091d4aa9798598f"
+    for path in (
+        "tour.html", "shared-tour.html",
+        *(PREFIX + name for name in (
+            "signature-shared-tour.js", "signature-tour.js", "tour-roster.js", "tour-universe.js",
+        )),
+    ):
+        bundle[path] = object_bytes(shared_tour, path)
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 

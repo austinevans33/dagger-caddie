@@ -101,7 +101,7 @@ function renderDirectory(){
   back.href='#tour-field-title';
   back.className='tour-table-toggle';
   detail.replaceChildren(back,portrait(pro.portrait),title,
-   node('small',pro.nationality+' · '+pro.role),node('p',pro.style+' · '+pro.personality+'.'),
+   node('small',pro.nationality+' · '+pro.role),node('p',pro.hometown+' · Age '+pro.age),node('p',pro.style+' · '+pro.personality+'.'),
    node('p',pro.bio),node('p','Strength · '+pro.strength),node('p','Weakness · '+pro.weakness),
    node('h4','Career Record'),node('p',record?
     `${record.starts} starts · ${record.wins} wins · ${record.majors} majors · ${money(careerStandings.get(pro.id)?.earnings??0)} in fictional earnings`:
@@ -117,7 +117,7 @@ function renderDirectory(){
   return;
  }
  const query=directoryName(value('field-search').trim());
- const golfers=Object.values(roster).filter(pro=>directoryName([pro.name,pro.nationality,pro.style,pro.role].join(' ')).includes(query));
+ const golfers=Object.values(roster).filter(pro=>directoryName([pro.name,pro.nationality,pro.hometown,pro.style,pro.role].join(' ')).includes(query));
  const surname=(a,b)=>a.surname.localeCompare(b.surname);
  const sorts={
   featured:(a,b)=>Number(rivals.some(([id])=>id===b.id))-Number(rivals.some(([id])=>id===a.id)),
@@ -132,7 +132,7 @@ function renderDirectory(){
   link.className='tour-golfer';
   const info=node('span','');
   const record=profiles.get(pro.id);
-  info.append(node('strong',pro.name),node('span',pro.nationality+' · '+pro.style),
+  info.append(node('strong',pro.name),node('span',pro.hometown+' · '+pro.style),
    node('small',[pro.role,ranked.has(pro.id)?'Rank '+ranked.get(pro.id):'',
     record?.wins?record.wins+' victories':''].filter(Boolean).join(' · ')));
   link.append(portrait(pro.portrait),info);
@@ -222,6 +222,10 @@ function render({hydrate=false}={}){
   cutStory=margin===0?'Final round · You enter with the lead.':
    'Final round · '+margin+(margin===1?' stroke ':' strokes ')+'to make up.';
  }
+ const oldGuard=rows.find(row=>row.id==='pro-1');
+ const wildcard=rows.find(row=>row.id==='pro-2');
+ set('founders-rivalry',oldGuard&&wildcard?
+  `${oldGuard.name} ${oldGuard.total} · ${wildcard.name} ${wildcard.total} · ${oldGuard.total===wildcard.total?'Level on strokes':(oldGuard.total<wildcard.total?oldGuard.name:wildcard.name)+' ahead by '+Math.abs(oldGuard.total-wildcard.total)}`:'');
  set('cut-story',cutStory);
  if(current&&roundState==='In progress'&&current.cards.length===def.rounds-1&&!player.cut){
   const playing=rows.filter(row=>!row.cut);

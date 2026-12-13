@@ -1,0 +1,356 @@
+[
+ {
+  "id": "pro-1",
+  "name": "Keith Longbottom",
+  "abbreviation": "K. Longbottom",
+  "baseline": 68
+ },
+ {
+  "id": "pro-2",
+  "name": "Lance Minnows",
+  "abbreviation": "L. Minnows",
+  "baseline": 68
+ },
+ {
+  "id": "pro-3",
+  "name": "Cole Darlington",
+  "abbreviation": "C. Darlington",
+  "baseline": 68
+ },
+ {
+  "id": "pro-4",
+  "name": "Javier Montrose",
+  "abbreviation": "J. Montrose",
+  "baseline": 68
+ },
+ {
+  "id": "pro-5",
+  "name": "Marcus Whitaker",
+  "abbreviation": "M. Whitaker",
+  "baseline": 68
+ },
+ {
+  "id": "pro-6",
+  "name": "Beau Treadwell",
+  "abbreviation": "B. Treadwell",
+  "baseline": 68
+ },
+ {
+  "id": "pro-7",
+  "name": "Trey Hollis",
+  "abbreviation": "T. Hollis",
+  "baseline": 68
+ },
+ {
+  "id": "pro-8",
+  "name": "Jordan Abney",
+  "abbreviation": "J. Abney",
+  "baseline": 68
+ },
+ {
+  "id": "pro-9",
+  "name": "Wesley Carmichael",
+  "abbreviation": "W. Carmichael",
+  "baseline": 69
+ },
+ {
+  "id": "pro-10",
+  "name": "Ramon DeSoto",
+  "abbreviation": "R. DeSoto",
+  "baseline": 69
+ },
+ {
+  "id": "pro-11",
+  "name": "Davis Sorrell",
+  "abbreviation": "D. Sorrell",
+  "baseline": 69
+ },
+ {
+  "id": "pro-12",
+  "name": "Ethan Lattimer",
+  "abbreviation": "E. Lattimer",
+  "baseline": 69
+ },
+ {
+  "id": "pro-13",
+  "name": "Mason Brantley",
+  "abbreviation": "M. Brantley",
+  "baseline": 69
+ },
+ {
+  "id": "pro-14",
+  "name": "Travis Lenoir",
+  "abbreviation": "T. Lenoir",
+  "baseline": 69
+ },
+ {
+  "id": "pro-15",
+  "name": "Camden Peake",
+  "abbreviation": "C. Peake",
+  "baseline": 69
+ },
+ {
+  "id": "pro-16",
+  "name": "Isaiah Pemberton",
+  "abbreviation": "I. Pemberton",
+  "baseline": 69
+ },
+ {
+  "id": "pro-17",
+  "name": "Darius Selwyn",
+  "abbreviation": "D. Selwyn",
+  "baseline": 70
+ },
+ {
+  "id": "pro-18",
+  "name": "Miles Bowman",
+  "abbreviation": "M. Bowman",
+  "baseline": 70
+ },
+ {
+  "id": "pro-19",
+  "name": "Garrett Lockhart",
+  "abbreviation": "G. Lockhart",
+  "baseline": 70
+ },
+ {
+  "id": "pro-20",
+  "name": "Matías Olvera",
+  "abbreviation": "M. Olvera",
+  "baseline": 70
+ },
+ {
+  "id": "pro-21",
+  "name": "Wade Kingsbury",
+  "abbreviation": "W. Kingsbury",
+  "baseline": 70
+ },
+ {
+  "id": "pro-22",
+  "name": "Dallas Merritt",
+  "abbreviation": "D. Merritt",
+  "baseline": 70
+ },
+ {
+  "id": "pro-23",
+  "name": "Scott Garza",
+  "abbreviation": "S. Garza",
+  "baseline": 70
+ },
+ {
+  "id": "pro-24",
+  "name": "Devin Calloway",
+  "abbreviation": "D. Calloway",
+  "baseline": 70
+ },
+ {
+  "id": "pro-25",
+  "name": "Amir Choudhury",
+  "abbreviation": "A. Choudhury",
+  "baseline": 71
+ },
+ {
+  "id": "pro-26",
+  "name": "Logan Talbot",
+  "abbreviation": "L. Talbot",
+  "baseline": 71
+ },
+ {
+  "id": "pro-27",
+  "name": "Trevor Cobalt",
+  "abbreviation": "T. Cobalt",
+  "baseline": 71
+ },
+ {
+  "id": "pro-28",
+  "name": "Evan Muncie",
+  "abbreviation": "E. Muncie",
+  "baseline": 71
+ },
+ {
+  "id": "pro-29",
+  "name": "Derek Novak",
+  "abbreviation": "D. Novak",
+  "baseline": 71
+ },
+ {
+  "id": "pro-30",
+  "name": "Grant Iverson",
+  "abbreviation": "G. Iverson",
+  "baseline": 71
+ },
+ {
+  "id": "pro-31",
+  "name": "Theo Ruskin",
+  "abbreviation": "T. Ruskin",
+  "baseline": 71
+ },
+ {
+  "id": "pro-32",
+  "name": "Patrick Kessler",
+  "abbreviation": "P. Kessler",
+  "baseline": 71
+ },
+ {
+  "id": "pro-33",
+  "name": "Anton Bierman",
+  "abbreviation": "A. Bierman",
+  "baseline": 72
+ },
+ {
+  "id": "pro-34",
+  "name": "Miles Buckley",
+  "abbreviation": "M. Buckley",
+  "baseline": 72
+ },
+ {
+  "id": "pro-35",
+  "name": "Andrés Cordero",
+  "abbreviation": "A. Cordero",
+  "baseline": 72
+ },
+ {
+  "id": "pro-36",
+  "name": "Nolan Stockwell",
+  "abbreviation": "N. Stockwell",
+  "baseline": 72
+ },
+ {
+  "id": "pro-37",
+  "name": "Ellis Kendrick",
+  "abbreviation": "E. Kendrick",
+  "baseline": 72
+ },
+ {
+  "id": "pro-38",
+  "name": "Gabe Villareal",
+  "abbreviation": "G. Villareal",
+  "baseline": 72
+ },
+ {
+  "id": "pro-39",
+  "name": "Cameron Radcliffe",
+  "abbreviation": "C. Radcliffe",
+  "baseline": 72
+ },
+ {
+  "id": "pro-40",
+  "name": "Tanner Sutterfield",
+  "abbreviation": "T. Sutterfield",
+  "baseline": 72
+ },
+ {
+  "id": "pro-41",
+  "name": "Leo Salazar",
+  "abbreviation": "L. Salazar",
+  "baseline": 73
+ },
+ {
+  "id": "pro-42",
+  "name": "Emmett Kane",
+  "abbreviation": "E. Kane",
+  "baseline": 73
+ },
+ {
+  "id": "pro-43",
+  "name": "Daniel Carrasco",
+  "abbreviation": "D. Carrasco",
+  "baseline": 73
+ },
+ {
+  "id": "pro-44",
+  "name": "Harvey Brogan",
+  "abbreviation": "H. Brogan",
+  "baseline": 73
+ },
+ {
+  "id": "pro-45",
+  "name": "Alan Wakeland",
+  "abbreviation": "A. Wakeland",
+  "baseline": 73
+ },
+ {
+  "id": "pro-46",
+  "name": "Luke Ehrlich",
+  "abbreviation": "L. Ehrlich",
+  "baseline": 73
+ },
+ {
+  "id": "pro-47",
+  "name": "Reggie Jackson-Lee",
+  "abbreviation": "R. Jackson-Lee",
+  "baseline": 73
+ },
+ {
+  "id": "pro-48",
+  "name": "Carlos Madera",
+  "abbreviation": "C. Madera",
+  "baseline": 73
+ },
+ {
+  "id": "pro-49",
+  "name": "Harper Navarro",
+  "abbreviation": "H. Navarro",
+  "baseline": 74
+ },
+ {
+  "id": "pro-50",
+  "name": "Tyler McKeon",
+  "abbreviation": "T. McKeon",
+  "baseline": 74
+ },
+ {
+  "id": "pro-51",
+  "name": "Miles Fujimoto",
+  "abbreviation": "M. Fujimoto",
+  "baseline": 74
+ },
+ {
+  "id": "pro-52",
+  "name": "Erik Langford",
+  "abbreviation": "E. Langford",
+  "baseline": 74
+ },
+ {
+  "id": "pro-53",
+  "name": "Callan Sweeney",
+  "abbreviation": "C. Sweeney",
+  "baseline": 74
+ },
+ {
+  "id": "pro-54",
+  "name": "Isaac Ridgely",
+  "abbreviation": "I. Ridgely",
+  "baseline": 74
+ },
+ {
+  "id": "pro-55",
+  "name": "Euan MacRae",
+  "abbreviation": "E. MacRae",
+  "baseline": 74
+ },
+ {
+  "id": "pro-56",
+  "name": "Cian Kelleher",
+  "abbreviation": "C. Kelleher",
+  "baseline": 74
+ },
+ {
+  "id": "pro-57",
+  "name": "Julian Warrender",
+  "abbreviation": "J. Warrender",
+  "baseline": 75
+ },
+ {
+  "id": "pro-58",
+  "name": "Kieran Mokoena",
+  "abbreviation": "K. Mokoena",
+  "baseline": 75
+ },
+ {
+  "id": "pro-59",
+  "name": "Riku Matsuda",
+  "abbreviation": "R. Matsuda",
+  "baseline": 75
+ }
+]

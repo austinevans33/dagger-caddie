@@ -1,0 +1,65 @@
+name: Deploy Shared Tour to staging
+
+on:
+  push:
+    branches: [feature/shared-tour-policy]
+    paths: [functions/shared-tour/**, firebase.shared-tour.json, .github/workflows/deploy-shared-tour-staging.yml]
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: Exact candidate SHA on the Shared Tour PR branch
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: shared-tour-staging
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.candidate || github.sha }}
+          fetch-depth: 0
+      - name: Verify candidate
+        env:
+          CANDIDATE: ${{ inputs.candidate || github.sha }}
+        run: |
+          [[ "$CANDIDATE" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          git fetch origin feature/shared-tour-policy
+          git merge-base --is-ancestor "$CANDIDATE" origin/feature/shared-tour-policy
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify Shared Tour policy
+        run: node --test tests/shared-tour-service.test.mjs prototypes/shared-tour/*.test.mjs
+      - name: Verify staging deployment identity is configured
+        env:
+          PROVIDER: ${{ vars.SHARED_TOUR_STAGING_WORKLOAD_IDENTITY_PROVIDER }}
+          ACCOUNT: ${{ vars.SHARED_TOUR_STAGING_DEPLOY_SERVICE_ACCOUNT }}
+        run: |
+          if [[ -z "$PROVIDER" || "$ACCOUNT" != *@dagger-country-club-staging.iam.gserviceaccount.com ]]; then
+            echo "::error::Configure the Shared Tour staging workload identity provider and staging deploy service account."
+            exit 1
+          fi
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.SHARED_TOUR_STAGING_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.SHARED_TOUR_STAGING_DEPLOY_SERVICE_ACCOUNT }}
+      - name: Deploy only the Shared Tour callable
+        run: |
+          npm install --prefix functions/shared-tour
+          npx --yes firebase-tools deploy --only functions:shared-tour:sharedTour --config firebase.shared-tour.json --project dagger-country-club-staging --non-interactive
+      - name: Verify real staging membership and score synchronization
+        env:
+          SHARED_TOUR_DIRECTOR_EMAIL: ${{ secrets.SHARED_TOUR_DIRECTOR_EMAIL }}
+          SHARED_TOUR_DIRECTOR_PASSWORD: ${{ secrets.SHARED_TOUR_DIRECTOR_PASSWORD }}
+          SHARED_TOUR_GUEST_EMAIL: ${{ secrets.SHARED_TOUR_GUEST_EMAIL }}
+          SHARED_TOUR_GUEST_PASSWORD: ${{ secrets.SHARED_TOUR_GUEST_PASSWORD }}
+          SHARED_TOUR_OUTSIDER_EMAIL: ${{ secrets.SHARED_TOUR_OUTSIDER_EMAIL }}
+          SHARED_TOUR_OUTSIDER_PASSWORD: ${{ secrets.SHARED_TOUR_OUTSIDER_PASSWORD }}
+        run: node scripts/shared-tour-staging.mjs
