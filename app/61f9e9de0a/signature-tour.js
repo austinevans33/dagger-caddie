@@ -229,7 +229,7 @@ function render({hydrate=false}={}){
  const events=career.events.filter(e=>e.division===division&&e.season===season);
  const current=events.find(e=>e.eventId===eventId);
  const def=calendar.find(e=>e.id===eventId);
- byId('export').hidden=!career.events.length;
+ byId('export').hidden=!career.events.length&&!career.practiceRounds?.length;
  byId('restore-label').hidden=(!!career.careerId||career.events.length>0);
  const careerEvents=career.events.filter(e=>e.division===division);
  const wins=careerEvents.filter(e=>status(e)==='Complete'&&leaderboard(e).some(row=>row.id==='member'&&!row.cut&&row.rank===1));
