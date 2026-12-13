@@ -1,3 +1,5 @@
+import {loadTour,simulatorScorecards} from './tour-career.js';
+import {careerSimulatorHandicap,formatSimulatorHandicap} from './simulator-handicap.js';
 import {mountBagTools} from './lab-bag-tools.js';
 import {equipmentImage,findEquipmentClub,illustrateClubSelect,readEquipmentBag} from './equipment-collection.js';
 import {mountLabEquipment} from './lab-equipment.js';
@@ -7,6 +9,20 @@ import {normalizeShotMeasurement} from './measured-shot-dispersion.js';
 import {launchMonitorBatch,mergeLaunchMonitorBatch,parseLaunchMonitorCsv,readMonitorExport,mapMonitorExport} from './launch-monitor-import.js';
 
 applySignature(document);
+function refreshSimulatorTrend(){
+ try{
+  const career=loadTour(localStorage);
+  const rounds=simulatorScorecards(career);
+  if(!rounds.length)return;
+  const index=careerSimulatorHandicap(career);
+  const average=(rounds.reduce((sum,round)=>sum+round.total,0)/rounds.length).toFixed(1);
+  document.getElementById('lab-simulator-trend').textContent=
+   'Simulator scoring average '+average+(index.index===null?'':' · Simulator HCP '+formatSimulatorHandicap(index.index));
+ }catch{}
+}
+refreshSimulatorTrend();
+window.addEventListener('pageshow',refreshSimulatorTrend);
+
 const hero = signatureHero(document, {title:'The Lab', subtitle:'Player performance', art:'./lab-art/greeting.webp', base:'../../'});
 hero.classList.add('signature-standalone-hero');
 document.querySelector('.lab-mast').replaceWith(hero);

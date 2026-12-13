@@ -1,3 +1,4 @@
+import {careerSimulatorHandicap,formatSimulatorHandicap} from './simulator-handicap.js';
 import {loadTour,simulatorScorecards,status as tourStatus,leaderboard as tourLeaderboard} from './tour-career.js';
 import {clubhouseIcon, signatureDock, signatureHero} from './signature-system.js?v=visual-shell-1';
 import {readChampionships} from './trip-championship.js';
@@ -125,8 +126,19 @@ function refreshRecord() {
         tourLeaderboard(event).some(row=>row.id==='member'&&!row.cut&&row.rank===1)).length]);
   }
   const simulator=tour?simulatorScorecards(tour):[];
+  const simHandicap=tour?careerSimulatorHandicap(tour):null;
+  get('record-simulator-index').textContent=simHandicap?.index==null?
+   `${simHandicap?.eligible.length??0} of 3 eligible rounds · ${simulator.length} simulator rounds saved`:
+   formatSimulatorHandicap(simHandicap.index)+(simHandicap.provisional?' · Provisional':' · Established')+
+    ' · '+{auto:'Automatic putting',gimme:'Gimmes',manual:'Manual putting'}[simHandicap.putting];
+  const method={published:'Published outdoor reference',member:'Member-entered',simulator:'Simulator rating',standard:'Standard Dagger Settings'};
+  get('record-simulator-differentials').replaceChildren(...(simHandicap?.eligible??[]).slice(-5).reverse().map(row=>
+   element('li',`${row.date} · ${row.card.course} · ${row.card.total} gross · ${row.differential.toFixed(1)} differential · ${method[row.reference.method]} (${row.reference.rating}/${row.reference.slope})`)));
+  get('record-simulator-history').replaceChildren(...(simHandicap?.history??[]).slice(-10).reverse().map(row=>
+   element('li',`${row.date} · Simulator HCP ${formatSimulatorHandicap(row.index)}`)));
   if(simulator.length)stats.push(['Simulator rounds',simulator.length],
-    ['Best simulator gross',Math.min(...simulator.map(round=>round.total))]);
+    ['Best simulator gross',Math.min(...simulator.map(round=>round.total))],
+    ['Simulator scoring average',(simulator.reduce((sum,round)=>sum+round.total,0)/simulator.length).toFixed(1)]);
   get('record-career').replaceChildren(...stats.flatMap(([label,value]) => [element('dt',label),element('dd',value)]));
   const formatNames = {gross: 'Gross', net: 'Net', 'team-gross': 'Team gross', 'team-net': 'Team net', match: 'Match play', mixed: 'Mixed'};
   const earnedReceipts = (receipts || []).filter(entry => ['beat','matched','won'].includes(entry.receipt?.outcome));
