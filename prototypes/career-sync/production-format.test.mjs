@@ -4,6 +4,7 @@ import {loadTour,saveSimulatorRound,saveTourRound,TOUR_KEY} from '../../app/61f9
 import {readCareerBackup,restoreCareerBackup} from '../../app/61f9e9de0a/tour-career-recovery.js';
 import {planCareerSync} from './reconcile.mjs';
 import {careerSnapshotService} from './snapshots.mjs';
+import {firestoreCareerStore} from './firestore-store.mjs';
 
 function device(){
  const data=new Map();
@@ -23,16 +24,20 @@ test('a real-format backup restores one practice card, one Tour card, and the sa
 
  const cloudData=new Map();
  const uid='test-member';
- const service=careerSnapshotService({
-  readCareer:readCareerBackup,
-  store:{
-   read:async member=>cloudData.get(member),
-   transact:(member,operation)=>operation({
-    read:async()=>cloudData.get(member),
-    write:async value=>cloudData.set(member,value)
-   })
-  }
- });
+ const db={
+  collection(name){
+   assert.equal(name,'memberCareerSnapshots');
+   return {doc(id){
+    assert.match(id,/^[0-9a-f]{64}$/);
+    return {id,get:async()=>({data:()=>cloudData.get(id)})};
+   }};
+  },
+  runTransaction:async operation=>operation({
+   get:ref=>ref.get(),
+   set:(ref,value)=>cloudData.set(ref.id,value)
+  })
+ };
+ const service=careerSnapshotService({readCareer:readCareerBackup,store:firestoreCareerStore(db)});
  const plan=planCareerSync({uid,localRaw:raw,cloud:null,readCareer:readCareerBackup});
  assert.equal(plan.action,'confirm-import');
  const submitted=await service({auth:{uid},data:{action:'save',raw,
