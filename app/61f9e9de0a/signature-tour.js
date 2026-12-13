@@ -1,6 +1,6 @@
 import {readCareerBackup,restoreCareerBackup} from './tour-career-recovery.js';
 import {signatureDock,signatureHero,clubhouseIcon} from './signature-system.js';
-import {calendar,crownQualification,leaderboard,loadTour,parseScores,saveTourRound,seasonStandings,status} from './tour-career.js';
+import {calendar,championshipAvailable,championshipOpening,crownQualification,leaderboard,loadTour,parseScores,saveTourRound,seasonStandings,status} from './tour-career.js';
 
 import {clubhouseTour,identities,roster,seasonArchive,tourHistory} from './tour-universe.js';
 import {extractScorecard,mergeScorecardImages,readScorecardImage} from './tour-scorecard-import.js';
@@ -183,11 +183,13 @@ function render({hydrate=false}={}){
  byId('broadcast-art').style.setProperty('--tour-event-art',
   'url("'+new URL(identity.art,import.meta.url).href+'")');
  const qualification=crownQualification(events);
+ const opens=championshipOpening(season,eventId);
+ const upcoming=!current&&!championshipAvailable(season,eventId);
  const locked=eventId==='crown'&&!qualification.eligible;
  byId('screenshot-desk').hidden=division!=='simulator'||locked||!def.rounds;
  form.hidden=!def.rounds;
- byId('round-link').hidden=!def.rounds||locked;
- const roundState=current?status(current):!def.rounds?'Team competition':locked?'Qualification required':'Open for entry';
+ byId('round-link').hidden=!def.rounds||locked||upcoming;
+ const roundState=current?status(current):!def.rounds?'Team competition':upcoming?'Upcoming':locked?'Qualification required':'Open for entry';
  const previous=career.events.filter(e=>e.eventId===eventId&&e.division===division&&e.season<season&&status(e)!=='In progress')
   .sort((a,b)=>b.season-a.season)[0];
  const defending=previous?leaderboard(previous).filter(row=>!row.cut&&row.rank===1).map(row=>row.name).join(' & '):'';
@@ -197,7 +199,7 @@ function render({hydrate=false}={}){
  const player=rows.find(row=>row.id==='member');
  const lead=rows[0];
  set('current-position',player?player.cut?'Missed the Cut':`Position ${player.rank} · ${player.total} Strokes`:'');
- set('entry-eligibility',locked?qualification.reason:'');
+ set('entry-eligibility',upcoming?'Opens '+opens+' · Available after opening.':locked?qualification.reason:'');
  document.querySelector('.signature-destination-hero').style.setProperty('--signature-hero-art',`url("${new URL(identity.art,import.meta.url).href}")`);
  if(player){
   const complete=roundState==='Complete';
@@ -274,7 +276,11 @@ function render({hydrate=false}={}){
   const entered=events.find(e=>e.eventId===item.id);
   button.type='button';
   const text=node('span',item.name);
-  text.append(node('small',entered?status(entered):item.rounds?item.tier:'Team Format Pending'));
+  const opening=championshipOpening(season,item.id);
+  const access=entered?status(entered):!item.rounds?'Team Format Pending':
+   !championshipAvailable(season,item.id)?'Upcoming · '+opening:
+   item.id==='crown'&&!qualification.eligible?'Qualification Required':'Available';
+  text.append(node('small',access),node('span',identities[item.id].preview));
   button.replaceChildren(artImage(identities[item.id].art),text);
   if(item.id===eventId)button.setAttribute('aria-current','true');
   button.onclick=()=>{if(item.id!==eventId&&mayLeaveEntry()){eventId=item.id;resetEntry();render({hydrate:true});}else if(item.id!==eventId)return; location.hash='tour-event-title';};

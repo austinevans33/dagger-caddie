@@ -10,6 +10,19 @@ export const calendar = [
  ['dagger','Dagger Championship',4,'Major'], ['crown','Crown Final',4,'Season finale']
 ].map(([id,name,rounds,tier='Championship'])=>({id,name,rounds,tier}));
 
+// Regular play starts in January. July and September are open for
+// practice and catch-up. November hosts the Crown Final.
+const openingMonths={founders:1,sandhills:2,heritage:3,blackwood:4,coastal:5,
+ sovereign:6,iron:8,dagger:10,crown:11};
+export function championshipOpening(year,id){
+ const month=openingMonths[id];
+ return year>=2027&&month?year+'-'+String(month).padStart(2,'0')+'-01':null;
+}
+export function championshipAvailable(year,id,now=Date.now()){
+ const opening=championshipOpening(year,id);
+ return !opening||now>=Date.parse(opening);
+}
+
 // Existing solo events use 59 fictional starters and one member. The reserve
 // remains available to future formats without changing historical fields or cuts.
 export const field = Array.from({length:59},(_,index)=>{
@@ -102,11 +115,15 @@ export function saveTourRound(storage,input){
  const metrics=reviewScorecardMetrics(input.metrics??'');
  const eventKey=[season,division,input.eventId].join('|');
  let event=career.events.find(item=>item.key===eventKey);
+ if(!event&&!championshipAvailable(season,input.eventId))
+  throw Error('This championship opens on '+championshipOpening(season,input.eventId)+'.');
  if(input.eventId==='crown'&&!event){
   const eligibility=crownQualification(career.events.filter(item=>item.season===season&&item.division===division));
   if(!eligibility.eligible)throw Error(eligibility.reason);
  }
  const correction=input.correct===true;
+ const opens=championshipOpening(season,input.eventId);
+ if(!event&&opens&&date<opens)throw Error('Only rounds played after the championship opens can count.');
  const previous=event?.cards.at(-1);
  if(correction&&!previous)throw Error('There is no confirmed round to correct.');
  if(event&&!correction&&status(event)!=='In progress')throw Error('This championship has concluded for this division.');
