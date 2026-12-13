@@ -125,3 +125,22 @@ test('featured dates never close championship play, and only the server unlocks 
  assert.equal(resumed.membership[0].status,'In Progress');
  assert.equal(resumed.state,'open');
 });
+
+test('expired invitations and membership locks preserve existing members and score access',async()=>{
+ const {call,setTime}=fixture();
+ const {id:eventId}=await call('director','create',create);
+ const expired=await call('director','invite',{eventId});
+ setTime(start+2*86400000);
+ await assert.rejects(call('guest','join',{eventId,invite:expired.invite}),{sharedTourCode:'not-found'});
+ const claimed=await call('director','invite',{eventId});
+ const spare=await call('director','invite',{eventId});
+ const joined=await call('guest','join',{eventId,invite:claimed.invite});
+ await assert.rejects(call('guest','lock-membership',{eventId}),{sharedTourCode:'permission-denied'});
+ await call('director','lock-membership',{eventId});
+ await assert.rejects(call('other','join',{eventId,invite:spare.invite}),{sharedTourCode:'failed-precondition'});
+ const retry=await call('guest','join',{eventId,invite:claimed.invite});
+ assert.equal(retry.memberId,joined.memberId);
+ assert.equal(retry.membership.length,2);
+ await call('guest','submit',{eventId,...submission,date:'2026-12-16'});
+ assert.equal((await call('guest','read',{eventId})).cards[0].gross,72);
+});
