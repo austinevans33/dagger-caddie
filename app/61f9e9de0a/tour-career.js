@@ -77,18 +77,13 @@ export function crownQualification(events) {
  return {eligible:false,reason:'Crown Final entry requires a major victory or three completed championship finishes.'};
 }
 
-export function saveTourRound(storage,input){
- const career=loadTour(storage);
- const definition=calendar.find(item=>item.id===input.eventId);
- const {season,division,date,putting,mulligans}=input;
- const course=input.course.trim();
- const tee=input.tee.trim();
- const member=career.events[0]?.member??input.member.trim();
+function readRoundInput(input,division){
+ const {date,putting,mulligans}=input;
+ const course=input.course.trim(),tee=input.tee.trim();
  const simulatorRules=division==='simulator'?String(input.simulatorRules??'').trim():'';
- if(!definition?.rounds||!Number.isInteger(season)||season<2000||season>9999||
-  !['simulator','outdoor'].includes(division)||!/^\d{4}-\d{2}-\d{2}$/.test(date)||
-  !Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date||!course||!tee||!member)
-  throw Error('Choose an event and provide the season, golfer, course, tees and round date.');
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||
+  new Date(date).toISOString().slice(0,10)!==date||!course||!tee)
+  throw Error('Enter the course, tees and round date.');
  if(!['manual','auto','gimme','other'].includes(putting)||!['none','allowed'].includes(mulligans)||
   (division==='outdoor'&&putting!=='manual'))
   throw Error('Confirm the putting method and mulligan rules. Outdoor rounds require manual putting.');
@@ -100,6 +95,60 @@ export function saveTourRound(storage,input){
  if((!scores||enteredTotal)&&(!/^\d{2,3}$/.test(enteredTotal)||Number(enteredTotal)!==total||total<18||total>360))
   throw Error(scores?'Gross score must match the hole scores.':'Enter an 18-hole gross score from 18 to 360.');
  const metrics=reviewScorecardMetrics(input.metrics??'');
+ const settings={course,tee,putting,mulligans,simulatorRules};
+ const signature=JSON.stringify([division,course.toLowerCase(),tee.toLowerCase(),date,scores??total]);
+ const card={date,...(scores?{scores}:{}),total,signature,...(metrics.length?{metrics}:{})};
+ return {settings,card};
+}
+
+function duplicateRound(settings,card,record,other){
+ return settings.course.toLowerCase()===record.course.toLowerCase()&&
+  settings.tee.toLowerCase()===record.tee.toLowerCase()&&card.date===other.date&&card.total===other.total&&
+  (!other.scores||!card.scores||JSON.stringify(other.scores)===JSON.stringify(card.scores));
+}
+
+export function simulatorScorecards(career){
+ return [...(career.practiceRounds??[]).map(round=>({...round,source:'Simulator Round'})),
+  ...career.events.filter(event=>event.division==='simulator').flatMap(event=>event.cards.map(card=>({
+   ...card,course:event.course,tee:event.tee,putting:event.putting,mulligans:event.mulligans,
+   simulatorRules:event.simulatorRules,source:event.name
+  })))];
+}
+
+export function saveSimulatorRound(storage,input){
+ const career=loadTour(storage);
+ const {settings,card}=readRoundInput(input,'simulator');
+ const rounds=career.practiceRounds??[];
+ const previous=rounds.find(round=>round.id===input.practiceId);
+ if(input.practiceId&&(!previous||input.expectedCard!==JSON.stringify(previous)))
+  throw Error('This saved round changed. Reopen its scorecard to make a correction.');
+ if(rounds.some(other=>other.id!==previous?.id&&duplicateRound(settings,card,other,other))||
+  career.events.some(event=>event.division==='simulator'&&event.cards.some(other=>duplicateRound(settings,card,event,other))))
+  throw Error('That scorecard is already recorded.');
+ const record={...settings,...card,id:previous?.id??globalThis.crypto.randomUUID()};
+ if(previous){
+  const {corrections,...oldCard}=previous;
+  record.corrections=[...(corrections??[]),oldCard];
+ }
+ career.careerId??=globalThis.crypto.randomUUID();
+ career.practiceRounds=previous?rounds.map(round=>round.id===previous.id?record:round):[...rounds,record];
+ const {putting,mulligans,simulatorRules}=settings;
+ career.preferences={...career.preferences,simulator:{putting,mulligans,simulatorRules}};
+ storage.setItem(TOUR_KEY,JSON.stringify(career));
+ return record;
+}
+
+export function saveTourRound(storage,input){
+ const career=loadTour(storage);
+ const definition=calendar.find(item=>item.id===input.eventId);
+ const {season,division}=input;
+ const member=career.events[0]?.member??input.member.trim();
+ if(!definition?.rounds||!Number.isInteger(season)||season<2000||season>9999||
+  !['simulator','outdoor'].includes(division)||!member)
+  throw Error('Choose an event and provide the season and golfer.');
+ const {settings,card}=readRoundInput(input,division);
+ const {date,total,scores=null,metrics=[]}=card;
+ const {course,tee,putting,mulligans,simulatorRules}=settings;
  const eventKey=[season,division,input.eventId].join('|');
  let event=career.events.find(item=>item.key===eventKey);
  if(input.eventId==='crown'&&!event){
@@ -110,21 +159,19 @@ export function saveTourRound(storage,input){
  const previous=event?.cards.at(-1);
  if(correction&&!previous)throw Error('There is no confirmed round to correct.');
  if(event&&!correction&&status(event)!=='In progress')throw Error('This championship has concluded for this division.');
- const settings={course,tee,putting,mulligans,simulatorRules};
  if(event&&Object.keys(settings).some(key=>(event[key]??'')!==settings[key]))
   throw Error('Course, tees and competition conditions are locked for this championship.');
  if(correction&&input.expectedRound!==undefined&&
   (input.expectedRound!==event.cards.length||input.expectedSignature!==previous.signature||
    (input.expectedCard!==undefined&&input.expectedCard!==JSON.stringify(previous))))
   throw Error('This saved round changed. Reopen its scorecard to make a correction.');
- const signature=JSON.stringify([division,course.toLowerCase(),tee.toLowerCase(),date,scores??total]);
  const sameDetails=card=>JSON.stringify(card.scores??null)===JSON.stringify(scores);
  const duplicate=career.events.some(item=>item.division===division&&item.course.toLowerCase()===course.toLowerCase()&&
   item.tee.toLowerCase()===tee.toLowerCase()&&item.cards.some(card=>card.date===date&&card.total===total&&
   (card===previous&&correction
    ?sameDetails(card)&&JSON.stringify(card.metrics??[])===JSON.stringify(metrics)
    :!card.scores||!scores||sameDetails(card))));
- if(duplicate)throw Error('That scorecard is already recorded.');
+ if(duplicate||(division==='simulator'&&(career.practiceRounds??[]).some(round=>duplicateRound(settings,card,round,round))))throw Error('That scorecard is already recorded.');
  const preceding=event?.cards[correction?event.cards.length-2:event.cards.length-1];
  if(preceding&&date<preceding.date)throw Error('Round dates must follow play order.');
  if(!event){
@@ -134,7 +181,6 @@ export function saveTourRound(storage,input){
    Array.from({length:definition.rounds},(_,i)=>proScore(event,pro,i+1))]));
   career.events.push(event);
  }
- const card={date,...(scores?{scores}:{}),total,signature,...(metrics.length?{metrics}:{})};
  if(correction){
   event.corrections.push({round:event.cards.length,previous,recordedAt:new Date().toISOString()});
   event.cards[event.cards.length-1]=card;

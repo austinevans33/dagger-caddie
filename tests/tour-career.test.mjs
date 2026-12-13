@@ -71,3 +71,24 @@ test('a total-only round advances an existing career without adding fictional ho
   {...round,eventId:'sandhills',date:'2026-12-14',scores:'',total:'75'}),/Storage full/);
  assert.equal(store.getItem('dcc_solo_tour_v1'),raw);
 });
+
+test('practice scorecards share recovery and preferences without advancing a championship',async()=>{
+ const {saveSimulatorRound,simulatorScorecards}=await import('../app/61f9e9de0a/tour-career.js');
+ const {readCareerBackup}=await import('../app/61f9e9de0a/tour-career-recovery.js');
+ const store=new Map();
+ const storage={getItem:key=>store.get(key)??null,setItem:(key,value)=>store.set(key,value)};
+ const practice={course:'Pebble Beach',tee:'Blue',date:'2026-12-13',putting:'auto',mulligans:'none',
+  simulatorRules:'Full Swing Pro 2.0',total:'72',metrics:'Total putts: 30'};
+ const card=saveSimulatorRound(storage,practice);
+ const history=loadTour(storage);
+ assert.deepEqual(history.events,[]);
+ assert.equal(simulatorScorecards(history)[0].total,72);
+ assert.equal(readCareerBackup([...store.values()][0]).practiceRounds[0].id,card.id);
+ assert.equal(history.preferences.simulator.simulatorRules,'Full Swing Pro 2.0');
+ assert.throws(()=>saveSimulatorRound(storage,practice),/already recorded/);
+ assert.throws(()=>saveTourRound(storage,{...practice,eventId:'founders',season:2026,division:'simulator',member:'Member'}),/already recorded/);
+ const corrected=saveSimulatorRound(storage,{...practice,total:'71',practiceId:card.id,expectedCard:JSON.stringify(card)});
+ assert.equal(corrected.id,card.id);
+ assert.equal(corrected.corrections[0].total,72);
+ assert.equal(simulatorScorecards(loadTour(storage)).length,1);
+});
