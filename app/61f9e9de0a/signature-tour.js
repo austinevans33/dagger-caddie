@@ -1,6 +1,6 @@
 import {readCareerBackup,restoreCareerBackup} from './tour-career-recovery.js';
 import {signatureDock,signatureHero,clubhouseIcon} from './signature-system.js';
-import {calendar,crownQualification,leaderboard,loadTour,parseScores,saveTourRound,seasonStandings,status} from './tour-career.js';
+import {calendar,championshipAvailable,championshipOpening,crownQualification,leaderboard,loadTour,parseScores,saveSimulatorRound,saveTourRound,simulatorScorecards,seasonStandings,status} from './tour-career.js';
 
 import {clubhouseTour,identities,roster,seasonArchive,tourHistory} from './tour-universe.js';
 import {extractScorecard,mergeScorecardImages,readScorecardImage} from './tour-scorecard-import.js';
@@ -14,6 +14,7 @@ let mode='idle';
 let editing=null;
 const now=new Date();
 const route=new URLSearchParams(location.search);
+const practice=route.get('mode')==='simulator';
 if(!route.has('event')&&!route.has('season')&&!route.has('division')){
  const resume=new URL(clubhouseTour(localStorage,now.getFullYear()).href,location.href);
  for(const [key,setting] of resume.searchParams)route.set(key,setting);
@@ -21,12 +22,12 @@ if(!route.has('event')&&!route.has('season')&&!route.has('division')){
 let eventId=calendar.find(event=>event.id===route.get('event'))?.id??calendar[0].id;
 const routeSeason=Number(route.get('season'));
 byId('season').value=Number.isInteger(routeSeason)&&routeSeason>=2000&&routeSeason<=9999?routeSeason:now.getFullYear();
-if(route.get('division')==='outdoor')byId('division').value='outdoor';
+if(!practice&&route.get('division')==='outdoor')byId('division').value='outdoor';
 byId('date').value=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
 
-byId('hero').replaceWith(signatureHero(document,{title:'The Dagger Tour',subtitle:'Your professional golf career',
+byId('hero').replaceWith(signatureHero(document,{title:practice?'Simulator Round':'The Dagger Tour',subtitle:practice?'Club Record':'Your professional golf career',
  art:identities.founders.art,base:'./'}));
-document.body.append(signatureDock(document,{current:'tour',icon:clubhouseIcon,labLabel:'The Lab'}));
+document.body.append(signatureDock(document,{current:practice?'play':'tour',icon:clubhouseIcon,labLabel:'The Lab'}));
 
 function node(tag,text){
  const el=document.createElement(tag);
@@ -101,7 +102,7 @@ function renderDirectory(){
   back.href='#tour-field-title';
   back.className='tour-table-toggle';
   detail.replaceChildren(back,portrait(pro.portrait),title,
-   node('small',pro.nationality+' · '+pro.role),node('p',pro.style+' · '+pro.personality+'.'),
+   node('small',pro.nationality+' · '+pro.role),node('p',pro.hometown+' · Age '+pro.age),node('p',pro.style+' · '+pro.personality+'.'),
    node('p',pro.bio),node('p','Strength · '+pro.strength),node('p','Weakness · '+pro.weakness),
    node('h4','Career Record'),node('p',record?
     `${record.starts} starts · ${record.wins} wins · ${record.majors} majors · ${money(careerStandings.get(pro.id)?.earnings??0)} in fictional earnings`:
@@ -117,7 +118,7 @@ function renderDirectory(){
   return;
  }
  const query=directoryName(value('field-search').trim());
- const golfers=Object.values(roster).filter(pro=>directoryName([pro.name,pro.nationality,pro.style,pro.role].join(' ')).includes(query));
+ const golfers=Object.values(roster).filter(pro=>directoryName([pro.name,pro.nationality,pro.hometown,pro.style,pro.role].join(' ')).includes(query));
  const surname=(a,b)=>a.surname.localeCompare(b.surname);
  const sorts={
   featured:(a,b)=>Number(rivals.some(([id])=>id===b.id))-Number(rivals.some(([id])=>id===a.id)),
@@ -132,7 +133,7 @@ function renderDirectory(){
   link.className='tour-golfer';
   const info=node('span','');
   const record=profiles.get(pro.id);
-  info.append(node('strong',pro.name),node('span',pro.nationality+' · '+pro.style),
+  info.append(node('strong',pro.name),node('span',pro.hometown+' · '+pro.style),
    node('small',[pro.role,ranked.has(pro.id)?'Rank '+ranked.get(pro.id):'',
     record?.wins?record.wins+' victories':''].filter(Boolean).join(' · ')));
   link.append(portrait(pro.portrait),info);
@@ -141,6 +142,7 @@ function renderDirectory(){
 }
 
 function showDestination({focus=false}={}){
+ if(practice)return;
  const hash=location.hash.slice(1);
  const profile=Object.hasOwn(roster,hash);
  const dest=profile?'tour-field-title':hash;
@@ -162,13 +164,72 @@ byId('field-search').addEventListener('input',renderDirectory);
 byId('field-sort').addEventListener('change',renderDirectory);
 window.addEventListener('hashchange',()=>showDestination({focus:true}));
 
+function renderPractice(career,hydrate){
+ const rounds=career.practiceRounds??[];
+ document.querySelector('.tour-navigation').hidden=true;
+ byId('rules-link').hidden=true;
+ byId('tournament-options').hidden=true;
+ byId('season').required=false;
+ byId('member').required=false;
+ byId('member').closest('label').hidden=true;
+ byId('export').hidden=!rounds.length&&!career.events.length;
+ byId('restore-label').hidden=!!career.careerId||career.events.length>0;
+ byId('card-title').textContent='Simulator History';
+ set('card',rounds.length?`${rounds.length} signed simulator ${rounds.length===1?'round':'rounds'}`:'Your signed simulator rounds are saved here.');
+ set('event-title','Record a Simulator Round');
+ document.getElementById('round').textContent=editing?'Correct Scorecard':'Sign Your Scorecard';
+ byId('methods').hidden=mode!=='idle';
+ form.hidden=mode!=='manual';
+ byId('screenshot-desk').hidden=mode!=='upload';
+ byId('signed').hidden=mode!=='signed';
+ byId('cancel-entry').textContent='Back to Simulator Round';
+ byId('return-central').textContent='Record Another Round';
+ const receiptLink=byId('signed').querySelector('[href="#tour-board-title"]');
+ if(receiptLink){receiptLink.href='./club-record.html#stats';receiptLink.textContent='View Club Record';}
+ if(hydrate){
+  const preferences=career.preferences?.simulator??career.events.filter(event=>event.division==='simulator').at(-1);
+  byId('putting').value=preferences?.putting??'';
+  byId('mulligans').value=preferences?.mulligans??'';
+  const platform=preferences?.simulatorRules??'';
+  const known=[...byId('platform').options].some(option=>option.value===platform);
+  byId('platform').value=known?platform:'Other';
+  byId('simulatorRules').value=known?'':platform;
+ }
+ const saved=byId('saved-round');
+ saved.replaceChildren();
+ if(mode==='idle'&&rounds.length){
+  const history=node('details','');
+  history.append(node('summary','Saved Simulator Rounds'));
+  for(const round of [...rounds].reverse()){
+   const item=node('button',`${round.date} · ${round.course} · ${round.total}`);
+   item.className='tour-table-toggle';
+   item.type='button';
+   item.onclick=()=>{
+    editing={practiceId:round.id,expectedCard:JSON.stringify(round)};
+    startEntry('manual');
+    for(const key of ['course','tee','date','total','putting','mulligans'])byId(key).value=round[key];
+    const known=[...byId('platform').options].some(option=>option.value===round.simulatorRules);
+    byId('platform').value=known?round.simulatorRules:'Other';
+    byId('simulatorRules').value=known?'':round.simulatorRules;
+    byId('scores').value=round.scores?.join(' ')??'';
+    byId('metrics').value=formatMetrics(round.metrics??[]);
+    updateConditions();
+   };
+   history.append(item);
+  }
+  saved.append(history);
+ }
+ updateConditions();
+}
+
 function render({hydrate=false}={}){
  const career=loadTour(localStorage);
+ if(practice){renderPractice(career,hydrate);return;}
  const division=value('division'),season=Number(value('season'));
  const events=career.events.filter(e=>e.division===division&&e.season===season);
  const current=events.find(e=>e.eventId===eventId);
  const def=calendar.find(e=>e.id===eventId);
- byId('export').hidden=!career.events.length;
+ byId('export').hidden=!career.events.length&&!career.practiceRounds?.length;
  byId('restore-label').hidden=(!!career.careerId||career.events.length>0);
  const careerEvents=career.events.filter(e=>e.division===division);
  const wins=careerEvents.filter(e=>status(e)==='Complete'&&leaderboard(e).some(row=>row.id==='member'&&!row.cut&&row.rank===1));
@@ -183,11 +244,13 @@ function render({hydrate=false}={}){
  byId('broadcast-art').style.setProperty('--tour-event-art',
   'url("'+new URL(identity.art,import.meta.url).href+'")');
  const qualification=crownQualification(events);
+ const opens=championshipOpening(season,eventId);
+ const upcoming=!current&&!championshipAvailable(season,eventId);
  const locked=eventId==='crown'&&!qualification.eligible;
  byId('screenshot-desk').hidden=division!=='simulator'||locked||!def.rounds;
  form.hidden=!def.rounds;
- byId('round-link').hidden=!def.rounds||locked;
- const roundState=current?status(current):!def.rounds?'Team competition':locked?'Qualification required':'Open for entry';
+ byId('round-link').hidden=!def.rounds||locked||upcoming;
+ const roundState=current?status(current):!def.rounds?'Team competition':upcoming?'Upcoming':locked?'Qualification required':'Open for entry';
  const previous=career.events.filter(e=>e.eventId===eventId&&e.division===division&&e.season<season&&status(e)!=='In progress')
   .sort((a,b)=>b.season-a.season)[0];
  const defending=previous?leaderboard(previous).filter(row=>!row.cut&&row.rank===1).map(row=>row.name).join(' & '):'';
@@ -197,7 +260,7 @@ function render({hydrate=false}={}){
  const player=rows.find(row=>row.id==='member');
  const lead=rows[0];
  set('current-position',player?player.cut?'Missed the Cut':`Position ${player.rank} · ${player.total} Strokes`:'');
- set('entry-eligibility',locked?qualification.reason:'');
+ set('entry-eligibility',upcoming?'Opens '+opens+' · Available after opening.':locked?qualification.reason:'');
  document.querySelector('.signature-destination-hero').style.setProperty('--signature-hero-art',`url("${new URL(identity.art,import.meta.url).href}")`);
  if(player){
   const complete=roundState==='Complete';
@@ -222,6 +285,10 @@ function render({hydrate=false}={}){
   cutStory=margin===0?'Final round · You enter with the lead.':
    'Final round · '+margin+(margin===1?' stroke ':' strokes ')+'to make up.';
  }
+ const oldGuard=rows.find(row=>row.id==='pro-1');
+ const wildcard=rows.find(row=>row.id==='pro-2');
+ set('founders-rivalry',oldGuard&&wildcard?
+  `${oldGuard.name} ${oldGuard.total} · ${wildcard.name} ${wildcard.total} · ${oldGuard.total===wildcard.total?'Level on strokes':(oldGuard.total<wildcard.total?oldGuard.name:wildcard.name)+' ahead by '+Math.abs(oldGuard.total-wildcard.total)}`:'');
  set('cut-story',cutStory);
  if(current&&roundState==='In progress'&&current.cards.length===def.rounds-1&&!player.cut){
   const playing=rows.filter(row=>!row.cut);
@@ -274,7 +341,11 @@ function render({hydrate=false}={}){
   const entered=events.find(e=>e.eventId===item.id);
   button.type='button';
   const text=node('span',item.name);
-  text.append(node('small',entered?status(entered):item.rounds?item.tier:'Team Format Pending'));
+  const opening=championshipOpening(season,item.id);
+  const access=entered?status(entered):!item.rounds?'Team Format Pending':
+   !championshipAvailable(season,item.id)?'Upcoming · '+opening:
+   item.id==='crown'&&!qualification.eligible?'Qualification Required':'Available';
+  text.append(node('small',access),node('span',identities[item.id].preview));
   button.replaceChildren(artImage(identities[item.id].art),text);
   if(item.id===eventId)button.setAttribute('aria-current','true');
   button.onclick=()=>{if(item.id!==eventId&&mayLeaveEntry()){eventId=item.id;resetEntry();render({hydrate:true});}else if(item.id!==eventId)return; location.hash='tour-event-title';};
@@ -345,7 +416,7 @@ function startEntry(next){
 }
 byId('export').onclick=()=>{
  const career=loadTour(localStorage);
- if(!career.events.length)return;
+ if(!career.events.length&&!career.practiceRounds?.length)return;
  const url=URL.createObjectURL(new Blob([JSON.stringify(career,null,2)],{type:'application/json'}));
  const link=node('a','');
  link.href=url;link.download='dagger-tour-career.json';
@@ -361,8 +432,8 @@ byId('restore').onchange=async event=>{
   if(file.size>5*1024*1024)throw Error('Choose a Tour backup under 5 MB.');
   const raw=await file.text();
   const career=readCareerBackup(raw);
-  const rounds=career.events.reduce((count,item)=>count+item.cards.length,0);
-  if(!confirm('Restore '+rounds+' signed Tour round'+(rounds===1?'':'s')+' into this browser?'))return;
+  const rounds=career.events.reduce((count,item)=>count+item.cards.length,career.practiceRounds?.length??0);
+  if(!confirm('Restore '+rounds+' signed round'+(rounds===1?'':'s')+' into this browser?'))return;
   restoreCareerBackup(localStorage,raw);
   resetEntry();
   render({hydrate:true});
@@ -513,6 +584,21 @@ form.onsubmit=event=>{
  event.preventDefault();
  try{
   const career=loadTour(localStorage);
+  if(practice){
+   const before=simulatorScorecards(career);
+   const inputs=Object.fromEntries(fields.map(key=>[key,value(key)]));
+   inputs.simulatorRules=value('platform')==='Other'?value('simulatorRules').trim()||'Other':value('platform');
+   const round=saveSimulatorRound(localStorage,{...inputs,...editing});
+   resetEntry();
+   mode='signed';
+   set('signed-championship',round.course+' · '+round.tee+' tees');
+   set('signed-total',round.total+' strokes');
+   set('signed-position',before.length&&before.every(card=>card.total>round.total)?'New Personal Simulator Best':'');
+   set('signed-next','');
+   render();
+   byId('signed').focus();
+   return;
+  }
   const season=Number(value('season')),division=value('division');
   const before=career.events.find(item=>item.season===season&&item.division===division&&item.eventId===eventId);
   const previousRank=before&&leaderboard(before).find(row=>row.id==='member').rank;
