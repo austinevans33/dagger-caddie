@@ -1599,3 +1599,34 @@ test('Play records an ordinary simulator round and displays it once in Club Reco
   await expect(page.locator('#record-rounds').getByText('Pebble Beach',{exact:true})).toHaveCount(1);
   await expect(page.locator('#record-rounds')).toContainText('72 gross');
 });
+
+test('historical simulator cards use published and standard settings and produce a provisional index',async ({page})=>{
+ await page.goto(launch+'tour.html?mode=simulator');
+ for(const [index,course,gross] of [[0,'Pebble Beach','72'],[1,'Unlisted NC course','68'],[2,'Pebble Beach','69']]){
+  if(index)await page.getByRole('link',{name:'Record Another Round'}).click();
+  await page.getByRole('button',{name:'Enter Score',exact:true}).click();
+  await page.locator('#tour-course').fill(course);
+  await page.locator('#tour-tee').fill('Blue Tees');
+  await page.locator('#tour-date').fill('2026-12-'+(10+index));
+  await page.locator('#tour-total').fill(gross);
+  if(!index){
+   await page.locator('#tour-platform').selectOption('Full Swing Pro 2.0');
+   await page.locator('#tour-putting').selectOption('auto');
+   await page.locator('#tour-mulligans').selectOption('none');
+   await page.locator('#tour-advanced summary').click();
+   await expect(page.locator('#tour-difficulty-summary')).toContainText('74.9 / 144');
+  }
+  if(index===1)await page.locator('#tour-fallback-par').fill('72');
+  await page.getByRole('button',{name:'Sign Scorecard',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Scorecard Signed'})).toBeVisible();
+ }
+ await expect(page.locator('#tour-signed-handicap')).toContainText('Provisional');
+ await page.getByRole('link',{name:'View Club Record'}).click();
+ await expect(page.locator('#record-simulator-index')).toContainText('Provisional');
+ await page.getByText('Calculation and recent differentials').click();
+ await expect(page.locator('#record-simulator-differentials')).toContainText('Standard Dagger Settings (72/113)');
+ await expect(page.locator('#record-simulator-differentials')).toContainText('Published outdoor reference (74.9/144)');
+ const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('dcc_solo_tour_v1')));
+ expect(saved.practiceRounds).toHaveLength(3);
+ expect(saved.events).toEqual([]);
+});

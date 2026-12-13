@@ -1,3 +1,5 @@
+import {referenceDifficulty} from './simulator-ratings.js';
+import {careerSimulatorHandicap,formatSimulatorHandicap} from './simulator-handicap.js';
 import {readCareerBackup,restoreCareerBackup} from './tour-career-recovery.js';
 import {signatureDock,signatureHero,clubhouseIcon} from './signature-system.js';
 import {calendar,championshipAvailable,championshipOpening,crownQualification,leaderboard,loadTour,parseScores,saveSimulatorRound,saveTourRound,simulatorScorecards,seasonStandings,status} from './tour-career.js';
@@ -10,6 +12,41 @@ const form=byId('form');
 const value=name=>byId(name).value;
 const set=(name,text)=>{byId(name).textContent=text;};
 const fields=['member','date','course','tee','putting','mulligans','simulatorRules','scores','metrics','total'];
+const difficultyFields=['par','yards','rating','slope','category'];
+const difficultyInput=()=>Object.fromEntries(difficultyFields.map(key=>[key,key==='par'?value(key)||value('fallback-par'):value(key)]));
+function showDifficulty(){
+ const sim=value('division')==='simulator';
+ byId('difficulty').hidden=!sim;
+ const entered=difficultyInput();
+ const difficulty=Object.fromEntries(difficultyFields
+  .filter(key=>entered[key]!=='').map(key=>[key,key==='category'?entered[key]:Number(entered[key])]));
+ const hasCourse=!!value('course').trim();
+ const ref=sim&&hasCourse?referenceDifficulty({course:value('course'),tee:value('tee'),difficulty}):null;
+ byId('par-prompt').hidden=!sim||!hasCourse||(!!ref?.par&&!value('fallback-par'))||!!value('par');
+ set('difficulty-summary',ref?[
+  ref.course,ref.tee,ref.yards?ref.yards+' yd':'',ref.par?'Par '+ref.par:'',
+  'Rating '+ref.rating+' / '+ref.slope,{published:'Published outdoor reference',standard:'Standard Dagger Settings',member:'Member-entered',simulator:'Simulator rating'}[ref.method]
+ ].filter(Boolean).join(' · '):'Add par to estimate difficulty, or enter a rating and slope.');
+}
+for(const key of [...difficultyFields,'fallback-par','course','tee'])byId(key).addEventListener('input',showDifficulty);
+function restoreDifficulty(card){
+ for(const key of difficultyFields)byId(key).value=card.difficulty?.[key]??'';
+ showDifficulty();
+}
+function signHandicap(before,round){
+ const career=loadTour(localStorage);
+ const next=careerSimulatorHandicap(career);
+ const previous=careerSimulatorHandicap(before);
+ const signed=next.eligible.find(item=>item.key===round.signature);
+ const par=signed?.reference.par;
+ const relative=par===undefined?'':round.total===par?' · E':round.total>par?' · +'+(round.total-par):' · '+(round.total-par);
+ set('signed-total',round.total+' strokes');
+ set('signed-handicap',(signed&&next.index!==null?
+  'Simulator HCP '+formatSimulatorHandicap(next.index)+(next.provisional?' · Provisional':'')+
+  (previous.index!==null&&previous.index!==next.index?' · Previously '+formatSimulatorHandicap(previous.index):''):
+  signed?'Simulator HCP · '+next.eligible.length+' of 3 eligible rounds':'')+relative);
+}
+
 let mode='idle';
 let editing=null;
 const now=new Date();
@@ -213,6 +250,7 @@ function renderPractice(career,hydrate){
     byId('simulatorRules').value=known?'':round.simulatorRules;
     byId('scores').value=round.scores?.join(' ')??'';
     byId('metrics').value=formatMetrics(round.metrics??[]);
+    restoreDifficulty(round);
     updateConditions();
    };
    history.append(item);
@@ -371,6 +409,7 @@ function render({hydrate=false}={}){
    byId('total').value=card.total;
    byId('scores').value=card.scores?.join(' ')??'';
    byId('metrics').value=formatMetrics(card.metrics??[]);
+   restoreDifficulty(card);
   };
   saved.append(node('p','Saved round '+current.cards.length+' · '+card.date+' · '+card.total+' strokes'),button);
  }
@@ -391,6 +430,7 @@ function render({hydrate=false}={}){
  updateConditions();
 }
 function updateConditions(){
+ showDifficulty();
  const simulator=value('division')==='simulator';
  byId('simulatorRules-label').hidden=!simulator;
  byId('platform').required=simulator;
@@ -477,7 +517,7 @@ function clearImage(){
 function resetEntry(){
  mode='idle';
  editing=null;
- for(const key of ['course','tee','date','total','scores','metrics','import'])byId(key).value='';
+ for(const key of ['course','tee','date','total','scores','metrics','import','fallback-par',...difficultyFields])byId(key).value='';
  byId('advanced').open=false;
  clearImage();
  set('status','');
@@ -557,6 +597,10 @@ byId('image-apply').onclick=()=>{
   for(const key of imageFields)if(!byId(key).disabled)byId(key).value=draft[key];
   byId('total').value=total;
   byId('scores').value=scores.join(' ');
+  const image=mergeScorecardImages(imageCards);
+  byId('par').value=image.par;
+  byId('yards').value=image.yards;
+  showDifficulty();
   set('status','Confirm the playing conditions and sign your scorecard.');
   form.scrollIntoView({block:'start'});
  }catch(error){set('image-status',error.message);}
@@ -588,11 +632,11 @@ form.onsubmit=event=>{
    const before=simulatorScorecards(career);
    const inputs=Object.fromEntries(fields.map(key=>[key,value(key)]));
    inputs.simulatorRules=value('platform')==='Other'?value('simulatorRules').trim()||'Other':value('platform');
-   const round=saveSimulatorRound(localStorage,{...inputs,...editing});
+   const round=saveSimulatorRound(localStorage,{...inputs,...difficultyInput(),...editing});
    resetEntry();
    mode='signed';
    set('signed-championship',round.course+' · '+round.tee+' tees');
-   set('signed-total',round.total+' strokes');
+   signHandicap(career,round);
    set('signed-position',before.length&&before.every(card=>card.total>round.total)?'New Personal Simulator Best':'');
    set('signed-next','');
    render();
@@ -605,7 +649,7 @@ form.onsubmit=event=>{
   const inputs=Object.fromEntries(fields.map(key=>[key,value(key)]));
   if(division==='simulator')inputs.simulatorRules=before?.simulatorRules??
    (value('platform')==='Other'?value('simulatorRules').trim()||'Other':value('platform'));
-  const record=saveTourRound(localStorage,{eventId,season,division,...inputs,...editing,correct:!!editing});
+  const record=saveTourRound(localStorage,{eventId,season,division,...inputs,...difficultyInput(),...editing,correct:!!editing});
   const player=leaderboard(record).find(row=>row.id==='member');
   const card=record.cards.at(-1);
   const round=record.cards.length;
@@ -614,6 +658,8 @@ form.onsubmit=event=>{
   mode='signed';
   set('signed-championship',record.name+' · Round '+round+' · '+record.course+' · '+record.tee+' tees');
   set('signed-total',card.total+' strokes');
+  set('signed-handicap','');
+  if(division==='simulator')signHandicap(career,card);
   set('signed-position','Place '+player.rank+(previousRank&&previousRank!==player.rank?' · Previously '+previousRank:''));
   set('signed-next',state==='In progress'?'Next up · Round '+(round+1):
    state==='Missed cut'?'Missed the cut · Return to the calendar for your next championship.':

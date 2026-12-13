@@ -1,3 +1,4 @@
+import {courseKey,normalizeTee,readDifficulty} from './simulator-ratings.js';
 import {professionalRoster} from './tour-roster.js';
 import {reviewScorecardMetrics} from './tour-scorecard-import.js';
 
@@ -110,13 +111,14 @@ function readRoundInput(input,division){
  const metrics=reviewScorecardMetrics(input.metrics??'');
  const settings={course,tee,putting,mulligans,simulatorRules};
  const signature=JSON.stringify([division,course.toLowerCase(),tee.toLowerCase(),date,scores??total]);
- const card={date,...(scores?{scores}:{}),total,signature,...(metrics.length?{metrics}:{})};
+ const difficulty=division==='simulator'?readDifficulty(input):{};
+ const card={date,...(Object.keys(difficulty).length?{difficulty:{...difficulty,updatedAt:new Date().toISOString()}}:{}),...(scores?{scores}:{}),total,signature,...(metrics.length?{metrics}:{})};
  return {settings,card};
 }
 
 function duplicateRound(settings,card,record,other){
- return settings.course.toLowerCase()===record.course.toLowerCase()&&
-  settings.tee.toLowerCase()===record.tee.toLowerCase()&&card.date===other.date&&card.total===other.total&&
+ return courseKey(settings.course)===courseKey(record.course)&&
+  normalizeTee(settings.tee)===normalizeTee(record.tee)&&card.date===other.date&&card.total===other.total&&
   (!other.scores||!card.scores||JSON.stringify(other.scores)===JSON.stringify(card.scores));
 }
 
@@ -183,10 +185,12 @@ export function saveTourRound(storage,input){
    (input.expectedCard!==undefined&&input.expectedCard!==JSON.stringify(previous))))
   throw Error('This saved round changed. Reopen its scorecard to make a correction.');
  const sameDetails=card=>JSON.stringify(card.scores??null)===JSON.stringify(scores);
- const duplicate=career.events.some(item=>item.division===division&&item.course.toLowerCase()===course.toLowerCase()&&
-  item.tee.toLowerCase()===tee.toLowerCase()&&item.cards.some(card=>card.date===date&&card.total===total&&
+ const duplicate=career.events.some(item=>item.division===division&&
+  (division==='simulator'?courseKey(item.course)===courseKey(course)&&normalizeTee(item.tee)===normalizeTee(tee):
+   item.course.toLowerCase()===course.toLowerCase()&&item.tee.toLowerCase()===tee.toLowerCase())&&item.cards.some(card=>card.date===date&&card.total===total&&
   (card===previous&&correction
-   ?sameDetails(card)&&JSON.stringify(card.metrics??[])===JSON.stringify(metrics)
+   ?sameDetails(card)&&JSON.stringify(card.metrics??[])===JSON.stringify(metrics)&&
+    JSON.stringify({...card.difficulty,updatedAt:undefined})===JSON.stringify({...readDifficulty(input),updatedAt:undefined})
    :!card.scores||!scores||sameDetails(card))));
  if(duplicate||(division==='simulator'&&(career.practiceRounds??[]).some(round=>duplicateRound(settings,card,round,round))))throw Error('That scorecard is already recorded.');
  const preceding=event?.cards[correction?event.cards.length-2:event.cards.length-1];

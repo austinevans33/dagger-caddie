@@ -46,9 +46,9 @@ body.dcc-signature-shell:not(.dcc-clubhouse-focus) #dccClubhouseHome.signature-h
 .signature-home .signature-eyebrow{
  font:600 10px/1.35 system-ui,sans-serif;letter-spacing:.19em;color:#b8c6bc;text-transform:uppercase;
 }
-.signature-home .signature-stats{display:flex;max-width:310px}
+.signature-home .signature-stats{display:flex;max-width:360px}
 #dccClubhouseHome.signature-home .signature-stat{
- display:block;flex:1;min-width:0;min-height:0;padding:0 12px;margin:0;
+ display:block;flex:1;min-width:0;min-height:0;padding:0 7px;margin:0;text-decoration:none;
  border:0;border-right:1px solid #82958766;border-radius:0!important;
  background:none;box-shadow:none;text-align:left;color:inherit;
 }

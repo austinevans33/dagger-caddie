@@ -101,12 +101,20 @@ export function extractScorecard(text) {
  const summary = roundSummary(lines);
  const coursePlay=coursePlayMetadata(lines);
  const gross=labeledValue(lines, 'Gross(?: score)?|Total strokes|Total gross score');
+ const pars=lines.flatMap(line=>{
+  const match=line.match(/^Par\s*:?\s*(\d{2})(?:\s*[·•–-]?\s*18\s*holes)?\s*$/i);
+  return match?[Number(match[1])]:[];
+ });
+ const par=new Set(pars).size===1&&pars[0]>=54&&pars[0]<=80?pars[0]:undefined;
+ const yards=labeledValue(lines,'Total yardage|Course yardage').replace(/[, ]/g,'');
  const date = labeledValue(lines, 'Date|Round date') || coursePlay.date || summary.date || '';
  return {
   course: (labeledValue(lines, 'Course|Golf course') || coursePlay.course || summary.course || '').slice(0, 100),
   tee: (labeledValue(lines, 'Tees?|Tee box') || coursePlay.tee || '').slice(0, 60),
   date: /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date)) &&
    new Date(date).toISOString().slice(0, 10) === date ? date : '',
+  ...(par!==undefined?{par}:{}),
+  ...(/^\d{4}$/.test(yards)&&Number(yards)>=2000?{yards:Number(yards)}:{}),
   ...(/^\d{2,3}$/.test(gross)&&Number(gross)>=18&&Number(gross)<=360?{total:Number(gross)}:{}),
   scores: holes.map(values => values.size === 1 ? [...values][0] : ''),
   metrics: metricLabels.flatMap(label => {
@@ -138,6 +146,8 @@ export function mergeScorecardImages(cards){
   course:agreed(cards.map(card=>card.course),'course'),
   tee:agreed(cards.map(card=>card.tee),'tees'),
   date:agreed(cards.map(card=>card.date),'date'),
+  par:agreed(cards.map(card=>card.par??''),'par'),
+  yards:agreed(cards.map(card=>card.yards??''),'yardage'),
   total:agreed(cards.map(card=>card.total??''),'gross score'),
   scores:Array.from({length:18},(_,index)=>agreed(cards.map(card=>card.scores[index]),'hole '+(index+1))),
   metrics:metricLabels.flatMap(label=>{

@@ -1,3 +1,5 @@
+import {loadTour} from './tour-career.js';
+import {careerSimulatorHandicap,formatSimulatorHandicap} from './simulator-handicap.js';
 import {clubhouseTour} from './tour-universe.js';
 import {findEquipmentClub,illustrateClubSelect,readEquipmentBag} from './equipment-collection.js';
 import {applySignature,signatureDock,clubhouseIcon,mountSignatureHeader,signatureHero} from './signature-system.js?v=visual-shell-3';
@@ -49,7 +51,8 @@ function mount(){
   <span class="signature-eyebrow">The Clubhouse</span>
   <h1 id="signatureWelcome">Welcome to Dagger</h1>
   <div class="signature-stats">
-   <button id="dccPerformanceIndex" class="signature-stat" type="button" data-dcc-go="handicap" aria-label="Edit Handicap Index"><span class="signature-eyebrow">HCP</span><strong>—</strong></button>
+   <button id="dccPerformanceIndex" class="signature-stat" type="button" data-dcc-go="handicap" aria-label="Edit Handicap Index"><span class="signature-eyebrow">Outdoor HCP</span><strong>—</strong></button>
+   <a class="signature-stat" href="club-record.html#stats" aria-label="Simulator handicap details"><span class="signature-eyebrow">Sim HCP</span><strong id="signatureSimIndex">—</strong></a>
    <div class="signature-stat"><span class="signature-eyebrow" title="Average of up to five recent 18-hole scores">Recent (5)</span><strong id="signatureRecent">—</strong></div>
    <div class="signature-stat"><span class="signature-eyebrow" title="Best saved 18-hole score">Best</span><strong id="signatureBest">—</strong></div>
   </div>
@@ -372,6 +375,9 @@ function mount(){
  const roundTitle=section.querySelector('#dccHomeScorecard strong');
  const upcoming=section.querySelector('#dccHomeUpcoming');
  function refreshClubhouse(){
+  let simIndex=null;
+  try{simIndex=careerSimulatorHandicap(loadTour(localStorage)).index;}catch{}
+  section.querySelector('#signatureSimIndex').textContent=formatSimulatorHandicap(simIndex);
   const tour=clubhouseTour(localStorage,new Date().getFullYear());
   const feature=section.querySelector('.signature-tour-entry');
   feature.href=tour.href;
