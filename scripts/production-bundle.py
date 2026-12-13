@@ -522,6 +522,21 @@ def expected_files():
         "tour.html",
     ):
         bundle[path] = object_bytes("0e8c3573b0cf5de0e0fca2283c3dc63d7f7df20c", path)
+    for path in (
+        "app/61f9e9de0a/simulator-handicap.js",
+        "app/61f9e9de0a/simulator-ratings.js",
+        "app/61f9e9de0a/clubhouse-home.js",
+        "app/61f9e9de0a/performance-lab.html",
+        "app/61f9e9de0a/performance-lab.js",
+        "app/61f9e9de0a/signature-clubhouse.css",
+        "app/61f9e9de0a/signature-record.js",
+        "app/61f9e9de0a/signature-tour.js",
+        "app/61f9e9de0a/tour-career.js",
+        "app/61f9e9de0a/tour-scorecard-import.js",
+        "club-record.html",
+        "tour.html",
+    ):
+        bundle[path] = object_bytes("1797a1fad049c9213b1b55eb28480896a86fdf5f", path)
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 

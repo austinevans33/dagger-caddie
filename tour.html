@@ -39,6 +39,7 @@
    <p id="tour-signed-championship"></p>
    <strong id="tour-signed-total"></strong>
    <p id="tour-signed-position"></p>
+   <p id="tour-signed-handicap"></p>
    <p id="tour-signed-next"></p>
    <p>Recorded in Club Record on this device.</p>
    <div class="tour-grid">
@@ -81,8 +82,19 @@
     <select id="tour-platform"><option value="">Choose simulator</option><option>Full Swing Pro 2.0</option><option>TrackMan</option><option>Foresight / FSX</option><option>GSPro</option><option>E6 Connect</option><option>Golfzon</option><option>Uneekor</option><option>Other</option></select>
    </label>
    <label id="tour-custom-label" hidden>Simulator details <input id="tour-simulatorRules" maxlength="120"></label>
+   <label id="tour-par-prompt" hidden>Course par <input id="tour-fallback-par" type="number" min="54" max="80" placeholder="Optional, for Simulator HCP"></label>
    <details id="tour-advanced">
     <summary>Advanced Entry</summary>
+    <div id="tour-difficulty">
+     <p id="tour-difficulty-summary" class="tour-note"></p>
+     <div class="tour-grid">
+      <label>Course par <input id="tour-par" type="number" min="54" max="80" placeholder="Optional"></label>
+      <label>Total yardage <input id="tour-yards" type="number" min="2000" max="10000" placeholder="Optional"></label>
+      <label>Course rating <input id="tour-rating" type="number" min="40" max="100" step="0.1" placeholder="Optional"></label>
+      <label>Slope rating <input id="tour-slope" type="number" min="55" max="155" placeholder="Optional"></label>
+      <label>Published rating set <select id="tour-category"><option value="">Men’s</option><option value="F">Women’s</option></select></label>
+     </div>
+    </div>
     <label>18 hole scores <textarea id="tour-scores" rows="2" placeholder="Strokes in hole order"></textarea></label>
     <label>Import score CSV <input id="tour-import" type="file" accept=".csv,text/csv"></label>
     <p class="tour-note">Use hole,strokes columns for holes 1 through 18.</p>
