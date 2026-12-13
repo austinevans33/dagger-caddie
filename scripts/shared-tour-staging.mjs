@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
-import {setTimeout as wait} from 'node:timers/promises';
 
 const project='dagger-country-club-staging';
 const config=await readFile(new URL('../playtest/firebase-config.js',import.meta.url),'utf8');
@@ -38,9 +37,9 @@ async function command(account,action,data={},expected=200){
 }
 
 const start=Date.now();
-const windows=[start+65000,start+135000];
+const featuredUntil=start+60000;
 const setup={course:'Pebble Beach',tees:'Blue',platform:'TrackMan',putting:'auto',mulligans:'none'};
-const {id:eventId}=await command(director,'create',{...setup,name:'First Contact Staging '+start,displayName:'Director',windows,timeZone:'UTC',mutationId:randomUUID()});
+const {id:eventId}=await command(director,'create',{...setup,name:'First Contact Staging '+start,displayName:'Director',featuredUntil,timeZone:'UTC',mutationId:randomUUID()});
 await command(outsider,'read',{eventId},404);
 const {invite}=await command(director,'invite',{eventId});
 await command(guest,'join',{eventId,invite,displayName:'Guest'});
@@ -63,10 +62,9 @@ const resumed=await signIn('GUEST');
 assert.equal((await command(resumed,'read',{eventId})).cards[0].gross,71);
 assert.ok((await command(resumed,'list')).events.some(event=>event.id===eventId));
 
-await wait(Math.max(0,windows[0]-Date.now()+1500));
+await command(director,'lock-membership',{eventId});
 await command(resumed,'submit',{...round,date:new Date().toISOString().slice(0,10),round:2,expectedRevision:2,mutationId:randomUUID()});
 await command(director,'withdraw',{eventId});
-await wait(Math.max(0,windows[1]-Date.now()+1500));
 const final=await command(resumed,'read',{eventId});
 assert.equal(final.state,'final');
 assert.equal(final.membership.find(member=>member.memberId===final.memberId).status,'Complete');

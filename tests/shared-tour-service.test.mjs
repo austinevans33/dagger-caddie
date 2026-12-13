@@ -24,7 +24,7 @@ function fixture(){
  return {call,events,setTime:value=>{now=value;}};
 }
 const setup={course:'Pebble Beach',tees:'Blue',platform:'TrackMan',putting:'auto',mulligans:'none'};
-const create={...setup,name:'Monday Championship',mutationId:'create-championship-01',windows:[start+3600000,start+7200000]};
+const create={...setup,name:'Monday Championship',mutationId:'create-championship-01',featuredUntil:start+3600000};
 const submission={...setup,confirmed:true,round:1,date:'2026-12-14',gross:72,expectedRevision:0,mutationId:'submit-round-one-01'};
 
 test('members share a frozen field, invitations are one-use and only members can recover',async()=>{
@@ -70,11 +70,13 @@ test('submits once, rejects conflicts and conditions, applies correction, advanc
  const {invite}=await call('director','invite',{eventId});
  await call('guest','join',{eventId,invite});
  setTime(start+3600000);
- assert.equal((await call('guest','read',{eventId})).membership.find(member=>member.name==='guest').status,'Missed Deadline');
+ assert.equal((await call('guest','read',{eventId})).membership.find(member=>member.name==='guest').status,'Not Yet Played');
  const finalCard=await call('director','submit',{...command,round:2,gross:69,expectedRevision:2,mutationId:'submit-round-two-01'});
  assert.equal(finalCard.cards.length,2);
  setTime(start+7200000);
- const final=await call('guest','read',{eventId});
+ assert.equal((await call('guest','read',{eventId})).state,'open');
+ await call('director','lock-membership',{eventId});
+ const final=await call('guest','withdraw',{eventId});
  assert.equal(final.state,'final');
  assert.ok(final.seasonStandings.length);
  assert.ok(final.standings[0].rows.some(row=>!row.fictional&&row.gross===140&&row.eligible));
@@ -92,19 +94,34 @@ test('successor championships retain the group and add finalized results to one 
  setTime(start+3600000);
  await call('director','submit',{eventId,...submission,round:2,expectedRevision:1,mutationId:'first-event-round-two'});
  setTime(start+7200000);
- const next={...create,previousEvent:eventId,mutationId:'create-championship-02',windows:[start+10800000,start+14400000]};
+ const next={...create,previousEvent:eventId,mutationId:'create-championship-02',featuredUntil:start+10800000};
  await assert.rejects(call('guest','create',next),{sharedTourCode:'not-found'});
  const created=await call('director','create',next);
  const guest=await call('guest','read',{eventId:created.id});
  assert.equal(guest.seriesId,eventId);
- assert.equal(guest.seasonStandings.find(row=>row.name==='director').completedEvents,1);
+ assert.equal(guest.seasonStandings.length,0);
+ assert.equal((await call('guest','read',{eventId})).state,'open');
+ await call('guest','withdraw',{eventId});
+ assert.equal((await call('guest','read',{eventId:created.id})).seasonStandings.find(row=>row.name==='director').completedEvents,1);
  await assert.rejects(call('director','create',{...next,mutationId:'create-championship-03'}),{sharedTourCode:'failed-precondition'});
  await assert.rejects(call('director','invite',{eventId:created.id}),{sharedTourCode:'failed-precondition'});
  await call('director','submit',{eventId:created.id,...submission});
  setTime(start+10800000);
  await call('director','submit',{eventId:created.id,...submission,round:2,expectedRevision:1,mutationId:'second-event-round-two'});
  setTime(start+14400000);
- const season=await call('guest','read',{eventId:created.id});
+ const season=await call('guest','withdraw',{eventId:created.id});
  assert.equal(season.seasonStandings.find(row=>row.name==='director').completedEvents,2);
  assert.deepEqual(season.seasonStandings,(await call('director','read',{eventId:created.id})).seasonStandings);
+});
+
+test('featured dates never close championship play, and only the server unlocks future rounds',async()=>{
+ const {call,setTime}=fixture();
+ const opensAt=start+86400000, featuredUntil=opensAt+86400000;
+ const {id:eventId}=await call('director','create',{...create,opensAt,featuredUntil});
+ await assert.rejects(call('director','submit',{eventId,...submission,date:'2026-12-15'}),{sharedTourCode:'failed-precondition'});
+ setTime(featuredUntil+28*86400000);
+ const resumed=await call('director','submit',{eventId,...submission,date:'2027-01-13'});
+ assert.equal(resumed.cards[0].gross,72);
+ assert.equal(resumed.membership[0].status,'In Progress');
+ assert.equal(resumed.state,'open');
 });

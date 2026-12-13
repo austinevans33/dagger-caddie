@@ -21,8 +21,8 @@ export const identities=Object.fromEntries(calendar.map((event,index)=>[event.id
 
 // In canonical roster order. Keep pro IDs and scoring data from tour-career.js.
 const biographies = [
- 'Carries the same brass pitch-mark tool his father used. Keeps a handwritten list of every missed cut.',
- 'Earned his membership on links courses. Plays practice rounds with three clubs.',
+ 'Longbottom grew up playing tight approaches in Pinehurst. He measures practice in up-and-downs and keeps a handwritten list of every missed cut.',
+ 'Minnows learned to attack wide coastal fairways in Myrtle Beach. He would rather take on a carry and own the miss than hit two shots from a safe yardage.',
  'Has a low bullet off the tee and takes the long route around every practice green.',
  'Still calls his first club pro after a bad round. Has a second career as a meticulous putter fitter.',
  'The field hears his laugh from two tees away. The laughter stops when the scorecards come out.',

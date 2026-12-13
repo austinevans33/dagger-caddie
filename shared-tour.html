@@ -30,10 +30,10 @@
      <label>Tees <input name="tees" maxlength="60" required></label>
      <label>Simulator <select name="platform"><option>Full Swing Pro 2.0</option><option>TrackMan</option><option>Foresight / FSX</option><option>GSPro</option><option>E6 Connect</option><option>Golfzon</option><option>Uneekor</option></select></label>
      <label>Putting <select name="putting"><option value="auto">Automatic</option><option value="gimme">Gimme</option><option value="manual">Manual</option></select></label>
-     <label>Round 1 Deadline <input name="round1" type="datetime-local" required></label>
-     <label>Round 2 Deadline <input name="round2" type="datetime-local" required></label>
+     <label>Opens On <input name="opensAt" type="datetime-local"></label>
+     <label>Featured Through <input name="featuredUntil" type="datetime-local"></label>
     </div>
-    <p>No mulligans. Gross stroke play. Round 2 opens after the Round 1 deadline. Deadlines use your device’s local time.</p>
+    <p>No mulligans. Gross stroke play. Play both rounds at your own pace. A featured date is optional.</p>
     <button class="tour-action">Create Championship</button>
    </form>
   </details>
@@ -43,6 +43,7 @@
   <h2 id="shared-event-name"></h2>
   <p id="shared-conditions"></p><p id="shared-windows"></p>
   <button type="button" class="tour-table-toggle" id="shared-invite" hidden>Create an Invitation</button>
+  <button type="button" class="tour-table-toggle" id="shared-lock" hidden>Close Invitations</button>
   <label id="shared-invite-result" hidden>One-Use Invitation <input readonly></label>
   <section id="shared-card-section" hidden>
    <h3>Your Scorecard</h3>

@@ -6,7 +6,7 @@ function configureSharedTour(admin){
  const events=admin.firestore().collection('sharedTourEvents');
  const store={
   async list(uid){
-   const query=await events.where('memberUids','array-contains',uid).select('id','name','state','closesAt').get();
+   const query=await events.where('memberUids','array-contains',uid).select('id','name','state','featuredUntil').get();
    return query.docs.map(doc=>doc.data());
   },
   async listSeries(seriesId){

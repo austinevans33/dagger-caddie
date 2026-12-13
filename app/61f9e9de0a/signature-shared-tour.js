@@ -49,15 +49,18 @@ function render(event){
  el('event').hidden=false;
  el('event-name').textContent=event.name;
  el('conditions').textContent=[event.course,event.tees,event.platform,{auto:'Automatic Putting',gimme:'Gimme Putting',manual:'Manual Putting'}[event.putting],'No Mulligans'].join(' · ');
- el('windows').textContent=event.windows.map((window,i)=>'Round '+(i+1)+' closes '+new Date(window.closesAt).toLocaleString(undefined,{timeZone:event.timeZone,timeZoneName:'short'})).join(' · ');
- el('invite').hidden=!event.director||!event.inviteOpen||event.serverNow>=event.windows[0].closesAt;
+ el('windows').textContent=event.windows[0].opensAt>event.serverNow?
+  'Opens '+new Date(event.windows[0].opensAt).toLocaleString(undefined,{timeZone:event.timeZone}):event.featuredUntil?
+  'Featured through '+new Date(event.featuredUntil).toLocaleDateString(undefined,{timeZone:event.timeZone}):'';
+ el('invite').hidden=!event.director||!event.inviteOpen;
+ el('lock').hidden=!event.director||!event.inviteOpen;
  el('continue').hidden=!event.canContinue;
  el('continue').href='./shared-tour.html?after='+encodeURIComponent(event.id);
  const self=event.membership.find(member=>member.memberId===event.memberId);
  const canEnter=event.state==='open'&&self?.status!=='Withdrawn';
  const number=correction??event.cards.length+1;
  const window=event.windows[number-1];
- const open=canEnter&&window&&event.serverNow>=window.opensAt&&event.serverNow<window.closesAt;
+ const open=canEnter&&window&&event.serverNow>=window.opensAt;
  el('card-section').hidden=!open;
  el('withdraw').hidden=!canEnter;
  el('round').textContent=correction?'Correct Round '+number:'Round '+number;
@@ -70,7 +73,7 @@ function render(event){
  history.replaceChildren(...event.cards.map(saved=>{
   const line=document.createElement('p');
   line.textContent='Round '+saved.round+' Signed · '+saved.gross+' strokes';
-  if(canEnter&&event.serverNow<event.windows[saved.round-1].closesAt){
+  if(canEnter){
    const button=document.createElement('button');
    button.type='button';button.className='tour-table-toggle';button.textContent='Correct Round '+saved.round;
    button.onclick=()=>{
@@ -118,11 +121,12 @@ join.onsubmit=async event=>{
 let createAttempt;
 create.onsubmit=async event=>{
  event.preventDefault();
- const {round1,round2,...values}=formValues(create);
- const windows=[new Date(round1).getTime(),new Date(round2).getTime()];
- const fingerprint=JSON.stringify([values,windows]);
+ const {featuredUntil:featured,opensAt:opening,...values}=formValues(create);
+ const featuredUntil=featured?new Date(featured).getTime():null;
+ const opensAt=opening?new Date(opening).getTime():null;
+ const fingerprint=JSON.stringify([values,featuredUntil,opensAt]);
  if(createAttempt?.fingerprint!==fingerprint)createAttempt={fingerprint,id:createId()};
- const result=await doAction('create',{...values,windows,timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone,mutationId:createAttempt.id,...(previousEvent?{previousEvent}:{})});
+ const result=await doAction('create',{...values,featuredUntil,opensAt,timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone,mutationId:createAttempt.id,...(previousEvent?{previousEvent}:{})});
  if(result)go(result.id);
 };
 el('invite').onclick=async()=>{
@@ -133,6 +137,11 @@ el('invite').onclick=async()=>{
  const output=el('invite-result');output.hidden=false;
  output.querySelector('input').value=url.href;
  output.querySelector('input').select();
+};
+el('lock').onclick=async()=>{
+ if(!confirm('Close invitations? Joined golfers can still play at their own pace.'))return;
+ const result=await doAction('lock-membership',{eventId:current.id});
+ if(result)render(result);
 };
 el('withdraw').onclick=async()=>{
  if(!confirm('Withdraw from this championship? Your signed rounds remain on file.'))return;
