@@ -33,8 +33,16 @@ jobs:
         with:
           workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
           service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v3
       - name: Deploy only the closed Shared Tour pilot callable
-        run: npx --yes firebase-tools@15.4.0 deploy --project dagger-caddie-money-room --config firebase.shared-tour.json --only functions:shared-tour:sharedTourPilot --non-interactive
+        # At the HTTP transport, Firebase clients use an ID token verified by
+        # onCall. The server gate and invitations still control pilot access.
+        run: |
+          gcloud functions deploy sharedTourPilot \
+            --project=dagger-caddie-money-room --region=us-central1 \
+            --gen2 --runtime=nodejs22 --trigger-http --entry-point=sharedTourPilot \
+            --source=functions/shared-tour --max-instances=2 --allow-unauthenticated \
+            --set-env-vars='FIREBASE_CONFIG={"projectId":"dagger-caddie-money-room"}' --quiet
       - name: Verify the production callable requires authentication
         run: |
           status=$(curl --max-time 20 -sS -o /dev/null -w '%{http_code}' -H 'content-type: application/json' --data '{"data":{"action":"list"}}' https://us-central1-dagger-caddie-money-room.cloudfunctions.net/sharedTourPilot)
