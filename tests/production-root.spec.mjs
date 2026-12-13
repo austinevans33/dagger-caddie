@@ -1570,3 +1570,32 @@ test('Tour Headquarters opens dedicated destinations and the canonical directory
   await page.getByRole('link',{name:'Tour Headquarters'}).click();
   await expect(page.getByRole('button',{name:'Upload Scorecard'})).toBeVisible();
 });
+
+test('Play records an ordinary simulator round and displays it once in Club Record',async ({page})=>{
+  await page.addInitScript(()=>localStorage.setItem('dagger_setup_complete','true'));
+  await page.goto(launch);
+  const starter=page.locator('#dcc-starter-dialog');
+  if(await starter.isVisible())await starter.getByRole('button',{name:'Back to Clubhouse'}).click();
+  await page.locator('body > .signature-dock').first().getByRole('button',{name:'Play',exact:true}).click();
+  await page.getByRole('link',{name:'Simulator Round',exact:true}).click();
+  await page.getByRole('button',{name:'Enter Score',exact:true}).click();
+  await page.locator('#tour-course').fill('Pebble Beach');
+  await page.locator('#tour-tee').fill('Blue');
+  await page.locator('#tour-total').fill('72');
+  await page.locator('#tour-platform').selectOption('Full Swing Pro 2.0');
+  await page.locator('#tour-putting').selectOption('auto');
+  await page.locator('#tour-mulligans').selectOption('none');
+  await page.getByRole('button',{name:'Sign Scorecard',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Scorecard Signed'})).toBeVisible();
+  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('dcc_solo_tour_v1')));
+  expect(saved.events).toEqual([]);
+  expect(saved.practiceRounds).toHaveLength(1);
+  expect(saved.practiceRounds[0].scores).toBeUndefined();
+  await page.getByRole('link',{name:'Record Another Round'}).click();
+  await page.getByRole('button',{name:'Enter Score',exact:true}).click();
+  await expect(page.locator('#tour-platform')).toHaveValue('Full Swing Pro 2.0');
+  await expect(page.locator('#tour-total')).toHaveValue('');
+  await page.goto(launch+'club-record.html#stats');
+  await expect(page.locator('#record-rounds').getByText('Pebble Beach',{exact:true})).toHaveCount(1);
+  await expect(page.locator('#record-rounds')).toContainText('72 gross');
+});

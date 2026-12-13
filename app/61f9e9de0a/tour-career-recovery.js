@@ -13,8 +13,16 @@ function validCard(card){
 }
 export function readCareerBackup(raw){
  const career=loadTour({getItem:()=>raw});
- const keys=new Set();
- if(typeof career.careerId!=='string'||!career.careerId||!career.events.length||
+ const keys=new Set(),practiceIds=new Set();
+ const practice=career.practiceRounds??[];
+ if(typeof career.careerId!=='string'||!career.careerId||(!career.events.length&&!practice.length)||
+   !Array.isArray(practice)||!practice.every(round=>{
+    if(!validCard(round)||typeof round.id!=='string'||practiceIds.has(round.id)||
+     !['course','tee','putting','mulligans','simulatorRules'].every(key=>typeof round[key]==='string'&&round[key])||
+     (round.corrections!==undefined&&(!Array.isArray(round.corrections)||!round.corrections.every(validCard))))return false;
+    practiceIds.add(round.id);
+    return true;
+   })||
    !career.events.every(event=>{
     const definition=calendar.find(item=>item.id===event?.eventId);
     if(!definition?.rounds||definition.rounds!==event.rounds||!Number.isInteger(event.season)||
