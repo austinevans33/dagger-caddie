@@ -1562,9 +1562,9 @@ test('Tour Headquarters opens dedicated destinations and the canonical directory
     if(destination!=='The Field')await page.getByRole('link',{name:'Tour Headquarters'}).click();
   }
   await expect(page.locator('.tour-golfer')).toHaveCount(60);
-  await page.getByRole('searchbox',{name:'Find a Golfer'}).fill('Valcarcel');
-  await page.getByRole('link',{name:/Darío Valcárcel/}).click();
-  await expect(page.locator('#tour-profile h3')).toHaveText('Darío Valcárcel');
+  await page.getByRole('searchbox',{name:'Find a Golfer'}).fill('Montrose');
+  await page.getByRole('link',{name:/Javier Montrose/}).click();
+  await expect(page.locator('#tour-profile h3')).toHaveText('Javier Montrose');
   await page.locator('#tour-profile').getByRole('link',{name:'The Field'}).click();
   await expect(page.locator('.tour-golfer')).toHaveCount(1);
   await page.getByRole('link',{name:'Tour Headquarters'}).click();
