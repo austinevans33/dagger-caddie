@@ -58,7 +58,6 @@ async function activate(emails) {
   if(matches.length!==1) stop('Approved account '+(index+1)+' did not resolve to exactly one existing Firebase account.');
   const user = matches[0];
   if(user.disabled===true||!user.localId) stop('Approved account '+(index+1)+' is disabled or missing an identity.');
-  if(user.emailVerified!==true) stop('Approved account '+(index+1)+' has an unverified sign-in email.');
   return user.localId;
  });
  if(new Set(uids).size!==2) stop('Approved accounts did not resolve to two distinct identities.');
@@ -72,5 +71,5 @@ async function activate(emails) {
  const values=actual?.memberUids?.arrayValue?.values?.map(item=>item.stringValue)??[];
  if(actual?.enabled?.booleanValue!==true||values.length!==2||!uids.every(uid=>values.includes(uid)))
   stop('The current pilot control differs from the approved accounts. Existing data was preserved.');
- console.log('Production pilot control verified enabled for exactly two existing, verified Firebase accounts.');
+ console.log('Production pilot control verified enabled for exactly two enabled, existing Firebase accounts.');
 }

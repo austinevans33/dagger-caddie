@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
-      ENVELOPE_REF: 'ops/shared-tour-envelope-4769509e4f8459e1'
+      ENVELOPE_REF: 'ops/shared-tour-envelope-a4c1e19205dfc9b7'
       APPROVED_DIGEST: '2680ad299712a439619eab7117d457c676ec8305324fa9864fb8fdfc5758bcdc'
     steps:
       - uses: actions/checkout@v4
