@@ -41,6 +41,7 @@ try {
   await desk.getByRole('group',{name:'Your tees'}).getByRole('button',{name:'Gold · 6728 yards',exact:true}).click();
   await desk.locator('#dcc-starter-checkin').click();
   await dock.getByRole('button',{name:'Play',exact:true}).tap();
+  await page.getByRole('button',{name:'Outdoor Round',exact:true}).tap();
   const live=page.getByRole('dialog',{name:'Dagger Country Club scorecard'});
   await live.locator('.slr-hero').evaluate(async header=>{
    const image=new Image();

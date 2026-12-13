@@ -1,0 +1,49 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {loadTour,saveSimulatorRound,saveTourRound,TOUR_KEY} from '../../app/61f9e9de0a/tour-career.js';
+import {readCareerBackup,restoreCareerBackup} from '../../app/61f9e9de0a/tour-career-recovery.js';
+import {planCareerSync} from './reconcile.mjs';
+import {careerSnapshotService} from './snapshots.mjs';
+
+function device(){
+ const data=new Map();
+ return {getItem:key=>data.get(key)??null,setItem:(key,value)=>data.set(key,value)};
+}
+
+test('a real-format backup restores one practice card, one Tour card, and the same career ID',async()=>{
+ const original=device(),replacement=device();
+ const conditions={course:'Pebble Beach',tee:'Blue',putting:'auto',mulligans:'none',simulatorRules:'Full Swing Pro 2.0'};
+ const first=saveSimulatorRound(original,{...conditions,date:'2026-12-12',total:'74'});
+ const record=saveTourRound(original,{...conditions,eventId:'founders',season:2026,division:'simulator',
+  member:'Test Member',date:'2026-12-13',total:'72'});
+ const raw=original.getItem(TOUR_KEY);
+ const validated=readCareerBackup(raw);
+ assert.equal(validated.practiceRounds[0].id,first.id);
+ assert.equal(validated.events[0].cards[0].signature,record.cards[0].signature);
+
+ const cloudData=new Map();
+ const uid='test-member';
+ const service=careerSnapshotService({
+  readCareer:readCareerBackup,
+  store:{
+   read:async member=>cloudData.get(member),
+   transact:(member,operation)=>operation({
+    read:async()=>cloudData.get(member),
+    write:async value=>cloudData.set(member,value)
+   })
+  }
+ });
+ const plan=planCareerSync({uid,localRaw:raw,cloud:null,readCareer:readCareerBackup});
+ assert.equal(plan.action,'confirm-import');
+ const submitted=await service({auth:{uid},data:{action:'save',raw,
+  mutationId:'test-career-migration',expectedRevision:plan.expectedRevision}});
+ assert.equal(submitted.snapshot.revision,1);
+ const current=(await service({auth:{uid},data:{action:'read'}})).current;
+ const recover=planCareerSync({uid,localRaw:null,cloud:current,readCareer:readCareerBackup});
+ assert.equal(recover.action,'recover');
+ restoreCareerBackup(replacement,recover.snapshot.raw);
+ assert.deepEqual(loadTour(replacement),validated);
+ assert.equal(replacement.getItem(TOUR_KEY),raw);
+ assert.throws(()=>restoreCareerBackup(replacement,recover.snapshot.raw),/already exists/);
+ assert.equal((await service({auth:{uid:'other-member'},data:{action:'read'}})).current,null);
+});

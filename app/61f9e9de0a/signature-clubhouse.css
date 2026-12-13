@@ -241,7 +241,7 @@ body.dcc-signature-shell #dccR86Clubhouse .dcc-r86-drawer > details:is(#dccR79Cl
  display:none!important;
 }
 
-.signature-feature.signature-tour-entry {
+#dccClubhouseHome.signature-home .signature-feature.signature-tour-entry {
  display:grid; align-content:end; justify-items:start; gap:.35rem; min-height:220px; padding:1rem;
  color:#fff3d8; text-decoration:none; background:
  linear-gradient(180deg,rgba(7,24,17,.12) 5%,rgba(7,24,17,.94) 93%),
@@ -249,3 +249,6 @@ body.dcc-signature-shell #dccR86Clubhouse .dcc-r86-drawer > details:is(#dccR79Cl
 }
 .signature-tour-entry #signatureTourGazette:empty { display:none; }
 #signatureTourAction { color:#e8c784; margin-top:.3rem; }
+#dccClubhouseHome.signature-home .signature-tour-entry :is(.signature-card-title,.signature-sub){overflow-wrap:normal;word-break:normal;min-width:0}
+#dccClubhouseHome.signature-home .signature-tour-entry #signatureTourAction{display:inline-flex;align-items:center;min-height:44px;margin:0}
+.signature-services > .signature-service-grid{grid-template-columns:1fr}
