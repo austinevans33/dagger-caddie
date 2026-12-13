@@ -67,6 +67,7 @@ jobs:
           git fetch origin 360fcd5718b15b5e0ea09ce223cdb46e4d127baf
           git fetch origin 1dfc50e71a41f5a23de8c0d5fc117010f3693ad8
           git fetch origin d710ca9700df522ef31a36adfb8e5d71f1f8d970
+          git fetch origin 9b78a69198e604a9d60242bebf80c63b5cadce21
           python3 scripts/production-bundle.py --check .
           git diff --exit-code 23c4c6888dc9b8c193ef635949bc031d31cdb208 -- .firebaserc firebase.json firestore.rules functions
           python3 scripts/build-shining-rock-book.py --check
@@ -95,8 +96,8 @@ jobs:
             if curl --silent --fail http://127.0.0.1:8766/dagger-caddie/manifest.json -o /dev/null; then break; fi
             sleep 1
           done
-          npx playwright test tests/production-root.spec.mjs --browser=chromium --workers=2 --reporter=line --output=test-results/chromium
-          npx playwright test tests/production-root.spec.mjs --browser=webkit --workers=2 --reporter=line --output=test-results/webkit
+          npx playwright test tests/production-root.spec.mjs tests/shared-tour-pilot.spec.mjs --browser=chromium --workers=2 --reporter=line --output=test-results/chromium
+          npx playwright test tests/production-root.spec.mjs tests/shared-tour-pilot.spec.mjs --browser=webkit --workers=2 --reporter=line --output=test-results/webkit
       - name: Verify the existing shared room against staging
         if: ${{ steps.money_scope.outputs.changed == 'true' }}
         run: npx playwright test tests/shining-rock-staging.spec.mjs --browser=chromium --workers=1 --reporter=line --output=test-results/staging

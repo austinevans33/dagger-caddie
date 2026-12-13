@@ -537,6 +537,10 @@ def expected_files():
         "tour.html",
     ):
         bundle[path] = object_bytes("1797a1fad049c9213b1b55eb28480896a86fdf5f", path)
+    # Direct-link pilot assets. Main navigation and Firebase rules stay pinned.
+    pilot_source = "9b78a69198e604a9d60242bebf80c63b5cadce21"
+    for path in ("shared-tour.html", PREFIX + "signature-shared-tour.js"):
+        bundle[path] = object_bytes(pilot_source, path)
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 
