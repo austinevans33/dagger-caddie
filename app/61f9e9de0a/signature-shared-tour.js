@@ -109,8 +109,16 @@ async function refresh(){
  const requestSession=session;
  try{
   const event=await invoke({action:'read',eventId:current.id});
-  if(requestSession===session&&!busy&&event.serverNow>=current.serverNow&&event.revision>=current.revision)render(event);
- }catch(error){if(requestSession===session&&!busy)status('Standings could not refresh. Your saved results remain available after reconnecting.');}
+  if(requestSession===session&&current&&!busy&&event.serverNow>=current.serverNow&&event.revision>=current.revision)render(event);
+ }catch(error){
+  if(requestSession!==session||busy)return;
+  if(error.code==='functions/permission-denied'||error.code==='functions/unauthenticated'){
+   clearInterval(timer);
+   current=null;
+   el('event').hidden=true;
+   status('Shared Tour access has ended for this session.');
+  }else status('Standings could not refresh. Your saved results remain available after reconnecting.');
+ }
 }
 function go(id){location.replace(openEventUrl(id));}
 join.onsubmit=async event=>{
@@ -217,6 +225,8 @@ async function start(){
  authSdk.onAuthStateChanged(auth,async user=>{
   session++; const requestSession=session;
   clearInterval(timer);current=null;correction=null;
+  card.reset();el('reason').hidden=true;el('ocr').textContent='';
+  el('invite-result').hidden=true;el('invite-result').querySelector('input').value='';
   el('event').hidden=true;lobby.hidden=true;
   el('account').hidden=!!user&&!user.isAnonymous;
   if(!user||user.isAnonymous){status('Sign in to your Dagger member account, then reopen this invitation or championship link.');return;}
@@ -227,10 +237,10 @@ async function start(){
    if(result&&requestSession===session){render(result);timer=setInterval(refresh,12000);}
    return;
   }
-  lobby.hidden=false;
-  if(previousEvent)el('create').open=true;
   const result=await doAction('list');
   if(!result||requestSession!==session)return;
+  lobby.hidden=false;
+  if(previousEvent)el('create').open=true;
   el('events').replaceChildren(...result.events.map(event=>{
    const link=document.createElement('a');link.className='tour-table-toggle';
    link.href=openEventUrl(event.id);link.textContent=event.name;return link;
