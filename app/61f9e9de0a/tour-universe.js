@@ -1,5 +1,5 @@
 import {professionalRoster} from './tour-roster.js';
-import {calendar,crownQualification,leaderboard,loadTour,seasonStandings,status} from './tour-career.js';
+import {calendar,championshipAvailable,crownQualification,leaderboard,loadTour,seasonStandings,status} from './tour-career.js';
 
 const previews = [
  ['Founders Hall','A white-column clubhouse overlooks the opening tee. The first trophy on the calendar belongs to the player who settles in fastest.'],
@@ -21,8 +21,8 @@ export const identities=Object.fromEntries(calendar.map((event,index)=>[event.id
 
 // In canonical roster order. Keep pro IDs and scoring data from tour-career.js.
 const biographies = [
- 'Carries the same brass pitch-mark tool his father used. Keeps a handwritten list of every missed cut.',
- 'Earned his membership on links courses. Plays practice rounds with three clubs.',
+ 'Longbottom grew up playing tight approaches in Pinehurst. He measures practice in up-and-downs and keeps a handwritten list of every missed cut.',
+ 'Minnows learned to attack wide coastal fairways in Myrtle Beach. He would rather take on a carry and own the miss than hit two shots from a safe yardage.',
  'Has a low bullet off the tee and takes the long route around every practice green.',
  'Still calls his first club pro after a bad round. Has a second career as a meticulous putter fitter.',
  'The field hears his laugh from two tees away. The laughter stops when the scorecards come out.',
@@ -139,7 +139,7 @@ export function clubhouseTour(storage,year){
  const division=(current??latest)?.division??'simulator';
  const records=events.filter(event=>event.season===season&&event.division===division);
  const finished=records.filter(event=>status(event)!=='In progress').length;
- const upcoming=calendar.find(event=>event.rounds>0&&
+ const upcoming=calendar.find(event=>event.rounds>0&&championshipAvailable(season,event.id)&&
   (event.id!=='crown'||crownQualification(records).eligible)&&
   !records.some(record=>record.eventId===event.id));
  const eventId=current?.eventId??upcoming?.id??latest?.eventId??calendar[0].id;
