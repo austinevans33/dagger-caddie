@@ -1,5 +1,5 @@
 import {professionalRoster} from './tour-roster.js';
-import {calendar,crownQualification,leaderboard,loadTour,seasonStandings,status} from './tour-career.js';
+import {calendar,championshipAvailable,crownQualification,leaderboard,loadTour,seasonStandings,status} from './tour-career.js';
 
 const previews = [
  ['Founders Hall','A white-column clubhouse overlooks the opening tee. The first trophy on the calendar belongs to the player who settles in fastest.'],
@@ -139,7 +139,7 @@ export function clubhouseTour(storage,year){
  const division=(current??latest)?.division??'simulator';
  const records=events.filter(event=>event.season===season&&event.division===division);
  const finished=records.filter(event=>status(event)!=='In progress').length;
- const upcoming=calendar.find(event=>event.rounds>0&&
+ const upcoming=calendar.find(event=>event.rounds>0&&championshipAvailable(season,event.id)&&
   (event.id!=='crown'||crownQualification(records).eligible)&&
   !records.some(record=>record.eventId===event.id));
  const eventId=current?.eventId??upcoming?.id??latest?.eventId??calendar[0].id;

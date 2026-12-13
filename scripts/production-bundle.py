@@ -510,6 +510,8 @@ def expected_files():
         )),
     ):
         bundle[path] = object_bytes(signature_field, path)
+    for path in ('app/61f9e9de0a/signature-tour.js', 'app/61f9e9de0a/tour-career.js', 'app/61f9e9de0a/tour-universe.js'):
+        bundle[path] = object_bytes("f4888b6676c1cd488baa3b6daa958ba71c3821ac", path)
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 
