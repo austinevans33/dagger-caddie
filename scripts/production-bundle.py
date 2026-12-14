@@ -541,6 +541,15 @@ def expected_files():
     pilot_source = "9b78a69198e604a9d60242bebf80c63b5cadce21"
     for path in ("shared-tour.html", PREFIX + "signature-shared-tour.js"):
         bundle[path] = object_bytes(pilot_source, path)
+    expedition_source = "bf1a365527813c58af27efc2adfe1dc794adb663"
+    for path in (
+        "tour.html", "shared-tour.html", "tour-offline.js", "tour-offline-worker.js",
+        *(PREFIX + name for name in (
+            "shared-tour-capture.js", "signature-shared-tour.js", "signature-tour.js",
+            "tour-career.js", "tour-career-recovery.js", "golfer-account.js",
+        )),
+    ):
+        bundle[path] = object_bytes(expedition_source, path)
     assert all(STAGE_PROJECT not in value for value in bundle.values())
     return bundle
 
