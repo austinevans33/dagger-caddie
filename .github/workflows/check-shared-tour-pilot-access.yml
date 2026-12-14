@@ -1,0 +1,41 @@
+name: Verify Shared Tour pilot activation access
+on:
+  push:
+    branches: [release/shared-tour-production-pilot]
+    paths:
+      - '.github/workflows/check-shared-tour-pilot-access.yml'
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v3
+      - name: Check existing permissions and confirm the pilot is closed
+        run: |
+          set -euo pipefail
+          project=dagger-caddie-money-room
+          token="$(gcloud auth print-access-token)"
+          echo "::add-mask::$token"
+          permissions="$(curl --fail-with-body --silent --show-error --max-time 20 \
+            -H "Authorization: Bearer $token" -H 'Content-Type: application/json' \
+            --data '{"permissions":["datastore.entities.get","datastore.entities.create","datastore.entities.update","firebaseauth.users.get"]}' \
+            "https://cloudresourcemanager.googleapis.com/v1/projects/$project:testIamPermissions")"
+          jq -r '.permissions[]? | "Existing permission: " + .' <<<"$permissions"
+          response="$(mktemp)"
+          trap 'rm -f "$response"' EXIT
+          status="$(curl --silent --show-error --max-time 20 -o "$response" -w '%{http_code}' \
+            -H "Authorization: Bearer $token" \
+            "https://firestore.googleapis.com/v1/projects/$project/databases/(default)/documents/sharedTourPilotConfig/control?mask.fieldPaths=enabled")"
+          case "$status" in
+            404) echo 'Pilot control is absent; access is closed.' ;;
+            200) jq -e '.fields.enabled.booleanValue != true' "$response" >/dev/null && echo 'Pilot control is disabled.' ;;
+            403) echo 'Current deployment identity cannot verify the production control document.'; exit 1 ;;
+            *) echo "Unexpected Firestore response: HTTP $status"; exit 1 ;;
+          esac

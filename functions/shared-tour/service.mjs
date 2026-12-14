@@ -4,7 +4,8 @@ import {sharedSeasonStandings} from './season.mjs';
 
 const tokenPattern=/^[A-Za-z0-9_-]{32}$/;
 const keyPattern=/^[A-Za-z0-9_-]{16,96}$/;
-const platforms=['Full Swing Pro 2.0','TrackMan','Foresight / FSX','GSPro','E6 Connect','Golfzon','Uneekor'];
+const platforms=['Full Swing Pro 2.0','TrackMan','Foresight / FSX','GSPro','E6 Connect','Golfzon','Uneekor','Home Tee Hero','Awesome Golf','Other'];
+const devices=['garmin-r10','full-swing-pro-2','other'];
 const hash=value=>createHash('sha256').update(value).digest('hex');
 const label=(value,max)=>typeof value==='string'?value.trim().slice(0,max):'';
 const normalized=value=>label(value,120).toLowerCase().replace(/\s+/g,' ');
@@ -39,7 +40,7 @@ function newEvent(body,uid,now,id,roster,member){
  const featuredUntil=body.featuredUntil??null;
  if(featuredUntil!==null&&!bounds(featuredUntil,opensAt,now+90*day))invalid('Choose a featured date within 90 days.');
  const windows=[{opensAt},{opensAt}];
- const event={id,name,course,tees,platform:body.platform,putting,timeZone,mulligans:'none',division:'simulator',
+ const event={id,name,course,tees,platform:body.platform,compatibleSoftware:body.compatibleSoftware===true,putting,timeZone,mulligans:'none',division:'simulator',
   circuit:'simulator',season:Number(playingDate(opensAt,timeZone).slice(0,4)),rounds:2,windows,opensAt,
   featuredUntil,membershipLocked:false,seriesId:id,directorUid:uid,memberUids:[uid],members:[member],entries:[],
   invitations:[],state:'open'};
@@ -49,8 +50,12 @@ function newEvent(body,uid,now,id,roster,member){
 
 function cardFrom(body,event,now){
  if(normalized(body.course)!==normalized(event.course)||normalized(body.tees)!==normalized(event.tees)||
-  body.platform!==event.platform||body.putting!==event.putting||body.mulligans!==event.mulligans||body.confirmed!==true)
+  !platforms.includes(body.platform)||(body.platform!==event.platform&&!event.compatibleSoftware)||body.putting!==event.putting||body.mulligans!==event.mulligans||body.confirmed!==true)
   invalid('Confirm that the scorecard matches the locked competition conditions.');
+ const device=body.device||undefined;
+ if(device!==undefined&&!devices.includes(device))invalid('Choose a supported launch monitor.');
+ const par=body.par;
+ if(par!==undefined&&!bounds(par,54,80))invalid('Provide a valid course par or leave it blank.');
  const scores=body.scores??null;
  if(scores!==null&&(!Array.isArray(scores)||scores.length!==18||scores.some(score=>!bounds(score,1,20))))
   invalid('Enter exactly 18 valid hole scores.');
@@ -59,7 +64,8 @@ function cardFrom(body,event,now){
  const date=body.date;
  const at=typeof date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(date)?Date.parse(date):NaN;
  if(!Number.isFinite(at)||new Date(at).toISOString().slice(0,10)!==date)invalid('Enter a valid round date.');
- return {round:body.round,scores,gross:body.gross,date,submittedAt:now};
+ return {round:body.round,scores,gross:body.gross,date,submittedAt:now,
+  ...(device?{device}:{}),...(par?{par}:{}),...(body.platform!==event.platform?{platform:body.platform}:{})};
 }
 
 function updateEntry(event,body,uid,now){
@@ -67,7 +73,8 @@ function updateEntry(event,body,uid,now){
  if(!keyPattern.test(body.mutationId??''))invalid('Missing scorecard request identity.');
  const card=cardFrom(body,event,now);
  const reason=body.action==='correct'?label(body.reason,120):'';
- const signature=hash(JSON.stringify([body.action,body.expectedRevision,card.round,card.date,card.gross,card.scores,reason]));
+ const signature=hash(JSON.stringify([body.action,body.expectedRevision,card.round,card.date,card.gross,card.scores,reason,
+  ...(card.device||card.platform||card.par?[card.device??null,card.platform??null,...(card.par?[card.par]:[])]:[])]));
  const retry=entry.history.find(item=>item.id===body.mutationId);
  if(retry){
   if(retry.signature!==signature)state('This request identity already belongs to a different scorecard.');
@@ -84,7 +91,7 @@ function updateEntry(event,body,uid,now){
  const prior=entry.cards.find(item=>item.round===card.round);
  if(body.action==='correct'){
   if(!prior||!reason)invalid('Select your saved scorecard and supply a correction reason.');
-  if(JSON.stringify([prior.date,prior.gross,prior.scores])===JSON.stringify([card.date,card.gross,card.scores]))state('The scorecard has not changed.');
+  if(JSON.stringify([prior.date,prior.gross,prior.scores,prior.device,prior.platform,prior.par])===JSON.stringify([card.date,card.gross,card.scores,card.device,card.platform,card.par]))state('The scorecard has not changed.');
  } else if(prior||card.round!==entry.cards.length+1)state('This round is already recorded or an earlier round is missing.');
  const cards=prior?entry.cards.map(item=>item.round===card.round?card:item):[...entry.cards,card];
  const next={...entry,cards,revision:entry.revision+1,history:[...entry.history,
@@ -114,7 +121,7 @@ function snapshot(event,uid,now){
   return {memberId:member.publicId,name:member.displayName,rounds,status};
  });
  const {id,name,course,tees,platform,putting,timeZone,mulligans,windows,featuredUntil,state,season}=event;
- return {id,name,course,tees,platform,putting,timeZone,mulligans,windows,featuredUntil,state,season,serverNow:now,
+ return {id,name,course,tees,platform,compatibleSoftware:event.compatibleSoftware===true,putting,timeZone,mulligans,windows,featuredUntil,state,season,serverNow:now,
   seriesId:event.seriesId,canContinue:!event.successorId&&event.directorUid===uid,
   inviteOpen:!event.membershipLocked&&event.id===event.seriesId, director:event.directorUid===uid,memberId:event.members.find(member=>member.uid===uid).publicId,revision:entry?.revision??0,cards:entry?.cards??[],
   membership:rows,standings};
@@ -122,11 +129,13 @@ function snapshot(event,uid,now){
 
 // Store transactions serialize scores, membership, invitations and final results per event.
 // This service deliberately uses only the authenticated identity and server clock.
-export function sharedTourService({store,roster,clock=Date.now}){
+export function sharedTourService({store,roster,clock=Date.now,allowMember}){
  return async request=>{
   const uid=request.auth?.uid;
   if(!uid||request.auth.token?.firebase?.sign_in_provider==='anonymous')
    rejected('unauthenticated','Sign in to your Dagger member account.');
+  if(allowMember&&!(await allowMember(uid)))
+   rejected('permission-denied','This Dagger account is outside the Shared Tour pilot.');
   const body=request.data;
   if(!body||typeof body!=='object'||Array.isArray(body))invalid('Invalid Shared Tour request.');
   const {action}=body;

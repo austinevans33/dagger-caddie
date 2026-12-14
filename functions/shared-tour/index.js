@@ -2,8 +2,14 @@
 const {onCall,HttpsError}=require('firebase-functions/v2/https');
 const roster=require('./field.json');
 
-function configureSharedTour(admin){
- const events=admin.firestore().collection('sharedTourEvents');
+function configureSharedTour(admin,{pilot=false}={}){
+ const db=admin.firestore();
+ const events=db.collection(pilot?'sharedTourPilotEvents':'sharedTourEvents');
+ const pilotPolicy=pilot?async uid=>{
+  const config=(await db.collection('sharedTourPilotConfig').doc('control').get()).data();
+  return config?.enabled===true&&Array.isArray(config.memberUids)&&
+   config.memberUids.length<=16&&config.memberUids.includes(uid);
+ }:undefined;
  const store={
   async list(uid){
    const query=await events.where('memberUids','array-contains',uid).select('id','name','state','featuredUntil').get();
@@ -23,8 +29,8 @@ function configureSharedTour(admin){
    }));
   }
  };
- const service=import('./service.mjs').then(({sharedTourService})=>sharedTourService({store,roster}));
- return onCall({region:'us-central1',maxInstances:5},async request=>{
+ const service=import('./service.mjs').then(({sharedTourService})=>sharedTourService({store,roster,allowMember:pilotPolicy}));
+ return onCall({region:'us-central1',maxInstances:pilot?2:5,...(pilot?{cors:['https://austinevans33.github.io']}: {})},async request=>{
   try{return await (await service)(request);}
   catch(error){
    if(error.sharedTourCode)throw new HttpsError(error.sharedTourCode,error.message);
@@ -35,4 +41,8 @@ function configureSharedTour(admin){
 }
 const admin=require('firebase-admin');
 admin.initializeApp();
-exports.sharedTour=configureSharedTour(admin);
+const project=admin.app().options.projectId??process.env.GCLOUD_PROJECT;
+if(project==='dagger-caddie-money-room'||project==='demo-dagger-shared-pilot')
+ exports.sharedTourPilot=configureSharedTour(admin,{pilot:true});
+else if(project==='dagger-country-club-staging')
+ exports.sharedTour=configureSharedTour(admin);
