@@ -78,9 +78,14 @@
     <label>Putting <select id="tour-putting" required><option value="">Confirm</option><option value="auto">Automatic putting</option><option value="gimme">Gimme putting</option><option value="manual">Manual putting</option><option value="other">Other</option></select></label>
     <label>Mulligans <select id="tour-mulligans" required><option value="">Confirm</option><option value="none">None</option><option value="allowed">Used</option></select></label>
    </div>
-   <label id="tour-simulatorRules-label">Simulator
-    <select id="tour-platform"><option value="">Choose simulator</option><option>Full Swing Pro 2.0</option><option>TrackMan</option><option>Foresight / FSX</option><option>GSPro</option><option>E6 Connect</option><option>Golfzon</option><option>Uneekor</option><option>Other</option></select>
+   <label id="tour-simulatorRules-label">Simulator Software
+    <select id="tour-platform"><option value="">Choose simulator</option><option>Full Swing Pro 2.0</option><option>TrackMan</option><option>Foresight / FSX</option><option>GSPro</option><option>E6 Connect</option><option>Golfzon</option><option>Uneekor</option><option>Home Tee Hero</option><option>Awesome Golf</option><option>Other</option></select>
    </label>
+   <label id="tour-device-label">Launch Monitor
+    <select id="tour-device"><option value="">Unspecified</option><option value="full-swing-pro-2">Full Swing Pro 2.0</option><option value="garmin-r10">Garmin Approach R10</option><option value="other">Other Launch Monitor</option></select>
+   </label>
+   <label id="tour-setup-label" hidden>Saved Setup <select id="tour-setup"></select></label>
+   <label id="tour-layout-label" hidden><input id="tour-layoutConfirmed" type="checkbox"> I played the same championship layout, tees and scoring conditions.</label>
    <label id="tour-custom-label" hidden>Simulator details <input id="tour-simulatorRules" maxlength="120"></label>
    <label id="tour-par-prompt" hidden>Course par <input id="tour-fallback-par" type="number" min="54" max="80" placeholder="Optional, for Simulator HCP"></label>
    <details id="tour-advanced">
@@ -169,5 +174,6 @@
  </section>
  <a class="tour-table-toggle" id="tour-rules-link" href="#tour-rules-title">Tour Rules</a>
 </main>
+<script src="./tour-offline.js" defer></script>
 </body>
 </html>

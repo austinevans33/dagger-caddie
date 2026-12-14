@@ -110,9 +110,10 @@ function readRoundInput(input,division){
   throw Error(scores?'Gross score must match the hole scores.':'Enter an 18-hole gross score from 18 to 360.');
  const metrics=reviewScorecardMetrics(input.metrics??'');
  const settings={course,tee,putting,mulligans,simulatorRules};
+ const device=division==='simulator'&&['garmin-r10','full-swing-pro-2','other'].includes(input.device)?input.device:undefined;
  const signature=JSON.stringify([division,course.toLowerCase(),tee.toLowerCase(),date,scores??total]);
  const difficulty=division==='simulator'?readDifficulty(input):{};
- const card={date,...(Object.keys(difficulty).length?{difficulty:{...difficulty,updatedAt:new Date().toISOString()}}:{}),...(scores?{scores}:{}),total,signature,...(metrics.length?{metrics}:{})};
+ const card={date,...(device?{device}:{}),...(Object.keys(difficulty).length?{difficulty:{...difficulty,updatedAt:new Date().toISOString()}}:{}),...(scores?{scores}:{}),total,signature,...(metrics.length?{metrics}:{})};
  return {settings,card};
 }
 
@@ -122,12 +123,51 @@ function duplicateRound(settings,card,record,other){
   (!other.scores||!card.scores||JSON.stringify(other.scores)===JSON.stringify(card.scores));
 }
 
+function rememberSetup(career,settings,card){
+ const {putting,mulligans,simulatorRules}=settings;
+ const setup={putting,mulligans,simulatorRules,...(card.device?{device:card.device}:{})};
+ const previous=career.preferences?.simulator?.setups??[];
+ const existing=previous.filter(item=>item.device!==setup.device||item.simulatorRules!==setup.simulatorRules||
+  item.putting!==setup.putting||item.mulligans!==setup.mulligans);
+ career.preferences={...career.preferences,simulator:{...setup,setups:[setup,...existing].slice(0,8)}};
+}
+
 export function simulatorScorecards(career){
- return [...(career.practiceRounds??[]).map(round=>({...round,source:'Simulator Round'})),
+ const local=[...(career.practiceRounds??[]).map(round=>({...round,source:'Simulator Round'})),
   ...career.events.filter(event=>event.division==='simulator').flatMap(event=>event.cards.map(card=>({
    ...card,course:event.course,tee:event.tee,putting:event.putting,mulligans:event.mulligans,
-   simulatorRules:event.simulatorRules,source:event.name
+   simulatorRules:card.simulatorRules??event.simulatorRules,source:event.name
   })))];
+ for(const card of career.sharedRounds??[]){
+  if(!local.some(other=>duplicateRound(card,card,other,other)))local.push(card);
+ }
+ return local;
+}
+
+export function recordSharedScorecards(storage,uid,event,{link=false}={}){
+ const career=loadTour(storage);
+ if(!uid||(!link&&career.sharedMemberUid!==uid))return false;
+ if(career.sharedMemberUid&&career.sharedMemberUid!==uid)
+  throw Error('This device’s Tour career is linked to another Dagger account.');
+ const previous=career.sharedRounds??[];
+ const rounds=event.cards.map(saved=>{
+  const id=event.id+'|'+saved.round;
+  const play={course:event.course,tee:event.tees,date:saved.date,putting:event.putting,mulligans:event.mulligans,
+   simulatorRules:saved.platform??event.platform,device:saved.device,par:saved.par,total:saved.gross,
+   scores:saved.scores?.join(' ')??''};
+  const {settings,card}=readRoundInput(play,'simulator');
+  const old=previous.find(row=>row.id===id);
+  if(old&&JSON.stringify({...old.difficulty,updatedAt:undefined})===JSON.stringify({...card.difficulty,updatedAt:undefined}))
+   card.difficulty=old.difficulty;
+  return {...settings,...card,id,eventId:event.id,source:event.name+' · Shared Tour'};
+ });
+ const merged=[...previous.filter(round=>round.eventId!==event.id),...rounds];
+ if(!link&&JSON.stringify(previous)===JSON.stringify(merged))return true;
+ career.sharedMemberUid=uid;
+ career.sharedRounds=merged;
+ career.careerId??=globalThis.crypto.randomUUID();
+ storage.setItem(TOUR_KEY,JSON.stringify(career));
+ return true;
 }
 
 export function saveSimulatorRound(storage,input){
@@ -147,8 +187,7 @@ export function saveSimulatorRound(storage,input){
  }
  career.careerId??=globalThis.crypto.randomUUID();
  career.practiceRounds=previous?rounds.map(round=>round.id===previous.id?record:round):[...rounds,record];
- const {putting,mulligans,simulatorRules}=settings;
- career.preferences={...career.preferences,simulator:{putting,mulligans,simulatorRules}};
+ rememberSetup(career,settings,card);
  storage.setItem(TOUR_KEY,JSON.stringify(career));
  return record;
 }
@@ -178,18 +217,22 @@ export function saveTourRound(storage,input){
  const previous=event?.cards.at(-1);
  if(correction&&!previous)throw Error('There is no confirmed round to correct.');
  if(event&&!correction&&status(event)!=='In progress')throw Error('This championship has concluded for this division.');
- if(event&&Object.keys(settings).some(key=>(event[key]??'')!==settings[key]))
+ if(event&&Object.keys(settings).some(key=>key!=='simulatorRules'&&(event[key]??'')!==settings[key]))
+  throw Error('Course, tees and competition conditions are locked for this championship.');
+ if(event&&event.simulatorRules!==simulatorRules&&input.layoutConfirmed!==true)
   throw Error('Course, tees and competition conditions are locked for this championship.');
  if(correction&&input.expectedRound!==undefined&&
   (input.expectedRound!==event.cards.length||input.expectedSignature!==previous.signature||
    (input.expectedCard!==undefined&&input.expectedCard!==JSON.stringify(previous))))
   throw Error('This saved round changed. Reopen its scorecard to make a correction.');
+ const settingsDevice=card.device;
  const sameDetails=card=>JSON.stringify(card.scores??null)===JSON.stringify(scores);
  const duplicate=career.events.some(item=>item.division===division&&
   (division==='simulator'?courseKey(item.course)===courseKey(course)&&normalizeTee(item.tee)===normalizeTee(tee):
    item.course.toLowerCase()===course.toLowerCase()&&item.tee.toLowerCase()===tee.toLowerCase())&&item.cards.some(card=>card.date===date&&card.total===total&&
   (card===previous&&correction
-   ?sameDetails(card)&&JSON.stringify(card.metrics??[])===JSON.stringify(metrics)&&
+   ?sameDetails(card)&&card.device===settingsDevice&&
+    (card.simulatorRules??item.simulatorRules)===simulatorRules&&JSON.stringify(card.metrics??[])===JSON.stringify(metrics)&&
     JSON.stringify({...card.difficulty,updatedAt:undefined})===JSON.stringify({...readDifficulty(input),updatedAt:undefined})
    :!card.scores||!scores||sameDetails(card))));
  if(duplicate||(division==='simulator'&&(career.practiceRounds??[]).some(round=>duplicateRound(settings,card,round,round))))throw Error('That scorecard is already recorded.');
@@ -202,12 +245,14 @@ export function saveTourRound(storage,input){
    Array.from({length:definition.rounds},(_,i)=>proScore(event,pro,i+1))]));
   career.events.push(event);
  }
+ if(division==='simulator'&&simulatorRules!==event.simulatorRules)card.simulatorRules=simulatorRules;
  if(correction){
   event.corrections.push({round:event.cards.length,previous,recordedAt:new Date().toISOString()});
   event.cards[event.cards.length-1]=card;
  } else event.cards.push(card);
  career.careerId??=globalThis.crypto.randomUUID();
- career.preferences={...career.preferences,[division]:{putting,mulligans,simulatorRules}};
+ if(division==='simulator')rememberSetup(career,settings,card);
+ else career.preferences={...career.preferences,[division]:{putting,mulligans,simulatorRules}};
  storage.setItem(TOUR_KEY,JSON.stringify(career));
  return event;
 }
