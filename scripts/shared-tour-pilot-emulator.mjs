@@ -34,15 +34,18 @@ await invoke(director,'list',{},403);
 await configure(true);
 await invoke(outsider,'list',{},403);
 const setup={course:'Pebble Beach',tees:'Blue',platform:'TrackMan',putting:'auto',mulligans:'none'};
-const {id:eventId}=await invoke(director,'create',{...setup,name:'Pilot fixture',displayName:'Director',mutationId:randomUUID(),timeZone:'UTC'});
+const {id:eventId}=await invoke(director,'create',{...setup,name:'Pilot fixture',compatibleSoftware:true,displayName:'Director',mutationId:randomUUID(),timeZone:'UTC'});
 const {invite}=await invoke(director,'invite',{eventId});
 await invoke(outsider,'join',{eventId,invite,displayName:'Outside'},403);
 await invoke(guest,'join',{eventId,invite,displayName:'Guest'});
-const round={...setup,eventId,confirmed:true,round:1,date:new Date().toISOString().slice(0,10),gross:72,expectedRevision:0,mutationId:randomUUID()};
+const round={...setup,platform:'Home Tee Hero',device:'garmin-r10',par:72,eventId,confirmed:true,round:1,date:new Date().toISOString().slice(0,10),gross:72,expectedRevision:0,mutationId:randomUUID()};
 await Promise.all([invoke(guest,'submit',round),invoke(guest,'submit',round)]);
 const saved=await invoke(guest,'read',{eventId});
 assert.equal(saved.cards.length,1);
 assert.equal(saved.cards[0].gross,72);
+assert.equal(saved.cards[0].platform,'Home Tee Hero');
+assert.equal(saved.cards[0].device,'garmin-r10');
+assert.equal(saved.cards[0].par,72);
 for(const actor of [director,guest,outsider]){
  for(const path of [config,documents+'/sharedTourPilotEvents/'+eventId]){
   assert.equal((await call(path,'GET',undefined,actor.token)).status,403);

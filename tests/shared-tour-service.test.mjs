@@ -144,3 +144,19 @@ test('expired invitations and membership locks preserve existing members and sco
  await call('guest','submit',{eventId,...submission,date:'2026-12-16'});
  assert.equal((await call('guest','read',{eventId})).cards[0].gross,72);
 });
+
+test('launch monitor changes preserve eligibility and other software requires compatible championship conditions',async()=>{
+ const {call}=fixture();
+ const closed=await call('director','create',create);
+ await assert.rejects(call('director','submit',{...submission,eventId:closed.id,platform:'Home Tee Hero',device:'garmin-r10'}),{sharedTourCode:'invalid-argument'});
+ const sameSoftware=await call('director','submit',{...submission,eventId:closed.id,device:'garmin-r10'});
+ assert.equal(sameSoftware.cards[0].device,'garmin-r10');
+ const open=await call('director','create',{...create,compatibleSoftware:true,mutationId:'portable-championship-create'});
+ const command={...submission,eventId:open.id,platform:'Awesome Golf',device:'garmin-r10'};
+ await assert.rejects(call('director','submit',{...command,putting:'manual'}),{sharedTourCode:'invalid-argument'});
+ const [a,b]=await Promise.all([call('director','submit',command),call('director','submit',command)]);
+ assert.deepEqual(a.cards,b.cards);
+ assert.equal(a.cards[0].platform,'Awesome Golf');
+ assert.equal(a.cards[0].device,'garmin-r10');
+ assert.equal(a.cards.length,1);
+});
