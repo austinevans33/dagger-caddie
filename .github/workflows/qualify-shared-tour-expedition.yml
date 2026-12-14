@@ -1,0 +1,24 @@
+name: Qualify Shared Tour expedition scorecards
+on:
+  push:
+    branches: [feature/shared-tour-expedition]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify competition conditions and retry handling
+        run: |
+          npm ci --prefix functions/shared-tour
+          node --test tests/shared-tour-service.test.mjs prototypes/shared-tour/*.test.mjs
+          npx --yes firebase-tools@15.4.0 emulators:exec --project demo-dagger-shared-pilot --config firebase.shared-tour.emulator.json --only auth,functions,firestore 'node scripts/shared-tour-pilot-emulator.mjs'
