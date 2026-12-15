@@ -541,7 +541,7 @@ def expected_files():
     pilot_source = "9b78a69198e604a9d60242bebf80c63b5cadce21"
     for path in ("shared-tour.html", PREFIX + "signature-shared-tour.js"):
         bundle[path] = object_bytes(pilot_source, path)
-    expedition_source = "bf1a365527813c58af27efc2adfe1dc794adb663"
+    expedition_source = "641e52020ac5f1efde16b6735b746c41c14b2cc3"
     for path in (
         "tour.html", "shared-tour.html", "tour-offline.js", "tour-offline-worker.js",
         *(PREFIX + name for name in (

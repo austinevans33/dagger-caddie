@@ -68,7 +68,7 @@ jobs:
           git fetch origin 1dfc50e71a41f5a23de8c0d5fc117010f3693ad8
           git fetch origin d710ca9700df522ef31a36adfb8e5d71f1f8d970
           git fetch origin 9b78a69198e604a9d60242bebf80c63b5cadce21
-          git fetch origin bf1a365527813c58af27efc2adfe1dc794adb663
+          git fetch origin 641e52020ac5f1efde16b6735b746c41c14b2cc3
           python3 scripts/production-bundle.py --check .
           git diff --exit-code 23c4c6888dc9b8c193ef635949bc031d31cdb208 -- .firebaserc firebase.json firestore.rules functions
           python3 scripts/build-shining-rock-book.py --check
