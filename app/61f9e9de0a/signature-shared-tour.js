@@ -42,7 +42,7 @@ function pendingCard(){
 function showQueue(){
  const pending=pendingCard();
  el('pending').hidden=!pending;
- el('retry').hidden=!pending||offline;
+ el('retry').hidden=!pending||!navigator.onLine;
  el('discard').hidden=!pending;
  el('pending').textContent=pending?'Round '+pending.data.round+' · '+pending.data.gross+' strokes saved on this device. Awaiting Shared Tour sync.':'';
  card.querySelector('[type=submit]').disabled=!!pending;
@@ -119,7 +119,7 @@ function render(event){
  showQueue();
 }
 
-async function doAction(action,body={}){
+async function doAction(action,body={},onError){
  if(busy)return;
  busy=true;
  const requestSession=session;
@@ -128,7 +128,12 @@ async function doAction(action,body={}){
  try{
   const result=await invoke({action,...body});
   if(requestSession===session)return result;
- }catch(error){if(requestSession===session)status(error.message||'Connection interrupted. Please retry.');}
+ }catch(error){
+  if(requestSession===session){
+   status(error.message||'Connection interrupted. Please retry.');
+   onError?.(error);
+  }
+ }
  finally{busy=false;controls.forEach(button=>button.disabled=false);}
 }
 async function refresh(){
@@ -236,7 +241,7 @@ async function syncScorecard(){
  render(result);
  status('Scorecard Signed · Shared leaderboard updated.');
 }
-el('retry').onclick=syncScorecard;
+el('retry').onclick=()=>{if(offline)location.reload();else void syncScorecard();};
 el('link-record').onclick=()=>{
  if(!uid||!current||offline||!confirm('Use signed Shared Tour rounds from this Dagger account in this device’s Club Record and Simulator HCP?'))return;
  try{
@@ -276,11 +281,12 @@ card.onsubmit=event=>{
 function showOffline(){
  const member=offlineMember(localStorage);
  const event=member&&loadCapture(localStorage,member.uid,initialEvent??member.eventId)?.event;
- if(!event){status('Open your championship while connected to prepare it for offline scorecard capture.');return;}
+ if(!event)return false;
  offline=true;
  uid=member.uid;
  render(event);
  status('Offline · Capture your scorecard now. Reopen Shared Tour when connected to sync.');
+ return true;
 }
 
 async function start(){
@@ -306,11 +312,15 @@ async function start(){
   status('');
   join.hidden=!fragment.has('invite');
   if(initialEvent){
-   const result=await doAction('read',{eventId:initialEvent});
+   const result=await doAction('read',{eventId:initialEvent},error=>{
+    if(['functions/permission-denied','functions/unauthenticated','functions/not-found'].includes(error.code))
+     clearOfflineMember(localStorage);
+    else if(!navigator.onLine||['functions/unavailable','functions/deadline-exceeded','auth/network-request-failed'].includes(error.code))showOffline();
+   });
    if(result&&requestSession===session){
     capture(result);render(result);void syncScorecard();
     timer=setInterval(refresh,12000);
-   }else if(!navigator.onLine)showOffline();
+   }
    return;
   }
   const result=await doAction('list');
@@ -328,6 +338,9 @@ window.addEventListener('online',()=>{
  if(offline)location.reload();
  else void syncScorecard();
 });
-if(!navigator.onLine)showOffline();
-else start().catch(()=>status('Membership could not be reached. Check your connection and reopen Shared Tour.'));
+if(!navigator.onLine){
+ if(!showOffline())status('Open your championship while connected to prepare it for offline scorecard capture.');
+}else start().catch(()=>{
+ if(!showOffline())status('Membership could not be reached. Check your connection and reopen Shared Tour.');
+});
 

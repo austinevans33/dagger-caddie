@@ -107,7 +107,8 @@ test.describe('expeditionary capture',()=>{
      return {data:event};
     };`
   };
-  await page.route('https://www.gstatic.com/firebasejs/11.10.0/*',route=>route.fulfill({
+  let blocked=false;
+  await page.route('https://www.gstatic.com/firebasejs/11.10.0/*',route=>blocked?route.abort():route.fulfill({
    contentType:'application/javascript',headers:{'access-control-allow-origin':'*'},
    body:modules[new URL(route.request().url()).pathname.split('/').at(-1)]??'export {};'
   }));
@@ -126,7 +127,13 @@ test.describe('expeditionary capture',()=>{
   await expect(page.locator('#shared-pending')).toContainText('74 strokes saved on this device');
   await page.reload();
   await expect(page.locator('#shared-pending')).toBeVisible();
+  blocked=true;
+  const reconnect=page.waitForEvent('load');
   await context.setOffline(false);
+  await reconnect;
+  await expect(page.locator('#shared-status')).toContainText('Offline');
+  blocked=false;
+  await page.getByRole('button',{name:'Sync Saved Scorecard'}).click();
   await expect(page.locator('#shared-status')).toContainText('Scorecard Signed');
   await expect(page.locator('#shared-pending')).toBeHidden();
  });
