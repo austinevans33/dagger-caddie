@@ -15,7 +15,16 @@ export function readCareerBackup(raw){
  const career=loadTour({getItem:()=>raw});
  const keys=new Set(),practiceIds=new Set();
  const practice=career.practiceRounds??[];
- if(typeof career.careerId!=='string'||!career.careerId||(!career.events.length&&!practice.length)||
+ const shared=career.sharedRounds??[];
+ const sharedIds=new Set();
+ if(typeof career.careerId!=='string'||!career.careerId||(!career.events.length&&!practice.length&&!shared.length)||
+   !Array.isArray(shared)||!shared.every(round=>{
+    if(!validCard(round)||!career.sharedMemberUid||typeof career.sharedMemberUid!=='string'||
+     !['id','eventId','source','course','tee','putting','mulligans','simulatorRules'].every(key=>typeof round[key]==='string'&&round[key])||
+     sharedIds.has(round.id))return false;
+    sharedIds.add(round.id);
+    return true;
+   })||
    !Array.isArray(practice)||!practice.every(round=>{
     if(!validCard(round)||typeof round.id!=='string'||practiceIds.has(round.id)||
      !['course','tee','putting','mulligans','simulatorRules'].every(key=>typeof round[key]==='string'&&round[key])||

@@ -28,11 +28,12 @@
     <div class="tour-grid">
      <label>Course <input name="course" maxlength="100" required></label>
      <label>Tees <input name="tees" maxlength="60" required></label>
-     <label>Simulator <select name="platform"><option>Full Swing Pro 2.0</option><option>TrackMan</option><option>Foresight / FSX</option><option>GSPro</option><option>E6 Connect</option><option>Golfzon</option><option>Uneekor</option></select></label>
+     <label>Simulator Software <select name="platform"><option>Full Swing Pro 2.0</option><option>TrackMan</option><option>Foresight / FSX</option><option>GSPro</option><option>E6 Connect</option><option>Golfzon</option><option>Uneekor</option><option>Home Tee Hero</option><option>Awesome Golf</option><option>Other</option></select></label>
      <label>Putting <select name="putting"><option value="auto">Automatic</option><option value="gimme">Gimme</option><option value="manual">Manual</option></select></label>
      <label>Opens On <input name="opensAt" type="datetime-local"></label>
      <label>Featured Through <input name="featuredUntil" type="datetime-local"></label>
     </div>
+    <label><input name="compatibleSoftware" type="checkbox"> Allow other software with the same layout, tees and scoring conditions</label>
     <p>No mulligans. Gross stroke play. Play both rounds at your own pace. A featured date is optional.</p>
     <button class="tour-action">Create Championship</button>
    </form>
@@ -45,6 +46,9 @@
   <button type="button" class="tour-table-toggle" id="shared-invite" hidden>Create an Invitation</button>
   <button type="button" class="tour-table-toggle" id="shared-lock" hidden>Close Invitations</button>
   <label id="shared-invite-result" hidden>One-Use Invitation <input readonly></label>
+   <p id="shared-pending" role="status" hidden></p>
+   <button id="shared-retry" type="button" class="tour-action" hidden>Sync Saved Scorecard</button>
+   <button id="shared-discard" type="button" class="tour-table-toggle" hidden>Discard Unsynced Scorecard</button>
   <section id="shared-card-section" hidden>
    <h3>Your Scorecard</h3>
    <p id="shared-round"></p>
@@ -58,14 +62,18 @@
      <label>Gross Score <input name="gross" type="number" inputmode="numeric" min="18" max="360" required></label>
     </div>
     <details id="shared-hole-details"><summary>Review Hole Scores</summary>
+     <label>Course Par <input name="par" type="number" min="54" max="80" step="1" inputmode="numeric"></label>
      <label>Optional Hole Scores <textarea name="scores" rows="2" inputmode="numeric"></textarea></label>
     </details>
+    <label>Simulator Software <select name="platform"><option>Full Swing Pro 2.0</option><option>TrackMan</option><option>Foresight / FSX</option><option>GSPro</option><option>E6 Connect</option><option>Golfzon</option><option>Uneekor</option><option>Home Tee Hero</option><option>Awesome Golf</option><option>Other</option></select></label>
+    <label>Launch Monitor <select name="device"><option value="">Unspecified</option><option value="full-swing-pro-2">Full Swing Pro 2.0</option><option value="garmin-r10">Garmin Approach R10</option><option value="other">Other Launch Monitor</option></select></label>
     <label id="shared-reason" hidden>Correction Reason <input name="reason" maxlength="120"></label>
-    <label><input name="confirmed" type="checkbox" required> I confirm this round used the locked simulator, putting and mulligan settings.</label>
-    <button class="tour-action">Sign Scorecard</button>
+    <label><input name="confirmed" type="checkbox" required> I confirm the championship layout, tees, putting and mulligan settings match this round.</label>
+    <button class="tour-action" type="submit">Sign Scorecard</button>
    </form>
   </section>
   <div id="shared-card-history"></div>
+  <button type="button" class="tour-table-toggle" id="shared-link-record" hidden>Link My Club Record</button>
   <details><summary>Championship Members</summary><div id="shared-members"></div></details>
   <a class="tour-action" id="shared-continue" hidden>Start the Next Championship</a>
   <h3>Shared Leaderboard</h3><div id="shared-board"></div>
@@ -73,5 +81,6 @@
   <button type="button" class="tour-table-toggle" id="shared-withdraw">Withdraw from Championship</button>
  </section>
 </main>
+<script src="./tour-offline.js" defer></script>
 </body>
 </html>

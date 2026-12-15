@@ -11,7 +11,7 @@ const byId=name=>document.getElementById('tour-'+name);
 const form=byId('form');
 const value=name=>byId(name).value;
 const set=(name,text)=>{byId(name).textContent=text;};
-const fields=['member','date','course','tee','putting','mulligans','simulatorRules','scores','metrics','total'];
+const fields=['member','date','course','tee','putting','mulligans','simulatorRules','device','scores','metrics','total'];
 const difficultyFields=['par','yards','rating','slope','category'];
 const difficultyInput=()=>Object.fromEntries(difficultyFields.map(key=>[key,key==='par'?value(key)||value('fallback-par'):value(key)]));
 function showDifficulty(){
@@ -29,6 +29,29 @@ function showDifficulty(){
  ].filter(Boolean).join(' · '):'Add par to estimate difficulty, or enter a rating and slope.');
 }
 for(const key of [...difficultyFields,'fallback-par','course','tee'])byId(key).addEventListener('input',showDifficulty);
+function useSetup(setup){
+ const software=setup?.simulatorRules??'';
+ const option=[...byId('platform').options].find(item=>item.value.toLowerCase()===software.toLowerCase());
+ byId('platform').value=software?option?.value??'Other':'';
+ byId('simulatorRules').value=option?'':software;
+ byId('device').value=setup?.device??(software==='Full Swing Pro 2.0'?'full-swing-pro-2':'');
+}
+function listSetups(career){
+ const select=byId('setup');
+ const setups=career.preferences?.simulator?.setups??[];
+ select.replaceChildren(new Option('Choose a saved setup',''),...setups.map((setup,index)=>new Option(
+  [setup.device==='garmin-r10'?'Garmin R10':'',setup.simulatorRules,setup.putting,setup.mulligans==='none'?'No mulligans':'Mulligans used'].filter(Boolean).join(' · '),index)));
+ select.onchange=()=>{
+  const setup=select.value===''?null:setups[Number(select.value)];
+  if(!setup)return;
+  useSetup(setup);
+  byId('layoutConfirmed').checked=false;
+  for(const key of ['putting','mulligans'])if(!byId(key).disabled)byId(key).value=setup[key];
+  updateConditions();
+ };
+}
+const selectedSoftware=()=>value('platform')==='Other'?value('simulatorRules').trim()||'Other':value('platform');
+let lockedSoftware='';
 function restoreDifficulty(card){
  for(const key of difficultyFields)byId(key).value=card.difficulty?.[key]??'';
  showDifficulty();
@@ -227,10 +250,9 @@ function renderPractice(career,hydrate){
   const preferences=career.preferences?.simulator??career.events.filter(event=>event.division==='simulator').at(-1);
   byId('putting').value=preferences?.putting??'';
   byId('mulligans').value=preferences?.mulligans??'';
-  const platform=preferences?.simulatorRules??'';
-  const known=[...byId('platform').options].some(option=>option.value===platform);
-  byId('platform').value=known?platform:'Other';
-  byId('simulatorRules').value=known?'':platform;
+  useSetup(preferences);
+  listSetups(career);
+  lockedSoftware='';
  }
  const saved=byId('saved-round');
  saved.replaceChildren();
@@ -245,9 +267,7 @@ function renderPractice(career,hydrate){
     editing={practiceId:round.id,expectedCard:JSON.stringify(round)};
     startEntry('manual');
     for(const key of ['course','tee','date','total','putting','mulligans'])byId(key).value=round[key];
-    const known=[...byId('platform').options].some(option=>option.value===round.simulatorRules);
-    byId('platform').value=known?round.simulatorRules:'Other';
-    byId('simulatorRules').value=known?'':round.simulatorRules;
+    useSetup(round);
     byId('scores').value=round.scores?.join(' ')??'';
     byId('metrics').value=formatMetrics(round.metrics??[]);
     restoreDifficulty(round);
@@ -418,13 +438,13 @@ function render({hydrate=false}={}){
   for(const key of ['course','tee'])byId(key).value=mode==='idle'?'':current?.[key]??'';
   byId('putting').value=division==='outdoor'?'manual':preferences?.putting??'';
   byId('mulligans').value=preferences?.mulligans??'';
-  const rules=preferences?.simulatorRules??'';
-  const known=[...byId('platform').options].find(option=>option.value.toLowerCase()===rules.toLowerCase());
-  byId('platform').value=rules?known?.value??'Other':'';
-  byId('simulatorRules').value=known?'':rules;
+  useSetup(current?{...preferences,simulatorRules:current.cards.at(-1)?.simulatorRules??current.simulatorRules,
+   device:current.cards.at(-1)?.device}:preferences);
+  listSetups(career);
   byId('member').value=current?.member??career.events[0]?.member??value('member');
  }
- for(const key of ['course','tee','putting','mulligans','platform','simulatorRules'])byId(key).disabled=!!current;
+ lockedSoftware=current?.simulatorRules??'';
+ for(const key of ['course','tee','putting','mulligans'])byId(key).disabled=!!current;
  byId('member').readOnly=!!career.events.length;
  form.querySelector('[type=submit]').disabled=!available&&!editing;
  updateConditions();
@@ -434,9 +454,19 @@ function updateConditions(){
  const simulator=value('division')==='simulator';
  byId('simulatorRules-label').hidden=!simulator;
  byId('platform').required=simulator;
+ byId('device-label').hidden=!simulator;
+ byId('setup-label').hidden=!simulator||byId('setup').options.length<2;
+ const changed=simulator&&lockedSoftware&&selectedSoftware()!==lockedSoftware;
+ byId('layout-label').hidden=!changed;
+ byId('layoutConfirmed').required=!!changed;
  byId('custom-label').hidden=!simulator||value('platform')!=='Other';
 }
-byId('platform').onchange=updateConditions;
+const refreshSoftware=()=>{
+ byId('layoutConfirmed').checked=false;
+ updateConditions();
+};
+byId('platform').onchange=refreshSoftware;
+byId('simulatorRules').oninput=refreshSoftware;
 const context={season:value('season'),division:value('division')};
 function mayLeaveEntry(){
  return !['manual','upload'].includes(mode)||confirm('Discard this unsigned scorecard?');
@@ -517,6 +547,7 @@ function clearImage(){
 function resetEntry(){
  mode='idle';
  editing=null;
+ byId('layoutConfirmed').checked=false;
  for(const key of ['course','tee','date','total','scores','metrics','import','fallback-par',...difficultyFields])byId(key).value='';
  byId('advanced').open=false;
  clearImage();
@@ -631,7 +662,7 @@ form.onsubmit=event=>{
   if(practice){
    const before=simulatorScorecards(career);
    const inputs=Object.fromEntries(fields.map(key=>[key,value(key)]));
-   inputs.simulatorRules=value('platform')==='Other'?value('simulatorRules').trim()||'Other':value('platform');
+   inputs.simulatorRules=selectedSoftware();
    const round=saveSimulatorRound(localStorage,{...inputs,...difficultyInput(),...editing});
    resetEntry();
    mode='signed';
@@ -647,8 +678,10 @@ form.onsubmit=event=>{
   const before=career.events.find(item=>item.season===season&&item.division===division&&item.eventId===eventId);
   const previousRank=before&&leaderboard(before).find(row=>row.id==='member').rank;
   const inputs=Object.fromEntries(fields.map(key=>[key,value(key)]));
-  if(division==='simulator')inputs.simulatorRules=before?.simulatorRules??
-   (value('platform')==='Other'?value('simulatorRules').trim()||'Other':value('platform'));
+  if(division==='simulator'){
+   inputs.simulatorRules=selectedSoftware();
+   inputs.layoutConfirmed=byId('layoutConfirmed').checked;
+  }
   const record=saveTourRound(localStorage,{eventId,season,division,...inputs,...difficultyInput(),...editing,correct:!!editing});
   const player=leaderboard(record).find(row=>row.id==='member');
   const card=record.cards.at(-1);

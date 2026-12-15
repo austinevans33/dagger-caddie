@@ -23,3 +23,26 @@ The Gazette follows the selected championship and shows season progress. Its fir
 3. Add President’s Cup team rules, event eligibility, season-ending field criteria, signed-in identity binding and shared authority only through a separately verified backend. Shared qualification remains independent of solo availability.
 
 The AI Caddy and legacy consolidation are tracked independently. Release through the established Pages qualification and exact owner authorization steps after the candidate is reviewed.
+
+## Expeditionary simulator compatibility
+
+Record the launch monitor and simulator software separately. Garmin Approach R10
+is supported with Home Tee Hero, E6 Connect, Awesome Golf and GSPro on compatible
+setups. Use Other for manual entry from other simulator software. Reuse confirmed
+setups for home and travel. Screen captures use scorecard review and manual
+correction. Garmin-specific screenshot layouts still need original samples.
+
+Ordinary rounds and solo championships can be signed locally. Open the Tour
+online once on each device to cache the scorecard screens. Open each Shared Tour
+championship online before travel to make its scorecard available offline. A
+signed offline submission is kept on that device with a stable request ID.
+Shared Tour retries while the page is open or after the member reopens it and
+authenticates. The leaderboard advances when the server accepts the round.
+
+A hardware change leaves competition eligibility unchanged. Solo software
+changes require confirmation of the same layout, tees and playing conditions.
+Shared championships can opt into compatible software at creation while keeping
+course, tees, putting and mulligan rules locked. Keep the existing Simulator
+Handicap groups for materially different putting rules. A one-time account link
+lets confirmed Shared Tour scores contribute to the device’s Club Record and
+Simulator Handicap with duplicate detection across local cards.

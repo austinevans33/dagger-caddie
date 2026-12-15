@@ -1,3 +1,5 @@
+import {clearOfflineMember,clearQueuedScorecard,loadCapture,offlineMember,queueScorecard,rememberChampionship} from './shared-tour-capture.js';
+import {loadTour,parseScores,recordSharedScorecards} from './tour-career.js';
 import {firebaseConfig} from './firebase-config.js';
 import {extractScorecard, mergeScorecardImages, readScorecardImage} from './tour-scorecard-import.js';
 
@@ -11,7 +13,7 @@ const openEventUrl=id=>'./shared-tour.html?event='+encodeURIComponent(id);
 const status=text=>{el('status').textContent=text;};
 const formValues=form=>Object.fromEntries(new FormData(form));
 const matchFields=(a,b)=>a.trim().replace(/\s+/g,' ').toLowerCase()===b.trim().replace(/\s+/g,' ').toLowerCase();
-let attempt=null, session=0, current=null, busy=false, timer, correction=null;
+let session=0, current=null, busy=false, timer, correction=null, uid=null, offline=false;
 let invoke;
 const localDate=()=>{
  const date=new Date();
@@ -34,6 +36,22 @@ function table(target,heads,rows,empty){
  el(target).replaceChildren(rows.length?table:document.createTextNode(empty));
 }
 
+function pendingCard(){
+ return uid&&current?loadCapture(localStorage,uid,current.id)?.pending:null;
+}
+function showQueue(){
+ const pending=pendingCard();
+ el('pending').hidden=!pending;
+ el('retry').hidden=!pending||!navigator.onLine;
+ el('discard').hidden=!pending;
+ el('pending').textContent=pending?'Round '+pending.data.round+' · '+pending.data.gross+' strokes saved on this device. Awaiting Shared Tour sync.':'';
+ card.querySelector('[type=submit]').disabled=!!pending;
+}
+function capture(event){
+ try{rememberChampionship(localStorage,uid,event,true);recordSharedScorecards(localStorage,uid,event);}catch{
+  status('Your device could not save this championship for offline entry.');
+ }
+}
 function render(event){
  const previous=current;
  const revisionChanged=previous?.id===event.id&&previous.revision!==event.revision;
@@ -52,9 +70,9 @@ function render(event){
  el('windows').textContent=event.windows[0].opensAt>event.serverNow?
   'Opens '+new Date(event.windows[0].opensAt).toLocaleString(undefined,{timeZone:event.timeZone}):event.featuredUntil?
   'Featured through '+new Date(event.featuredUntil).toLocaleDateString(undefined,{timeZone:event.timeZone}):'';
- el('invite').hidden=!event.director||!event.inviteOpen;
- el('lock').hidden=!event.director||!event.inviteOpen;
- el('continue').hidden=!event.canContinue;
+ el('invite').hidden=offline||!event.director||!event.inviteOpen;
+ el('lock').hidden=offline||!event.director||!event.inviteOpen;
+ el('continue').hidden=offline||!event.canContinue;
  el('continue').href='./shared-tour.html?after='+encodeURIComponent(event.id);
  const self=event.membership.find(member=>member.memberId===event.memberId);
  const canEnter=event.state==='open'&&self?.status!=='Withdrawn';
@@ -62,13 +80,16 @@ function render(event){
  const window=event.windows[number-1];
  const open=canEnter&&window&&event.serverNow>=window.opensAt;
  el('card-section').hidden=!open;
- el('withdraw').hidden=!canEnter;
+ el('withdraw').hidden=offline||!canEnter;
  el('round').textContent=correction?'Correct Round '+number:'Round '+number;
  if(previous?.id!==event.id||revisionChanged){
   card.elements.course.value=event.course;
   card.elements.tees.value=event.tees;
   card.elements.date.value=localDate();
+  card.elements.platform.value=event.compatibleSoftware?(event.cards.at(-1)?.platform??event.platform):event.platform;
+  card.elements.device.value=event.cards.at(-1)?.device??'';
  }
+ card.elements.platform.disabled=!event.compatibleSoftware;
  const history=el('card-history');
  history.replaceChildren(...event.cards.map(saved=>{
   const line=document.createElement('p');
@@ -80,6 +101,9 @@ function render(event){
     correction=saved.round;render(event);el('reason').hidden=false;
     card.elements.date.value=saved.date;card.elements.gross.value=saved.gross;
     card.elements.scores.value=saved.scores?.join(' ')??'';
+    card.elements.device.value=saved.device??'';
+    card.elements.par.value=saved.par??'';
+    card.elements.platform.value=saved.platform??event.platform;
     card.elements.confirmed.checked=false;card.elements.gross.focus();
    };
    line.append(button);
@@ -87,12 +111,15 @@ function render(event){
   return line;
  }));
  table('members',['Golfer','Rounds','Status'],event.membership.map(row=>[row.name,row.rounds,row.status]),'Members appear after they join.');
- table('board',['Position','Golfer','Rounds','Gross'],event.standings[0].rows.map(row=>[row.place,row.name,row.rounds,row.gross]),'The field appears after the first signed scorecard.');
+ table('board',['Position','Golfer','Rounds','Gross'],event.standings[0].rows.map(row=>[row.place,row.name,row.rounds,row.gross]),offline?'Standings refresh when you reconnect.':'The field appears after the first signed scorecard.');
  el('season-section').hidden=!event.seasonStandings.length;
  table('season',['Rank','Golfer','Points'],event.seasonStandings.map(row=>[row.rank,row.name,row.points]),'Season points appear when the championship ends.');
+ el('link-record').hidden=true;
+ try{el('link-record').hidden=offline||!uid||!!loadTour(localStorage).sharedMemberUid;}catch{}
+ showQueue();
 }
 
-async function doAction(action,body={}){
+async function doAction(action,body={},onError){
  if(busy)return;
  busy=true;
  const requestSession=session;
@@ -101,20 +128,26 @@ async function doAction(action,body={}){
  try{
   const result=await invoke({action,...body});
   if(requestSession===session)return result;
- }catch(error){if(requestSession===session)status(error.message||'Connection interrupted. Please retry.');}
+ }catch(error){
+  if(requestSession===session){
+   status(error.message||'Connection interrupted. Please retry.');
+   onError?.(error);
+  }
+ }
  finally{busy=false;controls.forEach(button=>button.disabled=false);}
 }
 async function refresh(){
- if(!current||busy||document.hidden)return;
+ if(!current||offline||busy||document.hidden)return;
  const requestSession=session;
  try{
   const event=await invoke({action:'read',eventId:current.id});
-  if(requestSession===session&&current&&!busy&&event.serverNow>=current.serverNow&&event.revision>=current.revision)render(event);
+  if(requestSession===session&&current&&!busy&&event.serverNow>=current.serverNow&&event.revision>=current.revision){capture(event);render(event);}
  }catch(error){
   if(requestSession!==session||busy)return;
   if(error.code==='functions/permission-denied'||error.code==='functions/unauthenticated'){
    clearInterval(timer);
    current=null;
+   clearOfflineMember(localStorage);
    el('event').hidden=true;
    status('Shared Tour access has ended for this session.');
   }else status('Standings could not refresh. Your saved results remain available after reconnecting.');
@@ -130,6 +163,7 @@ let createAttempt;
 create.onsubmit=async event=>{
  event.preventDefault();
  const {featuredUntil:featured,opensAt:opening,...values}=formValues(create);
+ values.compatibleSoftware=create.elements.compatibleSoftware.checked;
  const featuredUntil=featured?new Date(featured).getTime():null;
  const opensAt=opening?new Date(opening).getTime():null;
  const fingerprint=JSON.stringify([values,featuredUntil,opensAt]);
@@ -176,6 +210,7 @@ card.querySelector('[type=file]').onchange=async event=>{
   if(merged.course)card.elements.course.value=merged.course;
   if(merged.tee)card.elements.tees.value=merged.tee;
   if(merged.date)card.elements.date.value=merged.date;
+  if(merged.par)card.elements.par.value=merged.par;
   if(merged.total!==null&&merged.total!==undefined)card.elements.gross.value=merged.total;
   card.elements.scores.value=merged.scores?.every(Number.isInteger)?merged.scores.join(' '):'';
   el('hole-details').open=!!card.elements.scores.value;
@@ -184,33 +219,75 @@ card.querySelector('[type=file]').onchange=async event=>{
  }catch(error){output.textContent=error.message;}
  finally{submit.disabled=false;}
 };
-card.onsubmit=async event=>{
+async function syncScorecard(){
+ if(offline||!navigator.onLine||!invoke||busy)return;
+ const pending=pendingCard();
+ if(!pending)return;
+ const owner=uid;
+ const result=await doAction(pending.action,{...pending.data,mutationId:pending.mutationId});
+ if(!result||owner!==uid)return;
+ try{clearQueuedScorecard(localStorage,uid,result.id,pending.mutationId);}catch{
+  status('The leaderboard updated, but the local retry is still saved. It can be retried safely.');
+  return;
+ }
+ correction=null;el('reason').hidden=true;el('ocr').textContent='';
+ card.reset();
+ card.elements.course.value=result.course;
+ card.elements.tees.value=result.tees;
+ card.elements.date.value=localDate();
+ card.elements.device.value=result.cards.at(-1)?.device??'';
+ card.elements.platform.value=result.cards.at(-1)?.platform??result.platform;
+ capture(result);
+ render(result);
+ status('Scorecard Signed · Shared leaderboard updated.');
+}
+el('retry').onclick=()=>{if(offline)location.reload();else void syncScorecard();};
+el('link-record').onclick=()=>{
+ if(!uid||!current||offline||!confirm('Use signed Shared Tour rounds from this Dagger account in this device’s Club Record and Simulator HCP?'))return;
+ try{
+  recordSharedScorecards(localStorage,uid,current,{link:true});
+  el('link-record').hidden=true;
+  status('Shared Tour scorecards are linked to this device’s Club Record.');
+ }catch(error){status(error.message);}
+};
+el('discard').onclick=()=>{
+ const pending=pendingCard();
+ if(!pending||!confirm('Discard the scorecard saved on this device? Any round already signed on the server will remain recorded.'))return;
+ clearQueuedScorecard(localStorage,uid,current.id,pending.mutationId);
+ showQueue();
+};
+card.onsubmit=event=>{
  event.preventDefault();
- if(!current)return;
+ if(!current||!uid)return;
  const values=formValues(card);
  if(!matchFields(values.course,current.course)||!matchFields(values.tees,current.tees)){
   status('The course and tees on this scorecard must match the championship.');
   return;
  }
- const scores=values.scores.trim()?values.scores.trim().split(/[\s,]+/).map(Number):null;
- const action=correction?'correct':'submit';
- const data={eventId:current.id,expectedRevision:current.revision,round:correction??current.cards.length+1,
-  course:values.course,tees:values.tees,platform:current.platform,putting:current.putting,mulligans:current.mulligans,
-  date:values.date,gross:Number(values.gross),scores,confirmed:card.elements.confirmed.checked,reason:values.reason??''};
- const fingerprint=JSON.stringify([action,data]);
- if(attempt?.fingerprint!==fingerprint){
-  try{attempt=JSON.parse(sessionStorage.getItem('dcc_shared_round_request'));}catch{}
-  if(attempt?.fingerprint!==fingerprint)attempt={fingerprint,id:createId()};
-  sessionStorage.setItem('dcc_shared_round_request',JSON.stringify(attempt));
- }
- const result=await doAction(action,{...data,mutationId:attempt.id});
- if(!result)return;
- attempt=null;sessionStorage.removeItem('dcc_shared_round_request');
- correction=null;el('reason').hidden=true;el('ocr').textContent='';
- card.reset();
- card.elements.course.value=result.course;card.elements.tees.value=result.tees;card.elements.date.value=localDate();
- render(result);status('Scorecard Signed · Shared leaderboard updated.');
+ try{
+  const scores=values.scores.trim()?parseScores(values.scores):null;
+  const gross=Number(values.gross);
+  if(scores&&scores.reduce((sum,stroke)=>sum+stroke,0)!==gross)throw Error('Gross score must match the hole scores.');
+  const action=correction?'correct':'submit';
+  queueScorecard(localStorage,uid,current.id,action,{eventId:current.id,expectedRevision:current.revision,
+   round:correction??current.cards.length+1,course:values.course,tees:values.tees,platform:values.platform??current.platform,
+   device:values.device,...(values.par?{par:Number(values.par)}:{}),putting:current.putting,mulligans:current.mulligans,date:values.date,gross,scores,
+   confirmed:card.elements.confirmed.checked,reason:values.reason??''});
+  showQueue();
+  status('Scorecard saved on this device.');
+  void syncScorecard();
+ }catch(error){status(error.message||'This device could not save the scorecard.');}
 };
+function showOffline(){
+ const member=offlineMember(localStorage);
+ const event=member&&loadCapture(localStorage,member.uid,initialEvent??member.eventId)?.event;
+ if(!event)return false;
+ offline=true;
+ uid=member.uid;
+ render(event);
+ status('Offline · Capture your scorecard now. Reopen Shared Tour when connected to sync.');
+ return true;
+}
 
 async function start(){
  const [appSdk,authSdk,functionsSdk]=await Promise.all([
@@ -224,17 +301,26 @@ async function start(){
  invoke=async data=>(await callable(data)).data;
  authSdk.onAuthStateChanged(auth,async user=>{
   session++; const requestSession=session;
+  uid=user&&!user.isAnonymous?user.uid:null;
+  offline=false;
   clearInterval(timer);current=null;correction=null;
   card.reset();el('reason').hidden=true;el('ocr').textContent='';
   el('invite-result').hidden=true;el('invite-result').querySelector('input').value='';
   el('event').hidden=true;lobby.hidden=true;
   el('account').hidden=!!user&&!user.isAnonymous;
-  if(!user||user.isAnonymous){status('Sign in to your Dagger member account, then reopen this invitation or championship link.');return;}
+  if(!uid){clearOfflineMember(localStorage);status('Sign in to your Dagger member account, then reopen this invitation or championship link.');return;}
   status('');
   join.hidden=!fragment.has('invite');
   if(initialEvent){
-   const result=await doAction('read',{eventId:initialEvent});
-   if(result&&requestSession===session){render(result);timer=setInterval(refresh,12000);}
+   const result=await doAction('read',{eventId:initialEvent},error=>{
+    if(['functions/permission-denied','functions/unauthenticated','functions/not-found'].includes(error.code))
+     clearOfflineMember(localStorage);
+    else if(!navigator.onLine||['functions/unavailable','functions/deadline-exceeded','auth/network-request-failed'].includes(error.code))showOffline();
+   });
+   if(result&&requestSession===session){
+    capture(result);render(result);void syncScorecard();
+    timer=setInterval(refresh,12000);
+   }
    return;
   }
   const result=await doAction('list');
@@ -248,4 +334,13 @@ async function start(){
  });
  document.addEventListener('visibilitychange',refresh);
 }
-start().catch(()=>status('Membership could not be reached. Check your connection and reopen Shared Tour.'));
+window.addEventListener('online',()=>{
+ if(offline)location.reload();
+ else void syncScorecard();
+});
+if(!navigator.onLine){
+ if(!showOffline())status('Open your championship while connected to prepare it for offline scorecard capture.');
+}else start().catch(()=>{
+ if(!showOffline())status('Membership could not be reached. Check your connection and reopen Shared Tour.');
+});
+

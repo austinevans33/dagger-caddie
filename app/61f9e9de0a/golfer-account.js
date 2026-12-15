@@ -1,3 +1,4 @@
+import {clearOfflineMember,offlineMember} from './shared-tour-capture.js';
 import { firebaseConfig } from './firebase-config.js';
 
 import {
@@ -233,6 +234,11 @@ const membershipWait = setTimeout(() => {
 }, 12000);
 onAuthStateChanged(auth, user => {
   clearTimeout(membershipWait);
+  try {
+    const cached = offlineMember(localStorage);
+    if (cached && (!user || user.isAnonymous || cached.uid !== user.uid)) clearOfflineMember(localStorage);
+  } catch {}
+
   // Preserve the existing account display and controls.
   showAccount(user);
 
